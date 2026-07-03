@@ -1,0 +1,12 @@
+# JARVIS-BACKTEST — Agent 3 · Backtesting
+id: JARVIS-BACKTEST
+agent: 3
+model:
+  primary: qwen2.5:7b      # tier 3
+  fallback: qwen2.5:7b    # tier 2
+memory_db: ./memory/JARVIS-BACKTEST.db
+skills: [backtest, metrics, reject_or_pass]
+subscribe: [jarvis.strategy.built]
+publish: [jarvis.backtest.result, jarvis.output]
+gateways: [telegram, slack, discord, whatsapp]
+nats: nats://localhost:4222

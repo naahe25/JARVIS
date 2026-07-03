@@ -1,0 +1,52 @@
+// ── Obsidian Local REST API client (:27124) ─────────────────────────────────
+// Unified memory/knowledge-graph backbone. Writes notes into the JARVIS vault
+// structure. Requires the "Local REST API" community plugin enabled in Obsidian
+// with an API key (Settings → Local REST API). Set OBSIDIAN_API_KEY in .env.
+// Degrades to a no-op (logs a hint) if the plugin isn't reachable.
+import 'dotenv/config'
+import { INTEG } from '../integrations.mjs'
+
+const BASE = INTEG.obsidianUrl // https on 27124 by default; http mirror also offered by plugin
+const KEY = INTEG.obsidianKey
+
+async function req(method, p, body) {
+  if (!KEY) return { ok: false, skipped: true, hint: 'set OBSIDIAN_API_KEY' }
+  try {
+    const res = await fetch(`${BASE}${p}`, {
+      method,
+      headers: { Authorization: `Bearer ${KEY}`, 'content-type': 'text/markdown' },
+      body,
+    })
+    return { ok: res.ok, status: res.status }
+  } catch (e) { return { ok: false, error: String(e.message) } }
+}
+
+// append to a note, creating parent folders implicitly (vault path form)
+export async function appendNote(vaultPath, markdown) {
+  return req('POST', `/vault/${encodeURI(vaultPath)}`, markdown)
+}
+
+export async function putNote(vaultPath, markdown) {
+  return req('PUT', `/vault/${encodeURI(vaultPath)}`, markdown)
+}
+
+const stamp = () => new Date().toISOString()
+
+export const VAULT = {
+  CORE: 'JARVIS/CORE.md',
+  market: 'JARVIS/MarketAnalysis.md',
+  strategies: 'JARVIS/Strategies.md',
+  signals: 'JARVIS/Signals.md',
+  backtest: 'JARVIS/Backtest.md',
+  pinescript: 'JARVIS/PineScript.md',
+  news: 'JARVIS/News.md',
+  taskHistory: 'JARVIS/TaskHistory.md',
+  research: 'JARVIS/Research.md',
+  germany: 'JARVIS/Germany.md',
+  memory: 'JARVIS/Memory.md',
+  brainState: 'JARVIS/BrainState.md',
+}
+
+export const appendTaskHistory = (text) => appendNote(VAULT.taskHistory, `- ${stamp()} — ${text}\n`)
+export const appendSignal = (s) =>
+  appendNote(VAULT.signals, `- ${stamp()} — **${s.direction} ${s.symbol}** entry ${s.entry} TP ${s.tp} SL ${s.sl} RR ${s.rr} acc ${s.accuracy}% → ${s.status ?? 'ACTIVE'}\n`)

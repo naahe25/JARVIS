@@ -1,0 +1,12 @@
+# JARVIS-NEWS — Agent 7 · News & fundamentals
+id: JARVIS-NEWS
+agent: 7
+model:
+  primary: qwen2.5:7b      # tier 1
+  fallback: qwen2.5:7b    # tier 1
+memory_db: ./memory/JARVIS-NEWS.db
+skills: [fetch_forexfactory, news_guard, announce]
+subscribe: [jarvis.news.poll]
+publish: [jarvis.news.flag, jarvis.output]
+gateways: [telegram, slack, discord, whatsapp]
+nats: nats://localhost:4222

@@ -1,0 +1,12 @@
+# JARVIS-TRADEREPORT — Agent 6 · Trade execution reporting (single source of truth for LIVE SIGNAL)
+id: JARVIS-TRADEREPORT
+agent: 6
+model:
+  primary: qwen2.5:7b      # tier 2
+  fallback: qwen2.5:7b    # tier 1
+memory_db: ./memory/JARVIS-TRADEREPORT.db
+skills: [confirm_signal, position_size, track_outcome]
+subscribe: [jarvis.pine.generated, jarvis.signal.close]
+publish: [jarvis.signal.confirmed, jarvis.signal.outcome, jarvis.tv.draw, jarvis.voice.say]
+gateways: [telegram, slack, discord, whatsapp]
+nats: nats://localhost:4222

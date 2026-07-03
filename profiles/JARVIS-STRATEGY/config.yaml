@@ -1,0 +1,12 @@
+# JARVIS-STRATEGY — Agent 2 · Strategy construction
+id: JARVIS-STRATEGY
+agent: 2
+model:
+  primary: qwen2.5:7b      # tier 3
+  fallback: qwen2.5:7b    # tier 2
+memory_db: ./memory/JARVIS-STRATEGY.db
+skills: [build_strategy, risk_rules, version]
+subscribe: [jarvis.market.report]
+publish: [jarvis.strategy.built, jarvis.output]
+gateways: [telegram, slack, discord, whatsapp]
+nats: nats://localhost:4222

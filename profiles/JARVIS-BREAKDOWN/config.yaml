@@ -1,0 +1,12 @@
+# JARVIS-BREAKDOWN — Agent 8 · Plain-language strategy explanation
+id: JARVIS-BREAKDOWN
+agent: 8
+model:
+  primary: qwen2.5:7b      # tier 3
+  fallback: qwen2.5:7b    # tier 2
+memory_db: ./memory/JARVIS-BREAKDOWN.db
+skills: [explain_strategy, write_obsidian]
+subscribe: [jarvis.validator.verdict]
+publish: [jarvis.breakdown.doc, jarvis.output]
+gateways: [telegram, slack, discord, whatsapp]
+nats: nats://localhost:4222

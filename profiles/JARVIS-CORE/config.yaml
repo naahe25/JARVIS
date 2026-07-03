@@ -1,0 +1,12 @@
+# JARVIS-CORE — Operator-facing master orchestrator
+id: JARVIS-CORE
+agent: 0
+model:
+  primary: qwen2.5:7b      # tier 3
+  fallback: qwen2.5:7b    # tier 2
+memory_db: ./memory/JARVIS-CORE.db
+skills: [orchestrate, speak, dashboard, route]
+subscribe: [jarvis.core.command, jarvis.brain.state, jarvis.signal.confirmed]
+publish: [jarvis.voice.say, jarvis.output, jarvis.agent.status]
+gateways: [telegram, slack, discord, whatsapp]
+nats: nats://localhost:4222

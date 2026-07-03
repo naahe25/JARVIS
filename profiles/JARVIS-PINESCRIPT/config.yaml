@@ -1,0 +1,12 @@
+# JARVIS-PINESCRIPT — Agent 5 · PineScript v5 generation
+id: JARVIS-PINESCRIPT
+agent: 5
+model:
+  primary: qwen2.5:7b      # tier 2
+  fallback: qwen2.5:7b    # tier 1
+memory_db: ./memory/JARVIS-PINESCRIPT.db
+skills: [gen_pinescript, apply_to_chart]
+subscribe: [jarvis.validator.verdict]
+publish: [jarvis.pine.generated, jarvis.tv.apply, jarvis.output]
+gateways: [telegram, slack, discord, whatsapp]
+nats: nats://localhost:4222

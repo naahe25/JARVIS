@@ -1,0 +1,12 @@
+# JARVIS-VALIDATOR — Agent 4 · Cross-validation
+id: JARVIS-VALIDATOR
+agent: 4
+model:
+  primary: qwen2.5:7b      # tier 3
+  fallback: qwen2.5:7b    # tier 2
+memory_db: ./memory/JARVIS-VALIDATOR.db
+skills: [cross_validate, monte_carlo]
+subscribe: [jarvis.backtest.result]
+publish: [jarvis.validator.verdict, jarvis.output]
+gateways: [telegram, slack, discord, whatsapp]
+nats: nats://localhost:4222

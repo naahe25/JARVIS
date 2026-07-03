@@ -1,0 +1,12 @@
+# JARVIS-PC — Personal assistant & full PC control
+id: JARVIS-PC
+agent: 9
+model:
+  primary: qwen2.5:7b      # tier 2
+  fallback: qwen2.5:7b    # tier 1
+memory_db: ./memory/JARVIS-PC.db
+skills: [fs, terminal, browser, apps, obsidian, screenshot, research]
+subscribe: [jarvis.pc.command]
+publish: [jarvis.pc.result, jarvis.output, jarvis.voice.say]
+gateways: [telegram, slack, discord, whatsapp]
+nats: nats://localhost:4222

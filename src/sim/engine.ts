@@ -33,6 +33,12 @@ let resolveT = 0
 let conceptTimer = 0
 let lastEmit = 0
 let started = false
+let live = false // when the real bus takes over, the sim stands down
+
+export function stopEngine() {
+  if (!live) useStore.getState().emit('brain', 'live bus active · in-browser sim standing down')
+  live = true
+}
 
 function makeSignal(symbol: string, price: number): Signal {
   const direction: Direction = Math.random() > 0.45 ? 'BUY' : 'SELL'
@@ -89,6 +95,8 @@ export function startEngine() {
   function frame(now: number) {
     const dt = Math.min(0.05, (now - last) / 1000)
     last = now
+    // once the real bus takes over, keep the loop alive but stop mutating state
+    if (live) { requestAnimationFrame(frame); return }
     const s = useStore.getState()
 
     // ── developmental brain step counter ──

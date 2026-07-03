@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { AppFrame } from './components/layout/Shell'
-import { startEngine } from './sim/engine'
+import { startEngine, stopEngine } from './sim/engine'
+import { connectLiveBus } from './sim/liveBus'
 import { useStore } from './store/useStore'
 import { C } from './theme'
 
@@ -9,7 +10,10 @@ export default function App() {
   const mood = useStore((s) => s.mood)
 
   useEffect(() => {
+    // Start the in-browser simulation immediately, then try the real bus.
+    // If the live bus connects, the sim stands down and real NATS state takes over.
     startEngine()
+    connectLiveBus(() => stopEngine())
     const boot = document.getElementById('boot')
     if (boot) { boot.style.opacity = '0'; setTimeout(() => boot.remove(), 600) }
   }, [])

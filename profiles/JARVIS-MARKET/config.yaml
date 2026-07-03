@@ -1,0 +1,12 @@
+# JARVIS-MARKET — Agent 1 · Multi-timeframe market analysis
+id: JARVIS-MARKET
+agent: 1
+model:
+  primary: qwen2.5:7b      # tier 3
+  fallback: qwen2.5:7b    # tier 2
+memory_db: ./memory/JARVIS-MARKET.db
+skills: [analyze_mtf, draw_levels, write_obsidian]
+subscribe: [jarvis.market.analyze]
+publish: [jarvis.market.report, jarvis.tv.draw, jarvis.output]
+gateways: [telegram, slack, discord, whatsapp]
+nats: nats://localhost:4222
