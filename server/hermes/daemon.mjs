@@ -18,6 +18,10 @@ import { reportIntegrations } from '../integrations.mjs'
 // (full tool loop + per-profile memory). Otherwise use direct Ollama chat.
 const USE_HERMES_CLI = process.env.USE_HERMES_CLI === '1'
 const NOTIFY = process.env.NOTIFY_TARGET // e.g. telegram — mirrors signals to your phone
+// Hermes Agent is now the PRIMARY reasoning backend for the operator chat pipeline.
+// HERMES_MODEL selects which of Hermes' models answers; empty = Hermes' own
+// configured default (set this to the most powerful model you have access to).
+const HERMES_MODEL = process.env.HERMES_MODEL || ''
 
 const PORT = Number(process.env.HERMES_PORT || 3002)
 const ACCOUNT = Number(process.env.ACCOUNT_BALANCE || 10000)
@@ -156,17 +160,62 @@ bus.subscribe('jarvis.news.flag', (m) => out('agent', `JARVIS-NEWS · red flag �
 const AUTO = Number(process.env.AUTO_ANALYZE_MS || 22000)
 if (AUTO > 0) setInterval(() => { if (!state.halted && state.open < 3) runConsensus() }, AUTO)
 
-// ── health endpoint ──
+// ── operator chat bridge: browser → Hermes Agent ────────────────────────────
+// The frontend cannot spawn a CLI, so it POSTs here. We run one Hermes turn for
+// the routed JARVIS profile (isolated memory via HERMES_PROFILE) and return the
+// final answer. `system` is the persona prompt the frontend already assembles.
+function jidFor(id) {
+  const k = String(id || 'core').toLowerCase()
+  return k === 'core' ? 'JARVIS-CORE' : `JARVIS-${k.toUpperCase()}`
+}
+async function agentChat({ profile, text, system }) {
+  const jid = jidFor(profile)
+  const soul = byId[jid]?.soul || ''
+  const prompt = [system || soul, `Boss: ${String(text || '').trim()}`].filter(Boolean).join('\n\n')
+  const r = await runHermes({ prompt, profile: hermesProfileFor(jid), model: HERMES_MODEL || undefined, yolo: true })
+  out('agent', `${jid} · answered (${r.ok ? 'ok' : 'error'})`)
+  return r // { ok, content }
+}
+
+// ── HTTP: health + operator chat bridge ──
 http.createServer((req, res) => {
-  res.writeHead(200, { 'content-type': 'application/json' })
-  res.end(JSON.stringify({
-    ok: true, service: 'hermes-orchestrator', profiles: PROFILES.map((p) => p.id),
-    natsLive: bus.live, state,
-  }))
+  res.setHeader('access-control-allow-origin', '*')
+  res.setHeader('access-control-allow-headers', 'content-type')
+  res.setHeader('access-control-allow-methods', 'GET,POST,OPTIONS')
+  if (req.method === 'OPTIONS') { res.writeHead(204); return res.end() }
+
+  if (req.method === 'GET' && req.url.startsWith('/health')) {
+    res.writeHead(200, { 'content-type': 'application/json' })
+    return res.end(JSON.stringify({
+      ok: true, service: 'hermes-orchestrator', profiles: PROFILES.map((p) => p.id),
+      natsLive: bus.live, state, backend: 'hermes-agent', hermesModel: HERMES_MODEL || '(hermes default)',
+    }))
+  }
+
+  if (req.method === 'POST' && req.url.startsWith('/agent/chat')) {
+    let body = ''
+    req.on('data', (d) => (body += d))
+    req.on('end', async () => {
+      try {
+        const m = JSON.parse(body || '{}')
+        const r = await agentChat(m)
+        res.writeHead(r.ok ? 200 : 502, { 'content-type': 'application/json' })
+        res.end(JSON.stringify({ ok: r.ok, content: r.content, error: r.ok ? undefined : r.content }))
+      } catch (e) {
+        res.writeHead(500, { 'content-type': 'application/json' })
+        res.end(JSON.stringify({ ok: false, error: String(e.message) }))
+      }
+    })
+    return
+  }
+
+  res.writeHead(404, { 'content-type': 'application/json' })
+  res.end(JSON.stringify({ ok: false, error: 'not found' }))
 }).listen(PORT, () => {
   reportIntegrations()
   console.log(`[hermes] orchestrator on :${PORT} · ${PROFILES.length} profiles · consensus pipeline armed`)
-  console.log(`[hermes] reasoning backend: ${USE_HERMES_CLI ? 'REAL Hermes Agent CLI' : 'Ollama direct'}`)
-  out('agent', 'JARVIS-CORE online · GLM-5.2 primary, Hermes-4 fallback · 10 profiles')
+  console.log(`[hermes] operator chat backend: Hermes Agent · model ${HERMES_MODEL || '(hermes default)'}`)
+  console.log(`[hermes] consensus LLM enrichment: ${USE_HERMES_CLI ? 'Hermes Agent CLI' : 'Ollama direct'}`)
+  out('agent', 'JARVIS-CORE online · Hermes Agent primary · 10 profiles')
   say('Boss, J.A.R.V.I.S. core is online. All ten profiles nominal.')
 })

@@ -66,7 +66,7 @@ export const PHASES = [
 ] as const
 
 export const NAV = [
-  'HOME', 'TRADING', 'SIGNALS', 'PERFORMANCE', 'FILES',
+  'HOME', 'DECK', 'TRADING', 'SIGNALS', 'PERFORMANCE', 'FILES',
   'TERMINAL', 'RESEARCH', 'BRAIN', 'SETTINGS',
 ] as const
 export type Screen = (typeof NAV)[number]

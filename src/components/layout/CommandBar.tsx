@@ -14,6 +14,7 @@ export function CommandBar() {
   const setStatus = useStore((s) => s.setStatus)
   const speak = useStore((s) => s.speak)
   const emit = useStore((s) => s.emit)
+  const converse = useStore((s) => s.converse)
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
@@ -25,17 +26,30 @@ export function CommandBar() {
   }, [open])
 
   const run = () => {
-    const c = val.toLowerCase().trim()
-    emit('agent', `JARVIS-CORE · voice · "${val}"`)
-    setStatus('LISTENING', 'voice')
-    if (c.includes('halt')) { setHalted(true); setStatus('HALTED', 'halt'); speak('Boss, trading is halted for the session.') }
-    else if (c.includes('resume')) { setHalted(false); setStatus('IDLE', 'normal'); speak('Boss, systems resumed. All profiles nominal.') }
-    else {
-      const target = NAV.find((n) => c.includes(n.toLowerCase()))
-      if (target) { setScreen(target as Screen); speak(`Boss, opening ${target.toLowerCase()}.`) }
-      else speak(`Boss, acknowledged. ${val}`)
+    const raw = val.trim()
+    if (!raw) return
+    const c = raw.toLowerCase()
+
+    if (c.includes('halt')) {
+      setHalted(true); setStatus('HALTED', 'halt'); speak('Boss, trading is halted for the session.')
+      emit('agent', 'command · HALT')
+    } else if (c.includes('resume')) {
+      setHalted(false); setStatus('IDLE', 'normal'); speak('Boss, systems resumed. All profiles nominal.')
+      emit('agent', 'command · RESUME')
+    } else {
+      // navigate only on explicit intent ("go to brain") or a bare screen name —
+      // otherwise the message is a real question for the live AI.
+      const navIntent = /^(go to|open|show|navigate to)\s+/.test(c)
+      const bare = NAV.find((n) => n.toLowerCase() === c)
+      const target = bare || (navIntent ? NAV.find((n) => c.includes(n.toLowerCase())) : undefined)
+      if (target) {
+        setScreen(target as Screen); speak(`Boss, opening ${target.toLowerCase()}.`); emit('agent', `nav → ${target}`)
+      } else {
+        // summon the responsible profile on HOME and stream a live reply
+        setScreen('HOME')
+        void converse(raw)
+      }
     }
-    setTimeout(() => setStatus('IDLE', 'normal'), 1600)
     setVal(''); setOpen(false)
   }
 
@@ -52,7 +66,7 @@ export function CommandBar() {
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'rgba(8,12,22,0.95)', border: `1px solid ${C.goldBright}`, borderRadius: 10, padding: '12px 16px', boxShadow: `0 0 30px ${C.goldBright}33` }}>
               <span style={{ color: C.goldBright, fontFamily: F.display, fontSize: 13, letterSpacing: 2 }}>JARVIS</span>
               <input autoFocus value={val} onChange={(e) => setVal(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && run()}
-                placeholder='"go to brain"  ·  "analyze XAUUSD"  ·  "halt"'
+                placeholder='ask anything  ·  "analyze XAUUSD"  ·  "go to brain"  ·  "halt"'
                 style={{ flex: 1, background: 'transparent', border: 'none', outline: 'none', color: C.white, fontFamily: F.mono, fontSize: 13 }} />
             </div>
           </motion.div>

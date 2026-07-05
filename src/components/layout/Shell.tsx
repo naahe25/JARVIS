@@ -5,6 +5,7 @@ import { CommandBar } from './CommandBar'
 import { OrbCanvas } from '../three/Scene'
 import { useStore } from '../../store/useStore'
 import { Home } from '../../screens/Home'
+import { Deck } from '../../screens/Deck'
 import { Trading } from '../../screens/Trading'
 import { Signals } from '../../screens/Signals'
 import { Performance } from '../../screens/Performance'
@@ -16,7 +17,7 @@ import { Settings } from '../../screens/Settings'
 import type { Screen } from '../../theme'
 
 const SCREENS: Record<Screen, () => JSX.Element> = {
-  HOME: Home, TRADING: Trading, SIGNALS: Signals, PERFORMANCE: Performance,
+  HOME: Home, DECK: Deck, TRADING: Trading, SIGNALS: Signals, PERFORMANCE: Performance,
   FILES: Files, TERMINAL: Terminal, RESEARCH: Research, BRAIN: BrainScreen, SETTINGS: Settings,
 }
 
