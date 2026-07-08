@@ -1,43 +1,25 @@
 import { Canvas } from '@react-three/fiber'
-import { EffectComposer, Bloom, Vignette, ChromaticAberration } from '@react-three/postprocessing'
-import { BlendFunction } from 'postprocessing'
-import { Stars } from '@react-three/drei'
+import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing'
 import * as THREE from 'three'
-import { Orb } from './Orb'
+import { PlexusSphere } from './PlexusSphere'
+import { SUN } from '../../solar'
 
-// Shared cinematic canvas. `mini` renders the compact persistent orb shown in
-// the top-left on non-HOME screens; full renders the centrepiece.
-export function OrbCanvas({ mini = false }: { mini?: boolean }) {
+// The compact persistent plexus orb shown top-left on non-HOME screens — the same
+// Holographic-Plexus core as HOME, miniaturised. Audio-reactive (it flares when
+// JARVIS speaks) so the operator always sees the system is alive.
+export function OrbCanvas({ mini = true }: { mini?: boolean }) {
   return (
     <Canvas
-      camera={{ position: [0, 0, mini ? 7.4 : 6.4], fov: 45 }}
-      dpr={[1, mini ? 1.5 : 2]}
+      camera={{ position: [0, 0, 6.6], fov: 45 }}
+      dpr={[1, Math.min(2, typeof window !== 'undefined' ? window.devicePixelRatio : 2)]}
       gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping }}
       style={{ width: '100%', height: '100%' }}
     >
-      <color attach="background" args={['#080D1A']} />
-      <ambientLight intensity={0.15} />
-      <directionalLight position={[4, 6, 5]} intensity={0.5} color="#cfe" />
-      <pointLight position={[-6, -3, -4]} intensity={0.4} color="#1b3a6b" />
-
-      {!mini && <Stars radius={60} depth={40} count={1400} factor={3} saturation={0} fade speed={0.4} />}
-
-      <Orb />
-
-      <EffectComposer multisampling={mini ? 0 : 4}>
-        <Bloom
-          intensity={mini ? 0.7 : 1.25}
-          luminanceThreshold={0.15}
-          luminanceSmoothing={0.9}
-          mipmapBlur
-        />
-        <ChromaticAberration
-          blendFunction={BlendFunction.NORMAL}
-          offset={new THREE.Vector2(0.0006, 0.0006)}
-          radialModulation={false}
-          modulationOffset={0}
-        />
-        <Vignette eskil={false} offset={0.25} darkness={0.85} />
+      <ambientLight intensity={0.2} />
+      <PlexusSphere radius={2.2} count={mini ? 160 : 320} color={SUN.mid} hot={SUN.hot} linkDist={0.4} maxLines={mini ? 260 : 600} pointSize={0.13} isSun spin={0.14} />
+      <EffectComposer multisampling={mini ? 2 : 4}>
+        <Bloom intensity={mini ? 0.8 : 1.15} luminanceThreshold={0.12} luminanceSmoothing={0.9} mipmapBlur />
+        <Vignette eskil={false} offset={0.3} darkness={0.7} />
       </EffectComposer>
     </Canvas>
   )

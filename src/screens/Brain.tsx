@@ -7,6 +7,7 @@ import { ScreenFrame } from './_shared'
 import { Panel } from '../components/ui/Panel'
 import { Bar } from '../components/ui/Bits'
 import { Spark } from '../components/ui/Spark'
+import { GleGenerations } from '../components/panels/GleGenerations'
 import { useStore } from '../store/useStore'
 import { C, F, PHASES } from '../theme'
 
@@ -65,7 +66,8 @@ export function BrainScreen() {
 
   return (
     <ScreenFrame title="BRAIN" sub="1,156,800 neurons · 15 regions · 1.5B synapses">
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '1fr 1fr', gap: 14, height: '100%' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14, height: '100%', minHeight: 0 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '1fr 1fr', gap: 14, flex: 1, minHeight: 0 }}>
         <Panel title="Region Activity · 3D" style={{ padding: 0, overflow: 'hidden' }}>
           <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
             <color attach="background" args={['#070b14']} />
@@ -117,6 +119,9 @@ export function BrainScreen() {
             </div>
           ))}
         </Panel>
+      </div>
+
+      <GleGenerations />
       </div>
     </ScreenFrame>
   )

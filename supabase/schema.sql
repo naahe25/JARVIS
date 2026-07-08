@@ -189,6 +189,40 @@ create table if not exists phase_transitions (
   created_at  timestamptz default now()
 );
 
+-- ── Genetic Learning Engine (Layer 1b) ─────────────────────────────────────
+-- Append-only evolutionary history. Each row = one chromosome as it was scored in
+-- a given generation (Fitness = win_rate * profit_factor - max_drawdown). Elites
+-- (top 5%) are flagged; the BRAIN screen plots best/mean fitness per generation.
+create table if not exists chromosomes (
+  id            uuid primary key default uuid_generate_v4(),
+  generation    int not null,
+  rank          int,                        -- 0 = fittest in its generation
+  is_elite      boolean default false,      -- within top ELITE_FRACTION (5%)
+  fitness       double precision not null,
+  win_rate      double precision,
+  profit_factor double precision,
+  max_drawdown  double precision,
+  trades        int,
+  genome        jsonb not null,             -- {gene: value} per GENOME_SPEC
+  created_at    timestamptz default now()
+);
+create index if not exists idx_chromosomes_gen on chromosomes(generation desc, fitness desc);
+
+-- Per-generation rollup for fast BRAIN generation charts (one row / generation).
+create table if not exists gle_generations (
+  id            uuid primary key default uuid_generate_v4(),
+  generation    int not null unique,
+  best_fitness  double precision,
+  mean_fitness  double precision,
+  worst_fitness double precision,
+  diversity     double precision,
+  mutation_pm   double precision,
+  population    int,
+  best_genome   jsonb,
+  created_at    timestamptz default now()
+);
+create index if not exists idx_gle_gen on gle_generations(generation desc);
+
 -- ── realtime for the dashboard ─────────────────────────────────────────────
 do $$
 begin
@@ -197,6 +231,7 @@ begin
     alter publication supabase_realtime add table agent_logs;
     alter publication supabase_realtime add table neuromodulator_history;
     alter publication supabase_realtime add table news_events;
+    alter publication supabase_realtime add table gle_generations;
   end if;
 exception when others then null;
 end $$;

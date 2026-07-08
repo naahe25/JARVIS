@@ -9,7 +9,7 @@ import { C, F } from '../theme'
 export function Performance() {
   const history = useStore((s) => s.history)
 
-  const { equity, wins, losses, months } = useMemo(() => {
+  const { equity, wins, losses, months, maxDD, sharpe } = useMemo(() => {
     const chron = [...history].sort((a, b) => a.timestamp - b.timestamp)
     let acc = 0
     const equity = chron.map((h) => (acc += h.pnlPct))
@@ -21,7 +21,19 @@ export function Performance() {
       mMap[k] = (mMap[k] || 0) + h.pnlPct
     })
     const months = Object.entries(mMap)
-    return { equity, wins, losses, months }
+
+    // real max drawdown (peak-to-trough on the cumulative equity curve, in % pts)
+    let peak = 0, maxDD = 0
+    for (const e of equity) { peak = Math.max(peak, e); maxDD = Math.min(maxDD, e - peak) }
+
+    // per-trade Sharpe = mean(return) / stdev(return)
+    const rs = chron.map((h) => h.pnlPct)
+    const mean = rs.length ? rs.reduce((a, b) => a + b, 0) / rs.length : 0
+    const variance = rs.length ? rs.reduce((a, b) => a + (b - mean) ** 2, 0) / rs.length : 0
+    const std = Math.sqrt(variance) || 1
+    const sharpe = mean / std
+
+    return { equity, wins, losses, months, maxDD, sharpe }
   }, [history])
 
   const total = wins + losses || 1
@@ -71,8 +83,8 @@ export function Performance() {
             <Row label="PROFIT FACTOR" value={pf} valueColor={C.goldBright} />
             <Row label="AVG WINNER" value={`+${(grossW / (wins || 1)).toFixed(2)}%`} valueColor={C.green} />
             <Row label="AVG LOSER" value={`−${(grossL / (losses || 1)).toFixed(2)}%`} valueColor={C.red} />
-            <Row label="SHARPE" value="1.94" valueColor={C.goldBright} />
-            <Row label="MAX DD" value="−6.8%" valueColor={C.red} />
+            <Row label="SHARPE" value={sharpe.toFixed(2)} valueColor={C.goldBright} />
+            <Row label="MAX DD" value={`${maxDD.toFixed(1)}%`} valueColor={C.red} />
           </div>
         </Panel>
       </div>

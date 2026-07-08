@@ -10,17 +10,15 @@ import http from 'node:http'
 import 'dotenv/config'
 import { makeBus } from './nats.mjs'
 import { PROFILES, byId } from './profiles.mjs'
-import { generate, pickTier } from './router.mjs'
 import { runHermes, hermesProfileFor, hermesSend } from './hermesCli.mjs'
 import { reportIntegrations } from '../integrations.mjs'
+import { recordSignal, recordOutcome, dbConfigured } from '../db.mjs'
 
-// USE_HERMES_CLI=1 → route reasoning through your real installed Hermes Agent
-// (full tool loop + per-profile memory). Otherwise use direct Ollama chat.
-const USE_HERMES_CLI = process.env.USE_HERMES_CLI === '1'
+// EVERYTHING runs through the Hermes Agent framework (operator directive) — the
+// full agent loop, per-profile memory, and tool calls. There is no Ollama path.
 const NOTIFY = process.env.NOTIFY_TARGET // e.g. telegram — mirrors signals to your phone
-// Hermes Agent is now the PRIMARY reasoning backend for the operator chat pipeline.
-// HERMES_MODEL selects which of Hermes' models answers; empty = Hermes' own
-// configured default (set this to the most powerful model you have access to).
+// HERMES_MODEL selects which Hermes model answers; empty = Hermes' own configured
+// default (set this to the most powerful model available to your Hermes Agent).
 const HERMES_MODEL = process.env.HERMES_MODEL || ''
 
 const PORT = Number(process.env.HERMES_PORT || 3002)
@@ -97,6 +95,7 @@ async function runConsensus(symbol = SYMBOLS[Math.floor(Math.random() * SYMBOLS.
   }
   state.lastSignal = signal; state.open++
   bus.publish('jarvis.signal.confirmed', signal)
+  recordSignal(signal).catch(() => {})   // persist to Supabase (no-op if unconfigured)
   bus.publish('jarvis.tv.draw', { entry, tp, sl, dir })
   say(`Boss, signal confirmed. ${dir} ${symbol}. Confidence ${confidence} percent.`)
   if (NOTIFY) hermesSend({ target: NOTIFY, text: `Boss — SIGNAL ${dir} ${symbol}\nEntry ${entry} · TP ${tp} (+${signal.tp_pct}%) · SL ${sl} (-${signal.sl_pct}%)\nRR ${rr} · acc ${accuracy}% · conf ${confidence} · size ${size}` })
@@ -119,6 +118,7 @@ function monitor(signal) {
     const pnl = won ? signal.tp_pct : -signal.sl_pct
     state.dayPnl += pnl
     bus.publish('jarvis.signal.outcome', { ...signal, status: won ? 'TP HIT' : 'SL HIT', pnl_pct: pnl })
+    recordOutcome(signal.id, won ? 'TP HIT' : 'SL HIT', pnl).catch(() => {}) // close out in Supabase
     bus.publish('jarvis.brain.reward', { reward: won ? 1 : -1, source: 'trade_outcome' }) // R-STDP
     say(won ? 'Boss, take profit hit. Trade closed in profit.' : 'Boss, stop loss hit. Position closed, risk contained.')
     // daily loss halt
@@ -130,15 +130,15 @@ function monitor(signal) {
   }, 900)
 }
 
+// Every reasoning call goes through the Hermes Agent framework — no Ollama path.
 async function maybeLLM(profileId, task) {
   const prof = byId[profileId]
-  if (USE_HERMES_CLI) {
-    const r = await runHermes({ prompt: `${prof.soul}\n\nTASK: ${task}`, profile: hermesProfileFor(profileId), yolo: true })
-    if (!r.ok) out('agent', `${profileId} · ${r.content}`)
-    return r
-  }
-  const tier = pickTier(task) || prof.primaryTier
-  const r = await generate({ system: prof.soul, prompt: task, tier })
+  const r = await runHermes({
+    prompt: `${prof.soul}\n\nTASK: ${task}`,
+    profile: hermesProfileFor(profileId),
+    model: HERMES_MODEL || undefined,
+    yolo: true,
+  })
   if (!r.ok) out('agent', `${profileId} · ${r.content}`)
   return r
 }
@@ -214,8 +214,9 @@ http.createServer((req, res) => {
 }).listen(PORT, () => {
   reportIntegrations()
   console.log(`[hermes] orchestrator on :${PORT} · ${PROFILES.length} profiles · consensus pipeline armed`)
-  console.log(`[hermes] operator chat backend: Hermes Agent · model ${HERMES_MODEL || '(hermes default)'}`)
-  console.log(`[hermes] consensus LLM enrichment: ${USE_HERMES_CLI ? 'Hermes Agent CLI' : 'Ollama direct'}`)
+  console.log(`[hermes] reasoning backend: Hermes Agent (sole) · model ${HERMES_MODEL || '(hermes default)'}`)
+  console.log(`[hermes] all profiles + operator chat + consensus route through hermes -z`)
+  console.log(`[hermes] signal persistence: ${dbConfigured() ? 'Supabase (trade_signals)' : 'bus-only (set SUPABASE_URL + SUPABASE_SERVICE_KEY)'}`)
   out('agent', 'JARVIS-CORE online · Hermes Agent primary · 10 profiles')
   say('Boss, J.A.R.V.I.S. core is online. All ten profiles nominal.')
 })

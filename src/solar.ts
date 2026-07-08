@@ -1,7 +1,7 @@
 // ── Solar-system model ───────────────────────────────────────────────────────
 // JARVIS-CORE is the sun. The other nine Hermes profiles are planets orbiting it,
 // each with its own identity colour, orbital radius, speed, inclination and size.
-// Shared by the 3D scene (SolarSystem.tsx), the HOME speech HUD, and the Deck.
+// Shared by the Plexus scene (PlexusScene.tsx), the HOME speech HUD, and the HUD.
 
 export interface AgentCfg {
   id: string
@@ -43,6 +43,14 @@ export const AGENTS: AgentCfg[] = [
 ]
 
 export const AGENT_BY_ID: Record<string, AgentCfg> = Object.fromEntries(AGENTS.map((a) => [a.id, a]))
+
+// The horizontal row of 10 profile-nodes under the Sun (spec: "10 agents in a row").
+// CORE leads, followed by the nine specialists — each a distinct vibrant colour.
+export interface RowNode { id: string; short: string; color: string; hot: string }
+export const ROW_NODES: RowNode[] = [
+  { id: 'core', short: 'CORE', color: '#C9A84C', hot: '#FFF3C4' },
+  ...AGENTS.map((a) => ({ id: a.id, short: a.short, color: a.color, hot: '#FFFFFF' })),
+]
 
 // The sun = JARVIS-CORE.
 export const SUN = {

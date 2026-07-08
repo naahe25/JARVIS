@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import { ScreenFrame } from './_shared'
 import { Panel } from '../components/ui/Panel'
 import { Row, Sep, Pill } from '../components/ui/Bits'
+import { LiveSignal } from '../components/panels/LiveSignal'
+import { NextEntry } from '../components/panels/NextEntry'
 import { useStore } from '../store/useStore'
 import { C, F } from '../theme'
 
@@ -56,7 +58,9 @@ export function Trading() {
           <div style={{ flex: 1, minHeight: 0 }}><ChartCanvas /></div>
         </Panel>
 
-        <div style={{ display: 'grid', gridTemplateRows: '1fr 1fr 1.1fr', gap: 12, minHeight: 0 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, minHeight: 0, overflowY: 'auto', paddingRight: 4 }}>
+          <LiveSignal />
+          <NextEntry />
           <Panel title="Market Structure">
             <div style={{ display: 'flex', gap: 6, marginBottom: 8, flexWrap: 'wrap' }}>
               {TF.map((t, i) => (

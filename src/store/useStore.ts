@@ -107,6 +107,7 @@ interface State {
   // history (Supabase mirror)
   history: Signal[]
   pushHistory: (s: Signal) => void
+  setHistory: (list: Signal[]) => void
 
   // worker lanes
   lanes: Record<string, boolean> // active flags per lane cell key
@@ -126,7 +127,7 @@ interface State {
   // live AI conversation (drives the solar-system focus + speech HUD)
   agentSpeech: string       // streaming reply text of the summoned agent
   aiBusy: boolean           // a reasoning request is in flight
-  aiError: string | null    // last transport error (e.g. Ollama unreachable)
+  aiError: string | null    // last transport error (e.g. Hermes daemon unreachable)
   converse: (text: string) => Promise<void>
 
   // voice activation (wake word "JARVIS")
@@ -183,6 +184,7 @@ export const useStore = create<State>((set, get) => ({
 
   history: [],
   pushHistory: (s) => set((st) => ({ history: [s, ...st.history].slice(0, 200) })),
+  setHistory: (list) => set({ history: list.slice(0, 200) }),
 
   lanes: {
     'market:TRADINGVIEW MCP': true,
@@ -254,7 +256,7 @@ export const useStore = create<State>((set, get) => ({
         aiError: msg,
         mood: 'warn',
         agentSpeech:
-          'My reasoning core is offline, Boss. Start the Hermes daemon (`USE_HERMES_CLI=1 node server/hermes/daemon.mjs`) — or Ollama as a fallback — and I will answer the instant it is reachable.',
+          'My reasoning core is offline, Boss. Start the Hermes daemon (`USE_HERMES_CLI=1 node server/hermes/daemon.mjs`) and I will answer the instant it is reachable.',
       })
       get().emit('agent', `AI error: ${msg}`)
     }

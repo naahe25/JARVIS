@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { SolarCanvas } from '../components/three/SolarSystem'
+import { PlexusCanvas } from '../components/three/PlexusScene'
 import { useStore } from '../store/useStore'
 import { entityById } from '../solar'
 import { C, F } from '../theme'
@@ -7,7 +7,7 @@ import { C, F } from '../theme'
 // The HOME view is now a single, uncluttered centrepiece: the J.A.R.V.I.S.
 // constellation. Summon an agent (click a world, ask via the command bar, or via
 // voice/AI) and it flies to the front while this HUD streams what it's actually
-// saying — live from the reasoning model. All intel panels live on the DECK screen.
+// saying — live from the reasoning model. All intel panels live on the HUD screen.
 export function Home() {
   const activeAgent = useStore((s) => s.activeAgent)
   const setActiveAgent = useStore((s) => s.setActiveAgent)
@@ -24,7 +24,7 @@ export function Home() {
 
   return (
     <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: '#05070F' }}>
-      <SolarCanvas />
+      <PlexusCanvas />
 
       {/* wordmark, top-centre */}
       <div style={{ position: 'absolute', top: 26, left: 0, right: 0, textAlign: 'center', pointerEvents: 'none' }}>

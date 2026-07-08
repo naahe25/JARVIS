@@ -34,10 +34,19 @@ let conceptTimer = 0
 let lastEmit = 0
 let started = false
 let live = false // when the real bus takes over, the sim stands down
+let signalsExternal = false // when Supabase drives signals, the sim stops faking them
 
 export function stopEngine() {
   if (!live) useStore.getState().emit('brain', 'live bus active · in-browser sim standing down')
   live = true
+}
+
+// Granular takeover: stop only the trade-signal state machine (Supabase is the
+// source of truth) while brain/market ambiance keeps running until the full bus
+// takes over via stopEngine().
+export function setSignalsExternal(v: boolean) {
+  if (v && !signalsExternal) useStore.getState().emit('brain', 'signals · Supabase live · sim signals standing down')
+  signalsExternal = v
 }
 
 function makeSignal(symbol: string, price: number): Signal {
@@ -157,8 +166,8 @@ export function startEngine() {
       s.setWaveform(s.waveform.map((w) => Math.max(0.06, w * 0.85)))
     }
 
-    // ── trade-signal state machine ──
-    if (!halted) tradePhase = advanceTrade(dt, s, price)
+    // ── trade-signal state machine (skipped when Supabase drives signals) ──
+    if (!halted && !signalsExternal) tradePhase = advanceTrade(dt, s, price)
 
     // occasional agent chatter
     lastEmit += dt

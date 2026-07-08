@@ -8,8 +8,9 @@ type Section = { title: string; rows: { label: string; kind: 'text' | 'toggle' |
 
 const SECTIONS: Section[] = [
   { title: 'MODEL SETTINGS', rows: [
-    { label: 'Primary Model', kind: 'select', opts: ['GLM-5.2 CLOUD', 'HERMES LOCAL', 'GEMMA LOCAL'], value: 'GLM-5.2 CLOUD' },
-    { label: 'Ollama Server URL', kind: 'text', value: 'http://localhost:11434' },
+    { label: 'Reasoning Backend', kind: 'select', opts: ['HERMES AGENT'], value: 'HERMES AGENT' },
+    { label: 'Hermes Model', kind: 'text', value: '(hermes default)' },
+    { label: 'Hermes Daemon URL', kind: 'text', value: 'http://localhost:3002' },
     { label: 'Context Window', kind: 'text', value: '1,000,000' },
   ] },
   { title: 'TRADING SETTINGS', rows: [
@@ -27,10 +28,22 @@ const SECTIONS: Section[] = [
     { label: 'Wake Word Detection', kind: 'toggle', on: true },
   ] },
   { title: 'DATABASE SETTINGS', rows: [
-    { label: 'Supabase URL', kind: 'text', value: 'https://xxxx.supabase.co' },
-    { label: 'Supabase API Key', kind: 'text', value: '••••••••••••' },
+    { label: 'Supabase URL (self-hosted)', kind: 'text', value: 'http://127.0.0.1:54321' },
+    { label: 'Supabase Anon Key', kind: 'text', value: '••••••••••••' },
     { label: 'Obsidian Vault Path', kind: 'text', value: 'D:\\ObsidianVault' },
     { label: 'HDD Checkpoint Path', kind: 'text', value: 'D:\\BrainState' },
+  ] },
+  { title: 'GENETIC LEARNING LIMITS', rows: [
+    { label: 'Population Size', kind: 'text', value: '200' },
+    { label: 'Tournament k', kind: 'text', value: '4' },
+    { label: 'Crossover Pc', kind: 'text', value: '0.80' },
+    { label: 'Elite Fraction %', kind: 'text', value: '5' },
+    { label: 'Mutation Pm (min)', kind: 'text', value: '0.01' },
+    { label: 'Mutation Pm (max)', kind: 'text', value: '0.35' },
+    { label: 'Mutation Sigma', kind: 'text', value: '0.12' },
+    { label: 'Max Generations (0=∞)', kind: 'text', value: '0' },
+    { label: 'Fitness', kind: 'text', value: 'WinRate × ProfitFactor − MaxDrawdown' },
+    { label: 'GLE Engine', kind: 'toggle', on: true },
   ] },
   { title: 'NOTIFICATION SETTINGS', rows: [
     { label: 'Telegram', kind: 'toggle', on: true },

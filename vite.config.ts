@@ -7,18 +7,13 @@ export default defineConfig({
   server: {
     port: 3000,
     host: true,
-    // Proxy the browser to the local backends so the live-AI pipeline avoids CORS.
-    //  /agent  → Hermes orchestration daemon (:3002)  — PRIMARY reasoning backend
-    //  /ollama → Ollama (:11434)                       — automatic fallback only
+    // Everything routes through the Hermes Agent framework. The browser proxies to
+    // the Hermes orchestration daemon (:3002); there is no Ollama path.
+    //  /agent → Hermes daemon (:3002) — the sole reasoning backend
     proxy: {
       '/agent': {
         target: (globalThis as any).process?.env?.HERMES_HTTP_URL || 'http://localhost:3002',
         changeOrigin: true,
-      },
-      '/ollama': {
-        target: (globalThis as any).process?.env?.OLLAMA_URL || 'http://localhost:11434',
-        changeOrigin: true,
-        rewrite: (p) => p.replace(/^\/ollama/, ''),
       },
     },
   },
