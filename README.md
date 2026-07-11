@@ -1,233 +1,571 @@
-# J.A.R.V.I.S. — Just A Rather Very Intelligent System
+# J.A.R.V.I.S. — Complete Setup Manual (Zero to Running)
 
-> A complete local AI operating system for **MD Naahe Uddin Laskar** ("Boss"):
-> a biologically-adaptive learning brain, a 10-profile multi-agent trading
-> intelligence, a full PC-automation engine, and a cinematic 3D control room —
-> unified over a NATS bus, running on localhost at zero subscription cost.
+> **Just A Rather Very Intelligent System** — a local, zero-subscription personal AI operating
+> system for **MD Naahe Uddin Laskar** ("Boss"): a biologically-adaptive spiking brain, a genetic
+> learning engine, a 10-profile multi-agent **Forex trading intelligence (primary focus: XAUUSD /
+> gold)** built on the Vibe-Trading research engine, a full PC-automation engine, and a cinematic 3D
+> control room — unified over a NATS message bus, running on **localhost at zero subscription cost**.
 
-Built and verified on this machine: **Ryzen 5 5600G · 16GB · Node 24 · Python 3.13
-· Hermes Agent v0.18.0 (sole reasoning backend) · TradingView Desktop 3.2.0**.
+**This README is a migration manual.** If you buy a new PC or reinstall Windows, follow it top to
+bottom and you will get the entire system running. It assumes **no prior knowledge** — every command,
+link, account step, and troubleshooting tip is spelled out. Do the steps **in order**. You can stop
+after any "✅ Checkpoint" and the system will work at that level; later sections add more power.
+
+> Reference hardware (what it was built and verified on): **Ryzen 5 5600G · 16GB RAM · no dedicated
+> GPU · 256GB SSD + 500GB HDD · Windows 11 · Node 24 · Python 3.13**. It will run on anything similar.
 
 ---
 
-## Quick start
+## Table of contents
 
-```bash
-# 1. install
-npm install                        # frontend
-cd server && npm install && cd ..  # backend (dotenv, nats)
-pip install -r requirements.txt    # brain + voice (numpy required; rest optional)
+1. [What you are installing (plain English)](#1-what-you-are-installing-plain-english)
+2. [Part A — Prerequisites (install these programs first)](#part-a--prerequisites-install-these-programs-first)
+3. [Part B — Get the JARVIS code](#part-b--get-the-jarvis-code)
+4. [Part C — Install JARVIS's own dependencies](#part-c--install-jarviss-own-dependencies)
+5. [Part D — Configure environment (.env)](#part-d--configure-environment-env)
+6. [Part E — First launch (the dashboard)](#part-e--first-launch-the-dashboard)
+7. [Part F — MongoDB Atlas (cloud database)](#part-f--mongodb-atlas-cloud-database)
+8. [Part G — Obsidian + Graphifyy (knowledge graph)](#part-g--obsidian--graphifyy-knowledge-graph)
+9. [Part H — Hermes Agent + the 3 AI models](#part-h--hermes-agent--the-3-ai-models)
+10. [Part I — NATS message bus](#part-i--nats-message-bus)
+11. [Part J — Voice (Chatterbox + Whisper)](#part-j--voice-chatterbox--whisper)
+12. [Part K — Vibe-Trading research engine](#part-k--vibe-trading-research-engine)
+13. [Part L — TradingView MCP (JARVIS reads your live chart) ⭐ XAUUSD](#part-l--tradingview-mcp-jarvis-reads-your-live-chart--xauusd)
+14. [Part M — Slack multi-agent channels (optional)](#part-m--slack-multi-agent-channels-optional)
+15. [Part N — Broker trading (OFF by default — safety)](#part-n--broker-trading-off-by-default--safety)
+16. [Everyday operating procedure](#everyday-operating-procedure)
+17. [All ports & all repository links](#all-ports--all-repository-links)
+18. [Troubleshooting](#troubleshooting)
 
-# 2. configure (optional — sane defaults everywhere)
-copy .env.example .env
-copy .env.local.example .env.local
+---
 
-# 3. (optional) stand up the database — Docker Desktop must be running
-node scripts/db-up.mjs             # supabase start → keys → schema → deps
+## 1. What you are installing (plain English)
 
-# 4. launch EVERYTHING (supervised)
+JARVIS is made of several programs that talk to each other over a "message bus" (like a group chat
+for software). You do **not** need all of them to start — the dashboard runs on a built-in
+simulation and lights up more features as you add each piece.
+
+| Piece | What it does | Required to start? |
+|---|---|---|
+| **The dashboard** (React 3D UI) | The cinematic control room you look at | ✅ Yes |
+| **The bus** (Node) | The "group chat" all parts use to talk | ✅ Yes (auto-starts) |
+| **The brain** (Python) | A simulated biological neural network that learns | Recommended |
+| **Hermes Agent** | The AI that actually thinks/answers (runs 3 models) | For real AI replies |
+| **MongoDB Atlas** | Free cloud database that never sleeps | For saving data |
+| **Obsidian + Graphifyy** | JARVIS's long-term memory as a knowledge graph | Optional |
+| **Vibe-Trading** | Backtests, 452 alpha factors, journal analysis | For real research |
+| **TradingView MCP** | Lets JARVIS **read your live gold chart** | ⭐ For XAUUSD analysis |
+| **NATS / Voice / Slack** | Real message broker, spoken replies, agent chat | Optional |
+
+**The golden rule of this project:** everything lives **inside the JARVIS folder**
+(`C:\Users\<YOU>\Desktop\JARVIS`). Don't scatter files outside it unless a step explicitly says so.
+
+---
+
+## Part A — Prerequisites (install these programs first)
+
+Install each of these once. After each install, **open a brand-new terminal** so it picks up the new
+program, then run the "verify" command.
+
+> **Which terminal?** On Windows use **PowerShell** (search "PowerShell" in the Start menu). When a
+> command below is labelled **PowerShell**, paste it there. A few optional commands are **bash** (Git
+> Bash, installed with Git) — those are labelled too. **Do not paste bash commands into PowerShell** —
+> PowerShell does not understand `&&`, `rm`, `cp`, `printf`, or a leading `!`. This is the #1 beginner
+> mistake.
+
+### A1. Node.js (runs the dashboard + servers) — **required**
+1. Go to **https://nodejs.org/** → download the **LTS** Windows installer (v20 or newer; built on v24).
+2. Run it, click Next through all defaults, Finish.
+3. **Verify** (PowerShell):
+   ```powershell
+   node -v
+   npm -v
+   ```
+   You should see version numbers (e.g. `v24.7.0` and `11.x`). If "not recognized", close and reopen
+   PowerShell, or restart the PC.
+
+### A2. Python 3.11+ (runs the brain + voice) — **required for the brain**
+1. Go to **https://www.python.org/downloads/** → download Python **3.11, 3.12, or 3.13** for Windows.
+2. Run the installer. **CRITICAL:** on the first screen tick **"Add python.exe to PATH"** before
+   clicking Install. (If you forget, re-run the installer → Modify → tick it.)
+3. **Verify** (PowerShell):
+   ```powershell
+   python --version
+   pip --version
+   ```
+
+### A3. Git (downloads the code) — **required**
+1. Go to **https://git-scm.com/download/win** → download and install (all defaults are fine). This
+   also gives you **Git Bash** for the few bash commands.
+2. **Verify** (PowerShell): `git --version`
+
+### A4. A code editor — **strongly recommended**
+- **VS Code**: https://code.visualstudio.com/ — used to edit `.env`, `rules.json`, etc.
+- **Claude Code** (the AI coding tool that runs this project's AI features and the TradingView MCP):
+  https://claude.com/claude-code — install and sign in. JARVIS's AI-assist and the TradingView MCP
+  connection run **through Claude Code**.
+
+### A5. TradingView Desktop — **required for live XAUUSD chart reading** (details in Part L)
+1. Go to **https://www.tradingview.com/desktop/** → install the Windows app.
+2. On Windows this installs as a **Microsoft Store (MSIX) package** — this matters a lot; Part L
+   explains the special way it must be launched so JARVIS can read it.
+
+> ✅ **Checkpoint A:** `node -v`, `python --version`, `git --version` all print versions.
+
+---
+
+## Part B — Get the JARVIS code
+
+You should already have the `JARVIS` folder (it contains this README). If you're on a **new PC** and
+need to copy it over, put the whole folder at:
+
+```
+C:\Users\<YOUR_USERNAME>\Desktop\JARVIS
+```
+
+Replace `<YOUR_USERNAME>` with your Windows username (on the reference machine it's `NAAHE`, so the
+path is `C:\Users\NAAHE\Desktop\JARVIS`). **Every path in this manual uses that folder.**
+
+Open PowerShell **inside** the JARVIS folder for all following commands:
+```powershell
+cd "C:\Users\<YOUR_USERNAME>\Desktop\JARVIS"
+```
+
+---
+
+## Part C — Install JARVIS's own dependencies
+
+Run these three, in order, from inside the JARVIS folder (PowerShell):
+
+```powershell
+# 1. Frontend (dashboard) dependencies
+npm install
+
+# 2. Backend (bus, servers) dependencies
+cd server
+npm install
+cd ..
+
+# 3. Python dependencies (brain + genetic engine + voice)
+pip install -r requirements.txt
+```
+
+- `requirements.txt` includes **numpy** (the brain needs it), **pymongo** (cloud DB), and **psutil**
+  (limits the genetic engine to 2 CPU cores). Voice extras are optional.
+- If `pip` is slow or blocked, that's fine — only numpy is strictly required to run the brain.
+
+> ✅ **Checkpoint C:** all three finish without red "ERROR" lines. (npm "vulnerabilities" warnings are
+> normal and safe to ignore — do **not** run `npm audit fix --force`.)
+
+---
+
+## Part D — Configure environment (.env)
+
+JARVIS reads settings from a file called `.env` in the JARVIS folder. A template is provided.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `.env` in VS Code. **You can leave everything blank to start** — the system has safe defaults and
+runs on simulation. You'll fill specific values in the later parts (each part tells you exactly which
+line). The important ones you'll set later:
+
+| Variable | Set in Part | Purpose |
+|---|---|---|
+| `MONGODB_URI`, `MONGODB_DB` | F | Cloud database connection |
+| `OBSIDIAN_API_KEY`, `OBSIDIAN_URL` | G | Knowledge graph |
+| `HERMES_MODEL`, `MODEL_GLM/HERMES/GEMMA` | H | Which AI models answer |
+| `VIBE_ENABLED`, `VIBE_BIN`, `LIVE_BROKER_TRADING` | K, N | Research engine + broker safety |
+| `SLACK_BOT_TOKEN`, `SLACK_CHANNEL` | M | Agent chat in Slack |
+| `SYMBOLS` | now | Markets to watch — **put XAUUSD first** |
+| `TV_COMPUTER_USE` | L | Let JARVIS drive the TradingView app |
+
+**Do this one now** — set your markets, gold first, by editing this line in `.env`:
+```
+SYMBOLS=XAUUSD,EURUSD,GBPJPY,BTCUSD
+```
+
+> **Never commit `.env` to git or share it** — it holds your private keys. It's already git-ignored.
+
+---
+
+## Part E — First launch (the dashboard)
+
+From inside the JARVIS folder (PowerShell):
+
+```powershell
 node start.mjs
-#    → http://localhost:3000
 ```
 
-Or run just the dashboard: `npm run dev`. It runs fully on its in-browser
-simulation and **auto-upgrades to live data** the moment either the bus
-(`node server/bus.mjs`) or Supabase (step 3) is up — no code change.
+This supervises and boots every available piece; missing optional pieces are skipped with a printed
+hint (no crash). When it settles, open a browser to:
+
+```
+http://localhost:3000
+```
+
+You'll see the **Holographic Plexus** control room. To run **only** the dashboard (no servers):
+```powershell
+npm run dev
+```
+
+The dashboard runs fully on its **in-browser simulation** and **auto-upgrades to live data** the
+moment the bus (`node server/bus.mjs`) or the database is up — no code change needed.
+
+**The 10 screens** (left sidebar): HOME · HUD · **TRADING** (live chart + signals) · SIGNALS ·
+PERFORMANCE · FILES · TERMINAL · RESEARCH · BRAIN · SETTINGS.
+
+> ✅ **Checkpoint E:** `http://localhost:3000` shows the animated control room. **You now have a
+> working JARVIS.** Everything below adds real data and intelligence.
 
 ---
 
-## Architecture (three layers, closed loop)
+## Part F — MongoDB Atlas (cloud database)
 
-```
-        ┌────────────────────── NATS bus :4222 ──────────────────────┐
-        │                                                            │
-  ┌─────┴─────┐   jarvis.brain.state      ┌──────────────────────┐   │
-  │ BIOLOGICAL│──────────────────────────▶│  3D CONTROL ROOM     │   │
-  │  BRAIN    │   jarvis.cognitive.query  │  React Three Fiber   │   │
-  │ (Python)  │◀─────────┐                │  :3000 · 10 screens  │   │
-  └─────┬─────┘          │                └──────────┬───────────┘   │
-        │ R-STDP reward  │ answer                    │ commands       │
-        │                │                           ▼                │
-  ┌─────┴──────────────────────────────────────────────────────┐    │
-  │ HERMES ORCHESTRATOR :3002 — 10 isolated profiles           │    │
-  │ MARKET→STRATEGY→BACKTEST(≥80%)→VALIDATOR→PINESCRIPT→        │    │
-  │ BREAKDOWN→TRADEREPORT  ⇒ jarvis.signal.confirmed → Supabase │────┘
-  │ reasoning → your real `hermes -z` binary (sole backend)     │
-  └───┬───────────┬───────────┬───────────┬────────────────────┘
-      ▼           ▼           ▼           ▼
-  PC :3003   TradingView   Chatterbox   Whisper
-  files/term  MCP :3001    TTS :5002    STT :5003
-  screenshot  (real app)   (voice)      (wake word)
+**Why Atlas M0:** 512MB free forever, no credit card, and — critically — **it never pauses on
+inactivity** (other free tiers sleep after a few idle days, which would take JARVIS's memory offline).
+
+1. Go to **https://www.mongodb.com/cloud/atlas/register** → create a free account.
+2. **Deploy a free cluster:** choose the **M0 (Free)** tier → pick a nearby region → Create.
+3. **Create a database user:** Atlas → *Database Access* → *Add New Database User* → username +
+   password (save these) → built-in role *Read and write to any database*.
+4. **Allow network access:** Atlas → *Network Access* → *Add IP Address* → for localhost dev choose
+   **Allow access from anywhere** (`0.0.0.0/0`) → Confirm.
+5. **Get the connection string:** Atlas → *Database* → *Connect* → *Drivers* → copy the string, it
+   looks like:
+   ```
+   mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+   ```
+6. Put it in `.env` (replace `<user>`/`<password>` with your real ones):
+   ```
+   MONGODB_URI=mongodb+srv://YOURUSER:YOURPASS@cluster0.xxxxx.mongodb.net/
+   MONGODB_DB=jarvis
+   ```
+7. Restart `node start.mjs`. The Hermes daemon logs `MongoDB connected · jarvis` when it works.
+
+> ✅ **Checkpoint F:** the daemon prints `signal persistence: MongoDB Atlas`. Signals, brain
+> checkpoints, and genetic generations now persist to the cloud and stream live to the dashboard.
+
+---
+
+## Part G — Obsidian + Graphifyy (knowledge graph)
+
+Obsidian is JARVIS's long-term memory (a folder of linked notes). Graphifyy renders it as a graph.
+
+1. Install **Obsidian**: https://obsidian.md/ → create a vault, e.g. `D:\ObsidianVault`.
+2. In Obsidian: *Settings → Community plugins → Turn on* → *Browse* → install **Local REST API** →
+   enable it → open its settings → **copy the API key**.
+3. Install the **Graphifyy** community plugin the same way (*Browse* → search Graphifyy → Install →
+   Enable).
+4. Put the key in `.env`:
+   ```
+   OBSIDIAN_API_KEY=paste-the-key-here
+   OBSIDIAN_URL=http://127.0.0.1:27124
+   ```
+5. JARVIS writes into a `JARVIS/…` folder structure (Signals, Strategies, BehaviorProfile, Genetics,
+   TaskHistory, etc.) automatically once the key is set.
+
+> ✅ **Checkpoint G:** integrations log shows Obsidian reachable; notes appear under `JARVIS/` in your
+> vault as the system runs.
+
+---
+
+## Part H — Hermes Agent + the 3 AI models
+
+**Hermes Agent** is the only "brain" that reasons/answers. It internally uses **Ollama** to serve
+local models — but you never call Ollama directly; Hermes manages it. It runs **3 tiers**:
+
+| Tier | Model | Where it runs | RAM |
+|---|---|---|---|
+| Heavy reasoning | **GLM-5.2** | Cloud (via Hermes) | 0 local |
+| Structured/local | **Hermes3 8B (Q4_K_M)** | Local CPU | ≤4.5GB |
+| Lightweight | **Gemma2 2B (Q4_K_M)** | Local CPU | ≤2GB |
+
+1. Install **Hermes Agent** (follow its own docs/installer). Verify: `hermes status`.
+2. Deploy the three models (Hermes pulls + serves them via Ollama):
+   ```
+   hermes deploy glm-5.2:cloud hermes3:8b-q4_K_M gemma2:2b
+   ```
+3. In `.env`, point JARVIS at your models (leave `HERMES_MODEL` blank to use Hermes's own default):
+   ```
+   HERMES_MODEL=
+   MODEL_GLM=glm-5.2:cloud
+   MODEL_HERMES=hermes3:8b-q4_K_M
+   MODEL_GEMMA=gemma2:2b
+   ```
+4. (Optional) create matching profiles so each agent keeps isolated memory:
+   `hermes profile create JARVIS-MARKET` … (else all use your default profile).
+
+The browser cannot run a CLI, so it talks to Hermes through the daemon bridge
+(`POST http://localhost:3002/agent/chat`). If the daemon is down, the UI shows a clear "Hermes daemon
+unreachable" message — there is **no silent fallback**, by design.
+
+> ✅ **Checkpoint H:** in the dashboard, type a command (or press `/`) and get a real model reply.
+
+---
+
+## Part I — NATS message bus
+
+Optional but recommended: the real message broker (JARVIS falls back to an in-process/file bus
+without it, so everything still works).
+
+1. Install **nats-server**: https://github.com/nats-io/nats-server/releases (download the Windows
+   binary, put it on your PATH). Or via Chocolatey: `choco install nats-server`.
+2. `start.mjs` launches it automatically on **port 4222** if found.
+
+> ✅ **Checkpoint I:** `start.mjs` logs `NATS connected` instead of `using in-process bus`.
+
+---
+
+## Part J — Voice (Chatterbox + Whisper)
+
+Optional. Without these, the dashboard uses the browser's built-in speech as a stand-in.
+
+1. Voice deps: `pip install fastapi uvicorn faster-whisper` (and `chatterbox-tts` for the cloned voice).
+2. Drop a **10–30 second clean voice sample** (`.wav`) into `servers/voice/` for Chatterbox to clone.
+3. `start.mjs` launches Chatterbox (**:5002**) and Whisper (**:5003**) if their deps are present.
+4. Wake word is **"JARVIS"**; every reply begins with "Boss".
+
+> ✅ **Checkpoint J:** say "JARVIS" → the mic check passes and it listens; replies speak in the cloned
+> voice.
+
+---
+
+## Part K — Vibe-Trading research engine
+
+This is JARVIS's professional backtest + validation + factor library + trade-journal analyzer, added
+as an MCP server the trading agents call.
+
+- Repository: **https://github.com/HKUDS/Vibe-Trading**
+- Install:
+  ```powershell
+  pip install -U vibe-trading-ai
+  vibe-trading init
+  ```
+- **Route its AI through Hermes (zero extra cost):** JARVIS's Hermes daemon exposes an
+  OpenAI-compatible endpoint at `http://localhost:3002/v1`. In Vibe-Trading's own `.env` (created by
+  `vibe-trading init`) set:
+  ```
+  OPENAI_BASE_URL=http://localhost:3002/v1
+  OPENAI_API_KEY=anything      # ignored by the shim, but the field must be non-empty
+  ```
+  so `run_swarm` / `run_research_autopilot` resolve to GLM-5.2 with no separate key.
+- Enable it in JARVIS's `.env`:
+  ```
+  VIBE_ENABLED=1
+  VIBE_BIN=            # leave blank to auto-detect the vibe-trading CLI on PATH
+  ```
+- **21 of 22 tools need no API key** (backtest, factor_analysis, pattern_recognition,
+  analyze_trade_journal, get_market_data, web_search, …). The broker layer stays OFF (Part N).
+
+> ✅ **Checkpoint K:** JARVIS-BACKTEST/VALIDATOR use real Vibe-Trading backtests; the TRADING screen's
+> VIBE RESEARCH panel shows engine status.
+
+---
+
+## Part L — TradingView MCP (JARVIS reads your live chart) ⭐ XAUUSD
+
+**This is what lets JARVIS actually READ and analyze your live gold chart** (indicator values, price
+bars, structure) — not just show you a picture. It connects to TradingView **Desktop** over Chrome
+DevTools Protocol (CDP).
+
+- MCP repository: **https://github.com/LewisWJackson/tradingview-mcp-jackson.git**
+- It lives **inside JARVIS** at `C:\Users\<YOU>\Desktop\JARVIS\tradingview-mcp-jackson\`.
+
+### L1. Install the MCP server
+PowerShell, from inside the JARVIS folder:
+```powershell
+git clone https://github.com/LewisWJackson/tradingview-mcp-jackson.git tradingview-mcp-jackson
+cd tradingview-mcp-jackson
+Remove-Item -Recurse -Force .git   # so it's not a nested git repo inside JARVIS
+npm install
+Copy-Item rules.example.json rules.json
+cd ..
 ```
 
-### The nine ports (spec)
+### L2. Register it with Claude Code (project-scoped config)
+Create `C:\Users\<YOU>\Desktop\JARVIS\.mcp.json`. Use this exact content (forward slashes; replace
+`<YOU>` with your username). Writing it via PowerShell guarantees clean UTF-8 (no BOM, which would
+break JSON):
+```powershell
+$json = @'
+{
+  "mcpServers": {
+    "tradingview": {
+      "command": "node",
+      "args": ["C:/Users/<YOU>/Desktop/JARVIS/tradingview-mcp-jackson/src/server.js"]
+    }
+  }
+}
+'@
+[System.IO.File]::WriteAllText("C:\Users\<YOU>\Desktop\JARVIS\.mcp.json", $json)
+```
+Then **restart Claude Code** so it loads the config. It exposes **78 tools** (health, chart, data,
+pine, drawing, alerts, replay, indicators, morning brief, …).
+
+### L3. ⚠ The critical Windows step — launch TradingView with CDP
+On Windows, TradingView Desktop is an **MSIX (Microsoft Store) package**. **Launching it normally
+DROPS the debug flag**, so CDP never opens and JARVIS cannot read the chart. There is **no standalone
+`.exe`** on Windows — the website download is the same MSIX.
+
+**The solution** (already scripted for you). From inside the mcp folder:
+```powershell
+cd tradingview-mcp-jackson
+powershell -ExecutionPolicy Bypass -File launch-tv-cdp.ps1
+```
+This script (created during setup): finds the TradingView package, **fully quits** any running copy
+(Electron's single-instance lock would otherwise ignore the flag), relaunches it **inside its package
+context with `--remote-debugging-port=9222`** using Microsoft's `Invoke-CommandInDesktopPackage`, and
+waits until port 9222 is open.
+
+If you ever need to do it by hand (e.g. the script's version path is stale after a TV update):
+```powershell
+Get-Process TradingView -ErrorAction SilentlyContinue | Stop-Process -Force
+Start-Sleep 3
+$pkg = Get-AppxPackage *TradingView*
+Invoke-CommandInDesktopPackage -PackageFamilyName $pkg.PackageFamilyName -AppId 'TradingView.Desktop' `
+  -Command (Join-Path $pkg.InstallLocation 'TradingView.exe') -Args '--remote-debugging-port=9222'
+```
+
+### L4. Verify JARVIS is reading gold
+In Claude Code, ask: **"run tv_health_check"**. Expected: `cdp_connected: true` and your chart symbol
+(e.g. `BLACKBULL:XAUUSD`). Then try:
+- **"run chart_get_state"** — symbol, timeframe, indicators on the chart
+- **"get a quote for XAUUSD"** — live gold price
+- **"get OHLCV summary"** — range, % change, last bars
+- **"run morning_brief"** — reads your `rules.json` and gives a session bias for each watchlist symbol
+
+### L5. Make it XAUUSD-first
+Edit `tradingview-mcp-jackson\rules.json`:
+```json
+"watchlist": ["XAUUSD", "EURUSD", "GBPJPY", "BTCUSD"],
+"default_timeframe": "60",
+```
+and fill in your gold bias criteria and risk rules (a complete XAUUSD template is already written into
+this file — refine it to how you trade).
+
+> ✅ **Checkpoint L:** `tv_health_check` → `cdp_connected: true`; you can pull live XAUUSD price + EMAs.
+
+**Two TradingView layers, don't confuse them:**
+- **This MCP (Part L)** = Claude/JARVIS *reads & controls* the real chart over CDP. Highest fidelity.
+- **`server/tradingview/mcp.mjs` (port 3001)** = JARVIS's own bridge that *draws* entry/TP/SL lines on
+  the chart via Hermes `computer_use` (vision + input). Set `TV_COMPUTER_USE=1` + run
+  `hermes computer-use install` once to enable real chart writes.
+- The **embed widget** on the TRADING screen is just a live *view* for you (an iframe; code can't read
+  from it).
+
+---
+
+## Part M — Slack multi-agent channels (optional)
+
+Watch the ten agents "think" in Slack and reply to them.
+
+1. Create a Slack app: **https://api.slack.com/apps** → *Create New App* → *From scratch*.
+2. *OAuth & Permissions* → add **Bot Token Scopes**: `chat:write`, `channels:history`, `groups:history`.
+3. *Install to Workspace* → copy the **Bot User OAuth Token** (`xoxb-…`).
+4. In Slack, create a channel and invite the bot: `/invite @yourbot`. Copy the channel ID.
+5. In `.env`:
+   ```
+   SLACK_BOT_TOKEN=xoxb-your-token
+   SLACK_CHANNEL=C0XXXXXXX
+   SLACK_POLL_MS=6000      # lets replies you type in Slack flow back to JARVIS
+   ```
+6. The Slack bridge (`server/slack/bridge.mjs`, **port 3005**) stays dormant until the token is set.
+
+> ✅ **Checkpoint M:** agent reasoning appears in your Slack channel; typing there reaches JARVIS.
+
+---
+
+## Part N — Broker trading (OFF by default — safety)
+
+JARVIS is **research-and-analysis by default**. Real order placement is **hard-disabled** behind two
+independent safety layers.
+
+1. **SETTINGS screen → Vibe-Trading section → LIVE BROKER TRADING toggle** (defaults **OFF**). Turning
+   it on is the only way real orders can ever be placed.
+2. Even ON, Vibe-Trading's own **mandate** (symbol universe, max order size, exposure, leverage, daily
+   cap), a **filesystem kill switch**, and an **audit ledger** must all pass — a second layer.
+3. A **manual KILL SWITCH** button halts all broker activity instantly regardless of the toggle.
+
+Leave it **OFF** unless you have deliberately configured a broker and mandate. `.env` mirrors it:
+```
+LIVE_BROKER_TRADING=0
+VIBE_BROKER=none
+```
+Other safety: `ALLOW_DESTRUCTIVE=0` (JARVIS-PC won't delete/overwrite files until you opt in).
+
+---
+
+## Everyday operating procedure
+
+Once installed, a normal session:
+
+1. **Start JARVIS:** PowerShell in the JARVIS folder → `node start.mjs` → open `http://localhost:3000`.
+2. **Enable live chart reading (for XAUUSD):**
+   ```powershell
+   cd "C:\Users\<YOU>\Desktop\JARVIS\tradingview-mcp-jackson"
+   powershell -ExecutionPolicy Bypass -File launch-tv-cdp.ps1
+   ```
+   then in Claude Code: **"run tv_health_check"** → expect `cdp_connected: true`.
+3. **Analyze gold:** ask for `morning_brief`, `quote_get XAUUSD`, `data_get_study_values`,
+   `chart_get_state`, or a `capture_screenshot`.
+4. **Let the agents work:** the consensus pipeline (MARKET→STRATEGY→BACKTEST→VALIDATOR→PINESCRIPT→
+   BREAKDOWN→TRADEREPORT) runs and publishes confirmed signals to the LIVE SIGNAL panel.
+5. **Stop:** `Ctrl+C` in the `start.mjs` terminal.
+
+---
+
+## All ports & all repository links
+
+**Ports:**
 | Port | Service | File |
 |---|---|---|
-| 3000 | React Three Fiber frontend | `src/` |
-| 3001 | TradingView MCP bridge | `server/tradingview/mcp.mjs` |
-| 3002 | Hermes orchestration daemon | `server/hermes/daemon.mjs` |
-| 3003 | PC control server | `server/pc/server.mjs` |
-| 4222 | NATS message bus | `server/bus.mjs` (+ real nats-server) |
-| 5002 | Chatterbox voice | `servers/voice/chatterbox_server.py` |
-| 5003 | Whisper STT | `servers/voice/whisper_server.py` |
-| 8787 | Bus↔browser WebSocket | `server/bus.mjs` |
-| 27124 | Obsidian Local REST | `server/obsidian/client.mjs` (external plugin) |
+| 3000 | React 3D dashboard | `src/` |
+| 3001 | TradingView bridge (computer_use draw) | `server/tradingview/mcp.mjs` |
+| 3002 | Hermes daemon (+ `/v1` OpenAI shim, `/db`, `/config`) | `server/hermes/daemon.mjs` |
+| 3003 | PC control (files/terminal) | `server/pc/server.mjs` |
+| 3004 | Vibe-Trading MCP bridge | `server/vibe/mcp.mjs` |
+| 3005 | Slack bridge | `server/slack/bridge.mjs` |
+| 4222 | NATS message bus | `server/bus.mjs` (+ nats-server) |
+| 5002 | Chatterbox voice (TTS) | `servers/voice/chatterbox_server.py` |
+| 5003 | Whisper (STT) | `servers/voice/whisper_server.py` |
+| 8787 | Bus ↔ browser WebSocket | `server/bus.mjs` |
+| 9222 | TradingView CDP (debug port) | TradingView Desktop (via `launch-tv-cdp.ps1`) |
+| 27124 | Obsidian Local REST | Obsidian plugin |
+| — | TradingView MCP (Jackson) | `tradingview-mcp-jackson/src/server.js` (stdio, no port) |
+
+**Repositories & downloads:**
+- JARVIS TradingView MCP: **https://github.com/LewisWJackson/tradingview-mcp-jackson.git**
+- Vibe-Trading engine: **https://github.com/HKUDS/Vibe-Trading** (`pip install vibe-trading-ai`)
+- Node.js: https://nodejs.org/ · Python: https://www.python.org/downloads/ · Git: https://git-scm.com/download/win
+- Claude Code: https://claude.com/claude-code · VS Code: https://code.visualstudio.com/
+- MongoDB Atlas: https://www.mongodb.com/cloud/atlas/register
+- Obsidian: https://obsidian.md/ · Graphifyy: Obsidian community plugins (in-app)
+- TradingView Desktop: https://www.tradingview.com/desktop/
+- NATS server: https://github.com/nats-io/nats-server/releases
+- Slack apps: https://api.slack.com/apps
 
 ---
 
-## The Biological Adaptive Brain (`brain/`)
+## Troubleshooting
 
-A real CPU spiking neural network in NumPy — **not** a mockup:
-
-- **Leaky Integrate-and-Fire** neurons with **four dendritic compartments**
-  (apical-distal ×2.5, apical-proximal ×2.5, basal, perisomatic), 80/20 exc/inh.
-- **All six learning rules every step**: STDP · eligibility traces · BCM
-  metaplasticity (per-neuron sliding θ) · 4-channel neuromodulation
-  (dopamine/ACh/norepinephrine/serotonin) · synaptic scaling · R-STDP.
-- **15 regions** wired in the closed cortical loop (`config.PATHWAYS`), incl.
-  global-workspace ignition, ACC prediction-error, concept-layer k-WTA.
-- **5 developmental phases** Infant→Mature with the spec's plasticity multipliers
-  and adolescent pruning.
-- **Cognitive-action channel**: sustained prediction error on an unrecognized
-  pattern → `jarvis.cognitive.query` → Hermes answers → injected back as sensory
-  input and learned (reduces future LLM calls).
-- **Checkpoints** every 1,000 steps to the HDD; resumes automatically.
-
-Scale is proportional and scale-invariant. `JARVIS_BRAIN_SCALE=0.02` ≈ 23k neurons
-(interactive on your CPU); raise toward `1.0` for the full 1,156,800-neuron target
-as hardware allows. Verified: 11k neurons / 871k synapses ran the full step loop.
-
-```bash
-JARVIS_BRAIN_SCALE=0.03 python -m brain.run
-```
-
----
-
-## The Genetic Learning Engine (`brain/genetic/`)
-
-A parallel evolutionary layer (Layer 1b) that optimizes strategy hyper-parameters,
-PineScript source blocks, and SNN pathway weight deltas offline over long cycles:
-
-- **Population = 200 chromosomes**; each generation: **Tournament Selection (k=4)**,
-  **Uniform Crossover (Pc=0.8)**, **Adaptive Mutation** (Pm rises as the population
-  converges, to escape local optima), **top-5% elitism**.
-- **Fitness = (WinRate × ProfitFactor) − MaxDrawdown**. A deterministic surrogate
-  backtest ships so it evolves out-of-the-box; inject `GeneticEngine(evaluator=…)`
-  to swap in JARVIS-VALIDATOR's real backtest.
-- Streams `jarvis.gle.generation` / `jarvis.gle.elite` to the bus and persists the
-  top-5% elites to Supabase (`chromosomes`) + a per-generation rollup
-  (`gle_generations`). Surfaces in the **BRAIN** screen (fitness charts) and
-  **SETTINGS** (genetic limits).
-
-```bash
-python -m brain.genetic.run          # evolve; writes to the bus + Supabase
-python -m brain.genetic.test_gle     # smoke test (formula, elitism, adaptive Pm)
-```
-
----
-
-## Database (self-hosted Supabase)
-
-Postgres is the single system-of-record (relational + time-series + realtime +
-`pgvector`), self-hosted via Docker on the HDD — unlimited local storage, private,
-no fees. Bring it up in one command (Docker Desktop must be running):
-
-```bash
-node scripts/db-up.mjs               # supabase start → write keys → apply schema → npm install
-```
-
-The frontend is **dormant-safe**: with no keys it runs on the in-browser
-simulation; the moment `VITE_SUPABASE_*` exist it hydrates real signals from
-`trade_signals` and live-subscribes. Signals flow **daemon → Supabase → dashboard**
-(realtime), and the GLE writes its evolution history the same way.
-
----
-
-## The 10 Hermes profiles (`server/hermes/`, `profiles/`)
-
-Generated on disk as **fully isolated** instances (own `config.yaml`, `SOUL.md`,
-`memory/`, `skills/`, `sessions/`): CORE, MARKET, STRATEGY, BACKTEST, VALIDATOR,
-PINESCRIPT, TRADEREPORT, NEWS, BREAKDOWN, PC. The orchestrator runs the full
-8-agent consensus pipeline with the spec's money-management rules enforced
-(risk ≤2%, RR ≥1.5, ≤3 open, 5% daily-loss halt, ≥80% backtest gate with a
-revision loop). `JARVIS-TRADEREPORT` is the single source of truth for the LIVE
-SIGNAL panel.
-
-**Reasoning backend — the Hermes Agent, exclusively** (operator directive; Ollama
-fully removed). Every profile, operator chat, and the consensus pipeline route
-through your installed `hermes -z` binary (full tool loop + per-profile memory) via
-the daemon bridge (`POST :3002/agent/chat`; the frontend proxies `/agent` → :3002).
-Pick the model with `HERMES_MODEL` (blank = Hermes' own default). If the daemon is
-down the UI surfaces a clear "Hermes daemon unreachable" error — there is no
-fallback, by design. Set `NOTIFY_TARGET=telegram` to mirror confirmed signals to
-your phone via your existing Hermes gateway.
-
----
-
-## Using YOUR installed tools
-
-Auto-detected in `server/integrations.mjs` (override via `.env`):
-
-- **Hermes Agent v0.18.0** — the sole reasoning backend. Set `HERMES_MODEL` to your
-  most capable model. Optionally create matching profiles so each agent keeps
-  isolated memory: `hermes profile create JARVIS-MARKET` … (else all use your
-  default profile). `MODEL_GLM/HERMES/GEMMA` are display labels for the three tiers.
-- **TradingView Desktop** (UWP, no API) — driven via Hermes' `computer_use`
-  toolset. `TV_COMPUTER_USE=1` makes `JARVIS-TRADEREPORT` actually launch/focus
-  the app and draw entry/TP/SL lines + apply PineScript. First run once:
-  `hermes computer-use install`.
-- **Obsidian** — enable the *Local REST API* plugin, put its key in
-  `OBSIDIAN_API_KEY`; notes flow into the `JARVIS/…` vault structure.
-- **Supabase (self-hosted)** — `node scripts/db-up.mjs` (Docker) brings it up,
-  applies `supabase/schema.sql`, and wires keys; realtime pushes every signal +
-  GLE generation to the dashboard.
-
----
-
-## The 3D control room (`src/`)
-
-Ten full-screen views (sidebar-routed, persistent miniature orb + status bar):
-
-**HOME** cinematic control room — glass orb + procedural glowing golden brain +
-3 torus halos, 10 radial hex profile nodes + gold spiderweb, BRAIN DASHBOARD,
-CONTEXT FABRIC, **LIVE SIGNAL**, NEXT ENTRY POINT (confidence arc), WORKER LANES,
-OUTPUT PANEL · **TRADING** 60/40 chart + structure/strategy/PineScript ·
-**SIGNALS** filterable Supabase table · **PERFORMANCE** equity/donut/monthly/stats
-· **FILES** dual-drive explorer + NL command bar · **TERMINAL** live shell +
-quick-commands · **RESEARCH** vault + 3D knowledge graph + markdown editor ·
-**BRAIN** 3D 15-region view + neuromodulator traces + phase timeline + concepts ·
-**SETTINGS** 6 accordion sections.
-
-Cinematic layer: bloom, chromatic aberration, vignette, film-grain scanlines, and
-spec-accurate state changes (voice ring-surge, signal-confirmed green shift, risk
-amber, daily-halt dark-red). Press **`/`** or the 🎙 button for voice commands
-("go to brain", "analyze XAUUSD", "halt").
-
-Colors/typography are the spec's canonical tokens (`src/theme.ts`): navy `#080D1A`,
-gold `#C9A84C`/`#FFD700`, cyan `#00BFFF`, green `#39FF14`, red `#FF4444`,
-Orbitron + IBM Plex Mono.
-
----
-
-## What runs out-of-the-box vs. what needs your setup
-
-| Works immediately | Needs your one-time setup |
+| Problem | Cause & fix |
 |---|---|
-| Full 3D dashboard (all 10 screens, animated) | Setting `HERMES_MODEL` to your most capable Hermes model |
-| Biological brain (NumPy) + Genetic Learning Engine | Installing `nats-server` for the real broker (else file/in-proc bus) |
-| Hermes consensus pipeline + confirmed signals | Self-hosted Supabase: `node scripts/db-up.mjs` (schema provided) |
-| PC control — real files/terminal/screenshot | Obsidian REST key |
-| TradingView app launch + dry-run draw | `TV_COMPUTER_USE=1` + `hermes computer-use install` for real chart writes |
-| Voice via Windows SAPI fallback | `chatterbox-tts` + 10–30s sample for the cloned voice; `faster-whisper` for STT |
-
-Nothing is faked silently: every server logs its real backend and degrades with a
-printed hint.
+| **`&&` / `!` / `rm` errors in the terminal** | You pasted a **bash** command into **PowerShell**. Use the PowerShell version, or run bash commands in **Git Bash**. |
+| **`tv_health_check` → `cdp_connected: false`** | TradingView isn't running with the debug flag. Run `launch-tv-cdp.ps1` (Part L3). Confirm with `Test-NetConnection 127.0.0.1 -Port 9222`. |
+| **`tv_launch` → "TradingView not found"** | Expected on Windows (MSIX). Don't use `tv_launch`; use `launch-tv-cdp.ps1` instead. |
+| **Port 9222 still closed after launch** | TradingView was already open flag-less. The script kills it first; if you launched TV manually, fully quit it and re-run the script. |
+| **TradingView updated, script path stale** | The `.ps1` derives the path from `Get-AppxPackage *TradingView*`, so it self-heals. If you hard-coded a version, re-derive it. |
+| **MCP server not showing in Claude** | Check `JARVIS/.mcp.json` is valid JSON (no BOM — use the `WriteAllText` method), then **restart Claude Code**. |
+| **`node -v` "not recognized"** | Reopen the terminal or restart the PC after installing Node. |
+| **`python` opens Microsoft Store** | Python wasn't added to PATH. Re-run the installer → Modify → tick "Add to PATH". |
+| **Dashboard loads but no live data** | Normal — it's on simulation. Start `node start.mjs` and/or set `MONGODB_URI` (Part F). It auto-upgrades to live. |
+| **"Hermes daemon unreachable"** | Hermes isn't installed/running. Complete Part H; there is no fallback by design. |
+| **MongoDB won't connect** | Check Network Access allows your IP (or `0.0.0.0/0`), and the user/password in `MONGODB_URI` are correct and URL-safe. |
+| **npm reports vulnerabilities** | Common and low-risk (localhost tools). Ignore. Do **not** run `npm audit fix --force`. |
 
 ---
 
-## Safety
-
-`ALLOW_DESTRUCTIVE=0` by default — JARVIS-PC will not delete/overwrite files until
-you opt in. `TV_COMPUTER_USE=0` keeps chart writes as dry-runs until you enable
-real desktop control. The daily-loss halt and news-guard are enforced in the
-orchestrator regardless of model backend.
+*This manual is kept in sync with `JARVIS_MASTER_CONTEXT.md` (the technical memory). Whenever the
+system changes, both files are updated. Build order and every integration are recorded there in full.*

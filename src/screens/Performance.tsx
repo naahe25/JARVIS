@@ -1,13 +1,14 @@
 import { useMemo } from 'react'
 import { ScreenFrame } from './_shared'
 import { Panel } from '../components/ui/Panel'
-import { Row, Pill } from '../components/ui/Bits'
+import { Row, Pill, Bar } from '../components/ui/Bits'
 import { Spark } from '../components/ui/Spark'
 import { useStore } from '../store/useStore'
 import { C, F } from '../theme'
 
 export function Performance() {
   const history = useStore((s) => s.history)
+  const bp = useStore((s) => s.vibe.behaviorProfile)
 
   const { equity, wins, losses, months, maxDD, sharpe } = useMemo(() => {
     const chron = [...history].sort((a, b) => a.timestamp - b.timestamp)
@@ -46,7 +47,7 @@ export function Performance() {
   return (
     <ScreenFrame title="PERFORMANCE" sub="cumulative · all signals"
       right={<div style={{ display: 'flex', gap: 6 }}>{['7D', '30D', '90D', 'ALL'].map((d, i) => <Pill key={d} active={i === 3}>{d}</Pill>)}</div>}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '1fr 1fr', gap: 14, height: '100%' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: 'minmax(0,1fr) minmax(0,1fr) auto', gap: 14, height: '100%', overflowY: 'auto' }}>
         <Panel title="Equity Curve" style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
             <Spark data={equity.length ? equity : [0, 0]} color={trend ? C.green : C.red} height={180} fill />
@@ -87,8 +88,46 @@ export function Performance() {
             <Row label="MAX DD" value={`${maxDD.toFixed(1)}%`} valueColor={C.red} />
           </div>
         </Panel>
+
+        <div style={{ gridColumn: '1 / -1' }}>
+          <BehavioralDiagnostics bp={bp} />
+        </div>
       </div>
     </ScreenFrame>
+  )
+}
+
+// Directive 3.7 — Behavioural Diagnostics, sourced from Vibe-Trading's
+// analyze_trade_journal (the operator's real broker-export behavioural profile).
+function BehavioralDiagnostics({ bp }: { bp: ReturnType<typeof useStore.getState>['vibe']['behaviorProfile'] }) {
+  const bias = (label: string, v: number | null, hint: string) => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <span style={{ fontFamily: F.mono, fontSize: 10, color: C.goldDim }}>{label}</span>
+        <span style={{ fontFamily: F.mono, fontSize: 10, color: v == null ? C.goldDim : v > 0.5 ? C.red : C.green }}>
+          {v == null ? '—' : `${(v * 100).toFixed(0)}%`}
+        </span>
+      </div>
+      <Bar value={v ?? 0} color={v == null ? C.goldDim : v > 0.5 ? C.red : C.green} height={5} />
+      <span style={{ fontFamily: F.mono, fontSize: 8, color: C.goldDim }}>{hint}</span>
+    </div>
+  )
+  return (
+    <Panel title="Behavioural Diagnostics · Vibe-Trading Journal">
+      {bp ? (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 18 }}>
+          {bias('DISPOSITION EFFECT', bp.disposition, 'selling winners too early')}
+          {bias('OVERTRADING', bp.overtrading, 'excess trade frequency')}
+          {bias('MOMENTUM CHASING', bp.momentumChasing, 'buying into extended moves')}
+          {bias('ANCHORING', bp.anchoring, 'fixation on entry price')}
+        </div>
+      ) : (
+        <div style={{ fontFamily: F.mono, fontSize: 10, color: C.goldDim, padding: '4px 0' }}>
+          No journal analysed yet, Boss. Export your broker trade history and run Vibe-Trading's
+          <span style={{ color: C.gold }}> analyze_trade_journal</span> — the four bias scores populate here.
+        </div>
+      )}
+    </Panel>
   )
 }
 

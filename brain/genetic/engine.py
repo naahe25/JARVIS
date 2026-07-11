@@ -22,6 +22,7 @@ import numpy as np
 
 from . import config as cfg
 from . import fitness as fit
+from . import seed as seeding
 from .chromosome import Chromosome, clamp_gene, gene_range
 
 Evaluator = Callable[[Dict], fit.FitnessReport]
@@ -34,9 +35,18 @@ class GeneticEngine:
         self.rng = np.random.default_rng(seed)
         self.size = population_size
         self.generation = 0
-        self.population: List[Chromosome] = [
-            Chromosome.random(self.rng, generation=0) for _ in range(self.size)
-        ]
+        # Directive 2.3.4 — seed generation 0 from Vibe-Trading's 452-alpha library
+        # when available; otherwise fall back to uniform-random init (dormant-safe).
+        seeded = seeding.seed_population(self.rng, self.size)
+        if seeded is not None:
+            self.population = [
+                Chromosome(genome=g, generation=0, origin="vibe_alpha") for g in seeded
+            ]
+        else:
+            self.population = [
+                Chromosome.random(self.rng, generation=0) for _ in range(self.size)
+            ]
+        self.seeded_from_alpha = seeded is not None
         self.best: Optional[Chromosome] = None
 
     # ── evaluation ────────────────────────────────────────────────────────────
@@ -133,6 +143,8 @@ class GeneticEngine:
             "mutation_pm": pm,
             "elites": n_elite,
             "population": self.size,
+            "alpha_origin": sum(1 for c in self.population if c.origin == "vibe_alpha"),
+            "best_origin": top.origin,
             "best_genome": dict(top.genome),
         }
 

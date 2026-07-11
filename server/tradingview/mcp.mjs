@@ -59,6 +59,18 @@ async function applyPineScript({ symbol, script }) {
 
 bus.subscribe('jarvis.tv.draw', (m) => drawOnChart(m))
 bus.subscribe('jarvis.tv.apply', (m) => applyPineScript(m))
+// The dashboard changed the focused instrument — retarget the mirror and, when
+// computer_use is on, switch the real desktop app's symbol too.
+bus.subscribe('jarvis.tv.symbol', async (m) => {
+  if (!m?.symbol) return
+  lastChart = { symbol: m.symbol, drawings: [] }
+  bus.publish('jarvis.output', { kind: 'agent', text: `JARVIS-MARKET · chart focus → ${m.symbol}` })
+  if (USE_CU) {
+    await launchTradingView()
+    const prompt = `Using computer_use, in the focused TradingView Desktop window change the active chart symbol to ${m.symbol}. Return DONE when the chart shows it.`
+    runHermes({ prompt, toolsets: 'computer_use', yolo: true, timeout: 120000 }).catch(() => {})
+  }
+})
 
 http.createServer(async (req, res) => {
   if (req.url === '/launch') { const ok = await launchTradingView(); res.end(JSON.stringify({ ok })); return }

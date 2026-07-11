@@ -39,6 +39,13 @@ MUTATION_SIGMA = _float("GLE_MUTATION_SIGMA", 0.12)
 MAX_GENERATIONS = _int("GLE_MAX_GENERATIONS", 0)   # 0 = evolve indefinitely
 RANDOM_SEED = _int("GLE_SEED", 42)
 
+# ── scheduling / resource caps (Directive 2.3.4) ────────────────────────────
+# "one full generation every 30 minutes … at low process priority capped at 2 of
+# the 6 physical cores." Keeps evolution a true background layer that never
+# starves the live brain / trading loops on the same box. Override for dev/CI.
+GEN_INTERVAL_SEC = _float("GLE_GEN_INTERVAL_SEC", 1800.0)  # 30 min between generations
+CORE_CAP = _int("GLE_CORE_CAP", 2)                          # 2 of 6 physical cores
+
 # ── persistence ─────────────────────────────────────────────────────────────
 # Elites are written here (secondary HDD), then mirrored to Supabase + Obsidian.
 STATE_DIR = os.path.join(os.environ.get("JARVIS_HDD", "D:/BrainState"), "gle")

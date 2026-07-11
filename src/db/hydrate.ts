@@ -1,19 +1,20 @@
-// ── Supabase → store hydration ───────────────────────────────────────────────
-// When the DB is configured, this makes Supabase the source of truth for trade
-// signals: it loads real history + the active signal, subscribes to realtime, and
-// tells the sim to stop faking signals (brain/market ambiance keeps running until
-// the full WS bus takes over). When the DB is NOT configured it is a pure no-op,
-// so the simulation is unaffected until keys exist.
+// ── MongoDB → store hydration ────────────────────────────────────────────────
+// When the daemon reports a live MongoDB connection, this makes Mongo the source
+// of truth for trade signals: it probes the daemon, loads real history + the
+// active signal over REST, and tells the sim to stop faking signals. REALTIME is
+// already handled by the bus WS (`src/sim/liveBus.ts` writes `jarvis.signal.*`
+// into the store), so there is nothing to subscribe to here. When the DB is not
+// connected this is a pure no-op and the simulation is unaffected.
 import { useStore, type Signal, type SignalStatus, type Direction } from '../store/useStore'
 import { setSignalsExternal } from '../sim/engine'
-import { dbReady } from './client'
-import { fetchActiveSignal, fetchRecentSignals, subscribeSignals, type TradeSignal } from './signals'
+import { probeDb } from './client'
+import { fetchActiveSignal, fetchRecentSignals, type TradeSignal } from './signals'
 
-/** Map a DB row (snake_case, status ACTIVE) → the store's Signal shape. */
+/** Map a DB doc (snake_case, status ACTIVE) → the store's Signal shape. */
 export function toStoreSignal(r: TradeSignal): Signal {
   const status: SignalStatus = r.status === 'ACTIVE' ? 'MONITORING' : r.status
   return {
-    id: r.signal_code || r.id,
+    id: r.signal_code || r._id || `SIG-${Date.now()}`,
     symbol: r.symbol,
     direction: r.direction as Direction,
     entry: r.entry,
@@ -31,13 +32,15 @@ export function toStoreSignal(r: TradeSignal): Signal {
 }
 
 /**
- * Begin DB-driven signal hydration. Returns an unsubscribe function. No-op (and
- * returns a no-op cleanup) when the DB is unconfigured.
+ * Probe the DB and, if live, hydrate real signal state. Returns a cleanup fn
+ * (currently a no-op — realtime lives on the bus WS). No-op when Mongo is down.
  */
 export async function hydrateFromDb(): Promise<() => void> {
-  if (!dbReady) return () => {}
+  const live = await probeDb()
+  if (!live) return () => {}
+
   const s = useStore.getState()
-  setSignalsExternal(true) // sim stops faking signals; DB is the truth now
+  setSignalsExternal(true) // sim stops faking signals; Mongo is the truth now
   // the "forming setup" arc is a pre-signal concept the DB doesn't model — show a
   // clean scanning state instead of a frozen fake one until a real signal lands
   s.setNextEntry({ ...s.nextEntry, scanning: true, confidence: 0 })
@@ -45,8 +48,7 @@ export async function hydrateFromDb(): Promise<() => void> {
   // history (closed + open, most-recent-first — matches pushHistory ordering)
   try {
     const rows = await fetchRecentSignals(200)
-    if (rows.length) s.setHistory(rows.map(toStoreSignal))
-    else s.setHistory([]) // real DB, honestly empty until the daemon produces signals
+    s.setHistory(rows.map(toStoreSignal)) // real DB, honestly empty until signals exist
   } catch { /* keep whatever is there */ }
 
   // current open signal
@@ -55,20 +57,6 @@ export async function hydrateFromDb(): Promise<() => void> {
     if (active) { const sig = toStoreSignal(active); s.setSignal(sig); s.setSignalStatus(sig.status) }
   } catch { /* ignore */ }
 
-  // realtime: new/updated signals flow straight into the store
-  const unsub = subscribeSignals((row) => {
-    const st = useStore.getState()
-    const sig = toStoreSignal(row)
-    if (sig.status === 'MONITORING') {
-      st.setSignal(sig); st.setSignalStatus('MONITORING')
-      st.setStatus('SIGNAL CONFIRMED', 'signal')
-    } else {
-      // resolved (TP/SL): update the live card, record to history, reflect mood
-      st.setSignal(sig); st.setSignalStatus(sig.status)
-      st.pushHistory(sig)
-      st.setStatus(sig.status, sig.status === 'TP HIT' ? 'signal' : 'warn')
-    }
-  })
-  s.emit('brain', 'Supabase hydrated · signals live')
-  return unsub
+  s.emit('brain', 'MongoDB hydrated · signals live (realtime via bus)')
+  return () => {}
 }

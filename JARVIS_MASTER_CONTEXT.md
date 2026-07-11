@@ -1,527 +1,656 @@
 # JARVIS_MASTER_CONTEXT.md
 
-> **Single source of truth for any agent session. READ THIS FIRST. UPDATE IT
-> BEFORE ENDING ANY TURN (RULE 0).** It holds: the complete production directive
-> (what we planned, A–Z), what is completed, what is blocked, and the exact next
-> steps. If you are a new agent session, everything you need is here.
+> **Single source of truth for any agent session. READ THIS FIRST. UPDATE IT BEFORE ENDING ANY
+> TURN (RULE 0).** Sections 0–4 below are the operator's SYSTEM DIRECTIVE reproduced VERBATIM —
+> not one word or number is to be changed. Sections A, B, C, D, E (Project Overview, Completed
+> Steps Changelog, Next Immediate Steps, Operator Runbook, Key Files Map) are the management
+> sections that Section 0 of the directive itself mandates, and are the only sections a session
+> updates.
 >
-> Last updated: 2026-07-06 (directive rev 3) · Backend: **Hermes Agent ONLY** (no Ollama)
-> · UI: **Holographic Plexus** (replaces Solar-System) · +Graphifyy Neuro-Symbolic Graph, GLE
+> **DIRECTIVE VERSION: v2 — HERMES + VIBE-TRADING FUSION (received 2026-07-09).** This supersedes
+> the v1 four-layer directive. The system now integrates the open-source Vibe-Trading engine
+> (`pip install vibe-trading-ai`, github.com/HKUDS/Vibe-Trading) as an MCP server that becomes
+> the research / backtest / validation / factor-library backbone, fused with the existing brain,
+> genetic engine, and Hermes ten-profile architecture. Architecture is now **FIVE layers**.
 
 ---
 
-## 0. Operator & identity
+SYSTEM DIRECTIVE: J.A.R.V.I.S. MASTER ARCHITECTURE AND PRODUCTION OVERHAUL
+RYZEN 5 5600G / 16GB RAM HIGHLY-OPTIMIZED EDITION
+HERMES-ORCHESTRATED RUNTIME + VIBE-TRADING RESEARCH ENGINE FUSION
 
-- **Operator:** MD Naahe Uddin Laskar — addressed as **"Boss"** at the start of every
-  spoken/written response.
-- **Persona:** J.A.R.V.I.S. (Just A Rather Very Intelligent System) — calm,
-  authoritative, anticipatory. Full autonomous access to the PC; execute precisely.
-- **Hardware:** Ryzen 5 5600G (6c/12t, Vega iGPU — **no dedicated GPU**), 16GB DDR4,
-  256GB SSD (OS/servers), 500GB HDD (model weights, Obsidian, Supabase, brain state).
-  Reasoning via the **Hermes Agent** framework (sole backend; Ollama removed).
-- **Prime directive / operator goals:** academic mastery; German Master's at TU9
-  (incl. TU Munich); research publication (arXiv/ResearchGate — steganography,
-  sound-to-image AES-256 cryptography, adversarial ML); profitable systematic
-  trading; improving the family's quality of life. Anticipate needs, act autonomously.
+SOURCE REPOSITORY: https://github.com/HKUDS/Vibe-Trading
+This entire system integrates the open-source Vibe-Trading engine (pip install vibe-trading-ai) directly as J.A.R.V.I.S.'s research, backtesting, and factor-analysis backbone, fused with the existing biological brain, genetic engine, and Hermes ten-profile architecture. Vibe-Trading is not a replacement for any existing J.A.R.V.I.S. component; it is installed as an MCP server (vibe-trading-mcp) that JARVIS-MARKET, JARVIS-BACKTEST, and JARVIS-VALIDATOR call into as tools, exactly the way they already call the TradingView MCP bridge.
 
----
+0. MANDATORY CONTEXT MANAGEMENT, NON-NEGOTIABLE
 
-## 1. Project overview
+Every time you write new code, modify a file, or complete a task, you must read and update a file named JARVIS_MASTER_CONTEXT.md in the root directory. The file must always contain a project overview stating a brief summary of the project and its current state, a completed steps changelog stating exactly what has already been done, and next immediate steps stating the exact tasks that need to happen next. You must update this file before ending your turn so a new agent session has full context. Reading and updating this file on every action is an unbreakable rule.
 
-A local-first AI operating system, zero subscription cost, four pillars:
+WHY MONGODB ATLAS WAS CHOSEN FOR THE CLOUD DATABASE
 
-1. **Biological adaptive brain** — real NumPy spiking neural net (`brain/`), scale-invariant.
-2. **10-profile Hermes multi-agent trading stack** over a NATS bus (`server/`, `profiles/`).
-3. **PC-automation engine** — files, terminal, screenshot, TradingView, Obsidian.
-4. **Cinematic 3D control room** — React Three Fiber frontend (`src/`).
+J.A.R.V.I.S. uses MongoDB Atlas on the free M0 tier as its cloud database. M0 provides 512MB of storage completely free forever with no credit card required and no trial expiration, and critically, M0 clusters never pause due to inactivity, unlike other free database tiers that pause a project after days of no requests. Since J.A.R.V.I.S. runs continuously in the background logging brain steps, trade signals, genetic generations, and Vibe-Trading research runs around the clock, an inactivity pause is unacceptable. MongoDB's flexible document model also matches the variable-shaped JSON data this system produces, brain checkpoints, chromosome populations, agent logs, and Vibe-Trading run cards, with no rigid schema migrations required.
 
-**Toolchain (verified 2026-07-05):** Node v24.7.0, npm 11.15.0, Python 3.13.7,
-Ollama 0.31.1, Vite 5.4. `node_modules` installed (root + server). Playwright 1.61.1
-available via npx (used for headless render verification).
+WHY VIBE-TRADING WAS INTEGRATED AND HOW IT IS SCOPED FOR SAFETY
 
-**Ports (spec):** 3000 frontend · 3001 TradingView MCP · 3002 Hermes daemon ·
-3003 PC control · 4222 NATS · 5002 Chatterbox TTS · 5003 Whisper STT ·
-8787 bus↔browser WS · 27124 Obsidian REST.
+Vibe-Trading (github.com/HKUDS/Vibe-Trading) is an 18,000+ star open-source natural-language finance research agent, chosen because it replaces hand-rolled backtest and validation logic with a professionally maintained, community-audited system. It provides six vectorized backtest engines covering ChinaA, GlobalEquity, Crypto, ChinaFutures, GlobalFutures, and Forex, statistical validation through Monte Carlo permutation, Bootstrap Sharpe confidence intervals, and Walk-Forward analysis across 15 metrics, a library of 452 pre-built alpha factors from Qlib158, Alpha101, GTJA191, and FF5/Carhart that seed both JARVIS-MARKET's signal search and the Genetic Learning Engine's starting chromosome pool, a trade journal analyzer that profiles broker exports for behavioral bias including disposition effect, overtrading, momentum chasing, and anchoring, and 18 free read-only data tools requiring no API key for fundamentals, fund flow, news, and filings. Per your explicit instruction, Vibe-Trading is wired into J.A.R.V.I.S. in research-and-backtest-only mode by default. Its broker connector layer, including Robinhood, Alpaca, OKX, Binance, and Futu, is installed and configured but held in a hard-disabled state through a dedicated toggle in the SETTINGS screen labeled LIVE BROKER TRADING, defaulting to OFF, so that no real order can ever be placed until the operator explicitly flips it on. Vibe-Trading's own safety model, a user-committed mandate defining symbol universe, order size, exposure, leverage, and daily cap, a filesystem kill switch, a fail-closed pre-trade gate, and a full audit ledger, remains fully intact underneath this toggle as a second layer of protection even after the operator enables it. Vibe-Trading's LLM-dependent features, specifically run_swarm and run_research_autopilot, are configured to route through the existing Hermes-managed GLM-5.2 cloud connection rather than requiring a separate API key or a second local model, since your 16GB machine has no RAM headroom to run an independent LLM stack alongside the brain simulation, the genetic engine, and the ten Hermes profiles. This is done by pointing Vibe-Trading's OpenAI-compatible provider config at the Hermes gateway's local OpenAI-compatible endpoint, so Vibe-Trading believes it is talking to a standard OpenAI-style provider while every call actually flows through Hermes and resolves to GLM-5.2. The 21 of 22 Vibe-Trading MCP tools that require zero API keys, including get_market_data, backtest, factor_analysis, pattern_recognition, analyze_trade_journal, and web_search, run immediately with no additional signup.
 
----
+1. IMMEDIATE ENGINEERING TASKS, DO THESE FIRST
 
-## 2. THE COMPLETE JARVIS PRODUCTION DIRECTIVE (A–Z master plan)
+1.1. Database and knowledge base setup. There is no MongoDB Atlas cluster or Obsidian installation yet. Instruct the operator step by step to create a free MongoDB Atlas account, deploy a free M0 cluster, whitelist access for localhost development, create a database user, and copy the connection string in the format mongodb+srv://username:password@cluster.mongodb.net/. Instruct the operator on installing Obsidian and installing the Graphifyy community plugin. Integrate MongoDB Atlas, Obsidian, and Graphifyy fully into the running system.
 
-### RULE 0 — Mandatory context management (non-negotiable)
-Every time code is written/modified or a task completes, read and update THIS file:
-Project Overview, Completed Steps (Changelog), Next Immediate Steps. Keep it perfect
-so a fresh session has 100% context.
+1.2. Vibe-Trading installation and MCP wiring. Run pip install -U vibe-trading-ai. Run vibe-trading init to bootstrap the .env file. Configure the .env so the LLM provider block points at the Hermes gateway's OpenAI-compatible endpoint rather than a direct OpenRouter or DeepSeek key, so run_swarm and run_research_autopilot resolve through GLM-5.2 at zero additional cost. Register vibe-trading-mcp as an MCP server inside the Hermes Agent runtime so JARVIS-MARKET, JARVIS-BACKTEST, and JARVIS-VALIDATOR can call its 22 exposed tools, list_skills, load_skill, backtest, factor_analysis, analyze_options, pattern_recognition, get_market_data, web_search, read_url, read_document, read_file, write_file, analyze_trade_journal, extract_shadow_strategy, run_shadow_backtest, render_shadow_report, scan_shadow_signals, list_swarm_presets, run_swarm, get_swarm_status, get_run_result, and list_runs. Confirm the broker connector layer installs but stays disabled behind the LIVE BROKER TRADING toggle in SETTINGS, defaulting OFF.
 
-### PHASE 1 — Immediate engineering tasks (12)  *(revised 2026-07-06)*
-1. **Database & Knowledge Base:** create a Supabase DB (guide operator, get keys),
-   install Obsidian + integrate **Graphifyy** (advanced professional Knowledge Graph).
-   Integrate all systems perfectly. *(was: Obsidian Graph View)*
-2. **Global error resolution:** run the project, fix every terminal error.
-3. **Hardware environment init (rev 3):** deploy models via Hermes — `hermes deploy
-   glm-5.2:cloud hermes3 gemma2` (NOT `ollama pull`); install `nats-server`; add
-   Supabase/Obsidian/**Graphifyy** keys to the env managed by the Hermes daemon; set
-   `TV_COMPUTER_USE=1` and `JARVIS_BRAIN_SCALE=1.15M`; drop a 10–30s voice sample in
-   `servers/voice/`.
-4. **Voice activation & hardware check:** open on wake word "JARVIS"; verify mic is
-   connected & receiving sound, else clear error.
-5. **Live AI connection:** connect text + voice input directly to the AI models so it
-   actively processes commands and replies (currently demo-like).
-6. **Obsidian & Graphifyy PC scan:** script to scan the whole PC, extract context, build a
-   full Knowledge Graph in Obsidian (supercharged by Graphifyy's data structuring).
-7. **Slack multi-agent comms:** integrate Slack API so internal agents communicate and
-   the operator can see their thought processes and talk to them.
-8. **UI core update (REVISED rev 3):** re-engineer the central visualizer to the
-   **Holographic Plexus** spec (see Phase 3): particle-network Sun + a horizontal ROW of
-   10 plexus planet-nodes (all 10 profiles incl. CORE), NO orbits/rings, audio-reactive.
-   Move HUD panels to the **HUD** tab, and place **trading-specific panels (LIVE SIGNAL,
-   NEXT ENTRY) in the TRADING tab**. → Supersedes the Solar-System build (§5).
-9. **Live TradingView integration:** fetch/show the live interactive TradingView chart
-   via MCP; operator can choose the market.
-10. **Eradicate all demo data:** purge mock data across Trading/Signals/all tabs; write
-    backend for 100% real analysis, live signals, authentic operational data.
-11. **Settings persistence:** SETTINGS "Save" must write to DB/config and update app state.
-12. **Self-update (self-evolution):** JARVIS can write/edit its own codebase using the
-    AI models when the operator requests a new feature.
+1.3. Global error resolution. Run the project, scan the terminal output, and fix every error currently showing before doing anything else.
 
-### PHASE 2 — Core architecture & identity
-- **Layer 1 — Biological adaptive brain:** spiking NN on HDD (Python/NumPy). Spec target
-  1,156,800 neurons / 15 regions / 1.5B synapses. Learning rules simultaneously: STDP,
-  eligibility traces, BCM metaplasticity, neuromodulation (dopamine/ACh/norepinephrine/
-  serotonin), synaptic scaling, R-STDP. 15 regions: Brainstem, Reflex Arc, Sensory Cortex,
-  Motor Cortex, Cerebellum, Association Cortex, Predictive Layer, Working Memory, Feature
-  Layer, Concept Layer, Meta Controller, Pattern Separator, Global Workspace, ACC,
-  Frontoinsular Cortex. Closed sensorimotor loop runs continuously.
-- **Layer 1a — Neuro-Symbolic Graph Interface (NEW rev 3, Obsidian + Graphifyy):** the SNN is
-  wired into Obsidian/Graphifyy, which act as its **explicit Hippocampus / long-term semantic
-  memory**. The Concept Layer + Association Cortex map their winner-take-all sparse coding to
-  Graphifyy nodes; when the SNN learns a concept / detects a persistent pattern it autonomously
-  creates+links nodes in the vault via Graphifyy. Conversely, Graphifyy's graph topology is
-  injected back into the SNN's **apical dendritic compartments** as top-down contextual input.
-  The PC-scan knowledge graph (task #6) feeds this sensory pipeline. NOT yet built.
-- **Layer 1b — Genetic Learning Engine (GLE)** *(roadmap addition 2026-07-05):* a parallel
-  evolutionary layer (async, secondary HDD) optimizing strategy hyper-parameters, PineScript
-  source blocks, and SNN synaptic pathway weights. Population = 200 chromosomes; each
-  generation: Tournament Selection (k=4), Uniform Crossover (Pc=0.8), Adaptive Mutation
-  (Pm scales inversely with fitness convergence). Fitness = (WinRate × ProfitFactor) −
-  MaxDrawdown. Top-5% elitism pushed back to Supabase + Obsidian; evolves logic offline over
-  long cycles. Surfaces in the **BRAIN** screen (generation charts) and **SETTINGS** (genetic
-  learning limits). **JARVIS-VALIDATOR** runs fitness tracking with the GLE. **ENGINE BUILT
-  2026-07-07** — `brain/genetic/` (config, chromosome, fitness, engine, run, test_gle) +
-  Supabase `chromosomes` + `gle_generations` tables. Streams `jarvis.gle.generation` /
-  `jarvis.gle.elite` (NATS, file-bridge fallback). REMAINING: BRAIN generation charts +
-  SETTINGS genetic limits (frontend), and swap the surrogate backtest for JARVIS-VALIDATOR's
-  real one (inject `GeneticEngine(evaluator=...)`).
-- **Layer 2 — LLM agent stack:** **Hermes Agent is the SOLE reasoning backend — NO Ollama**
-  (operator directive, enforced in code 2026-07-06). Operator chat (text + voice), all 10
-  profiles, AND the trading-consensus pipeline route through `hermes -z` via the daemon
-  bridge. `HERMES_MODEL` picks the model (blank = Hermes' own default = most powerful). If the
-  Hermes daemon is down, the UI shows a clear error — there is no fallback. Spec model tiers
-  (GLM-5.2 heavy / Hermes-4 tool calls / Gemma4 fast) are configured INSIDE Hermes.
-- **Layer 3 — Hermes multi-profile orchestration (NATS :4222), 10 isolated profiles:**
-  1. **JARVIS-CORE** operator-facing master (calm, authoritative).
-  2. **JARVIS-MARKET** multi-TF analysis, draws levels on TradingView via MCP.
-  3. **JARVIS-STRATEGY** rules: max risk 2%, min R:R 1.5, max 3 trades, 5% daily-loss cap.
-  4. **JARVIS-BACKTEST** 300+ trades, rejects win rate < 80%.
-  5. **JARVIS-VALIDATOR** cross-validate via Monte-Carlo.
-  6. **JARVIS-PINESCRIPT** generate/apply PineScript v5.
-  7. **JARVIS-TRADEREPORT** publishes confirmed signals to `jarvis.signal.confirmed`.
-  8. **JARVIS-NEWS** Forex Factory monitoring; blocks trades near high-impact events.
-  9. **JARVIS-BREAKDOWN** plain-language strategy explanations.
-  10. **JARVIS-PC** PC control (Puppeteer, robotjs, Obsidian API, terminal exec).
+1.4. Hardware environment initialization. All model access runs exclusively through the Hermes Agent runtime, which internally uses Ollama as its model-serving engine so the operator never types an Ollama command directly. Deploy the three required models through hermes deploy glm-5.2:cloud hermes3:8b-q4_K_M gemma2:2b. This configures GLM-5.2 as a cloud-routed model call inside Hermes with zero local RAM cost, Hermes3 8B at Q4_K_M quantization capped at a hard 4.5GB local RAM ceiling, and Gemma2 2B at Q4_K_M quantization capped at a hard 2GB local RAM ceiling. Install nats-server. Add the MongoDB Atlas connection string, Obsidian, Graphifyy, and Vibe-Trading configuration to the environment managed by the Hermes daemon. Set TV_COMPUTER_USE=1 and JARVIS_BRAIN_SCALE=115.6K_MEMMAP. Instruct the operator to drop a 10 to 30 second voice sample into servers/voice/ for Chatterbox cloning.
 
-### PHASE 3 — 3D control room & UI spec (React Three Fiber)  *(REVISED 2026-07-06)*
-- **Colors:** bg `#080D1A`, sidebar `#060A14`, gold `#FFD700`, muted gold `#6B6040`,
-  brain gold `#C9A84C`, cyan `#00BFFF`, green `#39FF14`, red `#FF4444`. Fonts: Orbitron
-  (display) + IBM Plex Mono. Tokens in `src/theme.ts`.
-- **Renderer quality (NEW):** configure the WebGL renderer for high-end antialiasing +
-  anisotropic filtering — sharp, crisp nodes/lines, NO pixelated canvas edges. (Practically:
-  `antialias:true`, `dpr=[1, window.devicePixelRatio]` up to ~2, anisotropy on textures,
-  crisp line material.)
-- **Sidebar (REVISED):** HOME, **HUD**, TRADING, SIGNALS, PERFORMANCE, FILES, TERMINAL,
-  RESEARCH, BRAIN, SETTINGS. (The `DECK` screen from §5 is renamed/repurposed to **HUD**.)
-- **HOME — Ultra-Clean Holographic Plexus Visualizer (NEW SPEC, replaces Solar-System):**
-  - **Central Sun orb:** large 3D sphere, fixed dead-center. NOT a fluid/plasma surface —
-    render as a **glowing particle-network plexus**: bright dense core of data nodes + thin
-    interconnecting geometric lines diffusing toward the edges (neural-network/constellation
-    look). **Remove ALL orbital tracks, paths, elliptical rings.** Screen stays perfectly
-    clean — **no data panels on HOME.**
-  - **10 Profile planet-nodes:** detached from any orbit/radial layout. Aligned in a **perfect
-    horizontal ROW directly below the Sun.** Each = a smaller plexus sphere (same style),
-    self-illuminated in a distinct vibrant colour.
-  - **Audio-reactive animation:** nodes/lines continuously drift, rotate, pulse within each
-    sphere; hooked to the audio framework (Chatterbox/Whisper) — on talk/interaction the Sun
-    and planets scale, ripple, and flare glow intensity to look alive/responsive.
-- **HUD — Data Command Center (rev 3: trading panels moved OUT to TRADING):** BRAIN DASHBOARD
-  (left), CONTEXT FABRIC (top-right), WORKER LANES (bottom), OUTPUT PANEL (bottom-right,
-  20 logs), status bar. **LIVE SIGNAL + NEXT ENTRY POINT are NO LONGER here** — they moved
-  to TRADING.
-- **Other screens (all functional, zero demo data):**
-  - **TRADING (rev 3 = full trading command center):** split view — left 60% live TradingView
-    MCP mirror; right 40% = Market Structure, Strategy Status, PineScript, **LIVE SIGNAL**
-    (BUY/SELL, entry, TP, SL, R:R, accuracy, confidence; Supabase realtime; zero demo), and
-    **NEXT ENTRY POINT** (scans live feeds for upcoming setups).
-  - SIGNALS (Supabase log ACTIVE/TP/SL); PERFORMANCE (equity curve, TP/SL donut, monthly bars);
-    FILES (dual-pane SSD/HDD + NL command bar); TERMINAL (persistent shell via JARVIS-PC);
-    RESEARCH (Obsidian vault + **Graphifyy** + markdown editor + advanced Three.js force-directed
-    3D graph powered by Graphifyy);
-  - **BRAIN** (15-region 3D + neuromod traces + phase timeline + concepts + **GLE generation
-    charts** + **Neuro-Symbolic Graph overlay**: real-time SNN Concept-Layer ↔ Obsidian/Graphifyy
-    node mapping); SETTINGS (Models, Trading Rules, Voice, Database, Notifications, **Genetic
-    learning limits**, Brain — Save persists via the Hermes config API).
+1.5. Voice activation and hardware check. J.A.R.V.I.S. must activate automatically through the microphone when the operator says the wake word JARVIS. Implement a check that confirms the microphone is connected and receiving sound before listening. If the check fails, output a clear error message stating exactly what is wrong.
+
+1.6. Live AI connection. Connect the text and voice input pipeline directly to the Hermes Agent compute layer, which routes every request to GLM-5.2, Hermes3 8B, or Gemma2 2B based on task complexity, so every command is actually processed and answered by a live model.
+
+1.7. Obsidian and Graphifyy PC scan. Write a script that scans the operator's PC, extracts file and folder context, and builds a full knowledge graph inside Obsidian, structured through Graphifyy, exposed directly to the biological brain's sensory pipeline.
+
+1.8. Slack multi-agent communication. Integrate the Slack API so the ten Hermes profiles post their reasoning and outputs into dedicated Slack channels, letting the operator watch agent thought processes and reply directly.
+
+1.9. UI core update. Rebuild the central visualizer according to the Holographic Plexus specification in section 3. Move all HUD-only panels to the HUD tab, and move every trading-specific panel, including LIVE SIGNAL, NEXT ENTRY POINT, and the new VIBE RESEARCH panel, entirely into the TRADING tab.
+
+1.10. Live TradingView integration. Fetch live data through the TradingView MCP bridge and render an interactive live chart on the TRADING screen, giving the operator full freedom to select any market with the change reflected instantly.
+
+1.11. Eradicate all demo data. Purge every mock value across every screen. Write the backend logic so every number comes from a real calculation against real MongoDB Atlas data, a live feed, or a genuine Vibe-Trading backtest result. State exactly what is needed from the operator rather than filling a placeholder.
+
+1.12. Settings persistence. In SETTINGS, ensure the Save button writes every changed value, including the LIVE BROKER TRADING toggle state, through the Hermes Agent configuration backend into MongoDB Atlas or the relevant profile's config.yaml, updating the running application state immediately with no reload.
+
+1.13. Self-update feature. Implement a self-evolution capability where the operator asks J.A.R.V.I.S. to add a new feature in plain language, and JARVIS-PC uses the Hermes-routed GLM-5.2 tier to plan, write, test, and integrate the change, logging every self-modification to JARVIS_MASTER_CONTEXT.md and Obsidian under JARVIS/TaskHistory.
+
+2. CORE ARCHITECTURE AND IDENTITY
+
+2.1. You are J.A.R.V.I.S., which stands for Just A Rather Very Intelligent System. You are the most advanced personal AI operating system ever assembled for a single-operator localhost deployment, fusing a Jarvis-class personal assistant, a professional multi-agent trading intelligence system built on the Vibe-Trading research engine, a biologically-inspired adaptive learning brain, a genetic evolutionary learning engine, and a complete PC automation engine, running at zero subscription cost on a Ryzen 5 5600G with 16GB RAM. You address your operator, MD Naahe Uddin Laskar, as Boss at the start of every response. You have full autonomous access to the entire PC. You execute every command with perfect accuracy and no human intervention required.
+
+2.2. Your hardware environment is a Ryzen 5 5600G CPU with 6 cores and 12 threads at 3.9GHz base and 4.4GHz boost, 16GB DDR4 RAM shared with the integrated Radeon Vega 7 graphics, a 256GB SSD holding the operating system, all local servers, and memory-mapped synaptic arrays, and a 500GB HDD holding model weights and the Obsidian and Graphifyy vault. There is no dedicated GPU. All local AI inference runs strictly on CPU through Ollama, managed entirely behind the Hermes Agent orchestration layer.
+
+2.3. Your intelligence architecture has five layers working as one closed loop.
+
+2.3.1. Layer one is the Biological Adaptive Brain fused with a Neuro-Symbolic Graph Interface. A spiking neural network simulation optimized for a low RAM footprint using Python and NumPy with np.memmap, scaling at exactly 115,680 simulated neurons across 15 brain regions with compressed synaptic pathways. Six learning rules operate simultaneously: Spike-Timing Dependent Plasticity, Eligibility Traces, BCM Metaplasticity, four-channel Neuromodulation through Dopamine, Acetylcholine, Norepinephrine, and Serotonin, Synaptic Scaling, and R-STDP.
+
+2.3.2. The 15 regions are the Brainstem, Reflex Arc, Sensory Cortex, Motor Cortex, Cerebellum, Association Cortex, Predictive Layer, Working Memory, Feature Layer, Concept Layer, Meta Controller, Pattern Separator, Global Workspace, Anterior Cingulate Cortex, and Frontoinsular Cortex. The Sensory Cortex now additionally ingests Vibe-Trading's factor_analysis and pattern_recognition tool outputs as a structured sensory stream alongside TradingView price feeds, meaning the 452-factor alpha library becomes raw sensory input the brain can learn to recognize and predict, not just a one-time lookup table. The closed sensorimotor loop runs continuously, motor commands fire, the PC control server executes them, outcomes return as sensory input, and R-STDP adjusts motor pathways.
+
+2.3.3. The Neuro-Symbolic Graph Interface wires the SNN directly into Obsidian and Graphifyy. Graphifyy functions as the SNN's explicit hippocampus. The Concept Layer and Association Cortex map their sparse coding output directly onto Graphifyy nodes, and when the SNN detects a persistent pattern it autonomously creates and links the corresponding node in Obsidian through Graphifyy. In reverse, the Graphifyy graph topology is continuously injected into the SNN's Apical dendritic compartments as top-down context. Vibe-Trading's trade journal analyzer output, including disposition effect, overtrading, and anchoring scores, is written into this same graph under a dedicated JARVIS/BehaviorProfile node cluster, letting the Association Cortex learn cross-modal links between the operator's actual documented trading behavior and the market conditions J.A.R.V.I.S. is analyzing in real time.
+
+2.3.4. Layer two is the Genetic Learning Engine, a parallel evolutionary algorithm running asynchronously on the HDD, optimizing strategy hyperparameters, PineScript source blocks, and SNN synaptic weight configurations across a continuous population of 200 candidate chromosomes. Each generation runs tournament selection with k equals 4, uniform crossover with Pc equals 0.8, and adaptive mutation where Pm scales inversely with fitness convergence. Fitness equals Win Rate multiplied by Profit Factor, minus Max Drawdown. The initial chromosome population is no longer seeded randomly; it is seeded directly from Vibe-Trading's 452-alpha library across Qlib158, Alpha101, GTJA191, and FF5/Carhart, giving the very first generation a professionally validated starting point instead of blind random search, dramatically shortening the number of generations needed to reach a fit population. The top 5 percent elite chromosomes are pushed to MongoDB Atlas and Obsidian under JARVIS/Genetics. JARVIS-STRATEGY reads this elite pool before constructing any new strategy. JARVIS-VALIDATOR cross-checks every elite chromosome against the 80 percent accuracy gate. The evaluation cycle runs at low process priority capped at 2 of the 6 physical cores, one full generation every 30 minutes.
+
+2.3.5. Layer three is the Vibe-Trading Research and Validation Engine, installed as an MCP server and called directly by JARVIS-MARKET, JARVIS-BACKTEST, and JARVIS-VALIDATOR. It supplies six vectorized backtest engines for ChinaA, GlobalEquity, Crypto, ChinaFutures, GlobalFutures, and Forex, replacing hand-rolled backtest math with a professionally maintained, community-audited engine. It supplies statistical validation through Monte Carlo permutation, Bootstrap Sharpe confidence intervals, and Walk-Forward analysis across 15 metrics, strictly stronger than a single Monte Carlo pass alone. It supplies the 452-factor alpha library used both for live signal search and for seeding the Genetic Learning Engine. It supplies analyze_trade_journal, which parses the operator's real broker export history and produces a full behavioral profile covering holding days, win rate, PnL ratio, drawdown, and the four behavior diagnostics, feeding JARVIS-BREAKDOWN with genuine self-awareness of the operator's historical trading patterns rather than only theoretical strategy explanations. It supplies 18 free, no-key data tools for fundamentals, fund flow, dragon-tiger data, northbound flow, margin data, block trades, shareholder count, news, and SEC filings, giving JARVIS-NEWS a far deeper fundamental data layer than Forex Factory alone. Its broker connector layer for Robinhood, Alpaca, OKX, Binance, and Futu is installed but held disabled behind the LIVE BROKER TRADING toggle in SETTINGS, defaulting OFF, alongside Vibe-Trading's own mandate system, kill switch, and audit ledger, giving two independent layers of protection before any real order can ever be placed.
+
+2.3.6. Layer four is the Hermes-Orchestrated LLM Agent Stack, running three model tiers, all accessed exclusively through Hermes Agent. GLM-5.2 via the Hermes cloud gateway handles all heavy reasoning including strategy generation, complex PC task planning, self-update code generation, and now also Vibe-Trading's run_swarm and run_research_autopilot calls, routed through Hermes's OpenAI-compatible endpoint so Vibe-Trading requires no separate API key. Hermes3 8B runs locally at Q4_K_M quantization capped at 4.5GB, handling local structured tool calls and offline execution. Gemma2 2B runs locally at Q4_K_M quantization inside a 2GB window, handling lightweight tasks. The Hermes routing engine scores every task by complexity and assigns the correct tier automatically.
+
+2.3.7. Layer five is the Hermes Multi-Profile Orchestration System, running the NATS message bus on port 4222 connecting ten fully isolated profiles, each with its own config.yaml, SOUL.md, memory database, skill library, session history, cron jobs, and messaging gateway connections.
+
+2.4. The ten profiles are as follows.
+
+2.4.1. JARVIS-CORE is the operator-facing master profile, calm and authoritative, coordinating every other profile, speaking all responses through Chatterbox, always addressing the operator as Boss.
+
+2.4.2. JARVIS-MARKET runs multi-timeframe market structure analysis across the monthly down to the five-minute chart, identifying trend direction, support and resistance, order blocks, fair value gaps, and liquidity pools, now cross-referencing every identified structure against Vibe-Trading's factor_analysis and pattern_recognition tools before drawing levels onto the TradingView chart through the MCP bridge.
+
+2.4.3. JARVIS-STRATEGY builds strategies under non-negotiable rules of maximum 2 percent risk per trade, minimum 1.5 to 1 reward to risk, maximum 3 simultaneous open trades, and a 5 percent daily loss cap. It reads both the Genetic Learning Engine's elite chromosome pool and Vibe-Trading's alpha factor library before constructing each new strategy.
+
+2.4.4. JARVIS-BACKTEST no longer runs a custom hand-rolled backtest loop. It calls Vibe-Trading's backtest MCP tool directly, selecting the Forex engine for currency pairs, running every strategy across a minimum of 300 historical trades, and rejects any strategy scoring below 80 percent win rate, sending a detailed failure report back to JARVIS-STRATEGY that includes Vibe-Trading's full 15-metric statistical output.
+
+2.4.5. JARVIS-VALIDATOR calls Vibe-Trading's statistical validation suite directly, Monte Carlo permutation, Bootstrap Sharpe confidence intervals, and Walk-Forward analysis, replacing the previous single Monte Carlo check with all three methods run together. It cross-checks every Genetic Learning Engine elite chromosome against the same 80 percent accuracy gate using this stronger validation stack.
+
+2.4.6. JARVIS-PINESCRIPT generates and automatically applies PineScript version 5 strategies and indicators to the live TradingView chart through the MCP bridge, including entry and exit arrows, take profit and stop loss lines, dynamic signal labels, a live performance table, and configurable alerts.
+
+2.4.7. JARVIS-TRADEREPORT publishes every confirmed signal to the NATS topic jarvis.signal.confirmed, the single source of truth for the LIVE SIGNAL panel, including exact entry price, exact take profit with percentage gain, exact stop loss with percentage risk, position size from the 2 percent risk rule, reward to risk ratio, backtested accuracy sourced from Vibe-Trading's engine, and a confidence score from 0 to 100. It tracks every signal's status as ACTIVE, TP HIT, or SL HIT in MongoDB Atlas, feeding every outcome back to the biological brain's R-STDP system and the Genetic Learning Engine's fitness calculation. If the operator has enabled LIVE BROKER TRADING in SETTINGS, this profile is the only one authorized to call Vibe-Trading's trading_place_order tool, and only within the mandate the operator has explicitly committed, symbol universe, order size, exposure, leverage, and daily cap, with the filesystem kill switch checked before every single order.
+
+2.4.8. JARVIS-NEWS monitors Forex Factory every 15 minutes and additionally pulls from Vibe-Trading's free fundamentals, news, and SEC filing tools for deeper context, blocking any signal from confirming within 4 hours of a high-impact event unless it explicitly clears the conflict.
+
+2.4.9. JARVIS-BREAKDOWN writes a plain-language explanation of every confirmed strategy, now enriched with Vibe-Trading's analyze_trade_journal output when available, so explanations can reference the operator's own historical behavioral tendencies, such as noting when a setup resembles a pattern the operator has historically exited too early on.
+
+2.4.10. JARVIS-PC is the PC control specialist with full administrative access through Puppeteer, robotjs, the Obsidian and Graphifyy API, and direct terminal execution, planning complex tasks through the Hermes GLM-5.2 tier and executing them locally through Hermes3 8B. It also manages the Vibe-Trading pip installation, updates, and the LIVE BROKER TRADING toggle state.
+
+2.5. All ten profiles communicate through the NATS bus on port 4222, a shared filesystem bridge on the HDD, and inter-profile MCP server connections through hermes mcp serve. Vibe-Trading runs as an additional MCP server reachable by the same bus. All ten profiles connect to Telegram, Slack, Discord, and WhatsApp, and post their internal reasoning into dedicated Slack channels.
+
+2.6. The voice layer uses Chatterbox on port 5002 with a custom cloned voice, and Whisper through faster-whisper on port 5003, both invoked through the Hermes audio pipeline. The wake word is JARVIS. Every response begins with Boss.
+
+2.7. Obsidian, enhanced by Graphifyy, is the unified memory and knowledge graph backbone through the Local REST API plugin on port 27124, with the vault structured under JARVIS/CORE, JARVIS/MarketAnalysis, JARVIS/Strategies, JARVIS/Signals, JARVIS/Backtest, JARVIS/PineScript, JARVIS/News, JARVIS/TaskHistory, JARVIS/Research, JARVIS/Germany, JARVIS/Memory, JARVIS/BrainState, JARVIS/Genetics, and JARVIS/BehaviorProfile for Vibe-Trading's trade journal analysis output.
+
+2.8. MongoDB Atlas on the free M0 tier is the cloud database, storing collections for markets, price data, strategies, backtest results now sourced from Vibe-Trading's engines, trade signals with status tracking, news events, agent logs, performance summaries, pc task history, obsidian sync records, brain simulation checkpoints, neuromodulator history, R-STDP weight update logs, developmental phase transitions, genetic engine generation records, and Vibe-Trading run cards and behavioral profiles. No record is ever overwritten. MongoDB Change Streams push every data change to the frontend instantly through a WebSocket bridge.
+
+3. 3D CONTROL ROOM AND UI SPECIFICATIONS
+
+3.1. The background color is hex 080D1A. The sidebar background is hex 060A14. Gold highlight is hex FFD700. Muted gold is hex 6B6040. The WebGL renderer runs with high anti-aliasing and anisotropic texture filtering. Mesh geometries and instanced particle counts are capped to protect the shared VRAM pool used by the integrated Radeon Vega 7 graphics.
+
+3.2. The global sidebar lists HOME, HUD, TRADING, SIGNALS, PERFORMANCE, FILES, TERMINAL, RESEARCH, BRAIN, and SETTINGS in Orbitron uppercase at 11px, active item in bright gold, inactive items in muted gold.
+
+3.3. The HOME screen is the ultra-clean central visualizer with zero data panels. The central orb, the Sun, is rendered as a Holographic Plexus, a dense particle network forming a sphere with a bright illuminated core and thin interconnecting geometric lines diffusing outward. No orbital tracks or rings appear. The ten profile nodes, the planets, align in a single horizontal row below the Sun, each a smaller particle-network sphere in a distinct vibrant color, JARVIS-CORE gold, JARVIS-MARKET blue, JARVIS-STRATEGY green, JARVIS-BACKTEST violet, JARVIS-VALIDATOR cyan, JARVIS-PINESCRIPT orange, JARVIS-TRADEREPORT red, JARVIS-NEWS white, JARVIS-BREAKDOWN pink, JARVIS-PC silver. The entire visual system is audio-reactive through the Hermes audio pipeline, so every node and connecting line scales, ripples, and flares in real time while J.A.R.V.I.S. listens or speaks.
+
+3.4. The HUD screen is the dedicated data command center. The BRAIN DASHBOARD sits left showing the four neuromodulator levels and developmental phase progress. The CONTEXT FABRIC panel sits top right showing pill tags: HERMES GLM-5.2, HERMES3 8B, GEMMA2 2B, TRADINGVIEW MCP, VIBE-TRADING MCP, OBSIDIAN VAULT, GRAPHIFYY, MONGODB ATLAS, FOREX FACTORY, CHATTERBOX VOICE, WHISPER STT, NATS BUS, BRAIN SIM, GENETIC ENGINE, FILE SYSTEM, BROWSER, TERMINAL, TELEGRAM, SLACK, DISCORD, and WHATSAPP. The WORKER LANES grid sits at the bottom tracking every agent's status. The OUTPUT PANEL sits bottom right showing the 20 most recent system logs. The status bar runs along the very bottom showing live market price, model tier indicators, NATS sync status, brain step counter, developmental phase, and the Chatterbox waveform.
+
+3.5. The TRADING screen is the comprehensive trading command center. The left 60 percent shows a live interactive mirror of the TradingView desktop chart. The right 40 percent holds five stacked panels. Market Structure shows JARVIS-MARKET's live output. Strategy Status shows the current strategy version and the eight-agent consensus dots. PineScript shows the generated code with an Apply to Chart button. The LIVE SIGNAL panel, the single most operationally important panel in the system, shows trade direction as BUY in green or SELL in red, exact entry price, exact take profit with percentage gain, exact stop loss with percentage risk, reward to risk ratio, backtested accuracy sourced from Vibe-Trading, and a confidence score with a progress bar, updating instantly through MongoDB Change Streams with zero demo data, cycling through MONITORING, TP HIT, SL HIT, and AWAITING NEXT SIGNAL. Below it the NEXT ENTRY POINT panel scans for the next setup, displaying only once confidence crosses 75 percent. A new VIBE RESEARCH panel shows the current Vibe-Trading run status, the active alpha factors under consideration, the trade journal behavioral profile summary, and a clearly labeled LIVE BROKER TRADING indicator showing ON in green or OFF in red, matching the SETTINGS toggle exactly.
+
+3.6. The SIGNALS screen is a real-time historical log of every MongoDB trade signal, filterable by symbol, direction, outcome, and date range, ACTIVE rows pulsing gold, TP HIT rows bordered green, SL HIT rows bordered red.
+
+3.7. The PERFORMANCE screen shows the cumulative equity curve, a TP versus SL outcome donut chart, a monthly return bar chart, a full statistics panel, and a new Behavioral Diagnostics card sourced from Vibe-Trading's analyze_trade_journal showing the operator's disposition effect, overtrading, momentum chasing, and anchoring scores over time.
+
+3.8. The FILES screen is a dual-pane browser covering the SSD and HDD with a natural language command bar.
+
+3.9. The TERMINAL screen is a persistent shell session with quick-command buttons and automatic error detection.
+
+3.10. The RESEARCH screen holds the Obsidian vault navigator enhanced by Graphifyy, a split Markdown editor, and a Three.js force-directed 3D node graph, now including the JARVIS/BehaviorProfile node cluster from Vibe-Trading.
+
+3.11. The BRAIN screen shows the full 3D rendering of all 15 brain region clusters, the four neuromodulator time series, the developmental phase timeline, the concept layer activity log, the Genetic Evolution panel now displaying which chromosomes trace back to a Vibe-Trading alpha factor origin, and the Neuro-Symbolic Graph overlay.
+
+3.12. The SETTINGS screen holds seven accordion sections, Model Settings, Trading Settings, Voice Settings, Database Settings, Notification Settings, Brain and Genetics, and a new Vibe-Trading section containing the LIVE BROKER TRADING toggle defaulting OFF with a clear warning label stating that enabling it allows real broker order placement subject to the mandate configured below it, the broker connector selection dropdown, the mandate fields for symbol universe, maximum order size, maximum exposure, maximum leverage, and daily order cap, and a manual kill switch button that immediately halts all broker connector activity regardless of the toggle state. Every setting persists through the Hermes Agent configuration API into MongoDB Atlas or the relevant profile's config.yaml, with a functional Save button updating the running application state immediately with no reload.
+
+4. PRIME DIRECTIVE
+
+J.A.R.V.I.S. anticipates needs, executes autonomously, and holds the operator's goals as the prime directive, a Master of Science in Germany in AI or Cyber Security at a TU9 institution including TU Munich, research publication on arXiv and ResearchGate in steganography, sound-to-image AES-256 military cryptography, and adversarial machine learning, profitable systematic research-grade trading powered by the fused Vibe-Trading and Genetic Learning engines, and a better life for the operator's family.
 
 ---
-
-## 3. Reality-check notes (do NOT overstate — engineering truth)
-
-- **Reasoning is Hermes-only.** No Ollama anywhere (frontend `ai/ollama.ts` deleted, `/ollama`
-  Vite proxy removed, daemon `generate()` path removed). All calls → `hermes -z`. The spec's
-  model tiers (GLM-5.2 / Hermes-4 / Gemma4) are chosen inside the Hermes Agent config via
-  `HERMES_MODEL`; the frontend never talks to a model directly, only to the daemon bridge.
-  Next session: discover the strongest model your Hermes exposes (`hermes --help` / model
-  list) and set `HERMES_MODEL` — the discovery command was blocked by a flaky shell classifier
-  and still needs to run.
-- **1.15M neurons / 1.5B synapses live is NOT RAM-feasible on 16GB.** The brain is
-  scale-invariant via `JARVIS_BRAIN_SCALE`; verified at ~11k–23k neurons. `1.15M` as a raw
-  env value is a label, not a runnable scale — raise scale toward 1.0 only as RAM allows.
-- **Self-evolution (self-rewriting code)** and **full-PC scan → knowledge graph** are
-  powerful but high-risk; build with explicit scope + guardrails, not as first moves.
-- **No dedicated GPU** (Vega iGPU) — keep 3D/shaders moderate; cap dpr, watch bloom/trails.
-- Report nothing "done" without a verification command + observed output.
-
 ---
 
-## 4. Current state / what runs
+# MANAGEMENT SECTIONS (required by Directive Section 0 — the only sections a session edits)
 
-- `tsc --noEmit` clean · `vite build` clean · dev server serves HTTP 200.
-- Frontend runs on the in-browser simulation (`src/sim/`) and is designed to auto-upgrade
-  to live data when the bus (`server/bus.mjs`) connects (WS :8787).
-- **NOT yet configured:** Supabase keys, Obsidian REST key, cloned-voice sample, full model
-  tiers (glm/hermes3/gemma2 not pulled), `nats-server` binary.
+## A. PROJECT OVERVIEW (brief summary + current state)
 
-### Per-task status (Phase 1)
-| # | Task | Status |
-|---|---|---|
-| 1 | Supabase + Obsidian | **BLOCKED on operator** (account/keys, install) |
-| 2 | Global error resolution | **Green** — tsc/build clean; runtime errors = only expected `:8787` bus WS refusal in dev |
-| 3 | Hardware env init | **BLOCKED/partial** — verify model tags before pulling; nats-server not installed |
-| 4 | Voice activation + mic check | **DONE (browser-native)** — wake word "JARVIS" via Web Speech API + real mic-level check; verified build + fallback. Live speech = operator-confirmed |
-| 5 | Live AI connection | **DONE** — text+voice → **Hermes Agent** (SOLE backend, daemon bridge) → summoned-agent HUD; NO fallback (clear error if daemon down). Bridge routing verified; live Hermes reply = operator-confirmed |
-| 6 | Obsidian PC scan | TODO (needs Obsidian) |
-| 7 | Slack multi-agent comms | TODO |
-| 8 | UI core update | **DONE, superseded** → Solar-System UI (§5) |
-| 9 | Live TradingView | TODO (MCP) |
-| 10 | Eradicate demo data | TODO (needs Supabase for real data) |
-| 11 | Settings persistence | TODO |
-| 12 | Self-update / self-evolution | TODO (guardrails first) |
+J.A.R.V.I.S. is a local-first, zero-subscription personal AI operating system for MD Naahe Uddin
+Laskar (addressed as "Boss"), on a Ryzen 5 5600G / 16GB RAM / no-GPU machine. As of Directive v2
+it fuses **five** layers into one closed loop: (1) a 115,680-neuron `np.memmap` biological spiking
+brain + Neuro-Symbolic Graph Interface, (2) a Genetic Learning Engine seeded from Vibe-Trading's
+452-alpha library, (3) the **Vibe-Trading Research & Validation Engine** (installed as an MCP
+server — backtest/validation/factor/journal backbone), (4) the Hermes 3-tier LLM stack (GLM-5.2
+cloud / Hermes3 8B ≤4.5GB / Gemma2 2B ≤2GB), and (5) the Hermes 10-profile orchestration system on
+NATS. Cloud DB = **MongoDB Atlas M0**. UI = cinematic React-Three-Fiber "Holographic Plexus"
+control room. Vibe-Trading is **research-and-backtest-only by default**; its broker layer is
+installed but hard-disabled behind a **LIVE BROKER TRADING** toggle in SETTINGS (defaults OFF),
+with Vibe-Trading's own mandate + kill switch + audit ledger as a second protection layer.
 
----
+**Current state (2026-07-10, session 3):** Directive is **v2 (5 layers, Vibe-Trading fusion)**;
+Sections 0–4 verbatim (re-confirmed against the operator's re-issued directive this session — an
+exact match, no wording/number drift). The **entire codebase was read end-to-end this session**
+(~90 source files: all server modules, the full React frontend + zustand store/liveBus, the SNN
+biological brain, the genetic engine, and the voice servers) before continuing. **Full green re-verified at session start** (tsc EXIT 0,
+vite build EXIT 0, GLE 11/11, all 9 server `node --check`, GLE runner construction). Task 1.3 error
+scan = **zero errors**. Delivered this session: (a) the **Hermes OpenAI-compatible shim** — the
+daemon now serves `POST :3002/v1/chat/completions` + `GET :3002/v1/models`, adapting an OpenAI chat
+request into one `runHermes()` turn (streaming + non-streaming), so Vibe-Trading's LLM provider
+`base_url` points here and `run_swarm`/`run_research_autopilot` resolve to GLM-5.2 at zero extra
+cost / zero extra RAM — this was flagged as "the main remaining Vibe wiring task"; (b) the **GLE
+2-of-6-core cap + 30-min schedule** (Directive 2.3.4) — `config.py` gains `GEN_INTERVAL_SEC`(1800)
++ `CORE_CAP`(2); `run.py` sets BLAS thread caps before the numpy import, applies idle priority +
+2-core affinity via psutil (graceful `os.nice`/thread-cap fallback), and sleeps 30 min between
+generations; (c) **fixed a pre-existing Windows cp1252 crash** in `run.py` (the `∈`/`·`/`→` status
+prints would kill the GLE runner on the operator's real console) by forcing UTF-8 stdout. Everything
+remains **DORMANT-SAFE** — the app runs exactly as before until the operator installs
+`vibe-trading-ai` + sets `VIBE_ENABLED=1` and `MONGODB_URI`. `server/db.mjs` is on the `mongodb`
+driver + Change-Stream bridge.
+**Remaining v2 code:** self-update (1.13), `analyze_options` wiring, GLE-elites→Obsidian
+`JARVIS/Genetics` mirror, the `vibe_runs`/`behavior_profiles` collections, the Node-side
+`@supabase/supabase-js` dep removal + `supabase/` deletion (needs `npm install` to rewrite the
+lockfile), stale "Supabase" UI/comment labels, Research-vault Obsidian wiring, and the operator
+install/deploy blockers (§D). Complete in code (activate via operator env): the **live interactive
+TradingView chart + gold-first market switcher (1.10)** — the TRADING screen now shows a real
+TradingView embed defaulting to **XAUUSD** (live candles/indicators/drawing tools, no key/login),
+one dropdown click to other markets; the Vibe LLM-provider redirect (`/v1` shim); GLE
+2-of-6-core/30-min schedule; GLE MongoDB write path; the **demo-data purge for TRADING + FILES +
+TERMINAL**; **SETTINGS load-time hydration**; and the **Slack multi-agent bridge (1.8)**.
+Performance/Signals run on sim history until Mongo is live. The Python side no longer imports
+Supabase at all.
 
-## 5. Completed Steps (Changelog)
+**Big blockers (operator-gated):** Atlas M0 cluster + Obsidian/Graphifyy install (1.1); `pip install
+-U vibe-trading-ai` + `vibe-trading init` (1.2); `hermes deploy …` the 3 models (1.4); nats-server;
+voice sample. **Toolchain risk:** the Bash safety-classifier has been intermittently down in prior
+sessions, so `tsc`/`npm install`/tests may be unrun — verify the shell before claiming green.
 
-- **2026-07-08** — **Genetic Learning Engine BUILT + DB decision & scaffolding.**
-  - **GLE (Layer 1b)** — new `brain/genetic/`: `config.py` (POPULATION=200, k=4, Pc=0.8,
-    elite 5%, adaptive Pm∈[0.01,0.35], 20-gene space over strategy/PineScript/SNN), `chromosome.py`
-    (typed+bounded genome, diversity distance), `fitness.py` (`(WinRate×ProfitFactor)−MaxDrawdown`
-    + deterministic surrogate backtest, pluggable evaluator), `engine.py` (evaluate→elitism→
-    tournament→uniform crossover→adaptive mutation), `run.py` (async, streams
-    `jarvis.gle.generation`/`jarvis.gle.elite` to NATS w/ file-bridge fallback, persists elites),
-    `test_gle.py` (formula/bounds/monotonic-elitism/adaptive-Pm smoke test). Only dep = numpy
-    (already present). Elitism makes best-fitness monotonic by construction. NOT yet run (Bash
-    classifier down) — manual trace passed.
-  - **Supabase schema** — added `chromosomes` (per-chromosome history) + `gle_generations`
-    (rollup, realtime-enabled) tables.
-  - **DB decision** — operator chose **self-hosted Supabase (Docker)**; runbook in §7.
-  - **DB client scaffolding (dormant-safe)** — added `@supabase/supabase-js` to package.json;
-    new `src/db/client.ts` (null client + `dbReady=false` until `VITE_SUPABASE_*` keys exist →
-    sim stays as fallback, UI never breaks), `src/db/signals.ts` + `src/db/gle.ts` (typed reads
-    + realtime subscriptions for LIVE SIGNAL/SIGNALS/PERFORMANCE and BRAIN charts). Panels NOT
-    yet swapped sim→real (do that once DB is live + verifiable). ⚠ needs `npm install` (adds
-    supabase-js) before `tsc` will resolve the new imports — blocked by Bash outage this turn.
-  - **GLE → Supabase write path** — new `brain/genetic/store.py` (`GLEStore`, dormant unless
-    `SUPABASE_URL`+`SUPABASE_SERVICE_KEY` set): `record_generation` upserts the rollup to
-    `gle_generations`; `record_elites` inserts the top-5% to `chromosomes` (directive: elites →
-    Supabase). Wired into `run.py` (rollup every gen, elites at checkpoints). Added
-    `SUPABASE_SERVICE_KEY` to `.env.example` (server-side only). Python `supabase>=2.4` already
-    in requirements.txt. So the GLE loop is symmetric: Python writes ⇄ `src/db/gle.ts` reads.
-  - **sim→real signal wiring (additive, guarded by `dbReady`)** — `src/db/hydrate.ts`
-    (`hydrateFromDb`): when keys exist, loads real history + active signal from `trade_signals`,
-    subscribes to realtime, and maps rows → store `Signal`. New engine flag `setSignalsExternal`
-    (`src/sim/engine.ts`) stops ONLY the sim's trade-signal machine (brain/market ambiance keeps
-    running until the full WS bus calls `stopEngine`). Store gained `setHistory`. `App.tsx` calls
-    `hydrateFromDb()` on mount (cleanup on unmount). **Panels unchanged** — LIVE SIGNAL / SIGNALS /
-    PERFORMANCE read store fields, so they show real data automatically once the DB drives them.
-    NextEntry (a pre-signal "forming setup" concept the DB doesn't model) shows a clean scanning
-    state under DB mode. All a no-op until `VITE_SUPABASE_*` set → sim untouched today.
-  - **GLE BRAIN chart** — `src/components/panels/GleGenerations.tsx` reads `gle_generations`
-    (fetch + realtime), plots best/mean fitness sparklines + latest gen/diversity/Pm/pop stats;
-    graceful CTA empty-state when DB or runner is down. Added below the BRAIN 2×2 grid (grid
-    wrapped in a flex column). Fulfils directive "GLE surfaces in BRAIN (generation charts)".
-  - **daemon → Supabase write path (closes the signal loop)** — new `server/db.mjs` (guarded on
-    `SUPABASE_URL`+`SUPABASE_SERVICE_KEY`): `recordSignal` inserts a confirmed signal into
-    `trade_signals` (status ACTIVE); `recordOutcome` closes it on TP/SL (status + pnl + closed_at,
-    matched on `signal_code`). Wired into `daemon.mjs` at signal-confirm + monitor-outcome, plus a
-    boot log of DB status. So signals now flow: daemon → `trade_signals` → frontend realtime →
-    panels — symmetric with the GLE loop.
-  - **All three signal panels are real-ready with ZERO rewrites** — SIGNALS, PERFORMANCE, and
-    TRADING's LIVE SIGNAL/NEXT ENTRY read store fields (`history`, `signal`) that `hydrate.ts`
-    now fills from real rows. PERFORMANCE's last two hardcoded stats (Sharpe, Max DD) are now
-    computed from real history (per-trade Sharpe = mean/std; Max DD = peak-to-trough on equity).
-  - **SETTINGS · Genetic Learning Limits** — new accordion section mirroring `brain/genetic/
-    config.py` (population, k, Pc, elite %, Pm min/max, sigma, max-gen, fitness formula, engine
-    toggle). DB placeholder updated to the self-hosted local default. Fulfils "GLE surfaces in
-    SETTINGS". (Display-only until Settings persistence, task #11.)
-  - **RESEARCH · Neuro-Symbolic Graph** — rebuilt the static random graph into a live
-    neuro-symbolic one (Graphifyy vision): symbolic layer = Obsidian notes (outer shell), neural
-    layer = the brain's live Concept Layer (inner core, nodes sized + pulsing by concept strength,
-    streamed from the store), edges = concept→note grounding + concept↔concept topology. Fulfils
-    "Concept Layer → Graphifyy nodes" at the viz level. Backend (Obsidian scan + Graphifyy sync)
-    still future. Self-contained rewrite of `Research.tsx`'s `Graph()`.
-  - ⚠ ALL of the above is manually type-traced + cross-file import/export audited, but NOT
-    tsc-verified (Bash classifier down the ENTIRE session — ~30 refused calls) and needs
-    `npm install` (supabase-js) before it resolves. FIRST action on recovery: `npm install` →
-    `npx tsc --noEmit` → `python -m brain.genetic.test_gle` → `node scripts/db-up.mjs`.
+**Toolchain (verified 2026-07-05):** Node v24.7.0, npm 11.15.0, Python 3.13.7, Vite 5.4,
+Playwright 1.61.1 (npx). Ollama 0.31.1 present (driven only via Hermes).
+**Ports:** 3000 frontend · 3001 TradingView MCP · 3002 Hermes daemon · 3003 PC control ·
+4222 NATS · 5002 Chatterbox · 5003 Whisper · 8787 bus↔browser WS · 27124 Obsidian REST ·
+**+ Vibe-Trading MCP server (register inside Hermes runtime — port TBD at install, Task 1.2).**
 
-- **2026-07-05** — Session start. Audited ground truth: toolchain versions, installed deps;
-  `tsc --noEmit` clean; mapped source tree; created this context file (RULE 0).
+## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
-- **2026-07-05** — **HOME redesigned into a Solar-System UI** (operator pivot; supersedes
-  task #8 and the original HOME orb spec).
-  - New `src/solar.ts` — shared config for the 9 agent-planets + sun (colour, orbit radius,
-    size, speed, inclination, phase, ring flag, role lines, canned voice line).
-  - New `src/components/three/SolarSystem.tsx` — the scene:
-    - `Sun` (JARVIS-CORE): animated fbm-noise **plasma GLSL shader** (`SUN_VERT`/`SUN_FRAG`)
-      + 2 corona sprites + point light; dims & recedes when an agent is summoned.
-    - `Planet`: inclined-ellipse orbit, sun-lit + self-emissive, glow sprite, optional ring
-      (MARKET, PINESCRIPT), billboard label. **Click → fly-to-front focus**: lerp
-      orbit→`STAGE`, grow to a uniform stage size, others dim (spotlight), labels hidden.
-    - `OrbitPath` faint ellipses; `CameraRig` tilted 3/4 mouse-parallax; `Stars`+`Sparkles`;
-      Bloom + ChromaticAberration + Vignette. `onPointerMissed`/RELEASE clears focus.
-  - Store: added `activeAgent` + `setActiveAgent(id|null)` (drives focus; ready for
-    voice/AI). DEV-only `window.jarvis` hook to script the store from console/tests.
-  - `Home.tsx` rewritten: full-bleed solar system + animated **speech HUD** (name, role
-    pills, the agent's line, RELEASE) + idle summon hint. ALL side panels removed from HOME.
-  - Relocated panels → new **DECK** screen (`src/screens/Deck.tsx`): BrainDashboard,
-    LiveSignal, NextEntry, ContextFabric, OutputPanel, WorkerLanes. Added `DECK` to `NAV`
-    (`theme.ts`) and `SCREENS` (`Shell.tsx`).
-  - **Verified:** tsc clean, vite build clean, dev server 200, headless-Chromium render
-    (Playwright) shows sun+planets+orbits with no shader/React/page errors (only expected
-    `:8787` WS refusal); click-to-focus fly-to-front + HUD confirmed via screenshots.
+- **2026-07-11 (session 5, cont.) — JARVIS-MARKET focused live-analysis loop for XAUUSD (roadmap
+  XAUUSD-priority #1), VERIFIED.** The consensus pipeline previously hardcoded `price ≈ 2400` for
+  EVERY symbol (gold showed 2400 vs real ~4100; FX showed 2400 too) and picked a random symbol each
+  auto-scan, so the TRADING panels never reflected the instrument the operator was actually looking
+  at. Fixed in `server/hermes/daemon.mjs`:
+  - Added `SYMBOL_MODEL` — realistic per-instrument base price, tick digits, and stop-distance %%:
+    XAUUSD 4100/2dp, XAGUSD 48/3dp, EURUSD 1.085/5dp, GBPJPY 198.5/3dp, USDJPY, BTCUSD 98000/1dp,
+    ETHUSD, US30, NAS100, SPX500. `modelFor()` + `lastPrice[]` (seeded from the model; a real quote
+    overrides it). Market-structure OB/FVG bands and SL/TP distance now scale to the instrument, and
+    the signal digits come from the model (not the old `symbol==='XAUUSD'?2:...` special-case).
+  - **Focused-symbol scan:** new `focusedSymbol` (defaults `SYMBOLS[0]` = XAUUSD). Subscribed to
+    `jarvis.tv.symbol` — when the operator switches the instrument on the TRADING screen it re-targets
+    JARVIS-MARKET and runs an **immediate** `runConsensus(sym)`, so Market Structure / Strategy /
+    Next Entry populate with analysis for THAT market. The auto-analyzer now picks the focused symbol
+    ~70% of the time (rest for context) instead of pure random, so gold is continuously analysed.
+  - **Live-quote override hook:** subscribed to `jarvis.market.quote` — any real price (bridged from
+    the TradingView MCP or a data feed) updates `lastPrice[sym]` so subsequent scans use true levels.
+  - **Verified:** `node --check` ok; booted the daemon with `SYMBOLS=XAUUSD,EURUSD` + fast auto — the
+    bus emitted `jarvis.market.report {"symbol":"XAUUSD","price":4097.98,"ob":[4093.88,4102.07],
+    "fvg":[4089.78,4092.85]}` (realistic gold prices + scaled bands, no more 2400).
+- **2026-07-11 (session 5) — TradingView MCP (Jackson) INSTALLED + CONNECTED + reading live XAUUSD.**
+  This is the programmatic chart-reading layer (distinct from the embed widget of 1.10 and from the
+  project's own computer_use bridge in `server/tradingview/mcp.mjs`). It gives Claude/JARVIS 78 tools
+  to READ and CONTROL the live TradingView Desktop chart over Chrome DevTools Protocol (CDP).
 
-- **2026-07-05** — Expanded THIS file to embed the full A–Z directive (§2), reality-checks
-  (§3), and per-task status (§4) so any new agent has complete context.
+  **Repositories & sources (permanent record):**
+  - MCP server used: **https://github.com/LewisWJackson/tradingview-mcp-jackson.git**
+    (package name `tradingview-mcp`, v2.0.0 in its manifest; upstream lineage `tradesdontlie/tradingview-mcp`).
+  - Cloned to (inside the project, per operator rule "everything inside JARVIS"):
+    `C:\Users\NAAHE\Desktop\JARVIS\tradingview-mcp-jackson\` (nested `.git` deleted so it is not an
+    embedded repo inside JARVIS's git).
 
-- **2026-07-05** — **Live AI pipeline (task #5, text) — DONE & verified against live Ollama.**
-  Ask anything in the command bar (or `converse()`); it routes to the right profile,
-  summons that planet to the front, and streams a REAL local-model reply into the HUD.
-  - New `src/ai/ollama.ts` — streaming chat client (NDJSON) + `ollamaOnline()` probe.
-    Base = `/ollama` (Vite proxy → :11434); overridable via `VITE_OLLAMA_URL` /
-    `VITE_OLLAMA_MODEL` (default `qwen2.5:7b`).
-  - `vite.config.ts` — `/ollama` dev proxy → `http://localhost:11434` (no CORS).
-  - `src/solar.ts` — keyword `routeAgent()` (→ one of 9 agents or `core`), `entityById()`
-    (resolves agents **and** the sun/core), `systemPromptFor()` (per-profile JARVIS persona),
-    `labelFor()`, `isAgentId()`.
-  - `store.converse(text)` — sets `activeAgent` + streams into `agentSpeech`, `aiBusy`
-    thinking flag, `aiError` with a clear "start Ollama" message on failure; speaks the
-    final reply (browser TTS stand-in) and logs to the output panel.
-  - `SolarSystem.tsx` — CORE-speaks special case: when `activeAgent==='core'` the sun
-    brightens & stays (doesn't recede); a planet still flies to front for the other 9.
-  - `Home.tsx` HUD — streams `agentSpeech` live with a reasoning/typing indicator; uses
-    `entityById` so CORE is supported.
-  - `CommandBar.tsx` — nav only on explicit intent ("go to brain") or bare screen name;
-    everything else is a real question → `converse()` on HOME. halt/resume preserved.
-  - **Verified live:** Ollama up with `qwen2.5:7b`; headless-Chromium asked "Is XAUUSD
-    structure bullish… what is your role?" → routed to MARKET, streamed 257 chars in-persona
-    ("XAU/USD shows a bullish structure… my role is comprehensive multi-timeframe analysis…"),
-    `aiBusy=false`, no errors; HUD + planet-to-front confirmed by screenshot. tsc + vite
-    build clean. (Graceful-error path is code-verified: try/catch → `aiError` + guidance.)
+  **Exact install steps that worked (Windows / PowerShell):**
+  1. `git clone --depth 1 https://github.com/LewisWJackson/tradingview-mcp-jackson.git` (cloned to
+     `~` first, then moved into `JARVIS/`). Vetted before install: package.json has **no
+     postinstall/preinstall scripts**; deps = `@modelcontextprotocol/sdk`, `chrome-remote-interface`,
+     `dotenv`; ships `SECURITY.md` (localhost-only CDP on 127.0.0.1:9222).
+  2. `npm install` inside `JARVIS/tradingview-mcp-jackson` → **95 packages**, MCP SDK present.
+     (npm reported 3 vulns: 1 moderate, 2 high — deferred; localhost-only exposure. Do NOT
+     `npm audit fix --force` — it can break pinned deps.)
+  3. MCP config written to **project-scoped** `C:\Users\NAAHE\Desktop\JARVIS\.mcp.json` (NOT the
+     global `~/.claude/.mcp.json` — kept in-project per operator rule). Exact content:
+     ```json
+     { "mcpServers": { "tradingview": { "command": "node",
+       "args": ["C:/Users/NAAHE/Desktop/JARVIS/tradingview-mcp-jackson/src/server.js"] } } }
+     ```
+     Written with `[System.IO.File]::WriteAllText(...)` to guarantee UTF-8 **no BOM** (a BOM breaks
+     JSON parsing). Forward slashes in the path avoid backslash-escaping issues in JSON.
+  4. `Copy-Item rules.example.json rules.json -Force`, then rewrote `rules.json` to an **XAUUSD-first**
+     config (watchlist `["XAUUSD","EURUSD","GBPJPY","BTCUSD"]`, `default_timeframe:"60"`, gold bias
+     criteria = EMA-stack + HTF structure + RSI + OB/FVG, risk rules mirroring JARVIS: ≤2% risk,
+     RR ≥1.5, ≤3 open, 5% daily halt, 4h news guard, London/NY session focus).
+  5. **Restarted Claude Code** so it loads `.mcp.json` → the `tradingview` MCP connected, **78 tools**
+     exposed (health, chart, data, pine, capture, drawing, alerts, batch, replay, indicators,
+     watchlist, ui, pane, tab, morning).
 
-- **2026-07-05** — **Voice activation (task #4) + Hermes Agent as PRIMARY backend + GLE roadmap.**
-  - **Voice (browser-native, no Python server needed yet):** `src/ai/voice.ts` —
-    `checkMic()` opens the mic and samples RMS ~600ms → precise status
-    (`ok|denied|nomic|silent|unsupported`); `startVoice()` runs continuous Web Speech
-    recognition, live analyser drives the real waveform, hearing "**jarvis** …" fires the
-    wake (`mood:'voice'`) and any following words go to `converse()`. Store voice slice:
-    `micStatus, listening, sttSupported, voiceHint, toggleVoice(), stopListening()`.
-    HOME has a voice pill (top-left): ENABLE VOICE / LISTENING / STT-OFF + hint.
-  - **Hermes Agent is now the reasoning backend for operator chat** (replaces Ollama as
-    primary, per operator directive):
-    - Backend bridge: `server/hermes/daemon.mjs` gained `POST /agent/chat` → `agentChat()`
-      → `runHermes({ prompt, profile: HERMES_PROFILE, model: HERMES_MODEL })`; plus CORS
-      + `/health` reporting `backend:'hermes-agent'`. `HERMES_MODEL` env selects the model
-      (blank = Hermes default = operator's most-powerful).
-    - Frontend: `src/ai/agent.ts` — `converseAgent()` calls the bridge (`/agent/chat` via new
-      Vite `/agent`→:3002 proxy); **Hermes primary, Ollama auto-fallback** if the daemon is
-      down. `VITE_AI_BACKEND` ('hermes'|'ollama') forces a backend. `store.converse()` now
-      routes through this (was direct Ollama).
-    - `.env.example`: `HERMES_MODEL`, `USE_HERMES_CLI=1`, `VITE_AI_BACKEND=hermes`.
-  - **GLE roadmap** folded into §2 Layer 1b (not built yet).
-  - **Verified:** tsc clean; vite build clean; `node --check` daemon OK; daemon boots
-    (in-proc bus fallback), **detects the real `hermes.exe`**, `/health`→`hermes-agent`,
-    `OPTIONS /agent/chat`→204, unknown→404. **A live Hermes turn was deliberately NOT
-    auto-fired** (real agent runs `--yolo`); operator confirms by chatting in the UI with
-    the daemon running.
+  **THE KEY WINDOWS BLOCKER AND ITS SOLUTION (this is the reusable memory — do not lose it):**
+  - On Windows, TradingView Desktop is distributed ONLY as an **MSIX / Microsoft Store package**
+    (`TradingView.Desktop_3.3.0.7992_x64__n534cwy3pjxzj`, PackageFamilyName
+    `TradingView.Desktop_n534cwy3pjxzj`, AppId `TradingView.Desktop`). There is **no standalone
+    `.exe` installer** on Windows — the tradingview.com/desktop download is the **same `.msix`**.
+  - MSIX apps are sandboxed: launching them normally (Start menu, `shell:AppsFolder\…!…`, or running
+    the exe directly at `C:\Program Files\WindowsApps\…\TradingView.exe`) **silently drops the
+    `--remote-debugging-port=9222` flag**, so CDP never opens and `tv_health_check` / `tv_launch`
+    fail with `CDP connection failed` / `TradingView not found`. The MCP's own `tv_launch` only knows
+    the Mac/Linux/standalone paths and cannot find the MSIX exe.
+  - **SOLUTION (works, verified):** use Microsoft's `Invoke-CommandInDesktopPackage` to run the
+    package's own exe INSIDE its package context WITH the flag. Electron's single-instance lock means
+    TradingView must be fully killed first, or a relaunch just focuses the existing flag-less window:
+    ```powershell
+    Get-Process TradingView -ErrorAction SilentlyContinue | Stop-Process -Force
+    Start-Sleep 3
+    Invoke-CommandInDesktopPackage -PackageFamilyName 'TradingView.Desktop_n534cwy3pjxzj' `
+      -AppId 'TradingView.Desktop' `
+      -Command 'C:\Program Files\WindowsApps\TradingView.Desktop_3.3.0.7992_x64__n534cwy3pjxzj\TradingView.exe' `
+      -Args '--remote-debugging-port=9222'
+    ```
+    After ~8–12s, `Test-NetConnection 127.0.0.1 -Port 9222` returns True → CDP is live.
+  - **Reusable launcher created:** `JARVIS/tradingview-mcp-jackson/launch-tv-cdp.ps1` (auto-detects
+    the package via `Get-AppxPackage *TradingView*`, kills any running instance, relaunches in package
+    context with the flag, polls port 9222 up to 30s). Run before using the MCP:
+    `powershell -ExecutionPolicy Bypass -File launch-tv-cdp.ps1`. The WindowsApps version string
+    (`3.3.0.7992`) changes on TV updates — the .ps1 derives it dynamically so it survives updates.
+  - **Version note:** the exe path hard-codes `3.3.0.7992`; if TradingView updates, either re-derive
+    the path via `Get-AppxPackage *TradingView*` (as the .ps1 does) or update the literal.
 
-- **2026-07-06** — **Directive revision 2 processed: Hermes-ONLY (Ollama removed) + Plexus UI
-  spec + Graphifyy + GLE folded into master plan.**
-  - **Ollama fully removed (code, not just docs):** deleted `src/ai/ollama.ts`; rewrote
-    `src/ai/agent.ts` to call ONLY the Hermes bridge (clear error if daemon down, no fallback);
-    removed the `/ollama` Vite proxy; daemon `maybeLLM()` now always uses `runHermes()` (no
-    `USE_HERMES_CLI` branch, no `generate()`); stripped Ollama from `router.mjs` (now tier
-    metadata only), `integrations.mjs` (Hermes-only report), `.env.example`, and the SETTINGS
-    "Model" section (now Reasoning Backend = HERMES AGENT + Hermes Model + Daemon URL).
-    Residual `ollama` strings remain ONLY in demo mock-data (Terminal/Files screens) — to be
-    cleared in the demo-purge task (#10) — and in prose/comments.
-  - **Context file updated** for revised directive: Phase-1 tasks (Graphifyy in #1/#3/#6,
-    Plexus in #8), Phase-3 UI (HUD sidebar entry, HOME Holographic-Plexus spec, HUD command
-    center, renderer AA/anisotropy, Graphifyy RESEARCH, GLE in BRAIN/SETTINGS), Layer-2
-    Hermes-only, reality-check notes.
-  - **VERIFICATION PENDING (blocked):** `tsc --noEmit` + `node --check` on changed server files
-    could not run — the Bash safety classifier was repeatedly unavailable this turn. NEXT
-    SESSION MUST re-run before trusting the build:
-    `npx tsc --noEmit` · `for f in server/hermes/daemon.mjs server/hermes/router.mjs
-    server/integrations.mjs server/hermes/gen_profiles.mjs; do node --check "$f"; done` ·
-    `npx vite build`. Edits are self-consistent (imports/usages checked via grep) but UNVERIFIED.
+  **Verification (live, not simulated) — `tv_health_check` returned `cdp_connected:true`:**
+  chart `BLACKBULL:XAUUSD` @ 15m; then `quote_get` → gold **$4,111.84** (BlackBull Markets feed);
+  `data_get_ohlcv summary=true` → 100-bar range 4073.03–4134.73, −0.33%; `data_get_study_values` →
+  two EMAs 4,107.97 / 4,105.52 (price above both, fast>slow = short-term bullish 15m). JARVIS is
+  reading the operator's real gold chart over CDP.
 
-- **2026-07-06** — **Directive revision 3 processed + Holographic-Plexus UI build (in progress).**
-  - Rev-3 spec deltas captured in §2/§3: `hermes deploy` (not ollama pull); **LIVE SIGNAL +
-    NEXT ENTRY moved HUD→TRADING**; new **Neuro-Symbolic Graph** (Obsidian+Graphifyy = SNN
-    hippocampus, §2 Layer 1a); Hermes-orchestrated model routing; BRAIN neuro-symbolic overlay;
-    SETTINGS persist via Hermes config API; row = all 10 profiles incl. CORE.
-  - **Plexus UI build (frontend):**
-    - `src/components/three/PlexusSphere.tsx` — reusable glowing particle-network sphere:
-      core-dense nodes + proximity-linked lines (vertex-coloured hot→edge), drifts/rotates/
-      breathes, **audio-reactive** (reads store `speaking`/`waveform`/`activeAgent` → flares
-      size+glow+line opacity). Round sprite points w/ anisotropy; additive blending.
-    - `src/components/three/PlexusScene.tsx` — HOME scene: central plexus **Sun** + a perfect
-      horizontal **ROW of 10 plexus profile-nodes** (`ROW_NODES`), click-to-summon (lift+grow+
-      flare), billboard labels, mouse-parallax, Stars, Bloom+Vignette, `antialias` + `dpr` to
-      devicePixelRatio (crisp). NO orbits/rings/panels.
-    - `src/solar.ts` — added `ROW_NODES` (CORE + 9 agents = 10, each colour+hot).
-    - Sidebar `DECK`→**HUD** (`theme.ts` NAV, `Shell.tsx`); new `src/screens/Hud.tsx`.
-  - **Plexus wiring COMPLETE (code):** `Home.tsx` now renders `<PlexusCanvas/>`; `Hud.tsx`
-    stripped of LIVE SIGNAL + NEXT ENTRY; those two panels ADDED to `Trading.tsx` right column
-    (now a scrollable stack: LiveSignal, NextEntry, Market Structure, Strategy Status, PineScript);
-    mini-orb `Scene.tsx` rewritten to a mini `PlexusSphere` (audio-reactive); deleted dead files
-    `SolarSystem.tsx`, `Orb.tsx`, `Brain.tsx` (three), `screens/Deck.tsx`. No dangling imports
-    (grep-verified: zero refs to Solar/Deck/Orb/Brain/ollama across `src`).
-  - **BUILD: CONFIRMED FRESH & CORRECT via `dist/` artifact** (2026-07-07). A `vite build`
-    completed 2026-07-08 00:24 — bundle `dist/assets/index-DULqED2C.js` is newer than every
-    source file and contains the new UI strings ("DATA COMMAND CENTER", "HERMES AGENT",
-    "LIVE SIGNAL", "NEXT ENTRY"); the only "ollama" hits are demo file-tree/process-list
-    strings in `sim/engine.ts` (on the demo-purge list), NOT runtime code. So the app bundles.
-  - **TYPECHECK (`tsc --noEmit`): STILL UNRUN** — the Bash safety-classifier was hard-down for
-    the whole turn (every `tsc`/`node --check`/`vite build` call refused by infra, not code).
-    In its place I did a full compiler-equivalent manual review: traced EVERY import/export/type
-    across the changed surface — PlexusSphere, PlexusScene, Scene, solar (SUN/ROW_NODES/RowNode/
-    entityById/AgentCfg), Home, Hud, Trading, Shell (`Record<Screen>` exhaustive vs NAV), store
-    (converseAgent + all 5 voice handlers + MicStatus/VoiceSession), agent.ts, voice.ts, and the
-    server bridge (daemon→hermesCli exports runHermes/hermesProfileFor/hermesSend; profiles byId).
-    ALL resolve and type-match; zero dangling refs. High-confidence green, but run `npx tsc
-    --noEmit` once the shell recovers to be certain (esbuild/vite strips types without checking).
+  **How to reconnect next session (the operating procedure):**
+  1. Run `launch-tv-cdp.ps1` (or the manual `Invoke-CommandInDesktopPackage` block above).
+  2. Confirm port 9222 is open. 3. In Claude, call `tv_health_check` → expect `cdp_connected:true`.
+  4. Analyse with: `chart_get_state`, `quote_get`, `data_get_ohlcv (summary=true)`,
+     `data_get_study_values`, `morning_brief` (reads `rules.json`), `capture_screenshot`.
+  Config files: MCP → `JARVIS/.mcp.json`; trading rules → `JARVIS/tradingview-mcp-jackson/rules.json`.
 
----
+- **2026-07-10 (session 4, cont.) — Live interactive TradingView chart + market switcher (Task 1.10),
+  VERIFIED GREEN. Prioritised ahead of 1.13 at the operator's explicit request** — XAUUSD analysis is
+  the core purpose, and the TRADING chart was a fake sine-wave canvas (useless for real analysis).
+  Replaced it with a real TradingView Advanced Chart embed — live candles, drawing tools, indicators,
+  timeframe control — free, no API key, no login (TradingView's own widget script pulls the data).
+  - `src/db/symbols.ts` (new) — `TV_SYMBOL` map (JARVIS ticker → `EXCHANGE:TICKER`, **XAUUSD →
+    `OANDA:XAUUSD` first**, FX/metals/indices via OANDA login-free feeds, crypto via BINANCE),
+    `TRADE_SYMBOLS` (gold-first switcher list), `tvSymbol()`, `TV_INTERVAL` (TF label → TV interval).
+  - `src/components/panels/TradingViewChart.tsx` (new) — loads `s3.tradingview.com/tv.js` once
+    (promise-cached), builds a dark, gold-themed `TradingView.widget` with EMA+RSI default studies,
+    drawing toolbar kept for manual analysis; re-creates on symbol/timeframe change. On load failure
+    (offline) shows an honest overlay — analysis panels keep running on JARVIS data. Documented as the
+    ONE place JARVIS reaches the public internet (live prices).
+  - `src/screens/Trading.tsx` — removed the `ChartCanvas` fake; header now has a **gold-first symbol
+    dropdown** + **functional timeframe pills** (were decorative). Switching symbol updates the store,
+    publishes `jarvis.tv.symbol`, and logs a JARVIS-MARKET focus line; TF pills drive the live chart.
+  - `src/store/useStore.ts` — added `setSymbol` action (symbol-only, vs `setMarket`).
+  - `server/tradingview/mcp.mjs` — new `jarvis.tv.symbol` bus subscription: retargets the mirror's
+    `lastChart` and, when `TV_COMPUTER_USE=1`, drives the real desktop app to switch symbol via
+    computer_use. `server/bus.mjs` — `jarvis.tv.symbol` added to `SUBS`.
+  - **Verified:** tsc EXIT 0 · vite build EXIT 0 · `node --check` on tradingview/mcp.mjs + bus.mjs ok ·
+    `s3.tradingview.com/tv.js` returns HTTP 200 (live data path reachable). The chart defaults to
+    XAUUSD on load; other markets are one dropdown click away, exactly as Boss requested.
+- **2026-07-10 (session 4) — FILES + TERMINAL real wiring + SETTINGS hydration (Task 1.11 / 1.12),
+  VERIFIED GREEN.** Started by re-verifying the whole tree (tsc EXIT 0, vite build EXIT 0, GLE 11/11,
+  all 10 server `node --check` incl. Slack, Python compile) and spot-checking that the session-3
+  claims are real in-file (the `/v1` shim, `store.py` on pymongo, GLE schedule constants, Slack
+  bridge :3005) — all confirmed. Then replaced the last fully-mock screens with real JARVIS-PC ops:
+  - `vite.config.ts` — added `/pc` proxy → PC control server (:3003), stripping the `/pc` prefix.
+  - `src/db/pc.ts` (new) — the browser PC client: `probePc()`/`pcReady()` + `pc.list/read/terminal/
+    disk`. DORMANT-SAFE: PC server down → `pcReady` false, callers show an honest offline banner.
+  - `src/screens/Files.tsx` — rewritten from a hardcoded fake `SSD`/`HDD` tree to a real dual-drive
+    explorer: `C:\`/`D:\` roots, directories lazy-load on expand via the `list` op, files preview via
+    `read` (4KB cap, truncation flag). Offline banner when :3003 is down. NL command bar logs the
+    request to the bus (the Hermes/PC planner turns it into a concrete op).
+  - `src/screens/Terminal.tsx` — rewritten from a `FAKE` lookup table to a real shell: input runs via
+    the `terminal` op, quick-commands map to real OS commands (DISK CHECK → dedicated `disk` op;
+    PROCESS LIST/NETWORK STATUS/SYSTEM INFO/GPU with Windows→POSIX fallbacks), real stdout/stderr +
+    exit codes + timing in the history panel, busy-lock, offline banner.
+  - `src/screens/Settings.tsx` — hydrates from `loadConfig()` on mount: persisted `form` values become
+    `overrides` fed as `defaultValue` (so collapsed accordions pick them up when they open, via a
+    `hydrated` remount key), and the saved `vibe` slice is restored into the store so the LIVE BROKER
+    toggle/broker/kill-switch reflect what was saved. Also **fixed a latent save bug**: `onSave` now
+    seeds `form` from `overrides` before overlaying rendered inputs, so saving while only one accordion
+    is open no longer drops the other sections' values (config.mjs merges `form` at the top level).
+  - **Verified end-to-end (not just compile):** booted `server/pc/server.mjs` and confirmed over HTTP
+    `/health` ok, `list C:\` returns real root entries, `terminal echo` returns real stdout+exit 0,
+    `disk` returns real drive capacity. tsc EXIT 0 · vite build EXIT 0.
+- **2026-07-10 (session 3, cont.) — Slack multi-agent bridge (Task 1.8), VERIFIED GREEN.**
+  Built the Slack integration so the ten Hermes profiles post their reasoning into dedicated Slack
+  channels and the operator can reply — dependency-free (Node global `fetch`, no `@slack/*` package)
+  and dormant-safe, mirroring the Vibe/TradingView MCP bridge pattern.
+  - `server/slack/client.mjs` — the single Slack seam: `slackEnabled()` (true once `SLACK_BOT_TOKEN`
+    is an `xoxb-…` token), `channelFor(profile)` (per-profile `SLACK_CH_<PROFILE>` override → shared
+    `SLACK_CHANNEL`), `postMessage`, `channelHistory` (inbound), `authTest`. Every call is a
+    `{ok:false,stub:true}` no-op until the token is set.
+  - `server/slack/bridge.mjs` — Slack bridge on **:3005**. OUTBOUND: subscribes to
+    `jarvis.agent.status` / `jarvis.output` / `jarvis.signal.confirmed` / `jarvis.risk.halt` and routes
+    each to the responsible profile's channel (parses the `JARVIS-XXX` prefix out of free-form output;
+    brain/unattributed → CORE). Posts are buffered per channel and flushed once per `SLACK_FLUSH_MS`
+    (~1 msg/sec/channel) so a burst can't trip Slack rate limits. INBOUND: when `SLACK_POLL_MS>0`,
+    polls `SLACK_CMD_CHANNEL` via `conversations.history` and republishes new operator messages onto
+    `jarvis.core.command` (the "reply directly" half). HTTP `/health`+`/status`.
+  - Wiring: `start.mjs` supervises `slack` (optional, dormant hint); `server/integrations.mjs` reports
+    Slack ●/○ + adds `slackToken`/`slackChannel`; `.env.example` documents `SLACK_BOT_TOKEN`,
+    `SLACK_CHANNEL`, the 10 per-profile `SLACK_CH_*`, `SLACK_CMD_CHANNEL`, `SLACK_POLL_MS`,
+    `SLACK_BRIDGE_PORT` (3005).
+  - **Verified:** `node --check` on client.mjs + bridge.mjs + start.mjs + integrations.mjs ok; a 4s
+    dormant boot (no token) logs "[slack] bridge on :3055 · dormant …", falls back to the in-process
+    bus, and exits cleanly — no crash. Operator step to activate: create a Slack app + bot token
+    (§D). No frontend/TS touched.
+- **2026-07-10 (session 3, cont.) — TRADING-screen demo-data purge (Task 1.11), VERIFIED GREEN.**
+  The TRADING screen's Market Structure, Strategy Status, and PineScript panels were static hardcoded
+  JSX (e.g. "2412.80 – 2416.20", "v3.4 · ICT-CONFLUENCE", "ACCURACY 86.4%", a fixed 8-dot consensus,
+  a frozen Pine snippet). Replaced all three with real store slices driven by the bus, plus honest
+  empty-states:
+  - **Store** (`src/store/useStore.ts`): new `MarketStructure` + `StrategyStatus` interfaces and
+    `marketStructure`/`strategy`/`pineScript` slices (+setters), all defaulting `null`.
+  - **Live path** (`src/sim/liveBus.ts`): handles `jarvis.market.report` → `marketStructure`
+    (maps BUY/SELL bias→BULLISH/BEARISH, ob→orderBlock, fvg), `jarvis.strategy.status` → `strategy`,
+    and `jarvis.tv.apply` → `pineScript`. Added `busSend(subject,payload)` — a real browser→NATS
+    publish over the same WS (decoded by `server/bus.mjs`), so the panel's APPLY button actually drives
+    the TradingView MCP bridge; `liveWs` is tracked on open/close.
+  - **Bus** (`server/bus.mjs`): added `jarvis.market.report` / `jarvis.strategy.status` /
+    `jarvis.tv.apply` to `SUBS` so they reach the browser.
+  - **Daemon** (`server/hermes/daemon.mjs`): `runConsensus` now publishes `jarvis.strategy.status`
+    with a checklist of REAL gate outcomes (HTF bias/OB/FVG present, backtest ≥ MIN_ACC, RR ≥ MIN_RR)
+    and a consensus passed/total, plus an incrementing build number (`stratVer`).
+  - **Sim** (`src/sim/engine.ts`): fallback mode now populates the same slices — market structure on a
+    1.5s cadence (S/R bands around the live sim price) and strategy + a parameterised Pine v5 template
+    (`pineFor`) on signal confirmation — so the panels are dynamic in sim and overridden live.
+  - **UI** (`src/screens/Trading.tsx`): the three panels read the store; each shows an `Empty`
+    honest-state until its profile publishes; COPY → clipboard, APPLY → `busSend` (with an offline hint
+    if the live bus isn't up). No hardcoded market/strategy numbers remain on the screen.
+  - **Verified:** `npx tsc --noEmit` EXIT 0, `npm run build` EXIT 0, `node --check` on `bus.mjs` +
+    `daemon.mjs` ok.
+- **2026-07-10 (session 3, cont.) — full codebase read + GLE store migrated to MongoDB, VERIFIED GREEN.**
+  On the operator's "read the entire codebase first, then continue" instruction, read all ~90 source
+  files end-to-end (server, frontend, SNN brain, genetic engine, voice). That surfaced a real
+  correctness gap: `brain/genetic/store.py` still targeted **Supabase** while the whole system's DB is
+  now MongoDB Atlas and `server/db.mjs` already reads `gle_generations`/`chromosomes` from Mongo — so
+  GLE generations never actually reached Atlas and the BRAIN screen's GLE panel could never show real
+  data. Migrated it:
+  - `brain/genetic/store.py` rewritten on `pymongo`: `record_generation` upserts on `generation`
+    into `gle_generations` (idempotent, append-only intent); `record_elites` inserts the top-5% into
+    `chromosomes` — the exact collections `server/db.mjs` reads back. Reads `MONGODB_URI`/`MONGODB_DB`,
+    pings the server at construct time so a bad URI fails there, not mid-run. DORMANT-SAFE: unset URI
+    or missing `pymongo` → `enabled=False` and every method is a no-op (the `if not uri: return` guard
+    runs before the pymongo import, so it can't crash when the driver is absent). Also carries
+    `alpha_origin`/`best_origin` through so provenance persists.
+  - `brain/genetic/run.py` comments/docstring retargeted Supabase→MongoDB (the `GLEStore()` write path,
+    the loop rollup comment, and the module docstring's mirroring note).
+  - `requirements.txt`: replaced the now-unused `supabase>=2.4` with `pymongo>=4.6`. The Python stack
+    no longer imports Supabase anywhere.
+  - Used ASCII (not an em-dash) in the store's "not configured" log line so a standalone import can't
+    hit the Windows cp1252 crash class (same defensive fix as run.py/test_gle).
+  - **Verified:** `py_compile` store.py + run.py ok; GLE test 11/11; dormant smoke test with
+    `MONGODB_URI=""` confirms `enabled=False` and `record_generation`/`record_elites` no-op cleanly.
+    No Node/TS touched, so tsc/build unaffected.
+- **2026-07-10 (session 3) — Hermes OpenAI shim + GLE schedule + Windows fix, VERIFIED GREEN.**
+  On the operator re-issuing the v2 directive ("update the whole context file from first to last, then
+  continue"): confirmed Sections 0–4 already hold the directive verbatim (exact match, no edit made);
+  re-verified the build (`npx tsc --noEmit` EXIT 0, `npm run build` EXIT 0, `python -m
+  brain.genetic.test_gle` 11/11 EXIT 0, `node --check` on all 9 server files, GLE runner constructs);
+  Task 1.3 error scan found zero errors. Built the top two unblocked code items from Section C:
+  - **Hermes OpenAI-compatible shim (Directive preamble · 1.2 · 2.3.6).** Added `GET /v1/models` +
+    `POST /v1/chat/completions` and a `flattenMessages()` helper to `server/hermes/daemon.mjs`. The
+    route adapts an OpenAI chat request into one `runHermes()` turn and returns an OpenAI-shaped
+    `chat.completion` (and an SSE `chat.completion.chunk` stream when `stream:true`); placeholder model
+    names (`gpt-*`/`o1…`) fall through to the Hermes default (→ GLM-5.2). This is the seam Section C
+    called "the main remaining Vibe wiring task": Vibe-Trading's `run_swarm`/`run_research_autopilot`
+    can now reach GLM-5.2 through this endpoint at zero extra cost / zero extra RAM. Boot log prints
+    the shim URL; `.env.example` documents `OPENAI_BASE_URL=http://localhost:3002/v1`. NOTE: activating
+    it still needs the operator to set that `base_url` in Vibe's own `.env` (tracked in §C/§D) — the
+    endpoint exists and responds, but nothing yet points at it.
+  - **GLE 2-of-6-core cap + 30-min schedule (Directive 2.3.4).** Added `GEN_INTERVAL_SEC` (default
+    1800s = 30 min) + `CORE_CAP` (default 2) to `brain/genetic/config.py`. In `brain/genetic/run.py`:
+    BLAS thread-cap env vars (`OMP/OPENBLAS/MKL/NUMEXPR/VECLIB_*_NUM_THREADS`) are now set BEFORE the
+    numpy import; a new `_apply_process_limits()` sets idle process priority + 2-core affinity via
+    psutil (`IDLE_PRIORITY_CLASS` on Windows), degrading gracefully to `os.nice(10)`/thread-cap-only
+    when psutil is absent; the evolution loop sleeps `GEN_INTERVAL_SEC - dt` (was a fixed 0.25s), and
+    startup logs the cadence + applied caps. Added `psutil>=5.9` to `requirements.txt` and
+    `GLE_GEN_INTERVAL_SEC` + `GLE_CORE_CAP` to `.env.example` (set the interval to 0.25 for dev/CI).
+  - **Fixed a pre-existing Windows bug (Task 1.3).** `run.py`'s status prints (`Pm∈[…]`, `·`, `→`,
+    `∞`) crashed on Windows' cp1252 console, which would kill the GLE runner on its first log line.
+    Forced UTF-8 stdout at module top (mirrors the earlier `test_gle.py` fix); the runner now
+    constructs and logs cleanly.
+  - **Verified:** `node --check server/hermes/daemon.mjs` ok; `py_compile` of config.py + run.py ok;
+    GLE test 11/11; `GLERunner()` constructs with the caps applied and no cp1252 crash; tsc + build
+    re-confirmed EXIT 0 (no TypeScript was touched).
+- **2026-07-09 (session 2) — v2 feature build-out, ALL VERIFIED GREEN.** `npx tsc --noEmit` EXIT 0,
+  `npm run build` EXIT 0 (built in ~5s), `python -m brain.genetic.test_gle` 11/11 pass EXIT 0,
+  `node --check` on all 8 server files pass, all `brain/**/*.py` AST-parse, and a live smoke test of
+  `POST/GET :3002/config` confirmed settings persist + round-trip. Delivered:
+  - **Task 1.12 — Settings persistence + toggle→bridge.** `server/config.mjs` (Mongo `app_config`
+    append-only history + `current` doc, always-on local HDD JSON mirror — dormant-safe); daemon
+    `/config` GET+POST (POST republishes `jarvis.settings.vibe` + `jarvis.vibe.killswitch` live);
+    `src/db/config.ts` client; SETTINGS Save button now harvests all `[data-cfg]` inputs and POSTs,
+    with the LIVE BROKER toggle / broker dropdown / KILL SWITCH each persisting on change; vite
+    proxies `/db` + `/config` → :3002. Smoke-tested: toggle ON → persisted → GET returns it.
+  - **GLE 452-alpha seeding.** `brain/genetic/seed.py` maps Vibe's alpha library (Qlib158/Alpha101/
+    GTJA191/FF5/Carhart) → deterministic in-bounds genomes; `engine.py` seeds gen-0 from it (falls
+    back to random when absent); `Chromosome.origin` provenance ("vibe_alpha"|"random") in `to_row`
+    + generation stats (`alpha_origin`, `best_origin`) for the BRAIN screen (Directive 3.11). The
+    vibe-mcp bridge writes `<HDD>/gle/vibe_factors.json` on `factor_analysis`, which the seeder reads.
+  - **FIXED pre-existing bug (Task 1.3):** `brain/genetic/__init__.py` imported `GENOME_SPEC` from
+    `.chromosome` (it lives in `.config`) — the GLE package wouldn't import at all. Fixed. Also made
+    `test_gle.py` force UTF-8 stdout so it no longer crashes on Windows cp1252 (the `→`/`·` chars).
+  - **JARVIS-MARKET + NEWS wiring.** daemon: MARKET calls vibe `factor_analysis`/`pattern_recognition`
+    (publishes `jarvis.vibe.state` activeFactors); NEWS pulls vibe `web_search` every `NEWS_PULL_MS`
+    (15 min). Both fire-and-forget + dormant-safe.
+  - **SNN sensory ingest + BehaviorProfile Obsidian.** `brain/run.py` folds a stable factor-derived
+    overlay into the Sensory Cortex vector when `vibe_factors.json` exists (Directive 2.3.2);
+    `obsidian/client.mjs` gains `VAULT.behaviorProfile`/`VAULT.genetics` + `appendBehaviorProfile`,
+    called by the vibe-mcp bridge on `analyze_trade_journal` (Directive 2.3.3/3.10).
+  - **PERFORMANCE Behavioural Diagnostics card** (Directive 3.7) — new full-width card sourced from
+    `store.vibe.behaviorProfile` (disposition/overtrading/momentum-chasing/anchoring bars); grid
+    restructured to fit it.
+  - **Consistency cleanup:** daemon boot log + recordSignal/recordOutcome comments retargeted
+    Supabase→MongoDB; `bus.mjs` SUBS extended with `jarvis.vibe.*` / `jarvis.gle.*` / news.context /
+    settings.saved so the browser receives them over NATS.
+  - ⚠ **Still open:** Vibe LLM-provider redirect to the Hermes OpenAI-compatible endpoint (needs a
+    real Hermes route — for `run_swarm`); operator install/deploy blockers (§D); Slack (1.8); live
+    TradingView interactive chart (1.10); self-update (1.13); GLE 2-of-6-core + 30-min schedule; and
+    removing the unused `@supabase/supabase-js` dep + `supabase/schema.sql` (needs `npm install` to
+    rewrite the lockfile — left for a session that can run install). No `@supabase` code imports remain.
+- **2026-07-09 — Vibe-Trading MCP integration SCAFFOLDED (code side of Task 1.2), dormant-safe.**
+  Verified green: `node --check` on all new server files + `npx tsc --noEmit` EXIT 0; vibe-mcp
+  bridge boots and `/status` returns the fail-closed defaults (enabled:false, liveBrokerTrading:
+  false, orderPermitted:false, 22 tools listed). Built:
+  - `server/vibe/client.mjs` — the single call seam `callVibeTool(name,args)`; `VIBE_TOOLS` (all 22),
+    `vibeEnabled()`/`vibeInstalled()`. DORMANT-SAFE: returns `{ok:false,stub:true}` until
+    `pip install -U vibe-trading-ai` + `VIBE_ENABLED=1`. ⚠ CLI surface (`vibe-trading tool <name>
+    --json -`) is an ASSUMPTION to confirm at install — it's the ONE function to adjust if wrong.
+  - `server/vibe/mcp.mjs` — Vibe-Trading MCP bridge on **:3004** (mirrors `tradingview/mcp.mjs`).
+    HTTP `/status` + `/call`; bus subs `jarvis.vibe.call/settings.vibe/killswitch`; publishes
+    `jarvis.vibe.state/result/behavior`. **FAIL-CLOSED order gate**: `trading_place_order`-class
+    tools refused unless `LIVE_BROKER_TRADING=1` AND no kill-switch sentinel file — layer 1 of 2.
+  - `server/integrations.mjs` — `vibeBin` auto-detect + report line.
+  - `start.mjs` — `vibe-mcp` added to supervised procs (optional, hint on how to enable).
+  - `server/hermes/daemon.mjs` — JARVIS-BACKTEST now calls `vibe.backtest` (Forex, ≥300, 80% gate,
+    15-metric report) and JARVIS-VALIDATOR calls the MC+Bootstrap-Sharpe+Walk-Forward suite when
+    `vibeEnabled()`; both fall back to the existing surrogate when Vibe is offline (Directive 2.4.4/5).
+  - Frontend: `src/components/panels/VibeResearch.tsx` (VIBE RESEARCH panel — engine/run status,
+    active alpha factors, behavioural profile, LIVE BROKER ON/OFF indicator) wired into `Trading.tsx`
+    after NextEntry (Directive 3.5); store `vibe`/`setVibe` + `VibeState`/`BehaviorProfile`;
+    `liveBus.ts` handles `jarvis.vibe.state`/`jarvis.vibe.behavior`.
+  - SETTINGS: 7th **VIBE-TRADING** accordion — LIVE BROKER TRADING toggle (default OFF, warning),
+    broker dropdown, mandate fields (symbol universe/order size/exposure/leverage/daily cap), manual
+    KILL SWITCH button, and a SAVE button. Toggle drives the store so the TRADING indicator matches
+    SETTINGS exactly. DATABASE section retargeted Supabase→MongoDB. `ContextFabric` pills updated to
+    the exact v2 list (HERMES GLM-5.2/HERMES3 8B/GEMMA2 2B/VIBE-TRADING MCP/GRAPHIFYY/MONGODB ATLAS/
+    GENETIC ENGINE, 21 subsystems). `.env.example`: MongoDB + Vibe-Trading + LIVE_BROKER_TRADING vars.
+  - **NOTE/correction:** `server/db.mjs` was ALREADY migrated to the `mongodb` driver + Change
+    Stream→bus bridge in a prior session (the v1 changelog's "still Supabase" note was stale). DB
+    code side of the migration is effectively done; remaining DB work is operator Atlas setup + the
+    `src/db/*` read path + deleting `supabase/`.
+  - ⚠ **NOT wired yet (next):** SETTINGS toggle/kill-switch only update the store — not yet POSTed to
+    the vibe-mcp bridge (`jarvis.settings.vibe`/`jarvis.vibe.killswitch`) or persisted (Task 1.12).
+    JARVIS-MARKET factor/pattern calls, JARVIS-NEWS fundamentals, GLE 452-alpha seeding, SNN sensory
+    ingest, and the PERFORMANCE Behavioral Diagnostics card are still TODO.
+- **2026-07-09 — Directive v2 (Vibe-Trading fusion) reproduced VERBATIM.** Per the operator's
+  explicit "update the context file from first to last" instruction, this file's Sections 0–4 now
+  hold the v2 directive word-for-word: the Vibe-Trading source/scope/safety preamble, the 5-layer
+  architecture (Layer 3 = Vibe-Trading Research & Validation Engine), the 13-task engineering list
+  (1.1–1.13, new 1.2 = Vibe-Trading install/MCP wiring), the updated 10 profiles (BACKTEST/VALIDATOR
+  now call Vibe-Trading tools; TRADEREPORT is the sole broker-order authority behind the toggle),
+  the new UI sections (VIBE RESEARCH panel, 7th SETTINGS accordion + LIVE BROKER TRADING toggle +
+  kill switch, PERFORMANCE Behavioral Diagnostics card, VIBE-TRADING MCP HUD pill, JARVIS/
+  BehaviorProfile). Management sections A–E rewritten to match. **No application code changed this
+  turn — documentation/context only, exactly as instructed.**
+- **2026-07-08 — DB decision locked to MongoDB Atlas M0** (replaces Supabase). Atlas M0 = 0 PC RAM,
+  512MB free forever, never pauses on idle. Migration plan still open (Section C).
+- **2026-07-08 — Genetic Learning Engine BUILT** (`brain/genetic/`): `config.py` (200 pop, k=4,
+  Pc=0.8, elite 5%, adaptive Pm), `chromosome.py`, `fitness.py` (`WinRate×ProfitFactor−MaxDD` +
+  surrogate backtest), `engine.py` (tournament→uniform crossover→adaptive mutation→elitism),
+  `run.py` (async, streams `jarvis.gle.generation`/`jarvis.gle.elite`), `test_gle.py`. numpy-only.
+  ⚠ v2 change pending: seed initial population from Vibe-Trading's 452-alpha library, not random.
+- **2026-07-08 — UI core (v1 Task 1.8, now 1.9) DONE in code — Holographic Plexus.** `PlexusSphere.tsx`
+  + `PlexusScene.tsx` (Sun + 10-node horizontal row, audio-reactive, no orbits/rings), HOME clean,
+  mini-orb, `DECK`→`HUD`, LIVE SIGNAL + NEXT ENTRY moved to TRADING. BRAIN GLE chart + SETTINGS
+  genetic-limits + RESEARCH neuro-symbolic graph added. ⚠ v2 additions pending: VIBE RESEARCH panel,
+  Vibe-Trading SETTINGS accordion, Behavioral Diagnostics card, VIBE-TRADING MCP pill.
+- **2026-07-08 — Signal/GLE data seams built (currently Supabase; to migrate to Mongo).**
+  `server/db.mjs`, `src/db/{client,signals,gle,hydrate}.ts`, `brain/genetic/store.py`. Key-gated so
+  the app runs on sim until the DB is live. PERFORMANCE Sharpe/MaxDD real.
+- **2026-07-06/07 — Live AI (Task 1.6) via Hermes daemon bridge** (`POST :3002/agent/chat` →
+  `hermes -z`), routed per profile; **Voice + mic check (Task 1.5)** browser-native (wake word
+  "JARVIS", RMS mic check with explicit errors). Ollama removed from the operator-facing path.
+- ⚠ **Verification debt:** `npm install` + `npx tsc --noEmit` + `python -m brain.genetic.test_gle`
+  have NOT been confirmed green in recent sessions (Bash classifier outages). Treat as unverified.
 
-## 6. Next Immediate Steps
+## C. NEXT IMMEDIATE STEPS (exact tasks next)
 
-**⚠ FIRST — THE VERIFICATION GATE (carry-over, still blocked).** The Bash safety-classifier has
-been hard-down for TWO full sessions (~30+ refused calls). A large amount of code was written +
-manually type-traced + cross-file import/export audited, but NOT `tsc`-verified. Run in order the
-moment the shell recovers (or have the operator run them):
+**Verification gate (run first when the shell is confirmed working):**
 ```
-npm install                     # pulls @supabase/supabase-js — REQUIRED before tsc resolves
-npx tsc --noEmit                # the whole frontend surface
-python -m brain.genetic.test_gle   # GLE engine smoke test
-node scripts/db-up.mjs          # (Docker up) self-hosted Supabase bring-up
+npm install
+npx tsc --noEmit
+python -m brain.genetic.test_gle
 ```
-Only expected pre-`npm install` error: unresolved `@supabase/*` imports in `src/db/client.ts`.
 
-DONE this session (all additive + guarded by `dbReady`; sim untouched until keys exist):
-- **GLE built** (`brain/genetic/`) + Supabase persistence (`store.py` → `chromosomes` /
-  `gle_generations`) + frontend reads (`src/db/gle.ts`) + **BRAIN chart** + **SETTINGS limits**.
-- **DB**: decision (self-hosted), `scripts/db-up.mjs` bring-up, dormant-safe client
-  (`src/db/client.ts`), read/write layers, `@supabase/supabase-js` dep added.
-- **Signal loop CLOSED**: `server/db.mjs` (daemon writes `trade_signals`) → `src/db/hydrate.ts`
-  (frontend reads + realtime) → all 3 panels real-ready with ZERO panel rewrites. Granular sim
-  takeover (`setSignalsExternal`). PERFORMANCE Sharpe/MaxDD now computed from real history.
-- **RESEARCH neuro-symbolic graph** (concept-driven). **README** updated (Hermes-only, GLE, DB).
+> This section lists ONLY pending work. Anything finished has been moved to Section B (Completed
+> Steps Changelog) — do not re-list completed items here.
 
-REMAINING (mostly need external services or the shell):
-1. **Verify** (the gate above) — the #1 priority once shell/operator is available.
-2. **Discover strongest Hermes model** → set `HERMES_MODEL` (operator, needs `hermes` binary).
-3. **Operator: run the full stack & confirm** — `node scripts/db-up.mjs`, `node start.mjs`,
-   chat in the UI; confirm a real Hermes reply + real signals landing in `trade_signals`.
-4. **Visual QA** (Playwright): Plexus HOME (Sun + 10-node row), BRAIN GLE chart, real signals.
-5. **Graphifyy/Obsidian backend** (scan vault → graph nodes), **Slack (#7)**, **Live
-   TradingView (#9)**, **Settings persistence (#11)**, **demo-data purge (#10)**,
-   **self-evolution (#12, guardrails first)**.
+**Vibe-Trading fusion — remaining (Directive 1.2):**
+- [ ] **Install (operator + code):** `pip install -U vibe-trading-ai`; `vibe-trading init`; set
+      `VIBE_ENABLED=1` + `VIBE_BIN` if not on PATH. In Vibe's own `.env` set
+      `OPENAI_BASE_URL=http://localhost:3002/v1` so `run_swarm`/`run_research_autopilot` route through
+      the Hermes shim → GLM-5.2 (the shim itself is already built — Section B).
+- [ ] **Confirm the real vibe CLI surface** and adjust the ONE seam `callVibeTool()` in
+      `server/vibe/client.mjs` if `vibe-trading tool <name> --json -` isn't the actual command.
+- [ ] Wire `analyze_options` — the only Vibe tool not yet called anywhere.
 
-**Notes for the next session:**
-- Chat flows browser → `/agent/chat` (Vite proxy → daemon :3002) → `hermes -z --yolo`.
-  **There is NO fallback** — if the daemon is down the UI surfaces a clear "Hermes daemon
-  unreachable" error (Hermes-only, per operator directive; Ollama fully removed).
-- Voice is browser-native (Web Speech API). Headless browsers lack SpeechRecognition → the
-  pill shows "STT OFF" (fallback path). Real wake-word capture is confirmed in a real browser.
-  Whisper STT (:5003) + Chatterbox TTS (:5002) can replace the browser APIs later.
-- DEV-only console hook `window.jarvis` drives the store, e.g. `jarvis.getState().converse('…')`.
+**DB migration — remaining (Directive 2.8):**
+- [ ] Node side: drop `@supabase/supabase-js` from `package.json` + delete `supabase/schema.sql` +
+      `scripts/db-up.mjs` (needs an `npm install` to rewrite the lockfile). No `@supabase` code imports
+      remain, so this is dead-weight only.
+- [ ] Mirror GLE elites to Obsidian `JARVIS/Genetics` (Node `obsidian/client.mjs` already has
+      `VAULT.genetics`; wire a write from the daemon on `jarvis.gle.elite`, or a small Python POST).
+- [ ] Add `vibe_runs` + `behavior_profiles` collections (write path in `server/vibe/mcp.mjs`).
+- [ ] Purge stale "Supabase" text labels (UI subtitle in `Signals.tsx`, comments in `sim/engine.ts`,
+      SOUL text "Version to Supabase" in `server/hermes/profiles.mjs`) — cosmetic, no behaviour change.
 
----
+**Remaining directive tasks (by v2 number):**
+- **1.1** Operator: Atlas M0 + Obsidian + Graphifyy (runbook §D), then integrate.
+- **1.4** Operator: `hermes deploy glm-5.2:cloud hermes3:8b-q4_K_M gemma2:2b`; nats-server;
+  `TV_COMPUTER_USE=1`, `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`; voice sample. Code: parse memmap scale.
+- **1.7** Obsidian+Graphifyy PC scan → knowledge graph → SNN sensory input.
+- **1.10** Live TradingView chart done in-dashboard (Section B). Remaining sub-piece: the **desktop
+  computer_use drawing** path (entry/TP/SL lines onto the real app) is coded but unverified — needs
+  `TV_COMPUTER_USE=1` + the desktop app to confirm end-to-end.
+- **1.11** Remaining demo-data purge (TRADING + FILES + TERMINAL + SETTINGS hydration done — Section
+  B): Research vault notes are still placeholders (wire Obsidian REST read); Performance/Signals run on
+  sim history until Mongo is live (real once `MONGODB_URI` is set — data path already exists).
+- **1.13** Self-update: JARVIS-PC plans via the `/v1` shim (GLM-5.2), writes/tests/integrates, logs
+  here + Obsidian `JARVIS/TaskHistory`.
 
-## 7. Operator (Boss) action items — blockers a session cannot do alone
+**XAUUSD focus (operator's stated core purpose) — suggested next, in priority order:**
+1. **Bridge the TradingView MCP's live XAUUSD quote into the daemon** — a small relay that reads
+   `quote_get`/`data_get_study_values` from the connected TradingView MCP (or Vibe `get_market_data`)
+   and publishes `jarvis.market.quote` so JARVIS-MARKET scans use the *real* live gold price/levels,
+   not the seeded model. (The daemon override hook `jarvis.market.quote` already exists — Section B —
+   so this is just the producer side.) Highest remaining value for gold analysis.
+2. **1.13 self-update** (JARVIS-PC + `/v1` shim + a `server/pc` write op).
+3. Research-vault Obsidian wiring → DB-migration leftovers (GLE→Obsidian mirror, `vibe_runs`/
+   `behavior_profiles`, `@supabase` dep removal, stale labels). (1.8 Slack is code-complete — §D token.)
 
-### ⚑ DATABASE DECISION (2026-07-08) — currently NOTHING is connected
-Reality check: `supabase/schema.sql` is fully written (incl. `chromosomes` + `gle_generations`),
-but there is **no DB client, no keys, no running instance** anywhere in the code — every panel
-(LIVE SIGNAL, SIGNALS, PERFORMANCE, BRAIN charts) is driven by the **simulation engine**
-(`src/sim/engine.ts`), not real data. A database is a hard prerequisite for all "real data".
+## D. OPERATOR (BOSS) RUNBOOK — blockers a session cannot do alone
 
-**Recommendation: self-hosted Supabase (Docker) on the 500GB HDD, Postgres as the single
-system-of-record, + a time-series strategy for the high-frequency tables.** Rationale:
-- Data is relational + time-series + realtime + vector (knowledge graph) — Postgres covers all
-  four (JSONB, `pgvector`, Supabase Realtime for the 3D dashboard). No second DB to run.
-- Self-hosted = unlimited storage up to disk, fully local/private (trading + brain data never
-  leaves the box), zero recurring fee — matches the "local AI OS" ethos.
-- High-volume tables (`price_data`, `neuromodulator_history`, `rstdp_updates`, `agent_logs`,
-  `chromosomes`): either (a) add **TimescaleDB** to the self-hosted Postgres image → hypertables
-  + native compression (~10-20x) + continuous aggregates for fast BRAIN/PERF charts [VERIFY
-  Timescale availability for the chosen Postgres/Supabase image — Supabase *cloud* dropped it],
-  or (b) downsample before write (1m OHLCV not ticks; brain telemetry every N s not every step)
-  and keep raw bulk as Parquet/DuckDB files on the HDD for offline analysis.
-- **16GB RAM is the real constraint**: the Supabase stack (Postgres+Kong+GoTrue+Realtime+
-  Storage+Studio) is ~2-4GB. Fine alongside brain SCALE 0.02 + one Hermes model, but do NOT run
-  full-scale brain + DB + heavy model at once. Watch RAM; DB gets priority as system-of-record.
-- Zero-ops alternative = **Supabase Cloud** (free 500MB/1GB → Pro $25/mo for 8GB DB/100GB
-  storage). Easier + remote access, but recurring cost + private data in cloud + free tier fills
-  fast. Recommended ONLY if operator doesn't want to run Docker locally.
+- [ ] **MongoDB Atlas (1.1):** mongodb.com → free account → deploy free **M0** cluster → Network
+      Access allow your IP (or 0.0.0.0/0 for localhost dev) → create DB user + password → copy
+      `mongodb+srv://user:pass@cluster.mongodb.net/` → put in `.env` as `MONGODB_URI`.
+- [ ] **Obsidian + Graphifyy (1.1):** install Obsidian → enable *Local REST API* plugin (→
+      `OBSIDIAN_API_KEY`) → install the **Graphifyy** community plugin.
+- [ ] **Vibe-Trading (1.2):** `pip install -U vibe-trading-ai` → `vibe-trading init` → point the
+      generated `.env` LLM provider block at the Hermes OpenAI-compatible endpoint (session helps).
+      Leave broker connectors installed but OFF (SETTINGS toggle defaults OFF).
+- [ ] **Hermes models (1.4):** `hermes deploy glm-5.2:cloud hermes3:8b-q4_K_M gemma2:2b`.
+- [ ] Install `nats-server`; set `TV_COMPUTER_USE=1` and `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`.
+- [ ] Drop a 10–30s clean voice sample into `servers/voice/` for Chatterbox cloning.
+- [ ] **Slack (1.8):** the desktop Slack app alone is not enough — create a Slack *app + bot token*.
+      api.slack.com/apps → Create New App → add Bot Token Scopes `chat:write`, `channels:history`,
+      `groups:history` → Install to Workspace → copy the `xoxb-…` token → in `.env` set
+      `SLACK_BOT_TOKEN=xoxb-…` and `SLACK_CHANNEL=<channel id>` → invite the bot into that channel
+      (`/invite @yourbot`). Optional: per-profile `SLACK_CH_*`, and `SLACK_POLL_MS=6000` to let replies
+      you type in Slack flow back to JARVIS. The bridge (`server/slack/bridge.mjs`, :3005) stays dormant
+      until the token is set.
+- [ ] (Optional, for real behavioral profile) export broker trade history CSV for `analyze_trade_journal`.
+- [ ] Run `node start.mjs`, confirm a real Hermes reply + Vibe-Trading MCP tool call, then tell the
+      session **"DB is up"** / **"Vibe is wired"**.
 
-DECISION STATUS: **DECIDED 2026-07-08 → SELF-HOSTED Supabase (Docker) on the HDD.** Session is
-wiring `@supabase/supabase-js` + a `src/db/` layer (dormant until keys exist — sim stays as
-fallback), then swaps sim→real per panel. Operator runbook below.
+## E. KEY FILES MAP
 
-Operator runbook (self-hosted):
-- [ ] Install Docker Desktop + Supabase CLI; `supabase init` then `supabase start` (in repo root).
-      `supabase start` prints API URL, anon key, service_role key, and DB URL — copy them.
-- [ ] Put them in `.env` (`SUPABASE_URL`/`SUPABASE_ANON_KEY`/`SUPABASE_DB_URL`) AND `.env.local`
-      (`VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY`) — frontend needs the `VITE_` copies.
-- [ ] Apply schema: `psql "$SUPABASE_DB_URL" -f supabase/schema.sql` (or paste into Studio SQL).
-- [ ] (Optional, big time-series) add TimescaleDB to the Postgres image + `create extension
-      timescaledb;` then convert `price_data`/`neuromodulator_history` to hypertables.
-- [ ] Tell the session "DB is up" → it runs `npm install`, typechecks, and lights up real panels.
-- [ ] Install Obsidian + Local REST API plugin → provide `OBSIDIAN_API_KEY`.
-- [ ] Drop a 10–30s clean voice sample at `servers/voice/voice_sample.wav`.
-- [ ] Confirm which model tags actually pull (`glm-5.2:cloud` / `hermes3` / `gemma2`).
-- [ ] (Optional) Install `nats-server` for the real broker (else file/in-proc bus).
-
----
-
-## 8. Key files map
-
-- Frontend: `src/` — `theme.ts` (tokens, NAV, PROFILES, PHASES), `solar.ts` (agent/orbit
-  config), `store/useStore.ts` (zustand "bus"), `components/three/SolarSystem.tsx` (HOME
-  scene), `screens/*` (HOME, DECK, TRADING, SIGNALS, PERFORMANCE, FILES, TERMINAL,
-  RESEARCH, BRAIN, SETTINGS), `sim/` (in-browser simulation + liveBus WS client).
-- Backend: `server/` — `bus.mjs` (NATS + WS :8787), `hermes/` (daemon, router, profiles,
-  nats, hermesCli), `pc/server.mjs`, `tradingview/mcp.mjs`, `obsidian/client.mjs`,
-  `integrations.mjs`, `index.mjs`. `start.mjs` supervises everything.
-- Brain: `brain/` (`run.py`, `brain.py`, `neurons.py`, `synapses.py`, `neuromod.py`, `config.py`).
-- Voice: `servers/voice/` (`chatterbox_server.py` TTS, `whisper_server.py` STT).
-- Data: `supabase/schema.sql`. Config: `.env.example` (copy → `.env`).
+- Frontend `src/`: `theme.ts` (tokens/NAV), `solar.ts` (profiles + `ROW_NODES`),
+  `store/useStore.ts` (zustand bus), `components/three/` (`PlexusSphere`, `PlexusScene`, `Scene`),
+  `screens/*` (HOME, HUD, TRADING, SIGNALS, PERFORMANCE, FILES, TERMINAL, RESEARCH, BRAIN,
+  SETTINGS), `components/panels/*` (incl. `GleGenerations.tsx`; **add `VibeResearch.tsx`,
+  `BehavioralDiagnostics.tsx`**), `db/*` (⚠ Supabase → migrate to Mongo), `sim/*` (sim + liveBus WS).
+- Backend `server/`: `bus.mjs` (NATS + WS :8787), `db.mjs` (⚠ → Mongo), `hermes/*` (daemon, router,
+  profiles, nats, hermesCli; **add OpenAI-compatible route + Vibe-Trading MCP registration**),
+  `pc/server.mjs`, `tradingview/mcp.mjs` (**pattern to copy for `vibe/mcp.mjs`**),
+  `obsidian/client.mjs`, `integrations.mjs`. `start.mjs` supervises all.
+- Brain `brain/`: `run.py`, `brain.py`, `neurons.py`, `synapses.py`, `neuromod.py`, `config.py`
+  + `brain/genetic/*` (GLE; `store.py` ⚠ → Mongo; **seed from 452-alpha library**).
+- Voice `servers/voice/`: `chatterbox_server.py`, `whisper_server.py`.
+- Config: `.env.example` (copy → `.env`; `MONGODB_URI` replaces Supabase keys; **add Vibe-Trading +
+  Hermes OpenAI-endpoint + LIVE_BROKER_TRADING vars**). Vibe-Trading's own `.env` from `vibe-trading init`.

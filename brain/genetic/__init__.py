@@ -12,12 +12,16 @@ optimizes three things offline over long cycles:
 Population = 200 chromosomes. Each generation: Tournament Selection (k=4),
 Uniform Crossover (Pc=0.8), Adaptive Mutation (Pm rises as the population
 converges). Fitness = (WinRate x ProfitFactor) - MaxDrawdown. The top 5% (elitism)
-are pushed back to Supabase (`chromosomes` table) and Obsidian.
+are pushed back to MongoDB Atlas (`chromosomes` collection) and Obsidian.
+
+Generation 0 is seeded from Vibe-Trading's 452-alpha library when available
+(brain/genetic/seed.py); otherwise it falls back to uniform-random init.
 
 JARVIS-VALIDATOR owns fitness tracking with the GLE; the BRAIN screen renders
 generation charts and SETTINGS exposes the genetic-learning limits.
 """
-from .chromosome import Chromosome, GENOME_SPEC, random_genome
+from .config import GENOME_SPEC
+from .chromosome import Chromosome, random_genome
 from .engine import GeneticEngine
 from .fitness import fitness_of, FitnessReport
 

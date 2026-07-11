@@ -42,6 +42,27 @@ export interface Signal {
   pnlPct: number
 }
 
+// Vibe-Trading research snapshot (Directive 2.3.5 / 3.5 VIBE RESEARCH panel).
+// Mirrors the vibe-trading-mcp bridge /status payload + jarvis.vibe.* subjects.
+export interface BehaviorProfile {
+  disposition: number | null
+  overtrading: number | null
+  momentumChasing: number | null
+  anchoring: number | null
+  winRate: number | null
+  holdingDays: number | null
+}
+export interface VibeState {
+  installed: boolean
+  enabled: boolean
+  liveBrokerTrading: boolean // mirrors the SETTINGS toggle exactly (default OFF)
+  broker: string
+  killEngaged: boolean
+  activeFactors: string[]
+  lastRun: { tool: string; ok: boolean; at: number } | null
+  behaviorProfile: BehaviorProfile | null
+}
+
 export interface NextEntry {
   scanning: boolean
   direction: Direction
@@ -53,11 +74,44 @@ export interface NextEntry {
   confidence: number // 0..100
 }
 
+// Live market-structure read (JARVIS-MARKET → jarvis.market.report). Fields are
+// nullable so the TRADING panel shows an honest empty-state until MARKET publishes.
+export interface MarketStructure {
+  symbol: string
+  bias: 'BULLISH' | 'BEARISH' | null
+  orderBlock: [number, number] | null
+  fvg: [number, number] | null
+  liquidity: number | null
+}
+
+// Strategy consensus status (pipeline → jarvis.strategy.status). Checklist items
+// and consensus count are the real gate outcomes from the consensus run.
+export interface StrategyStatus {
+  version: string
+  accuracy: number
+  checklist: { label: string; ok: boolean }[]
+  consensusPassed: number
+  consensusTotal: number
+}
+
 export interface OutputEvent {
   id: number
   kind: 'agent' | 'brain'
   text: string
   t: number
+}
+
+// One Genetic-Learning-Engine generation rollup (BRAIN charts). Mirrors the
+// `gle_generations` Mongo collection + the `jarvis.gle.generation` bus subject.
+export interface GleGen {
+  generation: number
+  best_fitness: number | null
+  mean_fitness: number | null
+  worst_fitness?: number | null
+  diversity: number | null
+  mutation_pm: number | null
+  population: number | null
+  best_genome?: Record<string, number | boolean> | null
 }
 
 interface State {
@@ -80,6 +134,7 @@ interface State {
   symbol: string
   price: number
   setMarket: (symbol: string, price: number) => void
+  setSymbol: (symbol: string) => void
 
   // biological brain
   step: number
@@ -104,10 +159,27 @@ interface State {
   nextEntry: NextEntry
   setNextEntry: (n: NextEntry) => void
 
-  // history (Supabase mirror)
+  // TRADING screen live panels (real bus state; null → honest empty-state)
+  marketStructure: MarketStructure | null
+  setMarketStructure: (m: MarketStructure | null) => void
+  strategy: StrategyStatus | null
+  setStrategy: (s: StrategyStatus | null) => void
+  pineScript: string | null
+  setPineScript: (code: string | null) => void
+
+  // vibe-trading research engine (Layer 3)
+  vibe: VibeState
+  setVibe: (v: Partial<VibeState>) => void
+
+  // history (MongoDB mirror)
   history: Signal[]
   pushHistory: (s: Signal) => void
   setHistory: (list: Signal[]) => void
+
+  // GLE generation stream (MongoDB history + live bus updates)
+  gleGenerations: GleGen[]
+  setGleGenerations: (list: GleGen[]) => void
+  pushGleGeneration: (g: GleGen) => void
 
   // worker lanes
   lanes: Record<string, boolean> // active flags per lane cell key
@@ -160,6 +232,7 @@ export const useStore = create<State>((set, get) => ({
   symbol: 'XAUUSD',
   price: 2418.44,
   setMarket: (symbol, price) => set({ symbol, price }),
+  setSymbol: (symbol) => set({ symbol }),
 
   step: 0,
   phaseIndex: 2,
@@ -182,9 +255,27 @@ export const useStore = create<State>((set, get) => ({
   },
   setNextEntry: (nextEntry) => set({ nextEntry }),
 
+  marketStructure: null,
+  setMarketStructure: (marketStructure) => set({ marketStructure }),
+  strategy: null,
+  setStrategy: (strategy) => set({ strategy }),
+  pineScript: null,
+  setPineScript: (pineScript) => set({ pineScript }),
+
+  vibe: {
+    installed: false, enabled: false, liveBrokerTrading: false, broker: 'none',
+    killEngaged: false, activeFactors: [], lastRun: null, behaviorProfile: null,
+  },
+  setVibe: (v) => set((st) => ({ vibe: { ...st.vibe, ...v } })),
+
   history: [],
   pushHistory: (s) => set((st) => ({ history: [s, ...st.history].slice(0, 200) })),
   setHistory: (list) => set({ history: list.slice(0, 200) }),
+
+  gleGenerations: [],
+  setGleGenerations: (list) => set({ gleGenerations: list.slice(-200) }),
+  pushGleGeneration: (g) =>
+    set((st) => ({ gleGenerations: [...st.gleGenerations, g].slice(-200) })),
 
   lanes: {
     'market:TRADINGVIEW MCP': true,

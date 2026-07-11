@@ -1,0 +1,44 @@
+{
+  "watchlist": ["XAUUSD", "EURUSD", "GBPJPY", "BTCUSD"],
+  "default_timeframe": "60",
+
+  "primary_instrument": "XAUUSD",
+  "notes_instrument": "XAUUSD (spot gold) is the primary focus. Analyse it first and in the most depth every session. Other pairs are secondary.",
+
+  "bias_criteria": {
+    "bullish": [
+      "Price is above both EMAs and the fast EMA is above the slow EMA (stacked up) on the 1H",
+      "Higher-timeframe (4H/Daily) structure is making higher highs and higher lows",
+      "Price is holding above a clear 1H/4H demand zone or order block",
+      "RSI is between 45 and 70 (momentum up but not exhausted)"
+    ],
+    "bearish": [
+      "Price is below both EMAs and the fast EMA is below the slow EMA (stacked down) on the 1H",
+      "Higher-timeframe (4H/Daily) structure is making lower highs and lower lows",
+      "Price is rejecting a clear 1H/4H supply zone or order block",
+      "RSI is between 30 and 55 (momentum down but not exhausted)"
+    ],
+    "neutral": [
+      "Price is chopping around the EMAs with no clean stack",
+      "4H structure is ranging (equal highs / equal lows)",
+      "RSI is between 45 and 55",
+      "Inside a high-impact news window (see risk rules)"
+    ]
+  },
+
+  "risk_rules": [
+    "Maximum 2% account risk per trade",
+    "Minimum reward-to-risk of 1.5 : 1 (prefer 1 : 2+ on gold)",
+    "Maximum 3 open positions at once",
+    "Stop trading for the day after 5% account drawdown",
+    "No new trades within 4 hours of a high-impact USD/gold news event (NFP, CPI, FOMC) unless the setup clears the conflict",
+    "Avoid the first 15 minutes of the London and New York opens (spread/whipsaw)"
+  ],
+
+  "session_focus": [
+    "London session and London-New York overlap are the primary XAUUSD windows",
+    "Asian session: range/accumulation — mark the Asian high/low as liquidity"
+  ],
+
+  "notes": "Gold-first systematic bias. Combine EMA stack + HTF structure + RSI + order-block/FVG context. Fill in any macro events for the week here (e.g. CPI Wed, FOMC next Thu) so the morning brief factors them into the daily bias."
+}

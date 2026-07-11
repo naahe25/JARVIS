@@ -12,6 +12,7 @@ Degrades gracefully: if `nats-py` or a broker isn't available, it writes the sam
 state JSON to  <HDD>/bus/brain_state.json  so the rest of the system can poll it.
 """
 import asyncio
+import hashlib
 import json
 import os
 import time
@@ -25,12 +26,53 @@ BRIDGE = os.path.join(cfg.CHECKPOINT_DIR, "bus")
 PUBLISH_EVERY = 10          # steps between state broadcasts
 TARGET_HZ = 200             # simulation steps per second (best-effort)
 
+# Directive 2.3.2 — the Sensory Cortex ingests Vibe-Trading factor_analysis /
+# pattern_recognition output as a structured sensory stream alongside price. The
+# vibe-mcp bridge caches factors here; the brain folds them into the sensory
+# vector so the 452-factor library becomes learnable input (dormant-safe: the
+# file simply won't exist until Vibe is live).
+VIBE_FACTORS_FILE = os.path.join(os.environ.get("JARVIS_HDD", "D:/BrainState"), "gle", "vibe_factors.json")
+_vibe_cache = {"mtime": 0.0, "vec": None}
+
+
+def _vibe_sensory_overlay():
+    """A stable 256-d overlay derived from the current alpha-factor set, or None."""
+    try:
+        mtime = os.path.getmtime(VIBE_FACTORS_FILE)
+    except OSError:
+        return None
+    if _vibe_cache["vec"] is not None and mtime == _vibe_cache["mtime"]:
+        return _vibe_cache["vec"]
+    try:
+        with open(VIBE_FACTORS_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        factors = data.get("factors", data) if isinstance(data, dict) else data
+        vec = np.zeros(256, dtype=np.float32)
+        for fac in factors:
+            name = fac.get("name") if isinstance(fac, dict) else str(fac)
+            if not name:
+                continue
+            # deterministic bucket + strength per factor → sparse structured input
+            h = hashlib.sha256(name.encode()).digest()
+            idx = int.from_bytes(h[:4], "big") % 256
+            vec[idx] = min(1.0, float(vec[idx]) + 0.5)
+        _vibe_cache.update(mtime=mtime, vec=vec)
+        return vec
+    except Exception:  # noqa: BLE001
+        return None
+
 
 def _sensory_from_market(t: float) -> np.ndarray:
-    """Placeholder sensory vector. In production this is fed by the TradingView
-    MCP price stream, mic (Whisper), Forex Factory news and system state via NATS."""
+    """Sensory vector for one step. Base is the market oscillation placeholder
+    (fed by the TradingView MCP price stream in production); when Vibe-Trading is
+    live its factor/pattern overlay is blended in so the SNN learns to recognize
+    the alpha library as sensory input."""
     base = np.sin(np.linspace(0, 6.28, 256) + t) * 0.5 + 0.5
-    return (base + np.random.default_rng().normal(0, 0.05, 256)).astype(np.float32)
+    base = (base + np.random.default_rng().normal(0, 0.05, 256)).astype(np.float32)
+    overlay = _vibe_sensory_overlay()
+    if overlay is not None:
+        base = np.clip(base * 0.7 + overlay * 0.3, 0.0, 1.0).astype(np.float32)
+    return base
 
 
 class BrainRunner:

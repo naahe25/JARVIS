@@ -45,8 +45,19 @@ export const VAULT = {
   germany: 'JARVIS/Germany.md',
   memory: 'JARVIS/Memory.md',
   brainState: 'JARVIS/BrainState.md',
+  genetics: 'JARVIS/Genetics.md',
+  behaviorProfile: 'JARVIS/BehaviorProfile.md',
 }
 
 export const appendTaskHistory = (text) => appendNote(VAULT.taskHistory, `- ${stamp()} — ${text}\n`)
 export const appendSignal = (s) =>
   appendNote(VAULT.signals, `- ${stamp()} — **${s.direction} ${s.symbol}** entry ${s.entry} TP ${s.tp} SL ${s.sl} RR ${s.rr} acc ${s.accuracy}% → ${s.status ?? 'ACTIVE'}\n`)
+
+// Directive 2.3.3 / 3.10 — Vibe-Trading analyze_trade_journal output → the
+// JARVIS/BehaviorProfile node cluster (Neuro-Symbolic graph + PERFORMANCE card).
+const _fmt = (v) => (v == null ? '—' : typeof v === 'number' ? `${(v * 100).toFixed(0)}%` : String(v))
+export const appendBehaviorProfile = (bp) =>
+  appendNote(VAULT.behaviorProfile,
+    `- ${stamp()} — disposition ${_fmt(bp.disposition)} · overtrading ${_fmt(bp.overtrading)} · ` +
+    `momentum-chasing ${_fmt(bp.momentumChasing)} · anchoring ${_fmt(bp.anchoring)} · ` +
+    `win-rate ${_fmt(bp.winRate)} · holding-days ${bp.holdingDays ?? '—'}\n`)

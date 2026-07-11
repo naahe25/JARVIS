@@ -57,6 +57,7 @@ class Chromosome:
     trades: int = 0
     generation: int = 0
     id: str = ""
+    origin: str = "random"   # "random" | "vibe_alpha" — provenance (Directive 3.11)
     _rng_tag: int = field(default=0, repr=False)
 
     # ── genetic operators ────────────────────────────────────────────────────
@@ -73,6 +74,7 @@ class Chromosome:
             max_drawdown=self.max_drawdown,
             trades=self.trades,
             generation=self.generation,
+            origin=self.origin,
         )
 
     def distance(self, other: "Chromosome") -> float:
@@ -85,7 +87,7 @@ class Chromosome:
         return total / len(cfg.GENE_NAMES)
 
     def to_row(self) -> Dict[str, Any]:
-        """Flat record for Supabase `chromosomes` / the dashboard."""
+        """Flat record for the MongoDB `chromosomes` collection / the dashboard."""
         return {
             "id": self.id or None,
             "generation": self.generation,
@@ -94,5 +96,6 @@ class Chromosome:
             "profit_factor": self.profit_factor,
             "max_drawdown": self.max_drawdown,
             "trades": self.trades,
+            "origin": self.origin,
             "genome": self.genome,
         }

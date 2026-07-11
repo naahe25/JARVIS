@@ -1,26 +1,26 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Panel } from '../ui/Panel'
 import { Spark } from '../ui/Spark'
 import { dbReady } from '../../db/client'
-import { fetchGenerations, subscribeGenerations, type GleGeneration } from '../../db/gle'
+import { fetchGenerations } from '../../db/gle'
+import { useStore } from '../../store/useStore'
 import { C, F } from '../../theme'
 
 // BRAIN-screen panel for the Genetic Learning Engine (Layer 1b). Plots best/mean
-// fitness per generation from Supabase `gle_generations` (written by
-// brain/genetic/run.py) and live-updates via realtime. Degrades to a clear
-// call-to-action when the DB or the GLE runner isn't up yet.
+// fitness per generation from MongoDB `gle_generations` (written by
+// brain/genetic/run.py) and live-updates via the bus (`jarvis.gle.generation`,
+// stored in `gleGenerations`). Degrades to a clear CTA when the DB / runner is down.
 export function GleGenerations() {
-  const [gens, setGens] = useState<GleGeneration[]>([])
+  const gens = useStore((s) => s.gleGenerations)
+  const setGleGenerations = useStore((s) => s.setGleGenerations)
 
+  // one-time history load; live updates arrive via the bus → store slice
   useEffect(() => {
-    if (!dbReady) return
-    let unsub = () => {}
+    if (!dbReady()) return
     fetchGenerations(200).then((rows) => {
-      setGens(rows)
-      unsub = subscribeGenerations((row) => setGens((prev) => [...prev, row].slice(-200)))
+      if (rows.length) setGleGenerations(rows)
     }).catch(() => {})
-    return () => unsub()
-  }, [])
+  }, [setGleGenerations])
 
   const latest = gens[gens.length - 1]
   const best = gens.map((g) => g.best_fitness ?? 0)
@@ -35,8 +35,8 @@ export function GleGenerations() {
 
   return (
     <Panel title="Genetic Learning Engine · fitness evolution">
-      {!dbReady ? (
-        <Empty text="GLE offline · configure Supabase, then run  python -m brain.genetic.run" />
+      {!dbReady() ? (
+        <Empty text="GLE offline · set MONGODB_URI, then run  python -m brain.genetic.run" />
       ) : gens.length === 0 ? (
         <Empty text="No generations yet · start the GLE runner:  python -m brain.genetic.run" />
       ) : (

@@ -32,6 +32,20 @@ export const INTEG = {
   obsidianUrl: process.env.OBSIDIAN_URL || 'http://127.0.0.1:27124',
   obsidianKey: process.env.OBSIDIAN_API_KEY || '',
 
+  // Vibe-Trading engine (github.com/HKUDS/Vibe-Trading · pip install vibe-trading-ai)
+  // Installed as an MCP server; the CLI is `vibe-trading`. Blank until installed.
+  vibeBin: process.env.VIBE_BIN || firstExisting(
+    path.join(HOME, 'AppData/Local/Programs/Python/Python313/Scripts/vibe-trading.exe'),
+    path.join(HOME, 'AppData/Local/Programs/Python/Python312/Scripts/vibe-trading.exe'),
+    path.join(HOME, 'AppData/Roaming/Python/Python313/Scripts/vibe-trading.exe'),
+    'vibe-trading',
+  ),
+
+  // Slack — the ten profiles post reasoning into dedicated channels (Directive 1.8).
+  // Dormant until SLACK_BOT_TOKEN (xoxb-…) is set; no @slack/* dependency.
+  slackToken: (process.env.SLACK_BOT_TOKEN || '').trim(),
+  slackChannel: (process.env.SLACK_CHANNEL || '').trim(),
+
   hddPath: process.env.JARVIS_HDD || 'D:/BrainState',
 }
 
@@ -42,4 +56,6 @@ export function reportIntegrations() {
   console.log(`  · model    ${INTEG.hermesModel || '(hermes default)'}`)
   console.log(`  · tv app   ${INTEG.tradingViewAppId}`)
   console.log(`  · obsidian ${INTEG.obsidianUrl}`)
+  console.log(`  ${ok(INTEG.vibeBin)} vibe     ${INTEG.vibeBin}  (research/backtest engine · MCP)`)
+  console.log(`  ${INTEG.slackToken.startsWith('xoxb-') ? '●' : '○'} slack    ${INTEG.slackChannel || '(set SLACK_CHANNEL)'}  (10 profiles → dedicated channels)`)
 }

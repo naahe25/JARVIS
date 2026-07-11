@@ -1,107 +1,113 @@
-import { useEffect, useRef } from 'react'
+import { useState } from 'react'
 import { ScreenFrame } from './_shared'
 import { Panel } from '../components/ui/Panel'
 import { Row, Sep, Pill } from '../components/ui/Bits'
 import { LiveSignal } from '../components/panels/LiveSignal'
 import { NextEntry } from '../components/panels/NextEntry'
+import { VibeResearch } from '../components/panels/VibeResearch'
+import { TradingViewChart } from '../components/panels/TradingViewChart'
 import { useStore } from '../store/useStore'
+import { busSend } from '../sim/liveBus'
+import { TRADE_SYMBOLS } from '../db/symbols'
 import { C, F } from '../theme'
 
-// Fake candlestick chart on a canvas so the TRADING view is alive without the
-// real TradingView MCP mirror connected.
-function ChartCanvas() {
-  const ref = useRef<HTMLCanvasElement>(null)
-  const price = useStore((s) => s.price)
-  const dataRef = useRef<number[]>(Array.from({ length: 90 }, (_, i) => 2400 + Math.sin(i / 6) * 24 + Math.random() * 8))
-  useEffect(() => {
-    dataRef.current.push(price); if (dataRef.current.length > 120) dataRef.current.shift()
-    const cv = ref.current; if (!cv) return
-    const ctx = cv.getContext('2d')!
-    const dpr = window.devicePixelRatio || 1
-    const w = cv.clientWidth, h = cv.clientHeight
-    cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    ctx.clearRect(0, 0, w, h)
-    // grid
-    ctx.strokeStyle = C.goldBorder + '55'; ctx.lineWidth = 1
-    for (let i = 0; i <= 8; i++) { const y = (i / 8) * h; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke() }
-    for (let i = 0; i <= 12; i++) { const x = (i / 12) * w; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke() }
-    const d = dataRef.current
-    const max = Math.max(...d), min = Math.min(...d), span = max - min || 1
-    // candles
-    const cw = w / d.length
-    d.forEach((v, i) => {
-      const prev = d[i - 1] ?? v
-      const up = v >= prev
-      const y1 = h - ((prev - min) / span) * (h - 20) - 10
-      const y2 = h - ((v - min) / span) * (h - 20) - 10
-      ctx.strokeStyle = up ? C.green : C.red
-      ctx.fillStyle = (up ? C.green : C.red) + '55'
-      ctx.beginPath(); ctx.moveTo(i * cw + cw / 2, Math.min(y1, y2) - 4); ctx.lineTo(i * cw + cw / 2, Math.max(y1, y2) + 4); ctx.stroke()
-      ctx.fillRect(i * cw + 1, Math.min(y1, y2), cw - 2, Math.abs(y2 - y1) || 1)
-    })
-    // last price line
-    const ly = h - ((d[d.length - 1] - min) / span) * (h - 20) - 10
-    ctx.strokeStyle = C.goldBright; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(w, ly); ctx.stroke(); ctx.setLineDash([])
-  }, [price])
-  return <canvas ref={ref} style={{ width: '100%', height: '100%' }} />
+// Honest empty-state shown until the real profile publishes onto the bus.
+function Empty({ children }: { children: React.ReactNode }) {
+  return <div style={{ fontFamily: F.mono, fontSize: 10, color: C.goldDim, padding: '10px 2px', lineHeight: 1.5 }}>{children}</div>
 }
 
 const TF = ['MN', 'W', 'D', 'H4', 'H1', 'M15', 'M5']
 export function Trading() {
   const symbol = useStore((s) => s.symbol)
   const price = useStore((s) => s.price)
+  const setSymbol = useStore((s) => s.setSymbol)
+  const ms = useStore((s) => s.marketStructure)
+  const strat = useStore((s) => s.strategy)
+  const pine = useStore((s) => s.pineScript)
+  const emit = useStore((s) => s.emit)
+  const [tf, setTf] = useState('H1')
+
+  // Switching the instrument re-targets the live chart AND tells the backend to
+  // re-scan (JARVIS-MARKET / TradingView MCP mirror) for the new symbol.
+  const pickSymbol = (s: string) => {
+    if (s === symbol) return
+    setSymbol(s)
+    busSend('jarvis.tv.symbol', { symbol: s })
+    emit('agent', `JARVIS-MARKET · focus → ${s}`)
+  }
+
+  const applyPine = () => {
+    if (!pine) return
+    const sent = busSend('jarvis.tv.apply', { symbol, script: pine })
+    emit('agent', sent ? `JARVIS-PINESCRIPT · apply → chart (${symbol})` : 'JARVIS-PINESCRIPT · live bus offline — start server/bus.mjs to apply')
+  }
+  const copyPine = () => { if (pine) void navigator.clipboard?.writeText(pine) }
+
   return (
-    <ScreenFrame title="TRADING" sub={`${symbol} · ${price} · MCP MIRROR`}
-      right={<div style={{ display: 'flex', gap: 6 }}>{TF.map((t, i) => <Pill key={t} active={i > 1}>{t}</Pill>)}</div>}>
+    <ScreenFrame title="TRADING" sub={`${symbol} · ${price} · LIVE TRADINGVIEW`}
+      right={
+        <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+          <select value={symbol} onChange={(e) => pickSymbol(e.target.value)}
+            style={{ background: C.bgTerminal, border: `1px solid ${C.gold}66`, color: C.goldBright, borderRadius: 6, padding: '3px 8px', fontFamily: F.display, fontSize: 10, outline: 'none', cursor: 'pointer' }}>
+            {TRADE_SYMBOLS.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+          <div style={{ display: 'flex', gap: 6 }}>{TF.map((t) => <Pill key={t} active={t === tf} onClick={() => setTf(t)}>{t}</Pill>)}</div>
+        </div>
+      }>
       <div style={{ display: 'grid', gridTemplateColumns: '3fr 2fr', gap: 14, height: '100%' }}>
-        <Panel title="Live Chart · TradingView MCP" style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ flex: 1, minHeight: 0 }}><ChartCanvas /></div>
+        <Panel title={`Live Chart · ${symbol} · ${tf}`} style={{ display: 'flex', flexDirection: 'column' }}>
+          <div style={{ flex: 1, minHeight: 0 }}><TradingViewChart symbol={symbol} timeframe={tf} /></div>
         </Panel>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, minHeight: 0, overflowY: 'auto', paddingRight: 4 }}>
           <LiveSignal />
           <NextEntry />
-          <Panel title="Market Structure">
-            <div style={{ display: 'flex', gap: 6, marginBottom: 8, flexWrap: 'wrap' }}>
-              {TF.map((t, i) => (
-                <span key={t} style={{ fontFamily: F.mono, fontSize: 9, color: i % 3 === 0 ? C.green : i % 3 === 1 ? C.red : C.goldDim }}>
-                  {t} {i % 3 === 0 ? '▲' : i % 3 === 1 ? '▼' : '→'}
-                </span>
-              ))}
-            </div>
-            <Row label="H4 ORDER BLOCK" value="2412.80 – 2416.20" />
-            <Row label="FVG" value="2408.10 – 2410.55" />
-            <Row label="LIQUIDITY POOL" value="2401.00" valueColor={C.cyan} />
-            <Row label="DAILY BIAS" value="BULLISH" valueColor={C.green} />
+          <VibeResearch />
+          <Panel title="Market Structure" right={<span style={{ fontFamily: F.mono, fontSize: 9, color: C.goldDim }}>JARVIS-MARKET</span>}>
+            {ms ? (
+              <>
+                <div style={{ display: 'flex', gap: 6, marginBottom: 8, flexWrap: 'wrap' }}>
+                  {TF.map((t) => (
+                    <span key={t} style={{ fontFamily: F.mono, fontSize: 9, color: C.goldDim }}>{t}</span>
+                  ))}
+                </div>
+                <Row label="DAILY BIAS" value={ms.bias ?? '—'} valueColor={ms.bias === 'BULLISH' ? C.green : ms.bias === 'BEARISH' ? C.red : C.goldDim} />
+                <Row label="ORDER BLOCK" value={ms.orderBlock ? `${ms.orderBlock[0]} – ${ms.orderBlock[1]}` : '—'} />
+                <Row label="FVG" value={ms.fvg ? `${ms.fvg[0]} – ${ms.fvg[1]}` : '—'} />
+                <Row label="LIQUIDITY POOL" value={ms.liquidity ?? '—'} valueColor={C.cyan} />
+              </>
+            ) : (
+              <Empty>Awaiting JARVIS-MARKET structure scan — no report on the bus yet.</Empty>
+            )}
           </Panel>
 
           <Panel title="Strategy Status">
-            <Row label="STRATEGY" value="v3.4 · ICT-CONFLUENCE" />
-            <Row label="ACCURACY" value="86.4%" valueColor={C.goldBright} />
-            <Sep />
-            {['BOS confirmed', 'FVG tapped', 'HTF bias aligned', 'News window clear', 'RR ≥ 1.5'].map((c, i) => (
-              <div key={c} style={{ fontFamily: F.mono, fontSize: 10, color: i < 4 ? C.green : C.red }}>{i < 4 ? '✓' : '✗'} {c}</div>
-            ))}
-            <div style={{ display: 'flex', gap: 4, marginTop: 8 }}>
-              {Array.from({ length: 8 }).map((_, i) => (
-                <span key={i} style={{ width: 10, height: 10, borderRadius: '50%', background: i < 7 ? C.green : C.goldDim, boxShadow: i < 7 ? `0 0 6px ${C.green}` : 'none' }} />
-              ))}
-            </div>
+            {strat ? (
+              <>
+                <Row label="STRATEGY" value={strat.version} />
+                <Row label="ACCURACY" value={`${strat.accuracy}%`} valueColor={C.goldBright} />
+                <Sep />
+                {strat.checklist.map((c) => (
+                  <div key={c.label} style={{ fontFamily: F.mono, fontSize: 10, color: c.ok ? C.green : C.red }}>{c.ok ? '✓' : '✗'} {c.label}</div>
+                ))}
+                <div style={{ display: 'flex', gap: 4, marginTop: 8 }}>
+                  {Array.from({ length: strat.consensusTotal }).map((_, i) => {
+                    const on = i < strat.consensusPassed
+                    return <span key={i} style={{ width: 10, height: 10, borderRadius: '50%', background: on ? C.green : C.goldDim, boxShadow: on ? `0 0 6px ${C.green}` : 'none' }} />
+                  })}
+                </div>
+              </>
+            ) : (
+              <Empty>No strategy built yet — the consensus pipeline publishes here on each run.</Empty>
+            )}
           </Panel>
 
-          <Panel title="PineScript" right={<div style={{ display: 'flex', gap: 6 }}><Pill>COPY</Pill><Pill active>APPLY TO CHART</Pill></div>}>
-            <pre style={{ margin: 0, fontFamily: F.mono, fontSize: 9, color: C.gold, overflow: 'auto', height: '100%', lineHeight: 1.5 }}>
-{`//@version=5
-strategy("JARVIS ICT v3.4", overlay=true)
-bias = ta.ema(close,50) > ta.ema(close,200)
-fvg  = low > high[2]
-long = bias and fvg and bos
-if long
-    strategy.entry("L", strategy.long)
-    strategy.exit("X","L", limit=tp, stop=sl)
-plotshape(long, style=shape.triangleup,
-  color=color.lime, location=location.belowbar)`}
-            </pre>
+          <Panel title="PineScript" right={<div style={{ display: 'flex', gap: 6 }}><Pill onClick={copyPine}>COPY</Pill><Pill active onClick={applyPine}>APPLY TO CHART</Pill></div>}>
+            {pine ? (
+              <pre style={{ margin: 0, fontFamily: F.mono, fontSize: 9, color: C.gold, overflow: 'auto', height: '100%', lineHeight: 1.5 }}>{pine}</pre>
+            ) : (
+              <Empty>No script generated yet — JARVIS-PINESCRIPT emits Pine v5 on signal confirmation.</Empty>
+            )}
           </Panel>
         </div>
       </div>

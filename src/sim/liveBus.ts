@@ -8,6 +8,17 @@ import { PHASES } from '../theme'
 
 const WS_URL = (import.meta.env.VITE_BUS_WS as string) || 'ws://localhost:8787'
 
+// The live socket, held so the UI can publish back onto the bus (browser → NATS,
+// decoded by server/bus.mjs). Null until connected; busSend is a no-op otherwise.
+let liveWs: WebSocket | null = null
+
+/** Publish a subject onto the real bus from the browser (e.g. Apply-to-Chart).
+ *  Returns true if it was sent; false if the live bus isn't connected. */
+export function busSend(subject: string, payload: unknown): boolean {
+  if (!liveWs || liveWs.readyState !== WebSocket.OPEN) return false
+  try { liveWs.send(JSON.stringify({ subject, payload })); return true } catch { return false }
+}
+
 export function connectLiveBus(onLive: () => void): void {
   let ws: WebSocket
   try {
@@ -17,6 +28,7 @@ export function connectLiveBus(onLive: () => void): void {
   }
 
   ws.onopen = () => {
+    liveWs = ws
     useStore.getState().emit('brain', `bus connected · ${WS_URL}`)
     onLive()
   }
@@ -77,8 +89,61 @@ export function connectLiveBus(onLive: () => void): void {
       case 'jarvis.agent.status':
         s.emit('agent', `${p.profile ?? 'agent'} · ${p.text ?? ''}`)
         break
+      case 'jarvis.market.report':
+        s.setMarketStructure({
+          symbol: p.symbol ?? s.symbol,
+          bias: p.bias === 'BUY' ? 'BULLISH' : p.bias === 'SELL' ? 'BEARISH' : (p.bias ?? null),
+          orderBlock: Array.isArray(p.ob) ? [p.ob[0], p.ob[1]] : null,
+          fvg: Array.isArray(p.fvg) ? [p.fvg[0], p.fvg[1]] : null,
+          liquidity: p.liquidity ?? null,
+        })
+        if (p.symbol && typeof p.price === 'number') s.setMarket(p.symbol, p.price)
+        break
+      case 'jarvis.strategy.status':
+        s.setStrategy({
+          version: p.version ?? '—',
+          accuracy: p.accuracy ?? 0,
+          checklist: Array.isArray(p.checklist) ? p.checklist : [],
+          consensusPassed: p.consensus?.passed ?? p.consensusPassed ?? 0,
+          consensusTotal: p.consensus?.total ?? p.consensusTotal ?? 8,
+        })
+        break
+      case 'jarvis.tv.apply':
+        if (p.script) s.setPineScript(String(p.script))
+        break
+      case 'jarvis.vibe.state':
+        s.setVibe({
+          installed: p.installed ?? s.vibe.installed,
+          enabled: p.enabled ?? s.vibe.enabled,
+          liveBrokerTrading: p.liveBrokerTrading ?? s.vibe.liveBrokerTrading,
+          broker: p.broker ?? s.vibe.broker,
+          killEngaged: p.killEngaged ?? s.vibe.killEngaged,
+          activeFactors: p.activeFactors ?? s.vibe.activeFactors,
+          lastRun: p.lastRun ?? s.vibe.lastRun,
+        })
+        break
+      case 'jarvis.vibe.behavior':
+        s.setVibe({ behaviorProfile: {
+          disposition: p.disposition ?? null, overtrading: p.overtrading ?? null,
+          momentumChasing: p.momentumChasing ?? null, anchoring: p.anchoring ?? null,
+          winRate: p.winRate ?? null, holdingDays: p.holdingDays ?? null,
+        } })
+        break
+      case 'jarvis.gle.generation':
+        s.pushGleGeneration({
+          generation: p.generation ?? 0,
+          best_fitness: p.best_fitness ?? null,
+          mean_fitness: p.mean_fitness ?? null,
+          worst_fitness: p.worst_fitness ?? null,
+          diversity: p.diversity ?? null,
+          mutation_pm: p.mutation_pm ?? null,
+          population: p.population ?? null,
+          best_genome: p.best_genome ?? null,
+        })
+        break
     }
   }
 
   ws.onerror = () => { /* stays on local sim */ }
+  ws.onclose = () => { if (liveWs === ws) liveWs = null }
 }

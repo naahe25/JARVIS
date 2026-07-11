@@ -20,6 +20,27 @@ const SYMBOLS = ['XAUUSD', 'EURUSD', 'GBPJPY', 'BTCUSD', 'US30', 'NAS100']
 
 const rnd = (a: number, b: number) => a + Math.random() * (b - a)
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v))
+const digitsFor = (sym: string) => (sym === 'XAUUSD' ? 2 : sym.includes('USD') && sym.length === 6 ? 4 : 2)
+
+// A compact, real Pine v5 template parameterised by the live symbol + R:R — the
+// shape JARVIS-PINESCRIPT emits. Used in sim mode; the live daemon publishes its
+// own via jarvis.tv.apply which overrides this.
+function pineFor(symbol: string, rr: number): string {
+  return `//@version=5
+strategy("JARVIS ${symbol} · ICT v3", overlay=true)
+emaFast = ta.ema(close, 50)
+emaSlow = ta.ema(close, 200)
+bias    = emaFast > emaSlow
+fvg     = low > high[2]
+bos     = ta.crossover(close, ta.highest(high, 20)[1])
+long    = bias and fvg and bos
+tp = close * (1 + ${(0.003 * rr).toFixed(4)})
+sl = close * (1 - 0.003)
+if long
+    strategy.entry("L", strategy.long)
+    strategy.exit("X", "L", limit=tp, stop=sl)
+plotshape(long, style=shape.triangleup, color=color.lime, location=location.belowbar)`
+}
 
 // oscillator phases for the four neuromodulators
 let osc = [0, 1.7, 3.1, 4.6]
@@ -31,6 +52,8 @@ let nextConfirmIn = rnd(9, 16) // seconds until a setup confirms
 let resolveT = 0
 
 let conceptTimer = 0
+let msTimer = 0          // market-structure refresh cadence
+let simStratVer = 0      // sim strategy build number
 let lastEmit = 0
 let started = false
 let live = false // when the real bus takes over, the sim stands down
@@ -159,6 +182,22 @@ export function startEngine() {
     s.setBrain({ step, phaseIndex, neuromods: nm, predErr: perr, concepts, regionActivity, memoryFormations })
     s.setMarket(s.symbol, price)
 
+    // ── market structure panel (sim): S/R bands around the live price ──
+    msTimer += dt
+    if (!signalsExternal && (msTimer > 1.5 || !s.marketStructure)) {
+      msTimer = 0
+      const dg = digitsFor(s.symbol)
+      const p = (n: number) => Number(n.toFixed(dg))
+      const ob = price * 0.0016, fv = price * 0.003
+      s.setMarketStructure({
+        symbol: s.symbol,
+        bias: s.nextEntry.direction === 'BUY' ? 'BULLISH' : 'BEARISH',
+        orderBlock: [p(price - ob), p(price + ob)],
+        fvg: [p(price - fv), p(price - fv * 0.6)],
+        liquidity: p(price - price * 0.004),
+      })
+    }
+
     // ── voice waveform ──
     if (s.speaking) {
       s.setWaveform(Array.from({ length: 30 }, () => rnd(0.15, 1)))
@@ -273,6 +312,22 @@ function confirmSignal(set: ReturnType<typeof useStore.getState>, price: number)
   set.setSignal(sig)
   set.setSignalStatus('MONITORING')
   set.setStatus('SIGNAL CONFIRMED', 'signal')
+  // strategy status + generated PineScript for the TRADING panels (sim source)
+  const checklist = [
+    { label: 'HTF bias aligned', ok: true },
+    { label: 'Order block tapped', ok: true },
+    { label: 'FVG present', ok: true },
+    { label: 'Backtest ≥ 80%', ok: sig.accuracy >= 80 },
+    { label: 'RR ≥ 1.5', ok: sig.rr >= 1.5 },
+  ]
+  set.setStrategy({
+    version: `v3.${++simStratVer} · ICT-CONFLUENCE`,
+    accuracy: sig.accuracy,
+    checklist,
+    consensusPassed: checklist.filter((c) => c.ok).length,
+    consensusTotal: checklist.length,
+  })
+  set.setPineScript(pineFor(sig.symbol, sig.rr))
   set.setNextEntry({ ...useStore.getState().nextEntry, scanning: true, confidence: 0, direction: Math.random() > 0.5 ? 'BUY' : 'SELL' })
   set.emit('agent', `JARVIS-TRADEREPORT · ${sig.direction} ${sig.symbol} @ ${sig.entry} · RR ${sig.rr} · conf ${sig.confidence}`)
   set.emit('brain', 'R-STDP armed · motor pathway reinforced on outcome')

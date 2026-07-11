@@ -2,6 +2,7 @@
 # Biological brain + bus
 numpy>=1.26
 nats-py>=2.6            # NATS message bus client (:4222)
+psutil>=5.9            # GLE 2-of-6-core cap + idle priority (Directive 2.3.4; degrades gracefully if absent)
 
 # Voice layer
 fastapi>=0.110
@@ -12,6 +13,6 @@ soundfile>=0.12
 numpy-quaternion; sys_platform == "never"   # placeholder guard, ignore
 
 # Data / integration
-supabase>=2.4           # Supabase Postgres + realtime
+pymongo>=4.6            # MongoDB Atlas M0 — GLE write path (brain/genetic/store.py)
 httpx>=0.27             # Obsidian Local REST + Ollama HTTP
 python-dotenv>=1.0

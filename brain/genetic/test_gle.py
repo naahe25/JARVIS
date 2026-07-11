@@ -8,6 +8,16 @@ and adaptive mutation (Pm rises as diversity falls). No pytest dependency.
 """
 from __future__ import annotations
 
+import sys
+
+# Windows consoles default to cp1252 and crash on the report's Unicode (·, →).
+# Force UTF-8 so the test is portable and never dies on an encoding error.
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except Exception:  # noqa: BLE001
+    pass
+
 from . import config as cfg
 from .chromosome import Chromosome, clamp_gene, random_genome
 from .engine import GeneticEngine

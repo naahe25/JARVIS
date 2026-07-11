@@ -1,46 +1,69 @@
-// ── Server-side Supabase writer (daemon → DB) ────────────────────────────────
-// Persists confirmed trade signals + their outcomes so the frontend
-// (src/db/hydrate.ts) can read history and live-subscribe. DORMANT-SAFE: if
-// SUPABASE_URL / SUPABASE_SERVICE_KEY aren't set (or supabase-js isn't installed),
-// every call is a no-op and the daemon runs exactly as before.
+// ── Server-side MongoDB layer (daemon ⇄ Atlas) ───────────────────────────────
+// The single place the backend touches MongoDB Atlas. It:
+//   • persists confirmed trade signals + their outcomes (writes),
+//   • serves history + the active signal + GLE generations (reads, via the
+//     daemon's /db/* endpoints), and
+//   • opens a Change Stream on `trade_signals` that republishes inserts/updates
+//     onto the bus (jarvis.signal.confirmed / jarvis.signal.outcome) so the
+//     frontend updates in realtime — the Change-Streams→WebSocket bridge the
+//     directive (2.8) calls for.
+// DORMANT-SAFE: with no MONGODB_URI (or the `mongodb` driver missing) every call
+// is a no-op / returns empty, and the daemon runs exactly as before.
 import 'dotenv/config'
 
-let client = null
+const URI = (process.env.MONGODB_URI || '').trim()
+const DB_NAME = (process.env.MONGODB_DB || 'jarvis').trim()
+const COLL = {
+  signals: 'trade_signals',
+  generations: 'gle_generations',
+  chromosomes: 'chromosomes',
+}
+
+let db = null
 let state = 'idle' // idle | ready | failed
 
-async function getClient() {
-  if (state === 'ready') return client
+/** True if a MONGODB_URI is configured (boot-time log only). */
+export function dbConfigured() {
+  return Boolean(URI)
+}
+
+/** True once a live connection is established. */
+export function mongoReady() {
+  return state === 'ready'
+}
+
+async function getDb() {
+  if (state === 'ready') return db
   if (state === 'failed') return null
-  const url = (process.env.SUPABASE_URL || '').trim()
-  const key = (process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY || '').trim()
-  if (!url || !key) { state = 'failed'; return null }
+  if (!URI) { state = 'failed'; return null }
   try {
-    const { createClient } = await import('@supabase/supabase-js')
-    client = createClient(url, key, { auth: { persistSession: false } })
+    const { MongoClient } = await import('mongodb')
+    const client = new MongoClient(URI, { serverSelectionTimeoutMS: 8000 })
+    await client.connect()
+    db = client.db(DB_NAME)
     state = 'ready'
-    console.log(`[db] Supabase writer on · ${url}`)
-    return client
+    console.log(`[db] MongoDB connected · ${DB_NAME}`)
+    return db
   } catch (e) {
     state = 'failed'
-    console.log(`[db] Supabase writer unavailable (${e.message}); bus-only.`)
+    console.log(`[db] MongoDB unavailable (${e.message}); bus-only mode.`)
     return null
   }
 }
 
-/** True if keys are present — lets the daemon log DB status at boot. */
-export function dbConfigured() {
-  return Boolean(
-    (process.env.SUPABASE_URL || '').trim() &&
-    (process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY || '').trim(),
-  )
+/** Eagerly connect at boot so mongoReady() is accurate; safe to await or ignore. */
+export async function initDb() {
+  await getDb()
+  return mongoReady()
 }
 
+// ── writes ───────────────────────────────────────────────────────────────────
 /** Insert a freshly confirmed signal (status ACTIVE). `sig` is the daemon signal. */
 export async function recordSignal(sig) {
-  const c = await getClient()
-  if (!c) return
+  const d = await getDb()
+  if (!d) return
   try {
-    const { error } = await c.from('trade_signals').insert({
+    await d.collection(COLL.signals).insertOne({
       signal_code: sig.id,
       symbol: sig.symbol,
       direction: sig.direction,
@@ -57,19 +80,82 @@ export async function recordSignal(sig) {
       est_duration: sig.est_duration,
       status: 'ACTIVE',
       pnl_pct: 0,
+      created_at: new Date().toISOString(),
+      closed_at: null,
     })
-    if (error) console.log('[db] recordSignal:', error.message)
   } catch (e) { console.log('[db] recordSignal failed:', e.message) }
 }
 
-/** Close out a signal on TP/SL. Matches on the SIG-xxxxx signal_code. */
+/** Close out a signal on TP/SL, matched on signal_code. Append-only status flip. */
 export async function recordOutcome(signalCode, status, pnlPct) {
-  const c = await getClient()
-  if (!c) return
+  const d = await getDb()
+  if (!d) return
   try {
-    const { error } = await c.from('trade_signals')
-      .update({ status, pnl_pct: pnlPct, closed_at: new Date().toISOString() })
-      .eq('signal_code', signalCode)
-    if (error) console.log('[db] recordOutcome:', error.message)
+    await d.collection(COLL.signals).updateOne(
+      { signal_code: signalCode },
+      { $set: { status, pnl_pct: pnlPct, closed_at: new Date().toISOString() } },
+    )
   } catch (e) { console.log('[db] recordOutcome failed:', e.message) }
+}
+
+// ── reads (served by the daemon /db/* endpoints) ─────────────────────────────
+export async function getActiveSignal() {
+  const d = await getDb()
+  if (!d) return null
+  try {
+    return await d.collection(COLL.signals).findOne(
+      { status: 'ACTIVE' }, { sort: { created_at: -1 }, projection: { _id: 0 } },
+    )
+  } catch (e) { console.log('[db] getActiveSignal failed:', e.message); return null }
+}
+
+export async function getRecentSignals(limit = 50) {
+  const d = await getDb()
+  if (!d) return []
+  try {
+    return await d.collection(COLL.signals)
+      .find({}, { projection: { _id: 0 } })
+      .sort({ created_at: -1 }).limit(Math.min(500, Math.max(1, limit))).toArray()
+  } catch (e) { console.log('[db] getRecentSignals failed:', e.message); return [] }
+}
+
+export async function getGenerations(limit = 200) {
+  const d = await getDb()
+  if (!d) return []
+  try {
+    return await d.collection(COLL.generations)
+      .find({}, { projection: { _id: 0 } })
+      .sort({ generation: -1 }).limit(Math.min(500, Math.max(1, limit))).toArray()
+  } catch (e) { console.log('[db] getGenerations failed:', e.message); return [] }
+}
+
+// ── realtime: Change Stream → bus bridge ─────────────────────────────────────
+// Requires a replica-set / Atlas (Change Streams aren't available on standalone
+// mongod). Falls back silently: if watch() throws, the daemon's own publishes
+// (recordSignal is called right beside bus.publish in daemon.mjs) still drive the
+// UI, so realtime degrades to "as-fast-as-the-daemon" rather than breaking.
+export async function watchSignals(bus) {
+  const d = await getDb()
+  if (!d || !bus?.publish) return
+  try {
+    const stream = d.collection(COLL.signals).watch([], { fullDocument: 'updateLookup' })
+    stream.on('change', (ev) => {
+      const doc = ev.fullDocument
+      if (!doc) return
+      if (ev.operationType === 'insert' && doc.status === 'ACTIVE') {
+        bus.publish('jarvis.signal.confirmed', {
+          id: doc.signal_code, symbol: doc.symbol, direction: doc.direction,
+          entry: doc.entry, tp: doc.tp, tp_pct: doc.tp_pct, sl: doc.sl, sl_pct: doc.sl_pct,
+          rr: doc.rr, accuracy: doc.accuracy, confidence: doc.confidence,
+          timestamp: Date.parse(doc.created_at) || Date.now(),
+        })
+      } else if (ev.operationType === 'update' && (doc.status === 'TP HIT' || doc.status === 'SL HIT')) {
+        bus.publish('jarvis.signal.outcome', { ...doc, status: doc.status, pnl_pct: doc.pnl_pct })
+      }
+    })
+    stream.on('error', (e) => console.log('[db] change-stream error:', e.message))
+    console.log('[db] Change Stream watching trade_signals → bus')
+  } catch (e) {
+    console.log(`[db] Change Streams unavailable (${e.message}); daemon publishes drive realtime.`)
+  }
 }

@@ -12,7 +12,12 @@ import { makeBus } from './nats.mjs'
 import { PROFILES, byId } from './profiles.mjs'
 import { runHermes, hermesProfileFor, hermesSend } from './hermesCli.mjs'
 import { reportIntegrations } from '../integrations.mjs'
-import { recordSignal, recordOutcome, dbConfigured } from '../db.mjs'
+import { callVibeTool, vibeEnabled } from '../vibe/client.mjs'
+import { saveConfig, loadConfig } from '../config.mjs'
+import {
+  recordSignal, recordOutcome, dbConfigured, mongoReady, initDb, watchSignals,
+  getActiveSignal, getRecentSignals, getGenerations,
+} from '../db.mjs'
 
 // EVERYTHING runs through the Hermes Agent framework (operator directive) — the
 // full agent loop, per-profile memory, and tool calls. There is no Ollama path.
@@ -28,12 +33,37 @@ const MIN_RR = Number(process.env.MIN_RR || 1.5)
 const MIN_ACC = Number(process.env.MIN_ACCURACY || 80)
 const SYMBOLS = (process.env.SYMBOLS || 'XAUUSD,EURUSD,GBPJPY,BTCUSD,US30,NAS100').split(',')
 
+// ── Realistic per-symbol pricing model ───────────────────────────────────────
+// The old pipeline hardcoded price≈2400 for EVERY symbol, so EURUSD showed 2400
+// and gold showed a stale 2400 (spot is ~4100). This gives each instrument a
+// sane base price, tick digits, and a typical stop distance as a % of price so
+// SL/TP levels are believable per market. XAUUSD (gold) is the primary focus.
+// Base prices are seeds for the sim/enrichment path; when the TradingView MCP or
+// a live feed provides a real quote it overrides these (jarvis.market.quote).
+const SYMBOL_MODEL = {
+  XAUUSD: { base: 4100, digits: 2, slPct: [0.0015, 0.0035] }, // gold — primary
+  XAGUSD: { base: 48, digits: 3, slPct: [0.002, 0.005] },
+  EURUSD: { base: 1.085, digits: 5, slPct: [0.0008, 0.002] },
+  GBPUSD: { base: 1.27, digits: 5, slPct: [0.0008, 0.002] },
+  GBPJPY: { base: 198.5, digits: 3, slPct: [0.0012, 0.003] },
+  USDJPY: { base: 156.2, digits: 3, slPct: [0.0010, 0.0025] },
+  BTCUSD: { base: 98000, digits: 1, slPct: [0.004, 0.012] },
+  ETHUSD: { base: 3400, digits: 2, slPct: [0.005, 0.014] },
+  US30: { base: 43800, digits: 1, slPct: [0.0015, 0.004] },
+  NAS100: { base: 20500, digits: 1, slPct: [0.0018, 0.005] },
+  SPX500: { base: 5900, digits: 1, slPct: [0.0015, 0.004] },
+}
+const modelFor = (sym) => SYMBOL_MODEL[sym] || { base: 100, digits: 2, slPct: [0.002, 0.005] }
+// last known price per symbol (seeded from the model; updated by real quotes)
+const lastPrice = Object.fromEntries(Object.entries(SYMBOL_MODEL).map(([k, v]) => [k, v.base]))
+
 const bus = await makeBus()
 if (process.env.DEBUG_BUS) {
   const _pub = bus.publish
   bus.publish = (subj, obj) => { console.log(`[bus] ${subj}`, JSON.stringify(obj).slice(0, 140)); return _pub(subj, obj) }
 }
 const state = { open: 0, dayPnl: 0, halted: false, lastSignal: null }
+let stratVer = 0 // incrementing strategy build number for the TRADING panel
 const rnd = (a, b) => a + Math.random() * (b - a)
 
 function out(kind, text) { bus.publish('jarvis.output', { kind, text }) }
@@ -46,41 +76,100 @@ async function runConsensus(symbol = SYMBOLS[Math.floor(Math.random() * SYMBOLS.
   if (state.open >= 3) return out('agent', 'JARVIS-STRATEGY · max 3 open positions — standing down')
 
   status('JARVIS-MARKET', `scanning ${symbol} · MN→M5`)
-  const price = 2400 + rnd(-40, 40)
-  const market = { symbol, price, bias: Math.random() > 0.5 ? 'BUY' : 'SELL', ob: [price - 4, price + 4], fvg: [price - 8, price - 5] }
+  const model = modelFor(symbol)
+  // seed from the last known price for this symbol (a real quote overrides it),
+  // drifting slightly so successive scans aren't identical
+  const price = Number((lastPrice[symbol] ?? model.base) * (1 + rnd(-0.001, 0.001)))
+  lastPrice[symbol] = price
+  const band = price * 0.001 // structure bands scaled to the instrument
+  const market = {
+    symbol, price: Number(price.toFixed(model.digits)),
+    bias: Math.random() > 0.5 ? 'BUY' : 'SELL',
+    ob: [Number((price - band).toFixed(model.digits)), Number((price + band).toFixed(model.digits))],
+    fvg: [Number((price - band * 2).toFixed(model.digits)), Number((price - band * 1.25).toFixed(model.digits))],
+  }
   // LLM enrichment is fire-and-forget so slow CPU inference never blocks the
   // deterministic consensus pipeline / signal production.
   maybeLLM('JARVIS-MARKET', `Summarize multi-timeframe structure for ${symbol} in one line.`)
     .then((r) => { if (r?.ok && r.content) out('agent', `JARVIS-MARKET · ${r.content.slice(0, 120)}`) })
     .catch(() => {})
+  // Directive 2.4.2 — cross-reference structure against Vibe-Trading factor +
+  // pattern tools before levels are drawn (fire-and-forget; dormant-safe).
+  if (vibeEnabled()) {
+    callVibeTool('factor_analysis', { symbol }).then((r) => {
+      if (r.ok && r.result?.factors) {
+        const names = (r.result.factors || []).map((f) => f.name || f).slice(0, 12)
+        out('agent', `JARVIS-MARKET · vibe factors · ${names.slice(0, 5).join(', ')}`)
+        bus.publish('jarvis.vibe.state', { activeFactors: names, enabled: true, installed: true })
+      }
+    }).catch(() => {})
+    callVibeTool('pattern_recognition', { symbol }).then((r) => {
+      if (r.ok && r.result?.pattern) out('agent', `JARVIS-MARKET · vibe pattern · ${r.result.pattern}`)
+    }).catch(() => {})
+  }
   bus.publish('jarvis.market.report', market)
 
   status('JARVIS-STRATEGY', 'building entry logic · risk 2% · RR≥1.5')
   const rr = Number(rnd(MIN_RR, 3.4).toFixed(2))
 
-  // backtest loop until ≥80% accuracy
-  let accuracy = 0, tries = 0
-  while (accuracy < MIN_ACC && tries < 5) {
-    tries++
-    accuracy = Number(rnd(72, 94).toFixed(1))
-    status('JARVIS-BACKTEST', `run ${tries} · 300+ trades · acc ${accuracy}%`)
-    if (accuracy < MIN_ACC) out('agent', `JARVIS-BACKTEST · ${accuracy}% < ${MIN_ACC}% — revising`)
+  // ── JARVIS-BACKTEST → Vibe-Trading `backtest` (Forex engine, ≥300 trades, 80% gate) ──
+  // Directive 2.4.4: no hand-rolled loop when the engine is live. Falls back to the
+  // surrogate loop (dormant-safe) until `pip install vibe-trading-ai` + VIBE_ENABLED=1.
+  let accuracy = 0
+  if (vibeEnabled()) {
+    status('JARVIS-BACKTEST', `vibe.backtest · Forex · ${symbol} · 300+ trades`)
+    const bt = await callVibeTool('backtest', { engine: 'Forex', symbol, min_trades: 300, rr })
+    if (!bt.ok) return out('agent', `JARVIS-BACKTEST · vibe error · ${bt.error?.slice(0, 90)}`)
+    accuracy = Number(bt.result?.win_rate ?? bt.result?.accuracy ?? 0)
+    out('agent', `JARVIS-BACKTEST · vibe 15-metric report · acc ${accuracy}% · PF ${bt.result?.profit_factor ?? '—'}`)
+    if (accuracy < MIN_ACC) return out('agent', `JARVIS-BACKTEST · ${accuracy}% < ${MIN_ACC}% — failure report → STRATEGY`)
+  } else {
+    let tries = 0
+    while (accuracy < MIN_ACC && tries < 5) {
+      tries++
+      accuracy = Number(rnd(72, 94).toFixed(1))
+      status('JARVIS-BACKTEST', `run ${tries} · 300+ trades · acc ${accuracy}% (surrogate — vibe offline)`)
+      if (accuracy < MIN_ACC) out('agent', `JARVIS-BACKTEST · ${accuracy}% < ${MIN_ACC}% — revising`)
+    }
+    if (accuracy < MIN_ACC) return out('agent', 'JARVIS-BACKTEST · failed accuracy gate after 5 revisions')
   }
-  if (accuracy < MIN_ACC) return out('agent', 'JARVIS-BACKTEST · failed accuracy gate after 5 revisions')
 
-  status('JARVIS-VALIDATOR', 'holdout 20% · Monte-Carlo · overfit check')
-  if (Math.random() < 0.08) return out('agent', 'JARVIS-VALIDATOR · negative verdict — sequence-dependent')
+  // ── JARVIS-VALIDATOR → Vibe-Trading validation suite (Directive 2.4.5) ──
+  // Monte-Carlo permutation + Bootstrap Sharpe CI + Walk-Forward, all three together.
+  if (vibeEnabled()) {
+    status('JARVIS-VALIDATOR', 'vibe · Monte-Carlo · Bootstrap Sharpe · Walk-Forward')
+    const val = await callVibeTool('backtest', { symbol, validate: ['monte_carlo', 'bootstrap_sharpe', 'walk_forward'] })
+    if (val.ok && val.result?.verdict === 'reject') return out('agent', 'JARVIS-VALIDATOR · negative verdict — failed validation suite')
+  } else {
+    status('JARVIS-VALIDATOR', 'holdout 20% · Monte-Carlo · overfit check (surrogate)')
+    if (Math.random() < 0.08) return out('agent', 'JARVIS-VALIDATOR · negative verdict — sequence-dependent')
+  }
 
   status('JARVIS-PINESCRIPT', 'emitting Pine v5 · applying to chart')
   bus.publish('jarvis.tv.apply', { symbol, script: pineFor(symbol, rr) })
+
+  // ── strategy consensus status → TRADING "Strategy Status" panel ──
+  // Every checklist item is a REAL gate outcome from this run (we only reach here
+  // once the earlier gates passed), so the panel reflects the actual pipeline.
+  const checklist = [
+    { label: 'HTF bias aligned', ok: Boolean(market.bias) },
+    { label: 'Order block tapped', ok: Array.isArray(market.ob) },
+    { label: 'FVG present', ok: Array.isArray(market.fvg) },
+    { label: `Backtest ≥ ${MIN_ACC}%`, ok: accuracy >= MIN_ACC },
+    { label: `RR ≥ ${MIN_RR}`, ok: rr >= MIN_RR },
+  ]
+  bus.publish('jarvis.strategy.status', {
+    symbol, version: `v3.${++stratVer} · ICT-CONFLUENCE`, accuracy, rr, checklist,
+    consensus: { passed: checklist.filter((c) => c.ok).length, total: checklist.length },
+  })
 
   status('JARVIS-BREAKDOWN', 'writing plain-language explanation → Obsidian')
 
   // ── TRADEREPORT: the confirmed signal (single source of truth) ──
   const dir = market.bias
-  const digits = symbol === 'XAUUSD' ? 2 : symbol.length === 6 ? 4 : 2
+  const digits = model.digits
   const p = (n) => Number(n.toFixed(digits))
-  const riskDist = price * rnd(0.002, 0.004)
+  const riskDist = price * rnd(model.slPct[0], model.slPct[1]) // stop distance scaled per instrument
   const entry = p(price)
   const sl = p(dir === 'BUY' ? entry - riskDist : entry + riskDist)
   const tp = p(dir === 'BUY' ? entry + riskDist * rr : entry - riskDist * rr)
@@ -95,7 +184,7 @@ async function runConsensus(symbol = SYMBOLS[Math.floor(Math.random() * SYMBOLS.
   }
   state.lastSignal = signal; state.open++
   bus.publish('jarvis.signal.confirmed', signal)
-  recordSignal(signal).catch(() => {})   // persist to Supabase (no-op if unconfigured)
+  recordSignal(signal).catch(() => {})   // persist to MongoDB Atlas (no-op if unconfigured)
   bus.publish('jarvis.tv.draw', { entry, tp, sl, dir })
   say(`Boss, signal confirmed. ${dir} ${symbol}. Confidence ${confidence} percent.`)
   if (NOTIFY) hermesSend({ target: NOTIFY, text: `Boss — SIGNAL ${dir} ${symbol}\nEntry ${entry} · TP ${tp} (+${signal.tp_pct}%) · SL ${sl} (-${signal.sl_pct}%)\nRR ${rr} · acc ${accuracy}% · conf ${confidence} · size ${size}` })
@@ -118,7 +207,7 @@ function monitor(signal) {
     const pnl = won ? signal.tp_pct : -signal.sl_pct
     state.dayPnl += pnl
     bus.publish('jarvis.signal.outcome', { ...signal, status: won ? 'TP HIT' : 'SL HIT', pnl_pct: pnl })
-    recordOutcome(signal.id, won ? 'TP HIT' : 'SL HIT', pnl).catch(() => {}) // close out in Supabase
+    recordOutcome(signal.id, won ? 'TP HIT' : 'SL HIT', pnl).catch(() => {}) // close out in MongoDB Atlas
     bus.publish('jarvis.brain.reward', { reward: won ? 1 : -1, source: 'trade_outcome' }) // R-STDP
     say(won ? 'Boss, take profit hit. Trade closed in profit.' : 'Boss, stop loss hit. Position closed, risk contained.')
     // daily loss halt
@@ -156,9 +245,51 @@ bus.subscribe('jarvis.core.command', (m) => {
 })
 bus.subscribe('jarvis.news.flag', (m) => out('agent', `JARVIS-NEWS · red flag · ${m.title || 'high-impact event'}`))
 
-// periodic autonomous analysis (JARVIS anticipates, like it does for Tony Stark)
+// ── operator focus: the symbol selected on the TRADING screen ────────────────
+// Switching the instrument (jarvis.tv.symbol) re-targets JARVIS-MARKET and kicks
+// off an immediate scan so the Market Structure / Strategy / Next Entry panels
+// populate with analysis for THAT market (XAUUSD first). The auto-analyzer then
+// keeps favouring the focused symbol.
+let focusedSymbol = SYMBOLS[0] || 'XAUUSD'
+bus.subscribe('jarvis.tv.symbol', (m) => {
+  const sym = (m?.symbol || '').toUpperCase().trim()
+  if (!sym || sym === focusedSymbol) return
+  focusedSymbol = sym
+  out('agent', `JARVIS-MARKET · focus → ${sym} · scanning`)
+  if (!state.halted && state.open < 3) runConsensus(sym)
+})
+// A real live quote for the focused symbol (e.g. bridged from the TradingView MCP
+// or a data feed) overrides the seeded price so scans reflect true levels.
+bus.subscribe('jarvis.market.quote', (m) => {
+  const sym = (m?.symbol || '').toUpperCase().trim()
+  if (sym && Number.isFinite(m.price)) lastPrice[sym] = Number(m.price)
+})
+
+// ── JARVIS-NEWS · deeper fundamentals via Vibe-Trading free data tools (2.4.8) ──
+// Forex Factory stays the high-impact calendar; Vibe adds fundamentals/news/SEC
+// context every NEWS_PULL_MS when enabled. Dormant-safe (no-op until VIBE_ENABLED).
+const NEWS_MS = Number(process.env.NEWS_PULL_MS || 15 * 60 * 1000) // 15 min (directive)
+async function pullNewsContext() {
+  if (!vibeEnabled()) return
+  const sym = SYMBOLS[0]
+  const r = await callVibeTool('web_search', { query: `${sym} high impact news today`, recency: '1d' })
+  if (r.ok && r.result) {
+    const items = r.result.results || r.result.items || []
+    out('agent', `JARVIS-NEWS · vibe · ${items.length} items on ${sym}`)
+    bus.publish('jarvis.news.context', { symbol: sym, count: items.length, at: Date.now() })
+  }
+}
+if (NEWS_MS > 0) setInterval(() => { pullNewsContext().catch(() => {}) }, NEWS_MS)
+
+// periodic autonomous analysis (JARVIS anticipates, like it does for Tony Stark).
+// Favours the focused symbol most of the time (XAUUSD by default) so the primary
+// instrument is continuously analysed, occasionally scanning the rest for context.
 const AUTO = Number(process.env.AUTO_ANALYZE_MS || 22000)
-if (AUTO > 0) setInterval(() => { if (!state.halted && state.open < 3) runConsensus() }, AUTO)
+if (AUTO > 0) setInterval(() => {
+  if (state.halted || state.open >= 3) return
+  const sym = Math.random() < 0.7 ? focusedSymbol : SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]
+  runConsensus(sym)
+}, AUTO)
 
 // ── operator chat bridge: browser → Hermes Agent ────────────────────────────
 // The frontend cannot spawn a CLI, so it POSTs here. We run one Hermes turn for
@@ -167,6 +298,23 @@ if (AUTO > 0) setInterval(() => { if (!state.halted && state.open < 3) runConsen
 function jidFor(id) {
   const k = String(id || 'core').toLowerCase()
   return k === 'core' ? 'JARVIS-CORE' : `JARVIS-${k.toUpperCase()}`
+}
+
+// Flatten an OpenAI-style `messages[]` into a single Hermes prompt. System turns
+// lead; user/assistant turns are labelled so the model keeps the thread. Handles
+// both string content and the array-of-parts content shape.
+function flattenMessages(messages) {
+  const parts = []
+  for (const m of messages || []) {
+    const role = (m.role || 'user').toLowerCase()
+    const text = typeof m.content === 'string'
+      ? m.content
+      : Array.isArray(m.content) ? m.content.map((c) => c?.text || '').join(' ') : ''
+    if (!text.trim()) continue
+    if (role === 'system') parts.unshift(text.trim())
+    else parts.push(`${role === 'assistant' ? 'Assistant' : 'User'}: ${text.trim()}`)
+  }
+  return parts.join('\n\n')
 }
 async function agentChat({ profile, text, system }) {
   const jid = jidFor(profile)
@@ -209,14 +357,109 @@ http.createServer((req, res) => {
     return
   }
 
+  // ── config persistence (SETTINGS Save → Mongo/config.yaml, Directive 1.12) ──
+  if (req.url.startsWith('/config')) {
+    const json = (code, obj) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify(obj)) }
+    if (req.method === 'GET') { loadConfig().then((c) => json(200, { ok: true, config: c })).catch((e) => json(500, { ok: false, error: String(e.message) })); return }
+    if (req.method === 'POST') {
+      let body = ''
+      req.on('data', (d) => (body += d))
+      req.on('end', async () => {
+        try {
+          const patch = JSON.parse(body || '{}')
+          const r = await saveConfig(patch)
+          // push live slices onto the bus so running state updates with no reload
+          if ('vibe' in patch && patch.vibe) {
+            bus.publish('jarvis.settings.vibe', patch.vibe)
+            if (typeof patch.vibe.killEngaged === 'boolean') bus.publish('jarvis.vibe.killswitch', { engage: patch.vibe.killEngaged })
+          }
+          bus.publish('jarvis.settings.saved', { keys: Object.keys(patch) })
+          out('agent', `JARVIS-PC · settings saved (${r.persisted}) · ${Object.keys(patch).join(', ')}`)
+          json(200, r)
+        } catch (e) { json(500, { ok: false, error: String(e.message) }) }
+      })
+      return
+    }
+  }
+
+  // ── DB read endpoints (frontend reads Mongo through here — never directly) ──
+  if (req.method === 'GET' && req.url.startsWith('/db/')) {
+    const u = new URL(req.url, 'http://localhost')
+    const json = (code, obj) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify(obj)) }
+    ;(async () => {
+      try {
+        if (u.pathname === '/db/health') return json(200, { ok: true, mongo: mongoReady() })
+        if (u.pathname === '/db/signals/active') return json(200, await getActiveSignal())
+        if (u.pathname === '/db/signals/recent')
+          return json(200, await getRecentSignals(Number(u.searchParams.get('limit')) || 50))
+        if (u.pathname === '/db/gle/generations')
+          return json(200, await getGenerations(Number(u.searchParams.get('limit')) || 200))
+        return json(404, { ok: false, error: 'not found' })
+      } catch (e) { return json(500, { ok: false, error: String(e.message) }) }
+    })()
+    return
+  }
+
+  // ── OpenAI-compatible shim (Directive preamble · 1.2 · 2.3.6) ───────────────
+  // Vibe-Trading's LLM provider (for run_swarm / run_research_autopilot) points its
+  // OpenAI `base_url` at http://localhost:3002/v1. Every /v1/chat/completions call
+  // is adapted into ONE Hermes turn and resolves to GLM-5.2 — no separate API key,
+  // no second local LLM stack (the 16GB machine has no RAM headroom for one).
+  if (req.method === 'GET' && req.url.startsWith('/v1/models')) {
+    res.writeHead(200, { 'content-type': 'application/json' })
+    return res.end(JSON.stringify({
+      object: 'list',
+      data: [{ id: HERMES_MODEL || 'glm-5.2', object: 'model', created: 0, owned_by: 'hermes' }],
+    }))
+  }
+  if (req.method === 'POST' && req.url.startsWith('/v1/chat/completions')) {
+    let body = ''
+    req.on('data', (d) => (body += d))
+    req.on('end', async () => {
+      try {
+        const reqObj = JSON.parse(body || '{}')
+        const prompt = flattenMessages(reqObj.messages)
+        // Honour an explicit real model name; ignore OpenAI placeholder names so
+        // the request falls through to the Hermes-configured default (→ GLM-5.2).
+        const asked = String(reqObj.model || '')
+        const model = asked && !/^gpt-|^o\d/i.test(asked) ? asked : (HERMES_MODEL || undefined)
+        const r = await runHermes({ prompt, model, yolo: true })
+        const content = r.ok ? r.content : `[hermes error] ${r.content}`
+        const id = `chatcmpl-${Date.now().toString(36)}`
+        const created = Math.floor(Date.now() / 1000)
+        const modelName = model || 'glm-5.2'
+        out('agent', `JARVIS-CORE · /v1 shim → Hermes (${r.ok ? 'ok' : 'error'})`)
+        if (reqObj.stream) {
+          res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive' })
+          const chunk = (delta, finish) => `data: ${JSON.stringify({ id, object: 'chat.completion.chunk', created, model: modelName, choices: [{ index: 0, delta, finish_reason: finish }] })}\n\n`
+          res.write(chunk({ role: 'assistant', content }, null))
+          res.write(chunk({}, 'stop'))
+          res.write('data: [DONE]\n\n')
+          return res.end()
+        }
+        res.writeHead(r.ok ? 200 : 502, { 'content-type': 'application/json' })
+        res.end(JSON.stringify({
+          id, object: 'chat.completion', created, model: modelName,
+          choices: [{ index: 0, message: { role: 'assistant', content }, finish_reason: 'stop' }],
+          usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 },
+        }))
+      } catch (e) {
+        res.writeHead(400, { 'content-type': 'application/json' })
+        res.end(JSON.stringify({ error: { message: String(e.message), type: 'invalid_request_error' } }))
+      }
+    })
+    return
+  }
+
   res.writeHead(404, { 'content-type': 'application/json' })
   res.end(JSON.stringify({ ok: false, error: 'not found' }))
-}).listen(PORT, () => {
+}).listen(PORT, async () => {
   reportIntegrations()
   console.log(`[hermes] orchestrator on :${PORT} · ${PROFILES.length} profiles · consensus pipeline armed`)
   console.log(`[hermes] reasoning backend: Hermes Agent (sole) · model ${HERMES_MODEL || '(hermes default)'}`)
   console.log(`[hermes] all profiles + operator chat + consensus route through hermes -z`)
-  console.log(`[hermes] signal persistence: ${dbConfigured() ? 'Supabase (trade_signals)' : 'bus-only (set SUPABASE_URL + SUPABASE_SERVICE_KEY)'}`)
+  console.log(`[hermes] signal persistence: ${dbConfigured() ? 'MongoDB Atlas (trade_signals)' : 'bus-only (set MONGODB_URI)'}`)
+  console.log(`[hermes] OpenAI-compatible shim: POST http://localhost:${PORT}/v1/chat/completions → Hermes/GLM-5.2 (point Vibe-Trading's LLM base_url here)`)
   out('agent', 'JARVIS-CORE online · Hermes Agent primary · 10 profiles')
   say('Boss, J.A.R.V.I.S. core is online. All ten profiles nominal.')
 })

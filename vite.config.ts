@@ -11,9 +11,24 @@ export default defineConfig({
     // the Hermes orchestration daemon (:3002); there is no Ollama path.
     //  /agent → Hermes daemon (:3002) — the sole reasoning backend
     proxy: {
+      // /agent, /db and /config all route to the Hermes daemon (:3002)
       '/agent': {
         target: (globalThis as any).process?.env?.HERMES_HTTP_URL || 'http://localhost:3002',
         changeOrigin: true,
+      },
+      '/db': {
+        target: (globalThis as any).process?.env?.HERMES_HTTP_URL || 'http://localhost:3002',
+        changeOrigin: true,
+      },
+      '/config': {
+        target: (globalThis as any).process?.env?.HERMES_HTTP_URL || 'http://localhost:3002',
+        changeOrigin: true,
+      },
+      // /pc → PC control server (:3003) — FILES + TERMINAL real ops
+      '/pc': {
+        target: (globalThis as any).process?.env?.PC_HTTP_URL || 'http://localhost:3003',
+        changeOrigin: true,
+        rewrite: (p: string) => p.replace(/^\/pc/, ''),
       },
     },
   },
