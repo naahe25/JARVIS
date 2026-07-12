@@ -89,7 +89,8 @@ const SUBS = ['jarvis.brain.state', 'jarvis.signal.confirmed', 'jarvis.signal.ou
   'jarvis.news.flag', 'jarvis.news.context', 'jarvis.risk.halt', 'jarvis.agent.status',
   'jarvis.gle.generation', 'jarvis.gle.elite',
   'jarvis.vibe.state', 'jarvis.vibe.behavior', 'jarvis.settings.saved',
-  'jarvis.market.report', 'jarvis.strategy.status', 'jarvis.tv.apply', 'jarvis.tv.symbol']
+  'jarvis.market.report', 'jarvis.strategy.status', 'jarvis.tv.apply', 'jarvis.tv.symbol',
+  'jarvis.market.quote']
 
 async function connectNats() {
   try {

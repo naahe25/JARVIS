@@ -99,6 +99,12 @@ export function connectLiveBus(onLive: () => void): void {
         })
         if (p.symbol && typeof p.price === 'number') s.setMarket(p.symbol, p.price)
         break
+      case 'jarvis.market.quote':
+        // real live price from the TradingView CDP relay — update only if it's
+        // for the symbol currently in focus (avoids a background symbol's tick
+        // overwriting the chart the operator is watching)
+        if (p.symbol && typeof p.price === 'number' && p.symbol === s.symbol) s.setMarket(p.symbol, p.price)
+        break
       case 'jarvis.strategy.status':
         s.setStrategy({
           version: p.version ?? '—',

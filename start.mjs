@@ -51,6 +51,8 @@ const procs = [
   { name: 'hermes',    cmd: NODE, args: ['server/hermes/daemon.mjs'], cwd: ROOT },
   { name: 'pc',        cmd: NODE, args: ['server/pc/server.mjs'], cwd: ROOT },
   { name: 'tv-mcp',    cmd: NODE, args: ['server/tradingview/mcp.mjs'], cwd: ROOT },
+  { name: 'tv-quote',  cmd: NODE, args: ['server/tradingview/cdp-quote.mjs'], cwd: ROOT, optional: true,
+    hint: 'live chart price relay — launch TradingView with tradingview-mcp-jackson/launch-tv-cdp.ps1 (CDP :9222)' },
   { name: 'vibe-mcp',  cmd: NODE, args: ['server/vibe/mcp.mjs'], cwd: ROOT, optional: true,
     hint: 'pip install -U vibe-trading-ai && vibe-trading init, then set VIBE_ENABLED=1' },
   { name: 'slack',     cmd: NODE, args: ['server/slack/bridge.mjs'], cwd: ROOT, optional: true,

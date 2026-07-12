@@ -208,6 +208,27 @@ Playwright 1.61.1 (npx). Ollama 0.31.1 present (driven only via Hermes).
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-07-11 (session 5, cont.) — LIVE quote PRODUCER: TradingView CDP relay → `jarvis.market.quote`,
+  VERIFIED LIVE.** The prior entry wired the daemon to *consume* `jarvis.market.quote`; this adds the
+  *producer* so the price is real, not seeded.
+  - `server/tradingview/cdp-quote.mjs` (new) — connects to TradingView Desktop over **CDP :9222** with
+    `chrome-remote-interface` (v0.33.3, same as the MCP), reads the active chart's last price via
+    `window.TradingViewApi._activeChartWidgetWV.value()._chartWidget.model().mainSeries().bars()`
+    → `valueAt(lastIndex())[4]`, normalizes symbol (`BLACKBULL:XAUUSD`→`XAUUSD`), and publishes
+    `jarvis.market.quote {symbol,price,source:'tradingview-cdp'}` every `TV_QUOTE_MS` (5s), only on a
+    meaningful change. DORMANT-SAFE: CDP down → one "waiting" log + retry, no crash. **Verified live:**
+    direct CDP read returned `{"symbol":"BLACKBULL:XAUUSD","price":4111.84}`.
+  - `server/package.json` — added `chrome-remote-interface@^0.33.3` (server `npm install`: +3 pkgs, 0 vulns).
+  - `start.mjs` — supervises `tv-quote` (optional; hint → `launch-tv-cdp.ps1`).
+  - `server/bus.mjs` — `jarvis.market.quote` added to `SUBS` (reaches the browser over NATS).
+  - `src/sim/liveBus.ts` — handles `jarvis.market.quote` → updates the displayed price, **only for the
+    in-focus symbol** (a background tick can't overwrite the chart being watched).
+  - **Fixed `tradingview-mcp-jackson/launch-tv-cdp.ps1`** — backtick line-continuation caused a
+    PowerShell "missing closing '}'" parse error; rewrote with a splat hashtable (`$splat`; avoided the
+    reserved `$args`) + ASCII dashes. Re-verified: launches TradingView in package context, CDP up on 9222.
+  - **Cross-process caveat:** relay→daemon delivery needs **NATS running** (Part I); without it each
+    process has its own in-process bus and the daemon keeps seeded prices (still correct, not live).
+  - Verified: `npx tsc --noEmit` EXIT 0; `node --check` on daemon/bus/relay/start all ok.
 - **2026-07-11 (session 5, cont.) — JARVIS-MARKET focused live-analysis loop for XAUUSD (roadmap
   XAUUSD-priority #1), VERIFIED.** The consensus pipeline previously hardcoded `price ≈ 2400` for
   EVERY symbol (gold showed 2400 vs real ~4100; FX showed 2400 too) and picked a random symbol each
