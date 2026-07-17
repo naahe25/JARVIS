@@ -1,0 +1,7 @@
+{
+  "vibe": {
+    "liveBrokerTrading": true,
+    "broker": "Alpaca"
+  },
+  "updated_at": "2026-07-09T15:02:08.157Z"
+}

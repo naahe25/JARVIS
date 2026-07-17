@@ -31,8 +31,36 @@ TARGET_HZ = 200             # simulation steps per second (best-effort)
 # vibe-mcp bridge caches factors here; the brain folds them into the sensory
 # vector so the 452-factor library becomes learnable input (dormant-safe: the
 # file simply won't exist until Vibe is live).
-VIBE_FACTORS_FILE = os.path.join(os.environ.get("JARVIS_HDD", "D:/BrainState"), "gle", "vibe_factors.json")
+VIBE_FACTORS_FILE = os.path.join(cfg.CHECKPOINT_DIR, "gle", "vibe_factors.json")
 _vibe_cache = {"mtime": 0.0, "vec": None}
+
+# Directive 1.7 — the continuously-updating PC knowledge-graph scan (server/pc/scan.mjs)
+# writes a 256-d overlay here so the Sensory Cortex ingests the operator's evolving
+# PC context as a LIVE structured stream, not a one-time snapshot (dormant-safe: the
+# file won't exist until the scanner has run once).
+PC_GRAPH_FILE = os.path.join(cfg.CHECKPOINT_DIR, "gle", "pc_graph.json")
+_pc_cache = {"mtime": 0.0, "vec": None}
+
+
+def _pc_graph_overlay():
+    """A 256-d overlay from the latest PC-scan (server/pc/scan.mjs), or None."""
+    try:
+        mtime = os.path.getmtime(PC_GRAPH_FILE)
+    except OSError:
+        return None
+    if _pc_cache["vec"] is not None and mtime == _pc_cache["mtime"]:
+        return _pc_cache["vec"]
+    try:
+        with open(PC_GRAPH_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        raw = data.get("vec") if isinstance(data, dict) else None
+        if not raw or len(raw) != 256:
+            return None
+        vec = np.asarray(raw, dtype=np.float32)
+        _pc_cache.update(mtime=mtime, vec=vec)
+        return vec
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def _vibe_sensory_overlay():
@@ -72,6 +100,11 @@ def _sensory_from_market(t: float) -> np.ndarray:
     overlay = _vibe_sensory_overlay()
     if overlay is not None:
         base = np.clip(base * 0.7 + overlay * 0.3, 0.0, 1.0).astype(np.float32)
+    # Directive 1.7 — fold the live PC knowledge-graph overlay in as a structured
+    # sensory stream (weighted lighter so market + factors stay dominant).
+    pc = _pc_graph_overlay()
+    if pc is not None:
+        base = np.clip(base * 0.85 + pc * 0.15, 0.0, 1.0).astype(np.float32)
     return base
 
 

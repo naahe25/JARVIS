@@ -48,7 +48,9 @@ CORE_CAP = _int("GLE_CORE_CAP", 2)                          # 2 of 6 physical co
 
 # ── persistence ─────────────────────────────────────────────────────────────
 # Elites are written here (secondary HDD), then mirrored to Supabase + Obsidian.
-STATE_DIR = os.path.join(os.environ.get("JARVIS_HDD", "D:/BrainState"), "gle")
+_HDD = os.environ.get("JARVIS_HDD") or os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "BrainState")
+STATE_DIR = os.path.join(_HDD, "gle")
 CHECKPOINT_EVERY = _int("GLE_CHECKPOINT_EVERY", 5)  # generations between saves
 PUBLISH_SUBJECT = "jarvis.gle.generation"           # NATS: per-generation stats
 ELITE_SUBJECT = "jarvis.gle.elite"                  # NATS: new best chromosome

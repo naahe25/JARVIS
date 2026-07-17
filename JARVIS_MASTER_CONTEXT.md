@@ -178,6 +178,52 @@ J.A.R.V.I.S. anticipates needs, executes autonomously, and holds the operator's 
 > The old `hermes deploy glm-5.2:cloud hermes3:8b-q4_K_M gemma2:2b` becomes:
 > `hermes deploy glm-5.2:cloud` + configure opencode-zen/openai-codex providers + `ollama pull ornith-1.0:9b`.
 
+> ## ⚡ CONTEXT/VAULT AMENDMENT (2026-07-17) — RULE 0 ADDENDA + OneDrive continuity + 1.7 elevated
+> The operator issued three binding addenda. These SUPERSEDE the older verbatim 1.7 (line 51), the
+> Google-Drive suggestion, and the prior "vault lives in Documents" state. Recorded verbatim-in-spirit:
+>
+> **(1) CONTEXT FILE TASK LIFECYCLE (non-negotiable).** The moment any task/sub-task/numbered item in
+> **C. NEXT IMMEDIATE STEPS** is finished AND verified, it must be **physically removed** from Section C
+> and moved into **B. COMPLETED STEPS** with a timestamp + one-line description. A finished task is NEVER
+> allowed to remain in Section C — even temporarily, even if it will be revisited — because a stale item
+> reads as still-pending to the next session and risks duplicate/conflicting effort. If a completed task
+> later needs revision, it is added as a **brand-new** Section C entry, never by un-deleting the old
+> completed entry. Applies to every Section-1 task and anything added later. (Earlier practice only
+> *marked* items "DONE ⏳" in place — that is now forbidden; they must be deleted from C.)
+>
+> **(2) CLOUD CONTINUITY VIA ONEDRIVE (non-negotiable).** The entire JARVIS Obsidian knowledge base must
+> live inside the operator's **OneDrive-synced** folder (e.g. `C:\Users\NAAHE\OneDrive\JARVIS-Vault`), NOT
+> a machine-local-only folder, so logging into OneDrive on any new PC restores the full graph automatically
+> with zero manual export. Set once via `OBSIDIAN_VAULT_PATH` (SETTINGS → Database Settings). Hermes, the
+> Local REST API plugin, and the brain's Neuro-Symbolic Graph Interface all read/write this same OneDrive
+> path. OneDrive syncs at the OS level — **no custom sync code**. (This overrides the 2026-07-17 Google-Drive
+> idea: OneDrive is the mandated mechanism.)
+>
+> **(3) 1.7 PC-SCAN ELEVATED to the primary, load-bearing function of the Obsidian/Graphify layer.** A
+> script scans the operator's **entire PC (SSD + HDD)** — files, folders, project structures, research docs,
+> content patterns — and builds a **continuously updating** knowledge graph inside the OneDrive vault via
+> Graphify. NOT one-time: runs on a schedule so the graph stays current; its output feeds the **SNN Sensory
+> Cortex as a live structured stream**, not a static snapshot.
+>
+> **OneDrive Storage Conservation Rule (§2.7, free 5GB tier — text-only discipline):** every vault note is
+> pure Markdown/JSON-in-code-block, **never binary**. Any binary (chart image, TV screenshot, PDF, PineScript
+> table export) is copied to a **local-only HDD folder outside OneDrive** — directive names `H:\JARVIS-Assets\`;
+> ⚠ **this machine has no H: drive (only C: + D:)** — fallback used: **`D:\JARVIS-Assets\`** (same disk as
+> `D:\BrainState`, 459GB free). The vault note holds only a Markdown link to the local path + a short text
+> description. At every **500-note milestone or weekly** (whichever first), JARVIS-PC runs a vault-size check
+> vs the OneDrive quota; a **200MB soft warning threshold** triggers a verbal alert + flags any note with
+> embedded binary. Expected growth ≈250–500KB/day → <500MB/yr (>90% of 5GB free).
+>
+> **New-PC setup:** the setup script tells the operator to sign into OneDrive and let `JARVIS-Vault`
+> **finish downloading fully** before starting any JARVIS service (the REST API plugin needs a complete,
+> non-partial vault on first read), then verifies all 14 `JARVIS/` subfolders are present. Only MongoDB
+> Atlas, Hermes local config, and the brain HDD checkpoints are per-machine; the vault is cloud-native.
+>
+> **Single-writer lock (§2.7 conflict handling):** JARVIS-CORE writes `.jarvis-active-instance` in the vault
+> root (hostname + timestamp) before writing. If a second machine starts and finds a lock **<5 min old** from
+> a **different** hostname, it opens **read-only** and verbally alerts the operator, rather than risking a
+> OneDrive conflicted-copy from simultaneous edits. MongoDB Atlas (§2.8) is unaffected — already cloud-hosted.
+
 ## A. PROJECT OVERVIEW (brief summary + current state)
 
 J.A.R.V.I.S. is a local-first, zero-subscription personal AI operating system for MD Naahe Uddin
@@ -237,6 +283,95 @@ Playwright 1.61.1 (npx). Ollama 0.31.1 present (driven only via Hermes).
 **+ Vibe-Trading MCP server (register inside Hermes runtime — port TBD at install, Task 1.2).**
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
+
+- **2026-07-17 (session 8, cont.) — FINAL LAYOUT: full project on C:, ONLY the Vault in OneDrive.**
+  Operator first asked to consolidate everything into OneDrive, then reversed it (OneDrive's small free
+  quota can't hold the full project — good for the text Vault only). Net result after the round-trip:
+  - **CANONICAL ROOT: `C:\Users\NAAHE\Desktop\JARVIS`** — the full project (code, `node_modules`, `.git` at
+    commit `5161372`, `data/BrainState` with 5 checkpoints + `memory.json` + `gle/`) lives here on C:.
+  - **Obsidian Vault: `C:\Users\NAAHE\OneDrive\JARVIS-Vault`** (15 nodes + 1277 Graph notes + `.obsidian`,
+    1362 files) — the ONE thing kept in OneDrive so notes sync / are reachable anywhere.
+  - **`.env` active path lines:** `OBSIDIAN_VAULT_PATH=…/OneDrive/JARVIS-Vault`,
+    `JARVIS_ASSETS=…/Desktop/JARVIS/data/Assets`, `JARVIS_HDD=…/Desktop/JARVIS/data/BrainState`.
+    (Operator instruction: keep `JARVIS_HDD` an ACTIVE line — do not comment it out.)
+  - **Code is SELF-LOCATING** (added this session, still in place): defaults resolve to `<project>/data/*`
+    and `<project>/Vault` via `import.meta.url` / `__file__` in `server/integrations.mjs` (`ROOT`,
+    `hddPath`/`assetsPath`/`vaultPath`), `server/config.mjs`, `server/bus.mjs`, `server/pc/scan.mjs`
+    (uses `INTEG.hddPath`), `server/vibe/mcp.mjs`, `brain/config.py` (`CHECKPOINT_DIR`),
+    `brain/genetic/config.py` (`STATE_DIR`), `brain/run.py` (VIBE/PC overlays off `cfg.CHECKPOINT_DIR`).
+    So on another PC: `npm install` (root + `server/`), re-point `OBSIDIAN_VAULT_PATH`, and it runs.
+  - **VERIFIED at runtime from Desktop:** `INTEG` → vault=OneDrive/JARVIS-Vault, assets+hdd=in-folder;
+    Python `CHECKPOINT_DIR` in-folder with 5 checkpoints; `.git` intact at `5161372`; Vault 15 nodes.
+  - **CLEANUP DONE:** `D:\BrainState`, `Documents\JARVIS-Vault`, and the transient `OneDrive\JARVIS`
+    project copy all DELETED (data verified salvaged first each time). ⚠ `__pycache__` is git-tracked
+    (noise) — should be gitignored. Note: earlier "assets OUTSIDE OneDrive" (rule 2.7) is satisfied again
+    since assets are now on C: at `data/Assets`.
+
+- **2026-07-17 (session 8, cont.) — DIRECTIVE 1.7 PC-SCAN → knowledge graph → SNN sensory stream, BUILT
+  + VERIFIED END-TO-END.** The load-bearing function of the Obsidian/Graphify layer. Scans the machine,
+  builds a continuously-updating text-only knowledge graph in the OneDrive vault, and folds it into the
+  biological brain's Sensory Cortex as a live overlay. Files:
+  - **NEW `server/pc/scan.mjs`** — walks the operator's roots (`JARVIS_SCAN_ROOTS`, default `C:\Users\<me>`
+    + `D:\` when present), skipping heavy/system dirs (`node_modules`, `.git`, `AppData`, `$Recycle.Bin`,
+    `Windows`, `dist`, etc.). Detects **projects** (by markers: `package.json`, `requirements.txt`,
+    `Cargo.toml`, `.git`, `pom.xml`, …→ lang) and **research/doc files** (`.md/.pdf/.docx/.txt/…`).
+    Writes TEXT-ONLY Markdown into vault `JARVIS/PCGraph/`: one `PC-<project>.md` node per project (with
+    `[[PCGraph]]` backlink → the wikilinks ARE the graph) + a `PCGraph.md` index table. **Directive 2.7
+    storage discipline enforced:** binaries are NEVER embedded — a discovered binary is (optionally)
+    referenced by path only; assets belong under `INTEG.assetsPath` (`D:/JARVIS-Assets`), outside OneDrive.
+    Hard cap 2000 notes keeps the vault well under the 5GB OneDrive tier. Emits a **256-d float32 sensory
+    overlay** to `D:/BrainState/gle/pc_graph.json` (`{source,updated,dims,vec,projects}`) — deterministic
+    sha256 bucketing of project/lang/path, same contract as the vibe overlay. Respects the single-writer
+    lock (below): read-only mode skips vault writes but still emits the overlay. `--watch` reruns every
+    `PC_SCAN_EVERY_MIN` (default 30) so the graph stays current (Directive: "not a one-time setup step").
+  - **NEW `server/pc/vault-lock.mjs`** — the `.jarvis-active-instance` single-writer lock (§2.7):
+    `acquireVaultLock()` writes `{hostname,pid,ts}` to the vault root; if a <5-min-old lock from a
+    DIFFERENT hostname exists it returns `{readOnly:true}` (caller writes nothing, alerts operator) rather
+    than risk a OneDrive sync-conflict duplicate. `refreshVaultLock()`/`releaseVaultLock()` for long runs.
+  - **`brain/run.py`** — added `_pc_graph_overlay()` (reads `pc_graph.json`, mtime-cached like the vibe
+    one) and folded it into `_sensory_from_market()` at 0.15 weight (`base*0.85 + pc*0.15`, clipped) so the
+    PC knowledge graph is a **live structured sensory stream** to the Sensory Cortex — market + factors stay
+    dominant. Dormant-safe: no file → overlay is `None` → base unchanged.
+  - **`start.mjs`** — new optional `pc-scan` service (`server/pc/scan.mjs --watch`) so the scan runs on the
+    ongoing schedule automatically at boot; never blocks startup. **`package.json`** — `"scan"` +
+    `"scan:watch"` scripts for manual runs.
+  - **VERIFIED:** bounded test scan (root = the JARVIS project) → wrote `JARVIS/PCGraph/PCGraph.md` +
+    3 project notes (text-only, wikilinked, correct frontmatter) + `pc_graph.json` (256-d, 22 nonzero, 3
+    projects); Python confirmed the brain loads that overlay and the blend yields a valid clipped 256-vec.
+    All files parse (`node --check`, `python -c import`). ⚠ First FULL-disk `--watch` pass over all of
+    `C:` + `D:` not yet run live (only the bounded project-root pass was) — do that once Obsidian is past
+    Restricted Mode so the notes render. **Remaining sub-piece:** none for 1.7 itself; ongoing tuning only.
+
+- **2026-07-17 (session 8) — RULE 0 ADDENDA recorded + OneDrive vault continuity wired (IN PROGRESS,
+  checkpointed).** The operator issued three binding directive addenda; full verbatim-in-spirit text is
+  in the new **⚡ CONTEXT/VAULT AMENDMENT (2026-07-17)** block just above Section A. Summary of what is
+  DONE this session so far:
+  - **Context amendment block added** (after the MODEL-STACK amendment, before Section A) capturing all
+    three addenda: (1) TASK LIFECYCLE — finished Section-C items must be **physically deleted** from C
+    and moved to B (marking "DONE ⏳" in place is now FORBIDDEN); revisions become brand-new C entries.
+    (2) ONEDRIVE CONTINUITY — vault must live in OneDrive (overrides the earlier Google-Drive idea).
+    (3) 1.7 PC-SCAN ELEVATED to the load-bearing function of the Obsidian/Graphify layer + the OneDrive
+    Storage Conservation Rule, new-PC setup procedure, and single-writer lock spec.
+  - **Vault is ALREADY in OneDrive:** `C:\Users\NAAHE\OneDrive\JARVIS-Vault` exists and is a COMPLETE copy
+    (14 JARVIS nodes + 1277 Graph notes + `.obsidian/` with Local REST API plugin `main.js` + `data.json`
+    whose `apiKey` MATCHES `.env` `60ac…`). The old `C:\Users\NAAHE\Documents\JARVIS-Vault` is now stale/
+    superseded. (Note: `.jarvis-apikey.txt` in both holds an OLDER key `2c35…` — cosmetic leftover to delete.)
+  - **⚠ NO H: DRIVE on this machine** (only C: + D:). Directive says binaries → `H:\JARVIS-Assets\`; the
+    chosen fallback is **`D:\JARVIS-Assets`** (D: = the HDD, 459GB free, same disk as `D:\BrainState`).
+  - **Code wired:** `server/integrations.mjs` — added `INTEG.vaultPath` (env `OBSIDIAN_VAULT_PATH` →
+    OneDrive/JARVIS-Vault → Documents fallback) and `INTEG.assetsPath` (env `JARVIS_ASSETS` → `H:/JARVIS-Assets`
+    → `D:/BrainState/JARVIS-Assets`); both now printed in `reportIntegrations()`. The running daemon still
+    reaches the vault over the REST API (`OBSIDIAN_URL`); `vaultPath` is for FILESYSTEM writers (setup script,
+    the coming 1.7 PC scan, size checks).
+  - **Env:** `.env` + `.env.example` — added `OBSIDIAN_VAULT_PATH` (OneDrive) and `JARVIS_ASSETS` (D:) with
+    Directive-2.7 comments. `.env` uses the real paths; `.env.example` uses `<YOU>` placeholders.
+  - **`scripts/setup_obsidian.mjs`** — default vault now prefers `OBSIDIAN_VAULT_PATH` → `JARVIS_VAULT` →
+    OneDrive location → Documents (was Documents-only).
+  - **STILL PENDING this directive (tracked in Section C + task list):** implement the `.jarvis-active-instance`
+    single-writer lock (§2.7); replace the VERBATIM 1.7 text (line ~51) + expand VERBATIM 2.7 to the new spec;
+    build the 1.7 PC-scan script (SSD+HDD → graph → OneDrive vault, scheduled, feeds SNN sensory, binaries→
+    D:/JARVIS-Assets); vault size-check (200MB soft/500-note/weekly); update README Part G to OneDrive paths;
+    create `D:\JARVIS-Assets`; delete stale Documents vault + `.jarvis-apikey.txt`. THEN 1.13 self-update.
 
 - **2026-07-17 (session 7) — OFFLINE tier swapped `gpt-oss:20b` → `Ornith 1.0 (9B)`.** The operator
   chose a 9B offline model that is capable of driving JARVIS end-to-end with zero internet and fits
@@ -759,11 +894,6 @@ python -m brain.genetic.test_gle
   **opencode-zen** (DeepSeek v4 Flash) and **openai-codex** (gpt-5.6-terra) providers in Hermes +
   `ollama pull ornith-1.0:9b` (offline). Then nats-server;
   `TV_COMPUTER_USE=1`, `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`; voice sample. Code: parse memmap scale.
-- **1.7** ⏳ Knowledge graph DONE (session 7): Graphify (`graphifyy` PyPI CLI) builds the codebase
-  graph (1229 nodes) and exports it into the Obsidian vault `Graph/` folder (1277 notes + canvas); the
-  memory layer (`server/memory/store.mjs`) recalls/writes through Obsidian `JARVIS/Memory`. **Remaining:**
-  feed the graph into the SNN biological-brain sensory pipeline (currently graph→Obsidian→recall only,
-  not yet graph→brain sensory input).
 - **1.10** Live TradingView chart done in-dashboard (Section B). Remaining sub-piece: the **desktop
   computer_use drawing** path (entry/TP/SL lines onto the real app) is coded but unverified — needs
   `TV_COMPUTER_USE=1` + the desktop app to confirm end-to-end.

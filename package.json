@@ -9,7 +9,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "bus": "node server/index.mjs"
+    "bus": "node server/index.mjs",
+    "scan": "node server/pc/scan.mjs",
+    "scan:watch": "node server/pc/scan.mjs --watch"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.0.13",

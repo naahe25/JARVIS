@@ -18,6 +18,7 @@ import 'dotenv/config'
 import { makeBus } from '../hermes/nats.mjs'
 import { callVibeTool, vibeEnabled, vibeInstalled, VIBE_TOOLS } from './client.mjs'
 import { appendBehaviorProfile } from '../obsidian/client.mjs'
+import { INTEG } from '../integrations.mjs'
 
 const PORT = Number(process.env.VIBE_MCP_PORT || 3004)
 const KILL_SWITCH = process.env.VIBE_KILL_SWITCH_FILE || path.join(process.cwd(), '.vibe_kill_switch')
@@ -68,7 +69,7 @@ async function handleCall({ tool, args = {}, reqId }) {
     vibe.activeFactors = (res.result.factors || []).map((f) => f.name || f).slice(0, 12)
     // cache the full factor list where the GLE seeder reads it (Directive 2.3.4)
     try {
-      const dir = path.join(process.env.JARVIS_HDD || 'D:/BrainState', 'gle')
+      const dir = path.join(INTEG.hddPath, 'gle')
       fs.mkdirSync(dir, { recursive: true })
       fs.writeFileSync(path.join(dir, 'vibe_factors.json'), JSON.stringify({ factors: res.result.factors }, null, 2))
     } catch { /* HDD not present — seeder falls back to random */ }

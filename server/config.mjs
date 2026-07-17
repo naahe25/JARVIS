@@ -9,9 +9,10 @@
 // republishing the relevant slices onto the bus (e.g. jarvis.settings.vibe).
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import 'dotenv/config'
 
-const HDD = process.env.JARVIS_HDD || 'D:/BrainState'
+const HDD = process.env.JARVIS_HDD || path.join(path.resolve(fileURLToPath(import.meta.url), '..', '..'), 'data', 'BrainState')
 const LOCAL_DIR = fs.existsSync(HDD) ? HDD : process.cwd()
 const LOCAL_FILE = path.join(LOCAL_DIR, 'config.local.json')
 const COLL = 'app_config'

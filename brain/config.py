@@ -104,7 +104,10 @@ NEUROMOD_BASE = {"dopamine": 0.4, "acetylcholine": 0.4, "norepinephrine": 0.35, 
 NEUROMOD_TAU = 50.0
 
 CHECKPOINT_EVERY = 1_000       # steps
-CHECKPOINT_DIR = os.environ.get("JARVIS_HDD", "D:/BrainState")
+# Self-locating default: <project>/data/BrainState (brain/ → project root). Keeps
+# all brain state inside the one portable folder; override with JARVIS_HDD.
+_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHECKPOINT_DIR = os.environ.get("JARVIS_HDD") or os.path.join(_PROJECT_ROOT, "data", "BrainState")
 
 NATS_URL = os.environ.get("NATS_URL", "nats://localhost:4222")
 

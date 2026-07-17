@@ -12,11 +12,12 @@ import http from 'node:http'
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import 'dotenv/config'
 
 const WS_PORT = Number(process.env.BUS_WS_PORT || 8787)
 const NATS_URL = process.env.NATS_URL || 'nats://localhost:4222'
-const HDD = process.env.JARVIS_HDD || 'D:/BrainState'
+const HDD = process.env.JARVIS_HDD || path.join(path.resolve(fileURLToPath(import.meta.url), '..', '..'), 'data', 'BrainState')
 const BRIDGE_DIR = path.join(HDD, 'bus')
 
 const clients = new Set()

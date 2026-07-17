@@ -50,6 +50,8 @@ const procs = [
     hint: 'pip install -r requirements.txt (numpy) to run the real spiking brain' },
   { name: 'hermes',    cmd: NODE, args: ['server/hermes/daemon.mjs'], cwd: ROOT },
   { name: 'pc',        cmd: NODE, args: ['server/pc/server.mjs'], cwd: ROOT },
+  { name: 'pc-scan',   cmd: NODE, args: ['server/pc/scan.mjs', '--watch'], cwd: ROOT, optional: true,
+    hint: 'Directive 1.7 — scans SSD+HDD → text-only knowledge graph in the vault + SNN sensory overlay (set PC_SCAN_ROOTS to override)' },
   { name: 'tv-mcp',    cmd: NODE, args: ['server/tradingview/mcp.mjs'], cwd: ROOT },
   { name: 'tv-quote',  cmd: NODE, args: ['server/tradingview/cdp-quote.mjs'], cwd: ROOT, optional: true,
     hint: 'live chart price relay — launch TradingView with tradingview-mcp-jackson/launch-tv-cdp.ps1 (CDP :9222)' },

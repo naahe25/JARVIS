@@ -20,7 +20,12 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 
 const HOME = os.homedir()
-const VAULT = process.env.JARVIS_VAULT || path.join(HOME, 'Documents', 'JARVIS-Vault')
+// Directive 2.7: the vault MUST live in OneDrive so it restores on any PC via
+// OneDrive login. Prefer OBSIDIAN_VAULT_PATH, then JARVIS_VAULT, then the OneDrive
+// location, then Documents as a last resort.
+const ONEDRIVE = process.env.OneDrive || path.join(HOME, 'OneDrive')
+const VAULT = process.env.OBSIDIAN_VAULT_PATH || process.env.JARVIS_VAULT ||
+  (fs.existsSync(ONEDRIVE) ? path.join(ONEDRIVE, 'JARVIS-Vault') : path.join(HOME, 'Documents', 'JARVIS-Vault'))
 const OBS_CFG_DIR = path.join(HOME, 'AppData', 'Roaming', 'obsidian') // Windows; see note below
 const OBS_JSON = path.join(OBS_CFG_DIR, 'obsidian.json')
 // Local REST API plugin release to fetch (pinned for reproducibility; bump freely).
