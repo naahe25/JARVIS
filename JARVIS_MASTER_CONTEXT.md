@@ -149,6 +149,35 @@ J.A.R.V.I.S. anticipates needs, executes autonomously, and holds the operator's 
 
 # MANAGEMENT SECTIONS (required by Directive Section 0 — the only sections a session edits)
 
+> ## ⚡ MODEL-STACK AMENDMENT (2026-07-13) — SUPERSEDES the 3-tier spec in the verbatim directive
+> The operator amended the model lineup. Wherever Sections 0–4 (esp. **1.4, 2.3.6, 3.4**) say
+> "GLM-5.2 / Hermes3 8B / Gemma2 2B", the **current truth is this 4-tier stack, all routed through
+> Hermes Agent**:
+> 1. **PRIMARY — GLM-5.2** (cloud via the Hermes gateway) — heavy reasoning, the default tier.
+> 2. **SECONDARY — DeepSeek v4 Flash (free tier)** via the **opencode-zen** provider (through Hermes).
+> 3. **TERTIARY — gpt-5.6-terra** via the **openai-codex** provider (through Hermes).
+> 4. **OFFLINE — `Ornith 1.0 (9B)`** (`ornith-1.0:9b`), a locally downloaded general-purpose
+>    open-weight model run via Ollama so JARVIS is **fully functional with no internet**. Selected when
+>    `OFFLINE_MODE=1`. A 9B model is capable enough to drive every profile on its own and its Q4_K_M
+>    build (~5.5–6GB) fits comfortably on 16GB RAM alongside the biological brain + GLE.
+>
+> **Routing** (`server/hermes/router.mjs`): complexity picks the tier — heavy→PRIMARY,
+> structured/tool→SECONDARY, light→TERTIARY; offline mode pins everything to OFFLINE. Profiles
+> (`server/hermes/profiles.mjs`) map heavy agents (CORE/MARKET/STRATEGY/BACKTEST/VALIDATOR/BREAKDOWN)
+> to PRIMARY, mid agents (PINESCRIPT/TRADEREPORT/PC) to SECONDARY, NEWS to TERTIARY.
+>
+> **Env** (`.env.example`): `MODEL_PRIMARY=glm-5.2:cloud`, `MODEL_SECONDARY=deepseek-v4-flash` +
+> `PROVIDER_SECONDARY=opencode-zen`, `MODEL_TERTIARY=gpt-5.6-terra` + `PROVIDER_TERTIARY=openai-codex`,
+> `MODEL_OFFLINE=ornith-1.0:9b`, `OFFLINE_MODE=0`. Legacy `MODEL_GLM/HERMES/GEMMA` still read as fallbacks.
+>
+> **Two operator caveats (unverifiable from the code):** (a) the operator's **Hermes Agent must have
+> the `opencode-zen` and `openai-codex` providers configured** and the exact model IDs
+> (`deepseek-v4-flash`, `gpt-5.6-terra`) reachable — JARVIS only names them. (b) On **16GB RAM**,
+> `Ornith 1.0 (9B)` (Q4 ≈5.5–6GB) fits comfortably on 16GB RAM even alongside other components; swap to a
+> smaller local model (e.g. `qwen2.5:7b`/`llama3.1:8b`) via `MODEL_OFFLINE` if RAM is tight.
+> The old `hermes deploy glm-5.2:cloud hermes3:8b-q4_K_M gemma2:2b` becomes:
+> `hermes deploy glm-5.2:cloud` + configure opencode-zen/openai-codex providers + `ollama pull ornith-1.0:9b`.
+
 ## A. PROJECT OVERVIEW (brief summary + current state)
 
 J.A.R.V.I.S. is a local-first, zero-subscription personal AI operating system for MD Naahe Uddin
@@ -156,8 +185,9 @@ Laskar (addressed as "Boss"), on a Ryzen 5 5600G / 16GB RAM / no-GPU machine. As
 it fuses **five** layers into one closed loop: (1) a 115,680-neuron `np.memmap` biological spiking
 brain + Neuro-Symbolic Graph Interface, (2) a Genetic Learning Engine seeded from Vibe-Trading's
 452-alpha library, (3) the **Vibe-Trading Research & Validation Engine** (installed as an MCP
-server — backtest/validation/factor/journal backbone), (4) the Hermes 3-tier LLM stack (GLM-5.2
-cloud / Hermes3 8B ≤4.5GB / Gemma2 2B ≤2GB), and (5) the Hermes 10-profile orchestration system on
+server — backtest/validation/factor/journal backbone), (4) the Hermes **4-tier LLM stack** (PRIMARY
+GLM-5.2 cloud / SECONDARY DeepSeek v4 Flash via opencode-zen / TERTIARY gpt-5.6-terra via openai-codex
+/ OFFLINE Ornith 1.0 (9B) local — see the MODEL-STACK AMENDMENT above), and (5) the Hermes 10-profile orchestration system on
 NATS. Cloud DB = **MongoDB Atlas M0**. UI = cinematic React-Three-Fiber "Holographic Plexus"
 control room. Vibe-Trading is **research-and-backtest-only by default**; its broker layer is
 installed but hard-disabled behind a **LIVE BROKER TRADING** toggle in SETTINGS (defaults OFF),
@@ -208,6 +238,116 @@ Playwright 1.61.1 (npx). Ollama 0.31.1 present (driven only via Hermes).
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-07-17 (session 7) — OFFLINE tier swapped `gpt-oss:20b` → `Ornith 1.0 (9B)`.** The operator
+  chose a 9B offline model that is capable of driving JARVIS end-to-end with zero internet and fits
+  16GB RAM comfortably (Q4_K_M ≈5.5–6GB, alongside the biological brain + GLE), rather than gpt-oss:20b
+  which only fit as the *sole* loaded model. PRIMARY/SECONDARY/TERTIARY unchanged (GLM-5.2 / DeepSeek v4
+  Flash via opencode-zen / gpt-5.6-terra via openai-codex). Changes:
+  - `server/hermes/router.mjs` — tier-1 `label` → `Ornith 1.0 (9B)`, `model` default → `ornith-1.0:9b`;
+    header comment updated (9B fits 16GB comfortably, strong enough to run every profile solo).
+  - `.env.example` — `MODEL_OFFLINE=ornith-1.0:9b` + rewritten RAM caveat (swap to `qwen2.5:7b`/
+    `llama3.1:8b` if tight).
+  - `server/hermes/profiles.mjs` — JARVIS-PC SOUL "offline gpt-oss model" → "offline Ornith 1.0 (9B)".
+  - Frontend — `ContextFabric.tsx` pill `GPT-OSS 20B · OFFLINE` → `ORNITH 1.0 9B · OFFLINE`.
+  - Docs — MODEL-STACK AMENDMENT block, Section A/C runbook, and `README.md` Part H updated to Ornith.
+  - **Operator action (1.4):** `ollama pull ornith-1.0:9b` (or your exact Ornith tag) for the OFFLINE tier.
+    Verified: `node --check` router/profiles ok.
+
+- **2026-07-17 (session 7, cont.) — LONG-TERM MEMORY layer + Obsidian vault + Graphify knowledge graph
+  (Directive 1.7 / 2.7 · the operator's token-cost cut).** JARVIS now recalls prior context instead of
+  the frontend re-sending heavy prompts each turn.
+  - **NEW `server/memory/store.mjs`** — always-on memory: `recall()`/`recallDigest()` (deterministic
+    keyword-overlap scoring, weight + recency biased, same-profile boost — NO embeddings, no RAM/net
+    cost), `remember()` (de-dupes, prunes to `MEMORY_MAX`), `hydrateFromVault()` (re-seed mirror from
+    Obsidian on a fresh machine), `stats()`. Source of truth = local JSON mirror at
+    `D:/BrainState/memory.json` (→ `~/.jarvis/memory.json` fallback), so memory works with **zero
+    internet / no Obsidian**. Obsidian `JARVIS/Memory.md` is the durable human-readable mirror.
+  - `server/obsidian/client.mjs` — added `readNote()` (GET vault file) for boot hydration; was write-only.
+  - `server/hermes/daemon.mjs` — `agentChat()` now injects `recallDigest(msg, {profile})` (empty for
+    trivial chats → stays cheap) and auto-`remember()`s durable operator statements (prefs/facts/
+    directives via the `isMemorable` heuristic, NOT questions). Boot calls `hydrateFromVault()` +
+    logs `memStats()`.
+  - `.env.example` / `.env` — `MEMORY_MAX=2000`, `MEMORY_RECALL_K=5` documented (both optional; sane
+    defaults). Tested: recall returns precise hits; mirror persists to `D:\BrainState\memory.json`.
+  - **Obsidian set up on the operator's PC:** vault `C:\Users\NAAHE\Documents\JARVIS-Vault` created +
+    registered (opens on launch), all **14 JARVIS/* nodes** pre-seeded to match the code `VAULT` map.
+    **Local REST API** plugin v4.1.7 installed (`main.js` in place) + configured — key in `.env`,
+    http `:27124`, localhost-bound, insecure server on. `scripts/setup_obsidian.mjs` does this
+    repeatably. ⚠ **One manual step remains:** Obsidian opens a NEW vault in **Restricted Mode**; the
+    operator must click **Settings → Community plugins → Turn on** ONCE (no config flag bypasses this
+    security gate) — then `:27124` comes up and the daemon↔vault round-trip goes live. Until then the
+    memory layer runs fully on the local mirror (by design).
+  - **Graphify (real tool, NOT an Obsidian plugin):** PyPI `graphifyy` v0.9.17 (`uv tool`), CLI
+    `graphify`. "Graphifyy" in the directive = this knowledge-graph CLI, which has an Obsidian *export*.
+    Skill registered with **hermes** + **kiro** + **claude** platforms. Built the JARVIS codebase graph
+    (`graphify update .` — local AST, **0 token cost**): **1229 nodes · 2242 edges · 100 communities**
+    from 188 files, tracked to commit `1bc5b53`. Exported via `graphify export obsidian --dir` into
+    `JARVIS-Vault/Graph/` (**1277 notes + graph.canvas**). Re-run `graphify update .` after code changes
+    (free); `graphify query "…"` for graph-backed lookups. ⚠ `.sql` files need `pip install
+    "graphifyy[sql]"` (optional). **Correction logged:** no vetted Obsidian community plugin named
+    "Graphify/Graphifyy" exists — the directive's reference resolves to this CLI, not a plugin.
+  - **REPRODUCIBLE-FROM-SCRATCH (new-PC / any-AI setup):** `scripts/setup_obsidian.mjs` rewritten to be
+    portable + idempotent — creates the vault + all 14 nodes, downloads the Local REST API plugin code
+    from GitHub (v4.1.7), writes its config with a generated/persisted key, registers the vault, and
+    prints the `.env` lines. Honors `JARVIS_VAULT` override; documents mac/Linux Obsidian config paths.
+    `README.md` **Part G fully rewritten** into an exact replay procedure (G.1 automated command block →
+    G.2 the one manual Restricted-Mode click → G.3 verify curl → G.4 keep-fresh → G.5 how the memory
+    layer works). Stale "install the Graphifyy community plugin" text purged from README Part G, the
+    subsystem table, ports table, and the resources footer. So: on a new machine, `node
+    scripts/setup_obsidian.mjs` + the 4 graphify commands + one UI click = full memory/graph stack.
+
+- **2026-07-17 (session 7, cont.) — context-file discipline + NotebookLM idea captured.** Enforced the
+  Section 0 rule that Section C lists ONLY pending work: shifted the completed parts of **1.1** and
+  **1.7** out of C into B (they now read "DONE — see Section B" with only the genuine remainders left:
+  Atlas M0 + the one Obsidian click for 1.1; graph→SNN sensory wiring for 1.7). Recorded the operator's
+  **NotebookLM idea** in Section C as a proposed step, with the honest constraint documented: NotebookLM
+  has no official public source-push API and Drive sources are manual-resync snapshots, so the real
+  "access from anywhere" path is **cloud-syncing the vault** (Google Drive / Obsidian Sync / git remote —
+  `JARVIS_VAULT` override already supports this) with NotebookLM as an optional read/ask layer on top,
+  never a live memory backend. No code changed this turn; docs only.
+
+- **2026-07-11 (session 5, cont.) — REAL gold market STRUCTURE off the live chart (EMA-stack bias +
+  RSI + swing liquidity + FVG/OB), VERIFIED LIVE.** Upgraded the CDP relay from price-only to a full
+  market reader so JARVIS-MARKET analyses TRUE levels, not seeded bands.
+  - `server/tradingview/cdp-quote.mjs` — now pulls the last ~220 OHLCV bars over CDP and computes, IN
+    NODE (deterministic, independent of on-chart studies): EMA(20)/EMA(50), RSI(14), EMA-stack **bias**
+    (price vs EMAs + fast vs slow → BULLISH/BEARISH/NEUTRAL), **swing liquidity** (40-bar high/low),
+    the most recent 3-candle **Fair Value Gap** (bullish `bar[i-2].high < bar[i].low`, bearish inverse),
+    and an **order block** (body range of the FVG's originating candle). Publishes `jarvis.market.live
+    {symbol,price,bias,emaFast,emaSlow,rsi,liquidity:[lo,hi],orderBlock,fvg,source}` every 5s plus the
+    existing `jarvis.market.quote`. Periods tunable via `TV_EMA_FAST/SLOW`, `TV_RSI_LEN`, `TV_SWING_BARS`.
+  - `server/hermes/daemon.mjs` — consumes `jarvis.market.live` into `realStructure[sym]` (fresh ≤20s,
+    `TV_LIVE_FRESH_MS`). `runConsensus` now **prefers real structure** when fresh: true bias→direction,
+    real OB/FVG/liquidity, logs `JARVIS-MARKET · LIVE XAUUSD · <bias> · EMA .. · RSI ..`; falls back to
+    the seeded per-instrument model otherwise. `price` derives from `market.price` either way.
+  - `server/bus.mjs` — `jarvis.market.live` added to `SUBS`.
+  - `src/sim/liveBus.ts` — handles `jarvis.market.live` (in-focus symbol only) → Market Structure panel
+    shows real bias / OB / FVG / swing-pair liquidity. `MarketStructure.liquidity` widened to
+    `number | string | null` (to show the `"low / high"` swing pair).
+  - **Verified live (CDP up):** pulled 220 real XAUUSD bars → PRICE 4111.84, EMA20 4105.78, EMA50
+    4106.24, BIAS **NEUTRAL** (honest — price above fast EMA but EMAs not cleanly stacked), swing
+    4073.03/4117.41, FVG bull [4108.99, 4110.49]. `npx tsc --noEmit` EXIT 0; `node --check` servers ok.
+  - Same NATS caveat as the quote relay: relay→daemon/browser delivery needs `nats-server` running.
+- **2026-07-13 (session 6) — MODEL STACK swapped to the operator's 4-tier lineup, everywhere.**
+  Replaced the old local Hermes3 8B + Gemma2 2B tiers. New stack (all via Hermes Agent): PRIMARY
+  **GLM-5.2** (cloud), SECONDARY **DeepSeek v4 Flash** (free, provider `opencode-zen`), TERTIARY
+  **gpt-5.6-terra** (provider `openai-codex`), OFFLINE **gpt-oss:20b** (OpenAI open-weight, local via
+  Ollama, for no-internet operation). Changes:
+  - `server/hermes/router.mjs` — `TIERS` rewritten to 4 entries (`label`/`provider`/`model`, reading
+    `MODEL_PRIMARY/SECONDARY/TERTIARY/OFFLINE` + `PROVIDER_*`; legacy `MODEL_GLM/HERMES/GEMMA` as
+    fallbacks). `pickTier()` → 4/3/2 by complexity, **1 when `offlineMode()`** (`OFFLINE_MODE=1`); new
+    `offlineMode()` export.
+  - `server/hermes/profiles.mjs` — every profile `primaryTier/fallbackTier` remapped (heavy agents →
+    tier 4 GLM-5.2; mid → 3 DeepSeek; NEWS → 2 gpt-5.6-terra). Fixed stale "execute with Hermes 4" in
+    JARVIS-PC SOUL → DeepSeek v4 Flash / offline gpt-oss.
+  - `.env.example` — new documented model block + RAM caveat + legacy-name note.
+  - Frontend — `ContextFabric.tsx` pills → GLM-5.2 / DEEPSEEK V4 FLASH / GPT-5.6-TERRA / GPT-OSS
+    20B·OFFLINE (count 21→22). `solar.ts` CORE keeps `GLM-5.2` (still primary).
+  - Docs — prominent **MODEL-STACK AMENDMENT** block (supersedes verbatim 1.4/2.3.6/3.4); Section A +
+    C/D runbook updated; `README.md` Part H rewritten to the 4-tier install.
+  - **Operator caveats:** (a) Hermes must have `opencode-zen`/`openai-codex` providers + exact model
+    IDs reachable (JARVIS only names them). (b) gpt-oss:20b on 16GB fits only as the sole loaded model
+    (offline mode); `MODEL_OFFLINE` is swappable. Verified: `tsc` EXIT 0; `node --check` router/profiles ok.
 - **2026-07-11 (session 5, cont.) — LIVE quote PRODUCER: TradingView CDP relay → `jarvis.market.quote`,
   VERIFIED LIVE.** The prior entry wired the daemon to *consume* `jarvis.market.quote`; this adds the
   *producer* so the price is real, not seeded.
@@ -612,10 +752,18 @@ python -m brain.genetic.test_gle
       SOUL text "Version to Supabase" in `server/hermes/profiles.mjs`) — cosmetic, no behaviour change.
 
 **Remaining directive tasks (by v2 number):**
-- **1.1** Operator: Atlas M0 + Obsidian + Graphifyy (runbook §D), then integrate.
-- **1.4** Operator: `hermes deploy glm-5.2:cloud hermes3:8b-q4_K_M gemma2:2b`; nats-server;
+- **1.1** ⏳ Obsidian + Graphify DONE (session 7 — vault, 14 nodes, Local REST API, codebase graph
+  exported; see Section B). **Remaining:** MongoDB Atlas M0 cluster (operator, runbook §D) + the ONE
+  Obsidian Restricted-Mode click, then integrate Atlas into the running system.
+- **1.4** Operator (AMENDED model stack): `hermes deploy glm-5.2:cloud` + configure the
+  **opencode-zen** (DeepSeek v4 Flash) and **openai-codex** (gpt-5.6-terra) providers in Hermes +
+  `ollama pull ornith-1.0:9b` (offline). Then nats-server;
   `TV_COMPUTER_USE=1`, `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`; voice sample. Code: parse memmap scale.
-- **1.7** Obsidian+Graphifyy PC scan → knowledge graph → SNN sensory input.
+- **1.7** ⏳ Knowledge graph DONE (session 7): Graphify (`graphifyy` PyPI CLI) builds the codebase
+  graph (1229 nodes) and exports it into the Obsidian vault `Graph/` folder (1277 notes + canvas); the
+  memory layer (`server/memory/store.mjs`) recalls/writes through Obsidian `JARVIS/Memory`. **Remaining:**
+  feed the graph into the SNN biological-brain sensory pipeline (currently graph→Obsidian→recall only,
+  not yet graph→brain sensory input).
 - **1.10** Live TradingView chart done in-dashboard (Section B). Remaining sub-piece: the **desktop
   computer_use drawing** path (entry/TP/SL lines onto the real app) is coded but unverified — needs
   `TV_COMPUTER_USE=1` + the desktop app to confirm end-to-end.
@@ -624,6 +772,24 @@ python -m brain.genetic.test_gle
   sim history until Mongo is live (real once `MONGODB_URI` is set — data path already exists).
 - **1.13** Self-update: JARVIS-PC plans via the `/v1` shim (GLM-5.2), writes/tests/integrates, logs
   here + Obsidian `JARVIS/TaskHistory`.
+
+**Operator idea (2026-07-17) — cloud-sync the vault + NotebookLM Q&A layer ("access from anywhere"):**
+- [ ] **Cloud sync is the real "from anywhere" mechanism** (NOT NotebookLM itself). Put
+      `JARVIS-Vault` under a cloud-synced folder: Google Drive Desktop, Obsidian Sync, or a private
+      git remote. Then the memory + `Graph/` export are reachable on any device that opens the vault.
+      Lowest-effort: move the vault into a Google-Drive-synced path and set `JARVIS_VAULT` to it (the
+      setup script + `OBSIDIAN_URL` already honor an override). Zero code needed.
+- [ ] **NotebookLM sits ON TOP of the Drive-synced vault as an optional Q&A layer.** ⚠ Reality check
+      (verify against Google's current docs before building): NotebookLM has **no official public API**
+      for programmatically pushing sources, and Drive sources import as **snapshots with manual
+      re-sync**, not live auto-update. So the pattern is: vault → Google Drive → point a NotebookLM
+      notebook at that Drive folder → NotebookLM ingests the JARVIS notes + `Graph/` export as sources.
+      This gives web/phone Q&A over JARVIS's memory, but it is a **read/ask layer**, not a write-back
+      store — JARVIS's source of truth stays the local mirror + Obsidian. Do NOT wire it as a live
+      memory backend (the token-cost cut already lives in `server/memory/store.mjs`).
+- [ ] If a NotebookLM Enterprise / Agentspace (Vertex AI) API path is confirmed available, a small
+      `server/notebooklm/` uploader could push the vault export on a schedule — gate behind an env flag,
+      keep it OFF by default (external upload of project data = operator-authorized action only).
 
 **XAUUSD focus (operator's stated core purpose) — suggested next, in priority order:**
 1. **Bridge the TradingView MCP's live XAUUSD quote into the daemon** — a small relay that reads
@@ -640,12 +806,23 @@ python -m brain.genetic.test_gle
 - [ ] **MongoDB Atlas (1.1):** mongodb.com → free account → deploy free **M0** cluster → Network
       Access allow your IP (or 0.0.0.0/0 for localhost dev) → create DB user + password → copy
       `mongodb+srv://user:pass@cluster.mongodb.net/` → put in `.env` as `MONGODB_URI`.
-- [ ] **Obsidian + Graphifyy (1.1):** install Obsidian → enable *Local REST API* plugin (→
-      `OBSIDIAN_API_KEY`) → install the **Graphifyy** community plugin.
+- [ ] **Obsidian + Graphify (1.1) — mostly automated in session 7, ONE manual click left:** vault
+      `C:\Users\NAAHE\Documents\JARVIS-Vault` created (14 JARVIS nodes + `Graph/`), Local REST API
+      v4.1.7 installed + key in `.env`, Graphify CLI installed + graph exported. **You must:** open
+      Obsidian (already opens JARVIS-Vault) → Settings → Community plugins → **Turn on community
+      plugins** (clears first-run Restricted Mode) → Local REST API loads and `:27124` starts. That is
+      the only step no script can do (Obsidian gates plugin loading behind a deliberate human click).
+      NOTE: "Graphifyy" is NOT an Obsidian plugin — it is the `graphifyy` PyPI CLI that *exports into*
+      the vault; the built-in Graph View renders it. Nothing else to install.
 - [ ] **Vibe-Trading (1.2):** `pip install -U vibe-trading-ai` → `vibe-trading init` → point the
       generated `.env` LLM provider block at the Hermes OpenAI-compatible endpoint (session helps).
       Leave broker connectors installed but OFF (SETTINGS toggle defaults OFF).
-- [ ] **Hermes models (1.4):** `hermes deploy glm-5.2:cloud hermes3:8b-q4_K_M gemma2:2b`.
+- [ ] **Hermes models (1.4, AMENDED 4-tier stack):** `hermes deploy glm-5.2:cloud` (PRIMARY);
+      configure **opencode-zen** provider → `deepseek-v4-flash` (SECONDARY) and **openai-codex**
+      provider → `gpt-5.6-terra` (TERTIARY) inside Hermes; `ollama pull ornith-1.0:9b` for the OFFLINE
+      tier (fully local, no internet). Set `.env`: `MODEL_PRIMARY/SECONDARY/TERTIARY/OFFLINE` +
+      `PROVIDER_SECONDARY/TERTIARY` + `OFFLINE_MODE=0`. ✔ 16GB RAM: Ornith 1.0 (9B) Q4 (~5.5-6GB) fits
+      comfortably alongside the brain + GLE and is capable enough to run every profile solo offline.
 - [ ] Install `nats-server`; set `TV_COMPUTER_USE=1` and `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`.
 - [ ] Drop a 10–30s clean voice sample into `servers/voice/` for Chatterbox cloning.
 - [ ] **Slack (1.8):** the desktop Slack app alone is not enough — create a Slack *app + bot token*.

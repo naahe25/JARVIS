@@ -105,6 +105,21 @@ export function connectLiveBus(onLive: () => void): void {
         // overwriting the chart the operator is watching)
         if (p.symbol && typeof p.price === 'number' && p.symbol === s.symbol) s.setMarket(p.symbol, p.price)
         break
+      case 'jarvis.market.live':
+        // real market STRUCTURE read off the operator's live chart (CDP relay):
+        // EMA-stack bias, real swing liquidity, real FVG / order block. Only for
+        // the symbol in focus so it reflects the chart being watched.
+        if (p.symbol === s.symbol) {
+          if (typeof p.price === 'number') s.setMarket(p.symbol, p.price)
+          s.setMarketStructure({
+            symbol: p.symbol,
+            bias: p.bias ?? null,
+            orderBlock: Array.isArray(p.orderBlock) ? [p.orderBlock[0], p.orderBlock[1]] : null,
+            fvg: Array.isArray(p.fvg) ? [p.fvg[0], p.fvg[1]] : null,
+            liquidity: Array.isArray(p.liquidity) ? `${p.liquidity[0]} / ${p.liquidity[1]}` : null,
+          })
+        }
+        break
       case 'jarvis.strategy.status':
         s.setStrategy({
           version: p.version ?? '—',

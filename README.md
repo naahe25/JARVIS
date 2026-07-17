@@ -25,7 +25,7 @@ after any "✅ Checkpoint" and the system will work at that level; later section
 5. [Part D — Configure environment (.env)](#part-d--configure-environment-env)
 6. [Part E — First launch (the dashboard)](#part-e--first-launch-the-dashboard)
 7. [Part F — MongoDB Atlas (cloud database)](#part-f--mongodb-atlas-cloud-database)
-8. [Part G — Obsidian + Graphifyy (knowledge graph)](#part-g--obsidian--graphifyy-knowledge-graph)
+8. [Part G — Obsidian + Graphify (knowledge graph + long-term memory)](#part-g--obsidian--graphify-knowledge-graph--long-term-memory)
 9. [Part H — Hermes Agent + the 3 AI models](#part-h--hermes-agent--the-3-ai-models)
 10. [Part I — NATS message bus](#part-i--nats-message-bus)
 11. [Part J — Voice (Chatterbox + Whisper)](#part-j--voice-chatterbox--whisper)
@@ -52,7 +52,7 @@ simulation and lights up more features as you add each piece.
 | **The brain** (Python) | A simulated biological neural network that learns | Recommended |
 | **Hermes Agent** | The AI that actually thinks/answers (runs 3 models) | For real AI replies |
 | **MongoDB Atlas** | Free cloud database that never sleeps | For saving data |
-| **Obsidian + Graphifyy** | JARVIS's long-term memory as a knowledge graph | Optional |
+| **Obsidian + Graphify** | JARVIS's long-term memory + codebase knowledge graph (token-cost cut) | Recommended |
 | **Vibe-Trading** | Backtests, 452 alpha factors, journal analysis | For real research |
 | **TradingView MCP** | Lets JARVIS **read your live gold chart** | ⭐ For XAUUSD analysis |
 | **NATS / Voice / Slack** | Real message broker, spoken replies, agent chat | Optional |
@@ -249,51 +249,117 @@ inactivity** (other free tiers sleep after a few idle days, which would take JAR
 
 ---
 
-## Part G — Obsidian + Graphifyy (knowledge graph)
+## Part G — Obsidian + Graphify (knowledge graph + long-term memory)
 
-Obsidian is JARVIS's long-term memory (a folder of linked notes). Graphifyy renders it as a graph.
+Obsidian is JARVIS's long-term memory (a folder of linked notes). **Graphify** turns the codebase into
+a queryable knowledge graph and exports it *into* the Obsidian vault. This is the layer that lets JARVIS
+recall prior context instead of re-reading files every turn — the token-cost cut.
 
-1. Install **Obsidian**: https://obsidian.md/ → create a vault, e.g. `D:\ObsidianVault`.
-2. In Obsidian: *Settings → Community plugins → Turn on* → *Browse* → install **Local REST API** →
-   enable it → open its settings → **copy the API key**.
-3. Install the **Graphifyy** community plugin the same way (*Browse* → search Graphifyy → Install →
-   Enable).
-4. Put the key in `.env`:
-   ```
-   OBSIDIAN_API_KEY=paste-the-key-here
-   OBSIDIAN_URL=http://127.0.0.1:27124
-   ```
-5. JARVIS writes into a `JARVIS/…` folder structure (Signals, Strategies, BehaviorProfile, Genetics,
-   TaskHistory, etc.) automatically once the key is set.
+> ⚠️ **Two facts that trip everyone up — read first:**
+> 1. **"Graphify/Graphifyy" is NOT an Obsidian community plugin.** It does not exist in Obsidian's plugin
+>    registry under any spelling. It is a **Python CLI** (PyPI package `graphifyy`, command `graphify`)
+>    that *exports* a graph into your vault. Obsidian's **built-in Graph View** then renders it. Do not
+>    go looking for it in *Browse* — you will not find it, and a look-alike would be a typosquat.
+> 2. Obsidian opens every **new** vault in **Restricted Mode**, which blocks community plugins from
+>    loading until you flip **one switch in the UI**. No script can bypass this (it is a deliberate
+>    security gate). Until you do, the Local REST API port `:27124` stays closed.
 
-> ✅ **Checkpoint G:** integrations log shows Obsidian reachable; notes appear under `JARVIS/` in your
-> vault as the system runs.
+### G.1 — Automated setup (one command)
+
+From the JARVIS folder, run the setup script. It creates the vault, all 14 `JARVIS/…` nodes, installs +
+configures the Local REST API plugin, installs the Graphify CLI, builds the codebase graph, and exports
+it into the vault:
+
+```bash
+node scripts/setup_obsidian.mjs          # vault + Local REST API plugin + key → prints the key
+uv tool install graphifyy                # the Graphify CLI (or: pipx install graphifyy)
+graphify install                         # register the /graphify skill with your AI assistants
+graphify update .                        # build the codebase graph (local AST, 0 token cost)
+graphify export obsidian --dir "C:/Users/<YOU>/Documents/JARVIS-Vault/Graph"   # export into the vault
+```
+
+The script prints your `OBSIDIAN_API_KEY` — paste it into `.env` (it also pre-writes it into the plugin
+config, so the two already match). `OBSIDIAN_URL=http://127.0.0.1:27124` is the default.
+
+### G.2 — The one manual step (Restricted Mode — ~15 seconds, only a human can do it)
+
+1. Open **Obsidian** (the script registers the vault so Obsidian opens **JARVIS-Vault** automatically).
+2. **Settings (gear) → Community plugins → "Turn on community plugins"** (this clears Restricted Mode).
+3. **Local REST API** loads immediately and the `:27124` server starts. The key is already set — nothing
+   to paste inside Obsidian.
+
+### G.3 — Verify
+
+```bash
+curl -s -H "Authorization: Bearer <YOUR_KEY>" http://127.0.0.1:27124/vault/     # should list JARVIS/ and Graph/
+```
+
+If that returns JSON, the round-trip works: the Hermes daemon reads/writes the vault, the memory layer
+mirrors into `JARVIS/Memory.md`, and the built-in Graph View shows the `Graph/` folder as a live graph.
+
+### G.4 — Keeping the graph fresh
+
+After you change code, rebuild the graph (no API cost, local only) and re-export:
+
+```bash
+graphify update .
+graphify export obsidian --dir "C:/Users/<YOU>/Documents/JARVIS-Vault/Graph"
+```
+
+Inside any AI assistant you can also just type `/graphify .` (the skill was registered by `graphify install`).
+
+> ✅ **Checkpoint G:** `curl` to `:27124` lists your vault; the memory layer writes to `JARVIS/Memory.md`;
+> the `Graph/` folder renders in Obsidian's Graph View. **Note:** the memory layer works even *without*
+> Obsidian — it keeps a local mirror at `D:/BrainState/memory.json` (see Part G.5), so JARVIS remembers
+> across sessions offline. Obsidian is the human-readable, durable copy.
+
+### G.5 — How the memory layer works (`server/memory/store.mjs`)
+
+- On every operator turn the daemon (`agentChat`) recalls a **short digest of relevant remembered facts**
+  and injects only that — instead of the frontend re-sending heavy context. That is the token saving.
+- After a turn, durable operator statements (preferences, standing instructions, facts) are auto-remembered.
+- Recall is **deterministic keyword-overlap scoring** — no embeddings, no network, no RAM for a vector
+  model. Cheap and stable on the 16GB box, and **works fully offline**.
+- Source of truth is the local mirror `D:/BrainState/memory.json` (falls back to `~/.jarvis/memory.json`);
+  Obsidian `JARVIS/Memory.md` is a best-effort durable mirror, re-hydrated on boot if the local file is empty.
+- Tunables in `.env`: `MEMORY_MAX` (cap, default 2000), `MEMORY_RECALL_K` (facts injected per turn, default 5).
 
 ---
 
 ## Part H — Hermes Agent + the 3 AI models
 
-**Hermes Agent** is the only "brain" that reasons/answers. It internally uses **Ollama** to serve
-local models — but you never call Ollama directly; Hermes manages it. It runs **3 tiers**:
+**Hermes Agent** is the only "brain" that reasons/answers. The three cloud tiers are reached by
+Hermes through their providers; the offline tier runs locally via **Ollama** (Hermes manages it —
+you never call Ollama directly). JARVIS only **names** the models; your Hermes Agent must have the
+matching providers configured. It runs a **4-tier stack**:
 
 | Tier | Model | Where it runs | RAM |
 |---|---|---|---|
-| Heavy reasoning | **GLM-5.2** | Cloud (via Hermes) | 0 local |
-| Structured/local | **Hermes3 8B (Q4_K_M)** | Local CPU | ≤4.5GB |
-| Lightweight | **Gemma2 2B (Q4_K_M)** | Local CPU | ≤2GB |
+| PRIMARY · heavy reasoning | **GLM-5.2** | Cloud (via Hermes) | 0 local |
+| SECONDARY · structured/tool (free) | **DeepSeek v4 Flash** (provider `opencode-zen`) | Cloud (via Hermes) | 0 local |
+| TERTIARY · fast/light | **gpt-5.6-terra** (provider `openai-codex`) | Cloud (via Hermes) | 0 local |
+| OFFLINE · no-internet fallback | **Ornith 1.0 (9B)** (Q4_K_M) | Local CPU (Ollama) | ≤6GB |
 
 1. Install **Hermes Agent** (follow its own docs/installer). Verify: `hermes status`.
-2. Deploy the three models (Hermes pulls + serves them via Ollama):
+2. Configure the cloud providers inside Hermes and pull the offline model:
    ```
-   hermes deploy glm-5.2:cloud hermes3:8b-q4_K_M gemma2:2b
+   hermes deploy glm-5.2:cloud
+   # configure the opencode-zen provider (deepseek-v4-flash) + openai-codex provider (gpt-5.6-terra) in Hermes
+   ollama pull ornith-1.0:9b
    ```
 3. In `.env`, point JARVIS at your models (leave `HERMES_MODEL` blank to use Hermes's own default):
    ```
    HERMES_MODEL=
-   MODEL_GLM=glm-5.2:cloud
-   MODEL_HERMES=hermes3:8b-q4_K_M
-   MODEL_GEMMA=gemma2:2b
+   MODEL_PRIMARY=glm-5.2:cloud
+   MODEL_SECONDARY=deepseek-v4-flash
+   PROVIDER_SECONDARY=opencode-zen
+   MODEL_TERTIARY=gpt-5.6-terra
+   PROVIDER_TERTIARY=openai-codex
+   MODEL_OFFLINE=ornith-1.0:9b
    ```
+   > On **16GB RAM**, `ornith-1.0:9b` (Q4 ≈5.5–6GB) fits comfortably alongside the biological brain
+   > and GLE, and is strong enough to drive every profile on its own when `OFFLINE_MODE=1`. Swap to a
+   > smaller local model (`qwen2.5:7b` / `llama3.1:8b`) via `MODEL_OFFLINE` if RAM is tight.
 4. (Optional) create matching profiles so each agent keeps isolated memory:
    `hermes profile create JARVIS-MARKET` … (else all use your default profile).
 
@@ -532,7 +598,7 @@ Once installed, a normal session:
 | 5003 | Whisper (STT) | `servers/voice/whisper_server.py` |
 | 8787 | Bus ↔ browser WebSocket | `server/bus.mjs` |
 | 9222 | TradingView CDP (debug port) | TradingView Desktop (via `launch-tv-cdp.ps1`) |
-| 27124 | Obsidian Local REST | Obsidian plugin |
+| 27124 | Obsidian Local REST | Obsidian "Local REST API" plugin (see Part G) |
 | — | TradingView MCP (Jackson) | `tradingview-mcp-jackson/src/server.js` (stdio, no port) |
 
 **Repositories & downloads:**
@@ -541,7 +607,8 @@ Once installed, a normal session:
 - Node.js: https://nodejs.org/ · Python: https://www.python.org/downloads/ · Git: https://git-scm.com/download/win
 - Claude Code: https://claude.com/claude-code · VS Code: https://code.visualstudio.com/
 - MongoDB Atlas: https://www.mongodb.com/cloud/atlas/register
-- Obsidian: https://obsidian.md/ · Graphifyy: Obsidian community plugins (in-app)
+- Obsidian: https://obsidian.md/ · Local REST API plugin: https://github.com/coddingtonbear/obsidian-local-rest-api/releases
+- Graphify (knowledge-graph CLI — **not** an Obsidian plugin): `uv tool install graphifyy` · https://github.com/Graphify-Labs/graphify
 - TradingView Desktop: https://www.tradingview.com/desktop/
 - NATS server: https://github.com/nats-io/nats-server/releases
 - Slack apps: https://api.slack.com/apps

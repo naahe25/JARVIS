@@ -30,6 +30,21 @@ export async function putNote(vaultPath, markdown) {
   return req('PUT', `/vault/${encodeURI(vaultPath)}`, markdown)
 }
 
+// read a note's full markdown back (used by the memory recall layer). Returns
+// { ok, content } — { ok:false } if Obsidian is unreachable or the note is absent,
+// so callers transparently fall back to the local memory mirror.
+export async function readNote(vaultPath) {
+  if (!KEY) return { ok: false, skipped: true, hint: 'set OBSIDIAN_API_KEY' }
+  try {
+    const res = await fetch(`${BASE}/vault/${encodeURI(vaultPath)}`, {
+      method: 'GET',
+      headers: { Authorization: `Bearer ${KEY}`, accept: 'text/markdown' },
+    })
+    if (!res.ok) return { ok: false, status: res.status }
+    return { ok: true, content: await res.text() }
+  } catch (e) { return { ok: false, error: String(e.message) } }
+}
+
 const stamp = () => new Date().toISOString()
 
 export const VAULT = {

@@ -6,3 +6,8 @@ dist-ssr
 .env
 .env.local
 npm-debug.log*
+
+# graphify: regenerable build output (rebuild via `graphify update .`)
+graphify-out/
+# local long-term memory mirror, if ever written inside the repo
+.jarvis-memory.json

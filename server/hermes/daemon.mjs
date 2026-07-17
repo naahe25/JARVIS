@@ -14,6 +14,7 @@ import { runHermes, hermesProfileFor, hermesSend } from './hermesCli.mjs'
 import { reportIntegrations } from '../integrations.mjs'
 import { callVibeTool, vibeEnabled } from '../vibe/client.mjs'
 import { saveConfig, loadConfig } from '../config.mjs'
+import { recallDigest, remember, hydrateFromVault, stats as memStats } from '../memory/store.mjs'
 import {
   recordSignal, recordOutcome, dbConfigured, mongoReady, initDb, watchSignals,
   getActiveSignal, getRecentSignals, getGenerations,
@@ -77,17 +78,31 @@ async function runConsensus(symbol = SYMBOLS[Math.floor(Math.random() * SYMBOLS.
 
   status('JARVIS-MARKET', `scanning ${symbol} · MN→M5`)
   const model = modelFor(symbol)
-  // seed from the last known price for this symbol (a real quote overrides it),
-  // drifting slightly so successive scans aren't identical
-  const price = Number((lastPrice[symbol] ?? model.base) * (1 + rnd(-0.001, 0.001)))
-  lastPrice[symbol] = price
-  const band = price * 0.001 // structure bands scaled to the instrument
-  const market = {
-    symbol, price: Number(price.toFixed(model.digits)),
-    bias: Math.random() > 0.5 ? 'BUY' : 'SELL',
-    ob: [Number((price - band).toFixed(model.digits)), Number((price + band).toFixed(model.digits))],
-    fvg: [Number((price - band * 2).toFixed(model.digits)), Number((price - band * 1.25).toFixed(model.digits))],
+  const live = freshStructure(symbol) // real structure off the live chart, if fresh
+  let market
+  if (live) {
+    // TRUE levels from the operator's TradingView chart (CDP relay)
+    const dir = live.bias === 'BULLISH' ? 'BUY' : live.bias === 'BEARISH' ? 'SELL' : (Math.random() > 0.5 ? 'BUY' : 'SELL')
+    market = {
+      symbol, price: live.price, bias: dir,
+      ob: live.orderBlock || null, fvg: live.fvg || null,
+      liquidity: Array.isArray(live.liquidity) ? live.liquidity[dir === 'BUY' ? 0 : 1] : null,
+      ema: [live.emaFast, live.emaSlow], rsi: live.rsi, source: 'tradingview-cdp',
+    }
+    out('agent', `JARVIS-MARKET · LIVE ${symbol} · ${live.bias} · EMA ${live.emaFast}/${live.emaSlow} · RSI ${live.rsi}`)
+  } else {
+    // fallback: seeded per-instrument model (drifts slightly each scan)
+    const price = Number((lastPrice[symbol] ?? model.base) * (1 + rnd(-0.001, 0.001)))
+    lastPrice[symbol] = price
+    const band = price * 0.001
+    market = {
+      symbol, price: Number(price.toFixed(model.digits)),
+      bias: Math.random() > 0.5 ? 'BUY' : 'SELL',
+      ob: [Number((price - band).toFixed(model.digits)), Number((price + band).toFixed(model.digits))],
+      fvg: [Number((price - band * 2).toFixed(model.digits)), Number((price - band * 1.25).toFixed(model.digits))],
+    }
   }
+  const price = market.price
   // LLM enrichment is fire-and-forget so slow CPU inference never blocks the
   // deterministic consensus pipeline / signal production.
   maybeLLM('JARVIS-MARKET', `Summarize multi-timeframe structure for ${symbol} in one line.`)
@@ -264,6 +279,21 @@ bus.subscribe('jarvis.market.quote', (m) => {
   const sym = (m?.symbol || '').toUpperCase().trim()
   if (sym && Number.isFinite(m.price)) lastPrice[sym] = Number(m.price)
 })
+// Real market structure read off the operator's live chart (TradingView CDP
+// relay). When present for a symbol, runConsensus uses these TRUE levels
+// (EMA-stack bias, real swing liquidity, real FVG/OB) instead of seeded bands.
+const realStructure = {}
+bus.subscribe('jarvis.market.live', (m) => {
+  const sym = (m?.symbol || '').toUpperCase().trim()
+  if (!sym) return
+  if (Number.isFinite(m.price)) lastPrice[sym] = Number(m.price)
+  realStructure[sym] = { ...m, at: Date.now() }
+})
+const FRESH_MS = Number(process.env.TV_LIVE_FRESH_MS || 20000) // real structure is "fresh" for 20s
+function freshStructure(sym) {
+  const r = realStructure[sym]
+  return r && (Date.now() - r.at) < FRESH_MS ? r : null
+}
 
 // ── JARVIS-NEWS · deeper fundamentals via Vibe-Trading free data tools (2.4.8) ──
 // Forex Factory stays the high-impact calendar; Vibe adds fundamentals/news/SEC
@@ -319,10 +349,26 @@ function flattenMessages(messages) {
 async function agentChat({ profile, text, system }) {
   const jid = jidFor(profile)
   const soul = byId[jid]?.soul || ''
-  const prompt = [system || soul, `Boss: ${String(text || '').trim()}`].filter(Boolean).join('\n\n')
+  const msg = String(text || '').trim()
+  // TOKEN-SAVING recall (1.7): inject only a short digest of RELEVANT remembered
+  // facts instead of heavy re-sent context. Empty for trivial chats, so cheap.
+  const digest = recallDigest(msg, { profile: jid })
+  const prompt = [system || soul, digest, `Boss: ${msg}`].filter(Boolean).join('\n\n')
   const r = await runHermes({ prompt, profile: hermesProfileFor(jid), model: HERMES_MODEL || undefined, yolo: true })
-  out('agent', `${jid} · answered (${r.ok ? 'ok' : 'error'})`)
+  out('agent', `${jid} · answered (${r.ok ? 'ok' : 'error'})${digest ? ' · +memory' : ''}`)
+  // Remember durable operator statements (preferences/facts/directives), NOT
+  // questions or throwaway chatter — keeps the store dense and recall useful.
+  if (r.ok && isMemorable(msg)) remember(msg, { profile: jid, kind: 'operator', weight: 2 }).catch(() => {})
   return r // { ok, content }
+}
+
+// Heuristic: is an operator message worth remembering long-term? Statements that
+// declare preferences, facts, or standing instructions — not questions/commands.
+const MEMORABLE = /\b(remember|note that|my |i (prefer|like|want|always|never|use)|call me|from now on|the plan is|goal is|priorit|rule|budget|deadline)\b/i
+function isMemorable(t) {
+  if (!t || t.length < 12 || t.length > 600) return false
+  if (/\?\s*$/.test(t)) return false // a question isn't a fact
+  return MEMORABLE.test(t)
 }
 
 // ── HTTP: health + operator chat bridge ──
@@ -460,6 +506,13 @@ http.createServer((req, res) => {
   console.log(`[hermes] all profiles + operator chat + consensus route through hermes -z`)
   console.log(`[hermes] signal persistence: ${dbConfigured() ? 'MongoDB Atlas (trade_signals)' : 'bus-only (set MONGODB_URI)'}`)
   console.log(`[hermes] OpenAI-compatible shim: POST http://localhost:${PORT}/v1/chat/completions → Hermes/GLM-5.2 (point Vibe-Trading's LLM base_url here)`)
+  // Long-term memory (1.7): re-hydrate the local mirror from Obsidian JARVIS/Memory
+  // on a fresh machine, then report what's loaded. Recall runs off the mirror.
+  try {
+    const h = await hydrateFromVault()
+    const s = memStats()
+    console.log(`[hermes] memory: ${s.count} facts (${h.source}) · mirror ${s.mirror} · recall+persist active`)
+  } catch (e) { console.log(`[hermes] memory: mirror-only (${String(e.message)})`) }
   out('agent', 'JARVIS-CORE online · Hermes Agent primary · 10 profiles')
   say('Boss, J.A.R.V.I.S. core is online. All ten profiles nominal.')
 })

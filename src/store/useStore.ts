@@ -81,7 +81,7 @@ export interface MarketStructure {
   bias: 'BULLISH' | 'BEARISH' | null
   orderBlock: [number, number] | null
   fvg: [number, number] | null
-  liquidity: number | null
+  liquidity: number | string | null // single level, or "low / high" swing pair from the live reader
 }
 
 // Strategy consensus status (pipeline → jarvis.strategy.status). Checklist items
