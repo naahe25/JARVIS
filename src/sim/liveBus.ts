@@ -29,7 +29,10 @@ export function connectLiveBus(onLive: () => void): void {
 
   ws.onopen = () => {
     liveWs = ws
-    useStore.getState().emit('brain', `bus connected · ${WS_URL}`)
+    const s = useStore.getState()
+    s.emit('brain', `bus connected · ${WS_URL}`)
+    // real bus took over — mark provenance live (unless Mongo already claimed 'db')
+    if (s.dataSource === 'sim') s.setDataSource('live')
     onLive()
   }
 
@@ -132,6 +135,16 @@ export function connectLiveBus(onLive: () => void): void {
       case 'jarvis.tv.apply':
         if (p.script) s.setPineScript(String(p.script))
         break
+      case 'jarvis.vault.size':
+        // Directive §2.7 vault audit report — surface a warning in the console so
+        // the operator sees it alongside the verbal alert (jarvis.voice.say).
+        if (p.warn) {
+          const flagged = Array.isArray(p.flagged) ? p.flagged.length : 0
+          s.emit('agent', `Vault audit: ${p.notes} notes · ${p.sizeMB}MB (${p.pctOfQuota}% of ${p.quotaMB}MB)` +
+            (flagged ? ` · ${flagged} text-only violation(s)` : ' · over soft limit'))
+          s.setStatus('VAULT SIZE WARNING', 'warn')
+        }
+        break
       case 'jarvis.vibe.state':
         s.setVibe({
           installed: p.installed ?? s.vibe.installed,
@@ -150,6 +163,23 @@ export function connectLiveBus(onLive: () => void): void {
           winRate: p.winRate ?? null, holdingDays: p.holdingDays ?? null,
         } })
         break
+      case 'jarvis.pc.selfupdate.result': {
+        // Directive 1.13. A run that applied + verified but isn't committed raises
+        // the operator approve prompt; a completed commit (or any failure) clears it.
+        if (p.ok && p.awaitingCommit) {
+          s.setSelfUpdate({ runId: p.runId, summary: p.summary ?? 'self-update', changed: p.changed ?? [], t: Date.now() })
+          s.emit('agent', `self-update verified · "${p.summary ?? ''}" · ${(p.changed ?? []).length} file(s) · awaiting your commit approval`)
+        } else if (p.committed) {
+          s.setSelfUpdate(null)
+          s.emit('agent', `self-update committed · ${p.commit ?? ''} · ${(p.files ?? []).length} file(s) (not pushed)`)
+        } else if (p.ok === false) {
+          if (p.runId && s.selfUpdate?.runId === p.runId) s.setSelfUpdate(null)
+          s.emit('agent', `self-update ${p.rolledBack ? 'rolled back' : 'failed'}${p.step ? ' @ ' + p.step : ''} · ${String(p.error ?? '').slice(0, 80)}`)
+        } else if (p.ok && p.staged && !p.applied) {
+          s.emit('agent', `self-update staged for review · ${(p.staged ?? []).length} file(s) · ${p.summary ?? ''}`)
+        }
+        break
+      }
       case 'jarvis.gle.generation':
         s.pushGleGeneration({
           generation: p.generation ?? 0,

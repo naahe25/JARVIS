@@ -47,7 +47,7 @@ GEN_INTERVAL_SEC = _float("GLE_GEN_INTERVAL_SEC", 1800.0)  # 30 min between gene
 CORE_CAP = _int("GLE_CORE_CAP", 2)                          # 2 of 6 physical cores
 
 # ── persistence ─────────────────────────────────────────────────────────────
-# Elites are written here (secondary HDD), then mirrored to Supabase + Obsidian.
+# Elites are written here (secondary HDD), then mirrored to MongoDB Atlas + Obsidian.
 _HDD = os.environ.get("JARVIS_HDD") or os.path.join(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "BrainState")
 STATE_DIR = os.path.join(_HDD, "gle")

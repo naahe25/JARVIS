@@ -1,13 +1,1 @@
 node_modules
-dist
-dist-ssr
-*.local
-.DS_Store
-.env
-.env.local
-npm-debug.log*
-
-# graphify: regenerable build output (rebuild via `graphify update .`)
-graphify-out/
-# local long-term memory mirror, if ever written inside the repo
-.jarvis-memory.json

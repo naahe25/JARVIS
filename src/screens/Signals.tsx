@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ScreenFrame } from './_shared'
+import { ScreenFrame, DataSourceBadge } from './_shared'
 import { Panel } from '../components/ui/Panel'
 import { Pill } from '../components/ui/Bits'
 import { useStore } from '../store/useStore'
@@ -38,7 +38,7 @@ export function Signals() {
 
   const cols = ['TIME', 'SYMBOL', 'DIR', 'ENTRY', 'TP', 'SL', 'R:R', 'ACC', 'OUTCOME', 'P/L%']
   return (
-    <ScreenFrame title="SIGNALS" sub="Supabase · trade_signals"
+    <ScreenFrame title="SIGNALS" sub={<DataSourceBadge />}
       right={<div style={{ display: 'flex', gap: 6 }}>{FILTERS.map((f) => <Pill key={f} active={filter === f} onClick={() => setFilter(f)}>{f}</Pill>)}</div>}>
       <Panel style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', justifyContent: 'space-around', paddingBottom: 12, borderBottom: `1px solid ${C.goldBorder}`, marginBottom: 8 }}>
@@ -55,6 +55,14 @@ export function Signals() {
               <tr>{cols.map((c) => <th key={c} style={{ position: 'sticky', top: 0, background: C.glass, textAlign: 'left', padding: '6px 8px', color: C.goldDim, fontWeight: 400, borderBottom: `1px solid ${C.goldBorder}` }}>{c}</th>)}</tr>
             </thead>
             <tbody>
+              {rows.length === 0 && (
+                <tr>
+                  <td colSpan={cols.length} style={{ ...td, textAlign: 'center', color: C.goldDim, padding: '28px 8px' }}>
+                    No signals yet, Boss. They land here the moment the daemon confirms one — set
+                    <span style={{ color: C.gold }}> MONGODB_URI</span> to persist history across sessions.
+                  </td>
+                </tr>
+              )}
               {rows.map((r) => {
                 const active = r.status === 'MONITORING'
                 const border = r.status === 'TP HIT' ? C.green : r.status === 'SL HIT' ? C.red : C.goldBright

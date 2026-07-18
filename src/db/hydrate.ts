@@ -41,6 +41,7 @@ export async function hydrateFromDb(): Promise<() => void> {
 
   const s = useStore.getState()
   setSignalsExternal(true) // sim stops faking signals; Mongo is the truth now
+  s.setDataSource('db')    // provenance: real MongoDB Atlas (Directive 1.11 honesty)
   // the "forming setup" arc is a pre-signal concept the DB doesn't model — show a
   // clean scanning state instead of a frozen fake one until a real signal lands
   s.setNextEntry({ ...s.nextEntry, scanning: true, confidence: 0 })

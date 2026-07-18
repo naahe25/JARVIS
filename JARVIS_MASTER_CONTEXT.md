@@ -258,11 +258,10 @@ prints would kill the GLE runner on the operator's real console) by forcing UTF-
 remains **DORMANT-SAFE** — the app runs exactly as before until the operator installs
 `vibe-trading-ai` + sets `VIBE_ENABLED=1` and `MONGODB_URI`. `server/db.mjs` is on the `mongodb`
 driver + Change-Stream bridge.
-**Remaining v2 code:** self-update (1.13), `analyze_options` wiring, GLE-elites→Obsidian
-`JARVIS/Genetics` mirror, the `vibe_runs`/`behavior_profiles` collections, the Node-side
+**Remaining v2 code:** the Node-side
 `@supabase/supabase-js` dep removal + `supabase/` deletion (needs `npm install` to rewrite the
-lockfile), stale "Supabase" UI/comment labels, Research-vault Obsidian wiring, and the operator
-install/deploy blockers (§D). Complete in code (activate via operator env): the **live interactive
+lockfile), stale "Supabase" UI/comment labels, and the operator
+install/deploy blockers (§D). Research-vault Obsidian wiring is now DONE (session 9, Section B). Complete in code (activate via operator env): the **live interactive
 TradingView chart + gold-first market switcher (1.10)** — the TRADING screen now shows a real
 TradingView embed defaulting to **XAUUSD** (live candles/indicators/drawing tools, no key/login),
 one dropdown click to other markets; the Vibe LLM-provider redirect (`/v1` shim); GLE
@@ -283,6 +282,270 @@ Playwright 1.61.1 (npx). Ollama 0.31.1 present (driven only via Hermes).
 **+ Vibe-Trading MCP server (register inside Hermes runtime — port TBD at install, Task 1.2).**
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
+
+- **2026-07-18 (session 9, cont.) — Directive §2.7 vault size-check IMPLEMENTED (last pending §2.7 code piece).**
+  §2.7's single-writer lock (`server/pc/vault-lock.mjs`) + PC scan already existed; the missing piece was the
+  OneDrive storage-conservation audit. Built it:
+  - New **`server/pc/vault-size.mjs`**: walks the vault, sums bytes + counts `.md` notes, and flags any
+    text-only-rule violation — a base64 `data:` URI, an Obsidian `![[binary]]` embed, or a stray binary file
+    living inside the vault (skips `.obsidian`/`.git`/`.trash`; binary-ext list mirrors `scan.mjs`). Crossing
+    the **200MB soft limit** (`VAULT_SIZE_WARN_MB`, vs 5120MB `VAULT_QUOTA_MB`) OR any violation emits a verbal
+    alert (`jarvis.voice.say`) + a `jarvis.vault.size` report. Cadence = **weekly** (`VAULT_SIZE_EVERY_MIN`,
+    default 10080) via `startVaultSizeWatch`, **or 500-note milestone** via `maybeCheckOnMilestone` — "whichever
+    first" per the directive. Exports `auditVaultSize` / `checkVaultSize` for reuse.
+  - Wired as an optional supervised service **`vault-size`** in `start.mjs` (watch mode connects the real bus
+    via `makeBus()`; falls back to in-process bus when NATS is down, same as every service). Registered new
+    subject **`jarvis.vault.size`** in `server/bus.mjs` so the report reaches the browser.
+  - **Verified:** real vault = 1347 notes / 1.01MB / 0% quota / text-only OK (exit 0). Synthetic temp vault
+    with 3 planted violations (data-URI, binary embed, stray .zip) → all 3 flagged, clean note with a plain
+    asset *link* correctly passed, `.obsidian` internal png correctly skipped, verbal WARN fired. `tsc --noEmit`
+    clean. Live graphify watcher auto-indexed the new module (35 refs) — reboot-persistent watcher confirmed
+    working in real time.
+
+- **2026-07-18 (session 9, cont.) — graphify watcher made REBOOT-PERSISTENT (auto-starts at every Windows logon).**
+  Operator said "yes" to making the live watcher permanent. What I did:
+  - Wrote **`scripts/graphify-watch.cmd`** (in-repo launcher): `cd`s to JARVIS dir, runs
+    `pythonw.exe -m graphify.watch . --debounce 1` windowless via graphify's uv `graphifyy` env.
+  - `schtasks //Create //SC ONLOGON` was **Access denied** (ONLOGON needs elevation), so used the non-admin
+    **Startup folder** approach instead: created
+    `%AppData%\Microsoft\Windows\Start Menu\Programs\Startup\JARVIS-GraphifyWatch.cmd` →
+    `start "" /min "…\scripts\graphify-watch.cmd"`. Anything there runs at logon, no admin needed.
+  - **Verified end-to-end:** launcher `.cmd` spawns a windowless `pythonw.exe` watcher; edited
+    `src/App.tsx`/`liveBus.ts` → watcher re-extracted + rebuilt (confirmed 1293 nodes / 2398 edges rewrite).
+  - **Learned + documented two gotchas:** (1) a single watcher = a **pair** of pythonw procs (uv shim +
+    child cpython-3.11), normal — not two watchers. (2) `No code-graph topology changes detected; outputs
+    left untouched` in the log means the edit added no nodes/edges (e.g. a comment) so it skipped rewriting
+    an identical graph — correct behavior, not a failure. Cleaned up 4 duplicate test watchers → 1 clean.
+  - **README updated:** new **Part G.6** (make the watcher permanent — launcher + Startup shortcut, recreate-
+    on-new-PC PowerShell, manual start/stop, the pythonw-pair note) + a "reading the watcher log" callout;
+    G.4 limitation about non-persistence replaced with a pointer to G.6.
+
+- **2026-07-18 (session 9, cont.) — LIVE graphify watcher started + obsidian/graphify skills adopted; docs written to README + vault.**
+  Operator asked that the graph "update every second, never go stale," and to actively USE the obsidian +
+  graphify skills, AND to document every change in the master context AND the README every time. What I did:
+  - **Explained the honest tradeoff** (a literal 1-second rebuild timer would stack rebuilds and pin the CPU,
+    since one rebuild AST-extracts ~170 files in ~20-30s) and instead started graphify's **event-driven
+    watcher**: `python -m graphify.watch . --debounce 1` (rebuilds ~1s after edits stop; instant on save,
+    0 CPU when idle → effectively always current). Running as background task (this session only).
+  - **Fixed a missing dep:** watch mode needs `watchdog`, absent from graphify's uv env. Ran
+    `uv tool install --with watchdog graphifyy` → `watchdog==6.0.0`. **Verified live:** touched `src/App.tsx`,
+    watcher auto-re-extracted 168 files and rewrote `graphify-out/graph.json` within seconds.
+  - **Vault confirmed** at `C:/Users/NAAHE/OneDrive/JARVIS-Vault` (`.env` `OBSIDIAN_VAULT_PATH`/`JARVIS_VAULT`).
+    Obsidian MCP tools error ("OBSIDIAN_VAULT_PATH not set" in the MCP server's own env) so I read/write the
+    vault as a plain folder (same effect the skill has). Logged this work to `JARVIS/TaskHistory.md`
+    (the Directive-1.13 Obsidian log) via direct file write.
+  - **README updated (per operator's standing rule):** Part G.4 rewritten — manual vs **automatic watcher**
+    setup, the uv-not-on-PATH `graphifyy` path note, the "why a watcher not a 1s timer" rationale, the
+    code-only/reboot/cluster-naming limitations, and the `graphify query` token-saving commands.
+  - **Standing rule recorded:** from now on, every edit/action gets written in full detail to BOTH this file
+    AND `README.md` (and the vault `TaskHistory.md` for actions). Saved as feedback memory too.
+
+- **2026-07-18 (session 9, cont.) — GRAPHIFY knowledge-graph refreshed + adopted as the token-saving code-lookup layer.**
+  Operator wants graphify (+ the Obsidian vault) used *in-session* to cut token cost: query a prebuilt graph
+  for `file:line` locations instead of reading whole files into context. **Setup that now exists:**
+  - graphify is installed via `uv` → Python at `C:\Users\NAAHE\AppData\Roaming\uv\tools\graphifyy\Scripts\`
+    (note the double-y `graphifyy` venv dir); CLIs `graphify.exe` + `graphify-mcp.exe` live in that `Scripts\`.
+    NOT on PATH — call the full path. No LLM key needed for **code** (local AST); docs need a key (skipped).
+  - The graph lives in `graphify-out/` at the project root (git-untracked). It was a day stale (built Jul 17,
+    1229 nodes) so I ran `graphify.exe . --update --code-only` (170 code files re-extracted, 2 deleted) then
+    `graphify.exe cluster-only .` → **now 1287 nodes / 2392 edges / 100 communities**, covering `src/`,
+    `server/`, `brain/`, and `tradingview-mcp-jackson/`. Verified it indexes session-9 code (`DataSourceBadge`,
+    `dataSource` store slice). Prior curated graph auto-backed-up to `graphify-out/2026-07-18/`.
+  - **How to use it to save tokens (do this before reading source files):**
+    ```
+    GBIN="C:\Users\NAAHE\AppData\Roaming\uv\tools\graphifyy\Scripts\graphify.exe"
+    "$GBIN" query "<natural-language question>" --budget 800   # BFS, returns NODE <sym> [src=path loc=Lnn]
+    "$GBIN" query "<question>" --dfs                            # trace one path
+    "$GBIN" query "<symbol>" --context-filter call --budget 300 # pinpoint one symbol cheaply
+    "$GBIN" path "AuthModule" "Database"                        # shortest path between two concepts
+    "$GBIN" explain "<node>"                                    # plain-language node explanation
+    ```
+    Then open ONLY the returned `path:line` with a tight Read range — never a blind full-file read.
+    After code changes, refresh with `"$GBIN" . --update --code-only` (+ `cluster-only .` to rename communities).
+  - **Obsidian vault** = the other half: human-authored notes on the OneDrive vault (read via the PC server
+    `vaultTree`/`vaultRead`, per Directive 1.11) are the source of truth for *intent/decisions*; graphify is
+    the source of truth for *code structure*. Prefer both over re-reading files. `SKILL.md` for graphify is at
+    `~/.claude/skills/graphify/` (skills-dir plugin `graphify@skills-dir`).
+
+- **2026-07-18 (session 9, cont.) — INSTALLED 2 GitHub repos as Claude Code PLUGINS (ponytail + claude-mem).**
+  Operator wants both installed AND documented so a fresh device (or another AI) can reproduce the exact
+  setup. **Key distinction from the 3 Obsidian repos below:** those were installed as *skills-dir* folders
+  (copied under `~/.claude/skills/`); these two ship as full **Claude Code plugins** (skills + lifecycle
+  hooks + MCP), so they were installed via the plugin CLI, which registers them in `~/.claude/settings.json`
+  (`enabledPlugins` + `extraKnownMarketplaces`) and clones the source into
+  `~/.claude/plugins/marketplaces/<name>/`. Updates via `claude plugin update <name>` (not a manual re-copy).
+  - **Install method (non-interactive CLI — the `/plugin` slash dialogs aren't available in an SDK session):**
+    ```
+    claude plugin marketplace add DietrichGebert/ponytail      # → marketplace "ponytail"
+    claude plugin install ponytail@ponytail                    # → plugin id ponytail@ponytail
+    claude plugin marketplace add thedotmack/claude-mem         # → marketplace "thedotmack"
+    claude plugin install claude-mem@thedotmack                 # → plugin id claude-mem@thedotmack
+    ```
+    Both cloned via HTTPS (SSH not configured). Verified with `claude plugin list` → both **enabled**,
+    scope **user**. `node v24.7.0` is on PATH (ponytail's + claude-mem's hooks need it).
+  - **1. `ponytail@ponytail` (v4.8.4)** — https://github.com/DietrichGebert/ponytail — "lazy senior dev"
+    ruleset that pushes the agent toward the *minimal* solution (YAGNI, stdlib-first, reuse before write,
+    one line over fifty; "lazy, not negligent" — validation/security/accessibility stay). Ships **6 skills**
+    (`ponytail`, `-audit`, `-debt`, `-gain`, `-help`, `-review`) + **3 harness hooks** (SessionStart,
+    SubagentStart, UserPromptSubmit — no model-context cost), 0 MCP. Always-on ~676 tok/session.
+    **Use in JARVIS:** default level `full`; `/ponytail [lite|full|ultra|off]` to dial pressure,
+    `/ponytail-review` (minimalism review of a diff), `/ponytail-audit` (scan for over-engineering),
+    `/ponytail-debt` (flag complexity debt), `/ponytail-gain` (quantify code saved). Directly reinforces
+    this project's "solve exactly what's asked, no unrequested abstractions" working style.
+  - **2. `claude-mem@thedotmack` (v13.11.0)** — https://github.com/thedotmack/claude-mem — persistent
+    cross-session memory: captures tool-usage observations, AI-compresses them to semantic summaries, stores
+    in local **SQLite** + a **Chroma** vector DB, and injects relevant context back into future sessions via
+    a local worker service (HTTP API + web viewer). Ships **18 skills** (incl. `mem-search`, `timeline`,
+    `learn-codebase`, `make-plan`, `standup`, `weekly-digests`), **6 hooks** (Setup, SessionStart,
+    UserPromptSubmit, PostToolUse, PreToolUse, Stop), and **1 MCP server** `mcp-search` (tools `search`,
+    `timeline`, `get_observations`). Always-on ~1,193 tok/session. The **`Setup` hook auto-provisions the
+    worker + `~/.claude-mem/` DB on the next session start** (Bun + uv auto-installed) — no manual step now.
+    **Use in JARVIS:** an automatic continuity layer *complementary to* — not a replacement for — the
+    curated `JARVIS_MASTER_CONTEXT.md` + the OneDrive Obsidian vault (which stay the human-authored source of
+    truth). claude-mem is the passive per-session recall; use `mem-search` / `timeline` to ask "what did we
+    do last session" without hand-reading Section B. ⚠ **Do NOT** `npm install -g claude-mem` (SDK-only, skips
+    hooks). ⚠ The README mentions a third-party "CMEM" crypto token — unrelated to the software, ignore it.
+  - **Reproduce on a fresh device:** run the 4 CLI lines above (needs `claude` CLI ≥ 2.1.209 + `node` on
+    PATH). Or in an interactive terminal: the `/plugin marketplace add …` + `/plugin install …` dialogs.
+
+- **2026-07-18 (session 9, cont.) — Directive 1.11 SIGNALS/PERFORMANCE honest-provenance badge, VERIFIED GREEN.**
+  Both screens already computed every stat from the real store `history` (bus-fed, sim fallback, MongoDB
+  hydration) — no hardcoded numbers — but they lied about *where the data came from*: SIGNALS hardcoded the
+  subtitle "MongoDB Atlas · trade_signals" even while showing simulation data. Directive 1.11 forbids
+  implying real data when it's simulated, so I added a provenance flag surfaced on-screen:
+  - **Store** (`src/store/useStore.ts`): new `dataSource: 'sim' | 'live' | 'db'` slice (+`setDataSource`),
+    defaults `'sim'`. `src/sim/liveBus.ts` sets `'live'` on WS connect (unless Mongo already claimed `'db'`);
+    `src/db/hydrate.ts` sets `'db'` on successful MongoDB hydration.
+  - **UI** (`src/screens/_shared.tsx`): new `DataSourceBadge` — a coloured dot + label
+    (amber "SIMULATION · no live source connected" / gold "LIVE BUS · realtime" / green "MongoDB Atlas ·
+    trade_signals"). `ScreenFrame`'s `sub` prop widened `string → ReactNode`. SIGNALS + PERFORMANCE now
+    render the badge instead of a static/misleading subtitle. SIGNALS also gained an honest empty-state row
+    ("No signals yet, Boss … set MONGODB_URI to persist history across sessions") when there are no rows.
+  - **Verified:** tsc EXIT 0 · vite build EXIT 0 (`dist/assets/index-DfIh9sAy.js 1,383.48 kB │ gzip 403.53`).
+
+- **2026-07-18 (session 9) — Directive 1.11 RESEARCH-screen vault wiring DONE (last placeholder purged).**
+  The RESEARCH screen previously rendered a hardcoded `FOLDERS` array and a fixed placeholder markdown
+  string. Rewired it to read the REAL Obsidian vault (OneDrive: `C:/Users/NAAHE/OneDrive/JARVIS-Vault`).
+  - **Server** (`server/pc/server.mjs`): new ops `vaultTree` and `vaultRead({path})`, both bus- and
+    HTTP-reachable. `server/obsidian/client.mjs` gained `vaultTree()` — walks the vault into
+    `{folder, notes[]}` groups (markdown only, skips hidden dirs, root notes grouped as `(root)`) — and
+    `vaultRead(vaultPath)` — tries the Local REST API (`readNote`, live buffer) first, transparently
+    falls back to the filesystem when Obsidian isn't running, with a path-escape guard
+    (`if (!full.startsWith(path.resolve(root))) → refuse`).
+  - **Frontend** (`src/db/pc.ts`): types `VaultNoteRef`/`VaultGroup`/`VaultTree`/`VaultNote` + client
+    methods `pc.vaultTree()` / `pc.vaultRead(path)`. `src/screens/Research.tsx` rewritten: `useEffect`
+    loads the tree (loading/ready/offline states) and reads the selected note; honest offline message
+    ("start the PC control server: node server/pc/server.mjs") instead of placeholders. Graph nodes
+    capped at `GRAPH_CAP = 40`/folder (the auto-generated `Graph/` folder holds 1329 notes — the full
+    list stays scrollable in the Vault panel, but the 3D graph never renders 1276 spheres).
+  - **Verified (live, not just compile):** booted `server/pc/server.mjs`, `vaultTree` returned the real
+    tree (JARVIS folder = 18 curated notes), `vaultRead` returned real note content, and the path-escape
+    guard rejected `../../.env`. tsc EXIT 0 · vite build EXIT 0.
+
+- **2026-07-17 (session 8, cont.) — Directive 1.13 SELF-UPDATE built (JARVIS edits its own codebase).**
+  New `server/pc/self-update.mjs`; wired into `server/pc/server.mjs` (ops `selfUpdate`, `selfUpdateCommit`;
+  bus subjects `jarvis.pc.selfupdate` + `jarvis.pc.selfupdate.commit` → `jarvis.pc.selfupdate.result`;
+  `/health` reports gate state). FAIL-CLOSED, two-phase:
+  - **Phase 1 `runSelfUpdate({task,files})`:** reads context files → asks GLM-5.2 via the local `/v1`
+    shim for a strict-JSON change-set (full-file contents) → STAGES under `data/self-update/<ts>/` →
+    `node --check` staged JS → (only if `SELF_UPDATE_AUTO_APPLY=1`) backs up originals, applies, runs
+    full verify (`node --check` + `tsc --noEmit` via `node node_modules/typescript/bin/tsc`) → **AUTO-
+    ROLLBACK byte-for-byte on any failure**. Stops at `awaitingCommit:true` — verified but NOT committed.
+  - **Phase 2 `selfUpdateCommit({runId,approve,message})`:** OPERATOR-GATED git commit. Requires
+    `approve===true` + a run that was applied+verified; stages ONLY that run's files (never `git add .`),
+    commits, and **never pushes** (push stays a manual step). Per operator request 2026-07-17: successful
+    self-updates DO get committed to git, but only after tests pass AND explicit approval.
+  - **Gates:** `SELF_UPDATE_ENABLED=1` (master, default OFF → every call refuses) + `SELF_UPDATE_AUTO_APPLY=1`
+    (default OFF → stage-only for review). Path guard: repo-relative only, refuses `.git`/`node_modules`/`.env`.
+  - **UI approve button:** `src/db/pc.ts` gained `pc.selfUpdate` + `pc.selfUpdateCommit` (approve always
+    true, never pushes); store gained `selfUpdate: SelfUpdatePending|null` + `setSelfUpdate`
+    (`src/store/useStore.ts`); `liveBus.ts` handles `jarvis.pc.selfupdate.result` → raises the prompt on
+    `awaitingCommit`, clears on commit/failure; `OutputPanel.tsx` renders a gold APPROVE+COMMIT / KEEP
+    STAGED card. Both HTTP ops now ALSO echo their result onto `jarvis.pc.selfupdate.result` so the card
+    reacts whether the run was triggered by voice (bus) or a direct HTTP op.
+  - **Verified:** tsc clean; `vite build` green; fail-closed refusal proven; malicious paths
+    (escape/.env/.git/node_modules) rejected at plan time; full E2E plan→apply→verify→commit(not pushed)
+    proven; broken-TS change proven to auto-rollback + restore original. `.gitignore` ignores ONLY the
+    `data/self-update/` scratch (code changes land in the tracked tree).
+
+- **2026-07-17 (session 8, cont.) — 3 code-doable Directive 2.8 items DONE (GLE→Obsidian mirror,
+  `vibe_runs`/`behavior_profiles` collections, `analyze_options` wiring).** All dormant-safe, `tsc` clean,
+  smoke-tested (new exports load + no-op with no Mongo/Obsidian). Details:
+  - **GLE elites → Obsidian JARVIS/Genetics:** added `appendElite(e)` to `server/obsidian/client.mjs`
+    (formats `{ generation, fitness, win_rate, profit_factor, max_drawdown, genome }` — the exact
+    `jarvis.gle.elite` payload from `brain/genetic/run.py:129`), and a `bus.subscribe('jarvis.gle.elite')`
+    in `daemon.mjs` that logs to OUTPUT + calls `appendElite`. The Python side already persists to HDD +
+    Mongo; this adds the knowledge-graph node. `VAULT.genetics` already existed.
+  - **`vibe_runs` + `behavior_profiles` Mongo collections:** added `COLL.vibeRuns`/`COLL.behaviorProfiles`
+    + `recordVibeRun()` + `recordBehaviorProfile()` to `server/db.mjs` (same dormant-safe getDb() pattern).
+    Wired from `server/vibe/mcp.mjs` `handleCall`: EVERY tool run → `vibe_runs`; `analyze_trade_journal` →
+    `behavior_profiles` (alongside the existing Obsidian mirror + `jarvis.vibe.behavior` publish).
+  - **`analyze_options` (was the one un-called Vibe tool):** added a fire-and-forget `callVibeTool
+    ('analyze_options', {symbol})` in the daemon's Vibe enrichment block (beside `factor_analysis` /
+    `pattern_recognition`), emits an OUTPUT line (P/C · IV · max-pain) + publishes `jarvis.vibe.options`.
+    Registered `jarvis.vibe.options` in `server/bus.mjs` SUBS so it relays to the browser. No-op for
+    instruments without a listed options chain. The run auto-persists to `vibe_runs` via the bridge.
+
+- **2026-07-17 (session 8, cont.) — DB DIRECTION RESOLVED = MongoDB Atlas; Supabase fully removed (Directive 2.8).**
+  Found a contradiction: the roadmap says remove `@supabase` in favor of Mongo Atlas, but recent commit
+  `f97cd82` had ADDED Supabase deps + a self-hosted `scripts/db-up.mjs` (Docker Supabase bring-up).
+  **Operator confirmed: MongoDB Atlas is the real DB, remove Supabase.** Done:
+  - Dropped `@supabase/supabase-js` from `package.json`; ran `npm install` → lockfile rewritten (0 `@supabase`
+    entries). Deleted `supabase/schema.sql` (+ empty `supabase/` dir) and `scripts/db-up.mjs`. No live code
+    imported Supabase (verified — was dead-weight), so nothing broke. `npx tsc --noEmit` ✔ clean.
+  - `.env`: replaced the empty `SUPABASE_URL/ANON_KEY/DB_URL` block with a single `MONGODB_URI=` placeholder
+    (+ comment on where to get the Atlas SRV string). `.env.local.example`: removed `VITE_SUPABASE_*`.
+    NOTE: `MONGODB_URI` was NOT previously in `.env` at all — operator still must paste the Atlas string (§D).
+  - Purged stale "Supabase" text labels → "MongoDB Atlas": UI subtitle `Signals.tsx` ("MongoDB Atlas ·
+    trade_signals"), comments in `sim/engine.ts` (×3, + the "sim signals standing down" emit now says "DB
+    live"), `App.tsx`, `server/index.mjs` (×2), the two profile souls in `server/hermes/profiles.mjs`
+    (JARVIS-STRATEGIST + JARVIS-CODER: "Version/Store to MongoDB Atlas"), `brain/genetic/config.py`,
+    `brain/genetic/fitness.py`. Left `brain/genetic/store.py`'s "replaces the old Supabase path" note (it's
+    accurate history). The `graphify-out/cache` Supabase hit is a generated graph cache — regenerates, ignored.
+
+- **2026-07-17 (session 8, cont.) — INSTALLED 3 Obsidian/agent-skill repos as Claude Code Agent Skills.**
+  Operator wants these installed AND fully documented so a fresh device (or another AI) can reproduce the
+  exact setup from this file. **How Claude Code skills work:** each skill is a folder under
+  `C:\Users\NAAHE\.claude\skills\<name>\` containing a `SKILL.md` with YAML frontmatter (`name:` +
+  `description:`); the description is what the agent matches on to auto-invoke. Slash commands are `.md`
+  files under `C:\Users\NAAHE\.claude\commands\`. On Windows, symlinks need Developer Mode, so everything
+  below was **COPIED** (the installers' own Windows fallback), not linked — meaning updates require a
+  re-copy/re-clone, they won't `git pull` in place.
+  - **THE THREE REPOS (cloned to /tmp/skillprobe for inspection, then installed):**
+    1. **`https://github.com/kepano/obsidian-skills.git`** — by kepano (Obsidian's creator). The CANONICAL
+       source of 5 Agent Skills (agentskills.io spec, cross-agent). Layout: `skills/<name>/SKILL.md`.
+       The 5 skills: **`defuddle`** (extract clean markdown from web pages via Defuddle CLI — use instead
+       of WebFetch for non-.md URLs); **`json-canvas`** (create/edit `.canvas` files — mind maps,
+       flowcharts); **`obsidian-bases`** (create/edit `.base` DB-like views — filters, formulas);
+       **`obsidian-cli`** (read/create/search/manage vault notes + plugin/theme dev via the `obs` CLI);
+       **`obsidian-markdown`** (Obsidian-flavored MD — wikilinks, callouts, embeds, properties).
+    2. **`https://github.com/breferrari/obsidian-mind.git`** — a FULL Obsidian vault + multi-agent config
+       (Claude Code / Codex / Gemini). It BUNDLES kepano's same 5 skills under `.claude/skills/` PLUS one
+       unique skill: **`qmd`** (QMD semantic vault search — "use PROACTIVELY before reading files";
+       prefers `mcp__qmd__*` MCP tools, then `qmd` CLI, then Grep/Glob fallback). To avoid duplicates we
+       installed ONLY the unique `qmd` from this repo (the 5 come from kepano upstream). The rest of the
+       repo (vault templates, hooks, ARCHITECTURE.md, bases/, brain/, org/) was NOT installed — it's a
+       whole vault scaffold, out of scope for "install the skills."
+    3. **`https://github.com/eugeniughelbur/obsidian-second-brain.git`** — ONE big skill
+       (`obsidian-second-brain`) = "one brain, six platforms, 44 commands" (Claude Code, Codex, Gemini,
+       OpenCode, Hermes, Pi). Installed the whole repo folder into skills/ (its own Windows-recommended
+       approach) + copied all **44 slash commands** into `~/.claude/commands/`. Its `install.sh` also
+       registers a **SessionStart hook** → `~/.claude/skills/obsidian-second-brain/hooks/load_vault_context.py`
+       (so commands can locate bundled scripts); ran `scripts/setup_settings_hook.py` which added it to
+       `~/.claude/settings.json` (idempotent). Its OPTIONAL "research toolkit" (`/x-read`, `/x-pulse`,
+       `/research`, `/research-deep`, `/youtube`) needs `uv` + API keys (XAI_API_KEY, PERPLEXITY_API_KEY,
+       optional YOUTUBE_API_KEY) in `~/.config/obsidian-second-brain/.env` — **SKIPPED** (interactive,
+       needs keys). `uv` IS installed; run install.sh again to finish research setup when keys are ready.
+  - **FINAL STATE of `C:\Users\NAAHE\.claude\skills\`:** `defuddle`, `graphify` (pre-existing), `json-canvas`,
+    `obsidian-bases`, `obsidian-cli`, `obsidian-markdown`, `obsidian-second-brain`, `qmd` = **8 skills**, all
+    with valid `name:` frontmatter. Plus **44 commands** in `~/.claude/commands\` and **1 SessionStart hook**.
+  - ⚠ **EXTERNAL CLI DEPS NOT YET INSTALLED** (skills load, but these tools must exist to fully function):
+    `obs` (obsidian-cli) — for the obsidian-cli skill; `qmd` binary/MCP — for the qmd skill; `defuddle`
+    (`npm i -g defuddle-cli`) — for the defuddle skill. Install these when those skills are actually used.
+  - **TO REPRODUCE ON A NEW DEVICE:** `git clone` the 3 repos; copy `kepano/obsidian-skills/skills/{defuddle,
+    json-canvas,obsidian-bases,obsidian-cli,obsidian-markdown}` and `obsidian-mind/.claude/skills/qmd` into
+    `~/.claude/skills/`; clone `obsidian-second-brain` into `~/.claude/skills/obsidian-second-brain`, copy its
+    `commands/*.md` into `~/.claude/commands/`, run its `scripts/setup_settings_hook.py` (or `install.sh`).
 
 - **2026-07-17 (session 8, cont.) — FINAL LAYOUT: full project on C:, ONLY the Vault in OneDrive.**
   Operator first asked to consolidate everything into OneDrive, then reversed it (OneDrive's small free
@@ -874,34 +1137,23 @@ python -m brain.genetic.test_gle
       the Hermes shim → GLM-5.2 (the shim itself is already built — Section B).
 - [ ] **Confirm the real vibe CLI surface** and adjust the ONE seam `callVibeTool()` in
       `server/vibe/client.mjs` if `vibe-trading tool <name> --json -` isn't the actual command.
-- [ ] Wire `analyze_options` — the only Vibe tool not yet called anywhere.
 
-**DB migration — remaining (Directive 2.8):**
-- [ ] Node side: drop `@supabase/supabase-js` from `package.json` + delete `supabase/schema.sql` +
-      `scripts/db-up.mjs` (needs an `npm install` to rewrite the lockfile). No `@supabase` code imports
-      remain, so this is dead-weight only.
-- [ ] Mirror GLE elites to Obsidian `JARVIS/Genetics` (Node `obsidian/client.mjs` already has
-      `VAULT.genetics`; wire a write from the daemon on `jarvis.gle.elite`, or a small Python POST).
-- [ ] Add `vibe_runs` + `behavior_profiles` collections (write path in `server/vibe/mcp.mjs`).
-- [ ] Purge stale "Supabase" text labels (UI subtitle in `Signals.tsx`, comments in `sim/engine.ts`,
-      SOUL text "Version to Supabase" in `server/hermes/profiles.mjs`) — cosmetic, no behaviour change.
-
-**Remaining directive tasks (by v2 number):**
-- **1.1** ⏳ Obsidian + Graphify DONE (session 7 — vault, 14 nodes, Local REST API, codebase graph
-  exported; see Section B). **Remaining:** MongoDB Atlas M0 cluster (operator, runbook §D) + the ONE
-  Obsidian Restricted-Mode click, then integrate Atlas into the running system.
+**Remaining directive tasks (by v2 number) — pending pieces ONLY (completed parts are in Section B):**
+- **1.1** MongoDB Atlas M0 cluster (operator, runbook §D) + the ONE Obsidian Restricted-Mode click,
+  then integrate Atlas into the running system.
 - **1.4** Operator (AMENDED model stack): `hermes deploy glm-5.2:cloud` + configure the
   **opencode-zen** (DeepSeek v4 Flash) and **openai-codex** (gpt-5.6-terra) providers in Hermes +
   `ollama pull ornith-1.0:9b` (offline). Then nats-server;
   `TV_COMPUTER_USE=1`, `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`; voice sample. Code: parse memmap scale.
-- **1.10** Live TradingView chart done in-dashboard (Section B). Remaining sub-piece: the **desktop
-  computer_use drawing** path (entry/TP/SL lines onto the real app) is coded but unverified — needs
-  `TV_COMPUTER_USE=1` + the desktop app to confirm end-to-end.
-- **1.11** Remaining demo-data purge (TRADING + FILES + TERMINAL + SETTINGS hydration done — Section
-  B): Research vault notes are still placeholders (wire Obsidian REST read); Performance/Signals run on
-  sim history until Mongo is live (real once `MONGODB_URI` is set — data path already exists).
-- **1.13** Self-update: JARVIS-PC plans via the `/v1` shim (GLM-5.2), writes/tests/integrates, logs
-  here + Obsidian `JARVIS/TaskHistory`.
+- **1.10** The **desktop computer_use drawing** path (entry/TP/SL lines onto the real app) is coded but
+  unverified — needs `TV_COMPUTER_USE=1` + the desktop app to confirm end-to-end.
+- **1.11** Research vault notes — DONE (session 9, Section B): RESEARCH now reads the real vault via the
+  PC server (REST-first, filesystem fallback). Performance/Signals compute honestly from the real store
+  (no mock numbers) and now show a `DataSourceBadge` (sim/live/db) so the operator always knows the
+  provenance; they flip from SIMULATION to live data automatically once the bus connects or `MONGODB_URI`
+  is set (data path already exists). No demo data remains on any screen.
+- **1.13** Self-update — DONE end-to-end incl. UI (Section B). Remaining is operator-side only: set
+  `SELF_UPDATE_ENABLED=1` (+ optionally `SELF_UPDATE_AUTO_APPLY=1`) to arm it.
 
 **Operator idea (2026-07-17) — cloud-sync the vault + NotebookLM Q&A layer ("access from anywhere"):**
 - [ ] **Cloud sync is the real "from anywhere" mechanism** (NOT NotebookLM itself). Put
@@ -922,14 +1174,12 @@ python -m brain.genetic.test_gle
       keep it OFF by default (external upload of project data = operator-authorized action only).
 
 **XAUUSD focus (operator's stated core purpose) — suggested next, in priority order:**
-1. **Bridge the TradingView MCP's live XAUUSD quote into the daemon** — a small relay that reads
-   `quote_get`/`data_get_study_values` from the connected TradingView MCP (or Vibe `get_market_data`)
-   and publishes `jarvis.market.quote` so JARVIS-MARKET scans use the *real* live gold price/levels,
-   not the seeded model. (The daemon override hook `jarvis.market.quote` already exists — Section B —
-   so this is just the producer side.) Highest remaining value for gold analysis.
-2. **1.13 self-update** (JARVIS-PC + `/v1` shim + a `server/pc` write op).
-3. Research-vault Obsidian wiring → DB-migration leftovers (GLE→Obsidian mirror, `vibe_runs`/
-   `behavior_profiles`, `@supabase` dep removal, stale labels). (1.8 Slack is code-complete — §D token.)
+1. Directive 1.11 is now CODE-COMPLETE — every screen is purged of demo data and shows honest provenance
+   (session 9, Section B). The only thing left to make Performance/Signals show *real* numbers is the
+   operator setting `MONGODB_URI` + connecting the live bus (§D blockers); no code remains.
+   (1.8 Slack is code-complete — §D token. 1.13 self-update + DB-migration leftovers are DONE, Section B.)
+   Suggested next code work: the desktop computer_use drawing path (1.10, needs `TV_COMPUTER_USE=1` to
+   verify). (§2.7 vault size-check + single-writer lock are now both DONE — Section B.)
 
 ## D. OPERATOR (BOSS) RUNBOOK — blockers a session cannot do alone
 

@@ -15,6 +15,7 @@ import { reportIntegrations } from '../integrations.mjs'
 import { callVibeTool, vibeEnabled } from '../vibe/client.mjs'
 import { saveConfig, loadConfig } from '../config.mjs'
 import { recallDigest, remember, hydrateFromVault, stats as memStats } from '../memory/store.mjs'
+import { appendElite } from '../obsidian/client.mjs'
 import {
   recordSignal, recordOutcome, dbConfigured, mongoReady, initDb, watchSignals,
   getActiveSignal, getRecentSignals, getGenerations,
@@ -120,6 +121,21 @@ async function runConsensus(symbol = SYMBOLS[Math.floor(Math.random() * SYMBOLS.
     }).catch(() => {})
     callVibeTool('pattern_recognition', { symbol }).then((r) => {
       if (r.ok && r.result?.pattern) out('agent', `JARVIS-MARKET · vibe pattern · ${r.result.pattern}`)
+    }).catch(() => {})
+    // Directive 2.4.2 — options-derived context (put/call skew, IV, max-pain) as
+    // a sentiment overlay for the focused instrument. Fire-and-forget; the run is
+    // persisted to `vibe_runs` by the MCP bridge. No-op for instruments without a
+    // listed options chain (the tool returns { ok:false } / empty).
+    callVibeTool('analyze_options', { symbol }).then((r) => {
+      const o = r.ok ? r.result : null
+      if (o && (o.iv != null || o.put_call_ratio != null || o.max_pain != null)) {
+        const bits = []
+        if (o.put_call_ratio != null) bits.push(`P/C ${Number(o.put_call_ratio).toFixed(2)}`)
+        if (o.iv != null) bits.push(`IV ${(Number(o.iv) * 100).toFixed(1)}%`)
+        if (o.max_pain != null) bits.push(`max-pain ${o.max_pain}`)
+        out('agent', `JARVIS-MARKET · vibe options · ${bits.join(' · ')}`)
+        bus.publish('jarvis.vibe.options', { symbol, ...o, at: Date.now() })
+      }
     }).catch(() => {})
   }
   bus.publish('jarvis.market.report', market)
@@ -259,6 +275,14 @@ bus.subscribe('jarvis.core.command', (m) => {
   else if (c.includes('resume')) { state.halted = false; state.dayPnl = 0; say('Boss, systems resumed.') }
 })
 bus.subscribe('jarvis.news.flag', (m) => out('agent', `JARVIS-NEWS · red flag · ${m.title || 'high-impact event'}`))
+
+// Directive 2.8 — mirror each new all-time-best GLE chromosome to Obsidian
+// JARVIS/Genetics (the Python engine already persists to HDD + Mongo; this adds
+// the knowledge-graph node). Dormant-safe: appendElite no-ops if Obsidian is down.
+bus.subscribe('jarvis.gle.elite', (m) => {
+  out('agent', `JARVIS-GLE · new elite · gen ${m?.generation ?? '—'} · fitness ${Number(m?.fitness ?? 0).toFixed(3)}`)
+  appendElite(m).catch(() => {})
+})
 
 // ── operator focus: the symbol selected on the TRADING screen ────────────────
 // Switching the instrument (jarvis.tv.symbol) re-targets JARVIS-MARKET and kicks

@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { ScreenFrame } from './_shared'
+import { ScreenFrame, DataSourceBadge } from './_shared'
 import { Panel } from '../components/ui/Panel'
 import { Row, Pill, Bar } from '../components/ui/Bits'
 import { Spark } from '../components/ui/Spark'
@@ -45,7 +45,7 @@ export function Performance() {
   const trend = equity[equity.length - 1] >= (equity[0] ?? 0)
 
   return (
-    <ScreenFrame title="PERFORMANCE" sub="cumulative · all signals"
+    <ScreenFrame title="PERFORMANCE" sub={<DataSourceBadge />}
       right={<div style={{ display: 'flex', gap: 6 }}>{['7D', '30D', '90D', 'ALL'].map((d, i) => <Pill key={d} active={i === 3}>{d}</Pill>)}</div>}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: 'minmax(0,1fr) minmax(0,1fr) auto', gap: 14, height: '100%', overflowY: 'auto' }}>
         <Panel title="Equity Curve" style={{ display: 'flex', flexDirection: 'column' }}>

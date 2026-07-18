@@ -45,9 +45,31 @@ export async function pcOp<T = unknown>(op: string, args: Record<string, unknown
   return data.result as T
 }
 
+// ── Obsidian vault (Directive 1.11) ──────────────────────────────────────────
+export interface VaultNoteRef { name: string; path: string; mtime: string | null }
+export interface VaultGroup { folder: string; notes: VaultNoteRef[] }
+export interface VaultTree { ok: boolean; root?: string; groups: VaultGroup[]; error?: string }
+export interface VaultNote { ok: boolean; content?: string; via?: 'rest' | 'fs'; error?: string }
+
+// ── self-update (Directive 1.13) ─────────────────────────────────────────────
+export interface SelfUpdateResult {
+  ok: boolean; runId?: string; summary?: string; changed?: string[]
+  applied?: boolean; verified?: boolean; awaitingCommit?: boolean
+  staged?: string[]; rolledBack?: boolean; step?: string; error?: string
+  committed?: boolean; commit?: string; files?: string[]; pushed?: boolean
+}
+
 export const pc = {
   list: (dir?: string) => pcOp<ListResult>('list', dir ? { dir } : {}),
   read: (file: string) => pcOp<ReadResult>('read', { file }),
   terminal: (cmd: string) => pcOp<TerminalResult>('terminal', { cmd }),
   disk: () => pcOp<{ raw: string }>('disk'),
+  // Obsidian vault (Directive 1.11) — real folders/notes + note content.
+  vaultTree: () => pcOp<VaultTree>('vaultTree'),
+  vaultRead: (p: string) => pcOp<VaultNote>('vaultRead', { path: p }),
+  // Ask JARVIS to plan+stage (and, if armed server-side, apply+verify) a change.
+  selfUpdate: (task: string, files?: string[]) => pcOp<SelfUpdateResult>('selfUpdate', { task, files }),
+  // Operator-approved git commit of a verified run. approve MUST be true; never pushes.
+  selfUpdateCommit: (runId: string, message?: string) =>
+    pcOp<SelfUpdateResult>('selfUpdateCommit', { runId, approve: true, message }),
 }

@@ -24,7 +24,7 @@ export const PROFILES = [
   {
     id: 'JARVIS-STRATEGY', agent: 2, primaryTier: 4, fallbackTier: 3,
     role: 'Agent 2 · Strategy construction',
-    soul: 'Build full strategies: entry triggers, MTF confirmation, structure-based SL, liquidity-based TP, trailing logic. Enforce risk ≤2%/trade, RR ≥1.5, ≤3 open trades, 5% daily-loss halt. Version to Supabase and Obsidian JARVIS/Strategies.',
+    soul: 'Build full strategies: entry triggers, MTF confirmation, structure-based SL, liquidity-based TP, trailing logic. Enforce risk ≤2%/trade, RR ≥1.5, ≤3 open trades, 5% daily-loss halt. Version to MongoDB Atlas and Obsidian JARVIS/Strategies.',
     skills: ['build_strategy', 'risk_rules', 'version'],
     subs: ['jarvis.market.report'],
     pubs: ['jarvis.strategy.built', 'jarvis.output'],
@@ -48,7 +48,7 @@ export const PROFILES = [
   {
     id: 'JARVIS-PINESCRIPT', agent: 5, primaryTier: 3, fallbackTier: 2,
     role: 'Agent 5 · PineScript v5 generation',
-    soul: 'After consensus, emit complete Pine v5: full logic, buy/sell arrows, green TP lines, red SL lines, dynamic labels (dir/entry/TP/SL/RR), a top-right performance table (accuracy/win-rate/profit factor), and configurable alerts. Auto-apply to the active chart via MCP. Store to Supabase + Obsidian.',
+    soul: 'After consensus, emit complete Pine v5: full logic, buy/sell arrows, green TP lines, red SL lines, dynamic labels (dir/entry/TP/SL/RR), a top-right performance table (accuracy/win-rate/profit factor), and configurable alerts. Auto-apply to the active chart via MCP. Store to MongoDB Atlas + Obsidian.',
     skills: ['gen_pinescript', 'apply_to_chart'],
     subs: ['jarvis.validator.verdict'],
     pubs: ['jarvis.pine.generated', 'jarvis.tv.apply', 'jarvis.output'],

@@ -12,7 +12,7 @@ export default function App() {
 
   useEffect(() => {
     // Start the in-browser simulation immediately, then try the real sources.
-    // - Supabase (if configured) becomes the source of truth for trade signals.
+    // - MongoDB Atlas (if configured) becomes the source of truth for trade signals.
     // - The live WS bus (if it connects) takes over the full runtime.
     // Until either is present, the simulation drives everything unchanged.
     startEngine()

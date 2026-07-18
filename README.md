@@ -297,9 +297,9 @@ curl -s -H "Authorization: Bearer <YOUR_KEY>" http://127.0.0.1:27124/vault/     
 If that returns JSON, the round-trip works: the Hermes daemon reads/writes the vault, the memory layer
 mirrors into `JARVIS/Memory.md`, and the built-in Graph View shows the `Graph/` folder as a live graph.
 
-### G.4 — Keeping the graph fresh
+### G.4 — Keeping the graph fresh (two ways)
 
-After you change code, rebuild the graph (no API cost, local only) and re-export:
+**Manual** — after you change code, rebuild the graph (no API cost, local only) and re-export:
 
 ```bash
 graphify update .
@@ -307,6 +307,86 @@ graphify export obsidian --dir "C:/Users/<YOU>/Documents/JARVIS-Vault/Graph"
 ```
 
 Inside any AI assistant you can also just type `/graphify .` (the skill was registered by `graphify install`).
+
+**Automatic (recommended) — a live watcher so the graph is never stale.** Instead of remembering to
+rebuild, run graphify's file-watcher once and leave it running. It rebuilds the graph the moment any
+**code** file changes (event-driven, local AST, 0 token cost) so every query reflects the current code:
+
+```bash
+# one-time: the watcher needs the 'watchdog' package in graphify's environment
+uv tool install --with watchdog graphifyy
+
+# start the watcher (leave running in its own terminal). --debounce 1 = rebuild ~1s after you stop editing
+python -m graphify.watch . --debounce 1
+```
+
+> **Path note (this machine):** graphify is installed via `uv`, so it is **not on PATH**. The real Python
+> is `C:\Users\NAAHE\AppData\Roaming\uv\tools\graphifyy\Scripts\python.exe` and the CLIs (`graphify.exe`,
+> `graphify-mcp.exe`) live in that same `Scripts\` folder — call them by full path if `graphify` isn't found.
+> Note the venv dir is spelled **`graphifyy`** (double-y), matching the PyPI package name.
+
+**Why a watcher, not a 1-second timer:** a full rebuild takes ~20-30s (AST-extracts ~170 files), so a
+literal "every second" timer would stack rebuilds and never finish while pinning the CPU. The watcher is
+strictly better — it fires the instant you save and sits idle (0 CPU) when nothing changes, so the graph
+is effectively always current.
+
+**Limitations to know:**
+- The watcher auto-rebuilds on **code** changes only (`.ts/.tsx/.mjs/.py/...`). **Doc/markdown** changes
+  (this README, `JARVIS_MASTER_CONTEXT.md`, vault notes) need a manual `graphify update .` because semantic
+  doc extraction needs an LLM key. For cutting tokens on the actual code, code coverage is what matters.
+- The watcher survives reboots on this machine — it is wired to **auto-start at every Windows logon** (see
+  G.6 below). To move it to a new PC, redo the G.6 steps there.
+- Community **names** in `GRAPH_REPORT.md` are only refreshed by `graphify cluster-only .`; the watcher
+  keeps the graph *structure* (nodes/edges/`file:line`) current, which is what `graphify query` needs.
+
+**How an AI assistant uses this to cut your tokens** — query the graph for exact `file:line` locations,
+then open only that tight range instead of reading whole files:
+
+```bash
+graphify query "<natural-language question>" --budget 800   # → NODE <sym> [src=path loc=Lnn]
+graphify query "<symbol>" --context-filter call --budget 300 # pinpoint one symbol cheaply
+graphify path "AuthModule" "Database"                        # shortest path between two concepts
+graphify explain "<node>"                                    # plain-language explanation of a node
+```
+
+> **Reading the watcher log:** `[graphify watch] Rebuilt: N nodes, M edges` = the graph was updated.
+> `No code-graph topology changes detected; outputs left untouched` = your edit changed no nodes/edges
+> (e.g. a comment or whitespace), so it correctly skipped rewriting an identical graph — not an error.
+
+### G.6 — Make the watcher permanent (auto-start at logon)
+
+So you never have to remember to start it, the watcher auto-launches at every Windows logon via two files
+(both kept inside the JARVIS folder / your user profile — no admin rights needed):
+
+1. **`scripts/graphify-watch.cmd`** (in the repo) — the launcher. `cd`s into the JARVIS folder and runs
+   `pythonw.exe -m graphify.watch . --debounce 1` (windowless, using graphify's uv `graphifyy` env).
+2. **A Startup shortcut** — `%AppData%\Microsoft\Windows\Start Menu\Programs\Startup\JARVIS-GraphifyWatch.cmd`
+   which does `start "" /min "C:\Users\<YOU>\Desktop\JARVIS\scripts\graphify-watch.cmd"`. Anything in that
+   Startup folder runs automatically when you log in.
+
+To recreate on a new PC (PowerShell), after `uv tool install --with watchdog graphifyy`:
+
+```powershell
+# point these two paths at your machine, then:
+$startup = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\JARVIS-GraphifyWatch.cmd"
+'@echo off',
+'start "" /min "C:\Users\<YOU>\Desktop\JARVIS\scripts\graphify-watch.cmd"' | Set-Content -Encoding ASCII $startup
+```
+
+Manual control any time:
+
+```bash
+# start now without rebooting:
+"C:\Users\<YOU>\Desktop\JARVIS\scripts\graphify-watch.cmd"
+# see if it's running:
+wmic process where "name='pythonw.exe'" get commandline | findstr graphify.watch
+# stop it (find the PID from the line above, then):
+taskkill /PID <pid> /F
+```
+
+> **What a reboot spawns:** one *logical* watcher = a **pair** of `pythonw.exe` processes — the uv shim in
+> `...\uv\tools\graphifyy\Scripts\` plus its child real interpreter in `...\uv\python\cpython-3.11...\`.
+> That parent+child pair is normal for a single watcher; you do not have two watchers.
 
 > ✅ **Checkpoint G:** `curl` to `:27124` lists your vault; the memory layer writes to `JARVIS/Memory.md`;
 > the `Graph/` folder renders in Obsidian's Graph View. **Note:** the memory layer works even *without*
@@ -323,6 +403,26 @@ Inside any AI assistant you can also just type `/graphify .` (the skill was regi
 - Source of truth is the local mirror `D:/BrainState/memory.json` (falls back to `~/.jarvis/memory.json`);
   Obsidian `JARVIS/Memory.md` is a best-effort durable mirror, re-hydrated on boot if the local file is empty.
 - Tunables in `.env`: `MEMORY_MAX` (cap, default 2000), `MEMORY_RECALL_K` (facts injected per turn, default 5).
+
+### G.7 — Keeping the vault inside the OneDrive 5GB tier (Directive §2.7)
+
+The vault lives in OneDrive so it restores on any PC at login. To stay within the free **5GB** tier, every
+note is **text-only** (Markdown / JSON-in-code-block) — binaries (chart images, PDFs, screenshots) go to a
+**local assets folder outside OneDrive** (`JARVIS_ASSETS`, e.g. `D:\JARVIS-Assets`) and a note just links to
+them. Two background services enforce this and prevent sync conflicts:
+
+- **`vault-size`** (`server/pc/vault-size.mjs`) — audits the vault **weekly or every 500 notes** (whichever
+  first). If total size crosses the **200MB soft warning** (`VAULT_SIZE_WARN_MB`) or any note embeds binary
+  (a base64 `data:` URI, a `![[binary]]` embed, or a stray binary file in the vault), JARVIS **says a verbal
+  alert** and publishes a `jarvis.vault.size` report. Run a one-off audit any time:
+  `node server/pc/vault-size.mjs`. Tunables: `VAULT_SIZE_WARN_MB` (200), `VAULT_QUOTA_MB` (5120),
+  `VAULT_SIZE_EVERY_MIN` (10080 = weekly), `VAULT_NOTE_MILESTONE` (500).
+- **single-writer lock** (`server/pc/vault-lock.mjs`) — before writing, JARVIS drops `.jarvis-active-instance`
+  (hostname + timestamp) in the vault root. If a second machine starts and finds a **<5-min-old** lock from a
+  *different* host, it opens **read-only** and alerts the operator, so two PCs never create a OneDrive
+  "conflicted copy" by editing at once.
+
+Both start automatically with `node start.mjs` (optional services — they never block boot).
 
 ---
 

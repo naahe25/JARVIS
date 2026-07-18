@@ -2,8 +2,8 @@
 // A dependency-free WebSocket + HTTP broadcaster that mirrors the real NATS
 // subjects the frontend expects. Today it emits synthetic events so you can
 // point the UI at a live socket instead of the in-browser engine; swap the
-// `synthesize()` body for real subscriptions to your NATS bus (:4222), Supabase
-// realtime, and the Python brain checkpoint stream.
+// `synthesize()` body for real subscriptions to your NATS bus (:4222), MongoDB
+// Atlas change streams, and the Python brain checkpoint stream.
 //
 //   node server/index.mjs        →  ws://localhost:8787   +  http://localhost:8787/health
 //
@@ -61,7 +61,7 @@ function broadcast(subject, payload) {
   for (const s of clients) { try { s.write(msg) } catch {} }
 }
 
-// ── replace this with real NATS / Supabase / brain subscriptions ──
+// ── replace this with real NATS / MongoDB Atlas / brain subscriptions ──
 function synthesize() {
   broadcast('jarvis.brain.step', { step: Math.floor(Math.random() * 3_000_000) })
   if (Math.random() < 0.1) {

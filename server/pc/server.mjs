@@ -15,7 +15,8 @@ import path from 'node:path'
 import { exec } from 'node:child_process'
 import 'dotenv/config'
 import { makeBus } from '../hermes/nats.mjs'
-import { appendTaskHistory } from '../obsidian/client.mjs'
+import { appendTaskHistory, vaultTree, vaultRead } from '../obsidian/client.mjs'
+import { runSelfUpdate, selfUpdateCommit, selfUpdateState } from './self-update.mjs'
 
 const PORT = Number(process.env.PC_PORT || 3003)
 const ALLOW_DESTRUCTIVE = process.env.ALLOW_DESTRUCTIVE === '1'
@@ -88,9 +89,32 @@ const ops = {
     log(`terminal · ${cmd} (exit ${code})`)
     return { cmd, code, stdout, stderr }
   },
+  // Directive 1.11 — RESEARCH screen reads the REAL Obsidian vault (filesystem-
+  // backed, so it works even when Obsidian itself isn't running).
+  async vaultTree() { return vaultTree() },
+  async vaultRead({ path: p }) { return vaultRead(p) },
   async disk() {
     const { stdout } = await sh('wmic logicaldisk get caption,freespace,size 2>NUL || df -h')
     return { raw: stdout }
+  },
+  // Directive 1.13 — JARVIS improves its own codebase. Plans the change with
+  // GLM-5.2 (via the /v1 shim), stages it, syntax-checks, and (only when
+  // SELF_UPDATE_AUTO_APPLY=1) applies + verifies with auto-rollback. Every step
+  // logs to OUTPUT + Obsidian JARVIS/TaskHistory. Fail-closed: refuses unless
+  // SELF_UPDATE_ENABLED=1. See server/pc/self-update.mjs.
+  async selfUpdate({ task, files }) {
+    const r = await runSelfUpdate({ task, files, log: (s) => log(s) })
+    // Echo onto the bus so the HUD's approve card reacts the same whether the run
+    // was triggered by voice (bus) or a direct HTTP op (Files/Terminal/API).
+    bus.publish('jarvis.pc.selfupdate.result', r)
+    return r
+  },
+  // Directive 1.13 (commit gate) — commit a verified self-update to git, ONLY
+  // with the operator's explicit approval. Never pushes. See self-update.mjs.
+  async selfUpdateCommit({ runId, approve, message }) {
+    const r = await selfUpdateCommit({ runId, approve, message, log: (s) => log(s) })
+    bus.publish('jarvis.pc.selfupdate.result', r)
+    return r
   },
 }
 
@@ -100,6 +124,22 @@ function sh(cmd) {
       resolve({ stdout: (stdout || '').toString(), stderr: (stderr || '').toString(), code: err?.code ?? 0 }))
   })
 }
+
+// Directive 1.13 — self-update requests over the bus (voice / dashboard / another
+// profile). Result is republished so the OUTPUT panel + caller can react.
+bus.subscribe('jarvis.pc.selfupdate', async (m) => {
+  try {
+    const result = await runSelfUpdate({ task: m.task, files: m.files, log: (s) => log(s) })
+    bus.publish('jarvis.pc.selfupdate.result', result)
+  } catch (e) { bus.publish('jarvis.pc.selfupdate.result', { ok: false, error: String(e.message) }) }
+})
+// Directive 1.13 — operator approves a verified run for commit (approve:true required).
+bus.subscribe('jarvis.pc.selfupdate.commit', async (m) => {
+  try {
+    const result = await selfUpdateCommit({ runId: m.runId, approve: m.approve, message: m.message, log: (s) => log(s) })
+    bus.publish('jarvis.pc.selfupdate.result', result)
+  } catch (e) { bus.publish('jarvis.pc.selfupdate.result', { ok: false, error: String(e.message) }) }
+})
 
 // bus command entry (from voice / dashboard)
 bus.subscribe('jarvis.pc.command', async (m) => {
@@ -114,7 +154,7 @@ bus.subscribe('jarvis.pc.command', async (m) => {
 // HTTP API for the FILES / TERMINAL screens
 const serverHttp = http.createServer(async (req, res) => {
   if (req.method === 'GET' && req.url.startsWith('/health'))
-    return json(res, 200, { ok: true, service: 'pc-control', port: PORT, destructive: ALLOW_DESTRUCTIVE })
+    return json(res, 200, { ok: true, service: 'pc-control', port: PORT, destructive: ALLOW_DESTRUCTIVE, selfUpdate: selfUpdateState() })
   if (req.method !== 'POST') return json(res, 405, { ok: false })
   let body = ''
   req.on('data', (d) => (body += d))
@@ -127,4 +167,8 @@ const serverHttp = http.createServer(async (req, res) => {
     } catch (e) { json(res, 500, { ok: false, error: String(e.message) }) }
   })
 })
-serverHttp.listen(PORT, () => console.log(`[pc] control server on :${PORT} · destructive ${ALLOW_DESTRUCTIVE ? 'ENABLED' : 'blocked'}`))
+serverHttp.listen(PORT, () => {
+  const su = selfUpdateState()
+  console.log(`[pc] control server on :${PORT} · destructive ${ALLOW_DESTRUCTIVE ? 'ENABLED' : 'blocked'}`)
+  console.log(`[pc] self-update (1.13): ${su.enabled ? (su.autoApply ? 'ENABLED + AUTO-APPLY' : 'ENABLED · stage-only') : 'disabled (set SELF_UPDATE_ENABLED=1)'}`)
+})

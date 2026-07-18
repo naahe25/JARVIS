@@ -101,6 +101,15 @@ export interface OutputEvent {
   t: number
 }
 
+// A self-update run (Directive 1.13) that applied + verified cleanly and is now
+// waiting for the operator to approve committing it to git.
+export interface SelfUpdatePending {
+  runId: string
+  summary: string
+  changed: string[]  // repo-relative files this run modified
+  t: number
+}
+
 // One Genetic-Learning-Engine generation rollup (BRAIN charts). Mirrors the
 // `gle_generations` Mongo collection + the `jarvis.gle.generation` bus subject.
 export interface GleGen {
@@ -176,6 +185,13 @@ interface State {
   pushHistory: (s: Signal) => void
   setHistory: (list: Signal[]) => void
 
+  // provenance of the signal/history data currently on screen (Directive 1.11 honesty):
+  //  'sim'  — in-browser simulation (no live sources connected)
+  //  'live' — real NATS bus is driving the runtime
+  //  'db'   — MongoDB Atlas hydrated the history + active signal
+  dataSource: 'sim' | 'live' | 'db'
+  setDataSource: (d: 'sim' | 'live' | 'db') => void
+
   // GLE generation stream (MongoDB history + live bus updates)
   gleGenerations: GleGen[]
   setGleGenerations: (list: GleGen[]) => void
@@ -187,6 +203,10 @@ interface State {
   // output panel
   output: OutputEvent[]
   emit: (kind: 'agent' | 'brain', text: string) => void
+
+  // self-update (Directive 1.13): a verified run awaiting operator commit approval
+  selfUpdate: SelfUpdatePending | null
+  setSelfUpdate: (u: SelfUpdatePending | null) => void
 
   // voice
   speaking: boolean
@@ -272,6 +292,9 @@ export const useStore = create<State>((set, get) => ({
   pushHistory: (s) => set((st) => ({ history: [s, ...st.history].slice(0, 200) })),
   setHistory: (list) => set({ history: list.slice(0, 200) }),
 
+  dataSource: 'sim',
+  setDataSource: (d) => set({ dataSource: d }),
+
   gleGenerations: [],
   setGleGenerations: (list) => set({ gleGenerations: list.slice(-200) }),
   pushGleGeneration: (g) =>
@@ -291,6 +314,9 @@ export const useStore = create<State>((set, get) => ({
     set((st) => ({
       output: [{ id: ++outId, kind, text, t: Date.now() }, ...st.output].slice(0, 20),
     })),
+
+  selfUpdate: null,
+  setSelfUpdate: (u) => set({ selfUpdate: u }),
 
   speaking: false,
   voiceText: '',

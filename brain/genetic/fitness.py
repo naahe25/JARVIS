@@ -7,7 +7,7 @@ WinRate and MaxDrawdown are fractions in [0,1]; ProfitFactor is gross-profit /
 gross-loss (>= 0). Higher is better.
 
 `evaluate()` turns a genome into a FitnessReport. In production JARVIS-VALIDATOR
-supplies a real backtest (Supabase `backtest_results`); until that is wired we
+supplies a real backtest (MongoDB Atlas `backtest_results`); until that is wired we
 ship a deterministic, seedable *surrogate* backtest so the engine can evolve
 offline and be unit-tested. Swap in the real evaluator via GeneticEngine(evaluator=...).
 """

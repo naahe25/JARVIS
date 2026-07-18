@@ -18,6 +18,7 @@ import 'dotenv/config'
 import { makeBus } from '../hermes/nats.mjs'
 import { callVibeTool, vibeEnabled, vibeInstalled, VIBE_TOOLS } from './client.mjs'
 import { appendBehaviorProfile } from '../obsidian/client.mjs'
+import { recordVibeRun, recordBehaviorProfile } from '../db.mjs'
 import { INTEG } from '../integrations.mjs'
 
 const PORT = Number(process.env.VIBE_MCP_PORT || 3004)
@@ -61,8 +62,11 @@ async function handleCall({ tool, args = {}, reqId }) {
     return res
   }
   const res = await callVibeTool(tool, args)
-  vibe.lastRun = { tool, ok: res.ok, at: Date.now() }
-  vibe.runs = [{ tool, ok: res.ok, at: Date.now() }, ...vibe.runs].slice(0, 20)
+  const at = Date.now()
+  vibe.lastRun = { tool, ok: res.ok, at }
+  vibe.runs = [{ tool, ok: res.ok, at }, ...vibe.runs].slice(0, 20)
+  // Directive 2.8 — persist every run to Mongo `vibe_runs` (no-op if no MONGODB_URI)
+  recordVibeRun({ tool, ok: res.ok, args, result: res.ok ? res.result : null, at }).catch(() => {})
 
   // opportunistically enrich the panel snapshot from well-known tool results
   if (res.ok && tool === 'factor_analysis' && res.result?.factors) {
@@ -86,6 +90,7 @@ async function handleCall({ tool, args = {}, reqId }) {
     }
     bus.publish('jarvis.vibe.behavior', vibe.behaviorProfile)
     appendBehaviorProfile(vibe.behaviorProfile).catch(() => {}) // → Obsidian JARVIS/BehaviorProfile
+    recordBehaviorProfile(vibe.behaviorProfile).catch(() => {}) // → Mongo behavior_profiles
   }
   out(`vibe · ${tool} · ${res.ok ? 'ok' : (res.stub ? 'stub' : 'err')}`)
   if (reqId) bus.publish('jarvis.vibe.result', { reqId, ...res })

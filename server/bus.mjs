@@ -87,11 +87,12 @@ async function publish(subject, payload) {
 
 const SUBS = ['jarvis.brain.state', 'jarvis.signal.confirmed', 'jarvis.signal.outcome',
   'jarvis.voice.say', 'jarvis.output', 'jarvis.cognitive.query', 'jarvis.pc.result',
+  'jarvis.pc.selfupdate.result',
   'jarvis.news.flag', 'jarvis.news.context', 'jarvis.risk.halt', 'jarvis.agent.status',
   'jarvis.gle.generation', 'jarvis.gle.elite',
-  'jarvis.vibe.state', 'jarvis.vibe.behavior', 'jarvis.settings.saved',
+  'jarvis.vibe.state', 'jarvis.vibe.behavior', 'jarvis.vibe.options', 'jarvis.settings.saved',
   'jarvis.market.report', 'jarvis.strategy.status', 'jarvis.tv.apply', 'jarvis.tv.symbol',
-  'jarvis.market.quote', 'jarvis.market.live']
+  'jarvis.market.quote', 'jarvis.market.live', 'jarvis.vault.size']
 
 async function connectNats() {
   try {

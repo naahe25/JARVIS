@@ -17,6 +17,8 @@ const COLL = {
   signals: 'trade_signals',
   generations: 'gle_generations',
   chromosomes: 'chromosomes',
+  vibeRuns: 'vibe_runs',
+  behaviorProfiles: 'behavior_profiles',
 }
 
 let db = null
@@ -96,6 +98,40 @@ export async function recordOutcome(signalCode, status, pnlPct) {
       { $set: { status, pnl_pct: pnlPct, closed_at: new Date().toISOString() } },
     )
   } catch (e) { console.log('[db] recordOutcome failed:', e.message) }
+}
+
+/** Directive 2.8 — append a Vibe-Trading tool run to `vibe_runs`. `run` is
+ * { tool, ok, args?, result?, at? }. Fire-and-forget from the Vibe MCP bridge. */
+export async function recordVibeRun(run) {
+  const d = await getDb()
+  if (!d) return
+  try {
+    await d.collection(COLL.vibeRuns).insertOne({
+      tool: run.tool,
+      ok: Boolean(run.ok),
+      args: run.args ?? null,
+      result: run.result ?? null,
+      created_at: new Date(run.at || Date.now()).toISOString(),
+    })
+  } catch (e) { console.log('[db] recordVibeRun failed:', e.message) }
+}
+
+/** Directive 2.3.3 / 3.10 — persist an analyze_trade_journal behavior profile to
+ * `behavior_profiles`. `bp` is the normalized snapshot from the Vibe MCP bridge. */
+export async function recordBehaviorProfile(bp) {
+  const d = await getDb()
+  if (!d) return
+  try {
+    await d.collection(COLL.behaviorProfiles).insertOne({
+      disposition: bp.disposition ?? null,
+      overtrading: bp.overtrading ?? null,
+      momentum_chasing: bp.momentumChasing ?? null,
+      anchoring: bp.anchoring ?? null,
+      win_rate: bp.winRate ?? null,
+      holding_days: bp.holdingDays ?? null,
+      created_at: new Date().toISOString(),
+    })
+  } catch (e) { console.log('[db] recordBehaviorProfile failed:', e.message) }
 }
 
 // ── reads (served by the daemon /db/* endpoints) ─────────────────────────────
