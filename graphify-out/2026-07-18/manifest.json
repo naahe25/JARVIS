@@ -1,7 +1,7 @@
 {
   ".claude/settings.local.json": {
-    "mtime": 1784389457.5968523,
-    "ast_hash": "b2bf59ef65c229cef030521c4e913bbf",
+    "mtime": 1784393166.045895,
+    "ast_hash": "378effc00541fb8af5cc2e6d613e4367",
     "semantic_hash": ""
   },
   ".mcp.json": {
@@ -20,9 +20,9 @@
     "semantic_hash": "066566ce5c6613939726c1880f7f8e70"
   },
   "brain/config.py": {
-    "mtime": 1784301790.6900918,
-    "ast_hash": "ef153e1db4b20cf37e7a36231f6a357b",
-    "semantic_hash": "ef153e1db4b20cf37e7a36231f6a357b"
+    "mtime": 1784390067.288548,
+    "ast_hash": "7d42ecba799b4c0fe6d729de4a0f7520",
+    "semantic_hash": ""
   },
   "brain/genetic/__init__.py": {
     "mtime": 1783608730.6700168,
@@ -60,9 +60,9 @@
     "semantic_hash": "c8f3ff7c4212d23ac8fc58de7e9e1b60"
   },
   "brain/genetic/store.py": {
-    "mtime": 1783661065.6715653,
-    "ast_hash": "258b960d1c92ca468913f6f099097c38",
-    "semantic_hash": "258b960d1c92ca468913f6f099097c38"
+    "mtime": 1784390486.1606274,
+    "ast_hash": "05c036c060b81de5e9883d71685f15e0",
+    "semantic_hash": ""
   },
   "brain/genetic/test_gle.py": {
     "mtime": 1783608813.7038724,
@@ -75,9 +75,9 @@
     "semantic_hash": "5580bbf301cc1a7f8da8efea7e5b1b82"
   },
   "brain/neurons.py": {
-    "mtime": 1783085519.4495578,
-    "ast_hash": "a71707606bd303ef7120b1775b70fe89",
-    "semantic_hash": "a71707606bd303ef7120b1775b70fe89"
+    "mtime": 1784390107.8691065,
+    "ast_hash": "e57513087a36cc5a8a035f1a5a323448",
+    "semantic_hash": ""
   },
   "brain/run.py": {
     "mtime": 1784301912.4549778,
@@ -90,9 +90,9 @@
     "semantic_hash": "5509389ee394bf2333d457e4b15a84f9"
   },
   "package.json": {
-    "mtime": 1784311079.8506093,
-    "ast_hash": "7ec2c6227a857dc0d252f6dd4a0573b3",
-    "semantic_hash": "7ec2c6227a857dc0d252f6dd4a0573b3"
+    "mtime": 1784391488.676287,
+    "ast_hash": "aac58f17e952feab6ab82a98e432221b",
+    "semantic_hash": ""
   },
   "scripts/setup_obsidian.mjs": {
     "mtime": 1784297772.9739077,
@@ -110,14 +110,14 @@
     "semantic_hash": "4cfe062a51fa556f59f82583411a8907"
   },
   "server/db.mjs": {
-    "mtime": 1784313159.789785,
-    "ast_hash": "fd185361d1d0dae44a21fbc9aad52f94",
-    "semantic_hash": "fd185361d1d0dae44a21fbc9aad52f94"
+    "mtime": 1784392615.7243161,
+    "ast_hash": "42cb37c42e4e8232aec44086e4e609e4",
+    "semantic_hash": ""
   },
   "server/hermes/daemon.mjs": {
-    "mtime": 1784313380.4947288,
-    "ast_hash": "39de5e71264bac930f7c523c233d8a86",
-    "semantic_hash": "39de5e71264bac930f7c523c233d8a86"
+    "mtime": 1784392382.749201,
+    "ast_hash": "252abe582deef76e40b59ba11b2dd604",
+    "semantic_hash": ""
   },
   "server/hermes/gen_profiles.mjs": {
     "mtime": 1783085519.5131881,
@@ -435,8 +435,8 @@
     "semantic_hash": "bb735f5606bd3e9739c04fa13704aec8"
   },
   "src/sim/liveBus.ts": {
-    "mtime": 1784388913.36186,
-    "ast_hash": "ec40bcb04612d926805f65453f0b9358",
+    "mtime": 1784389753.8962538,
+    "ast_hash": "d197000483da71bbc33bffc889af0ed3",
     "semantic_hash": ""
   },
   "src/solar.ts": {
@@ -810,13 +810,13 @@
     "semantic_hash": "f89ccc5690206373c71d6c4a2ceb66e0"
   },
   "JARVIS_MASTER_CONTEXT.md": {
-    "mtime": 1784389063.1167884,
-    "ast_hash": "c43c4ed65654c28259b0d865b4d31022",
+    "mtime": 1784390876.2621827,
+    "ast_hash": "e71be26b20c5d4724b9b6e4ff5976701",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1784389028.0284529,
-    "ast_hash": "a2ae71f5cb23aafd7cd3e3db77b37dee",
+    "mtime": 1784390674.809384,
+    "ast_hash": "8fa8cbe84575a444d0f2111001be0472",
     "semantic_hash": ""
   },
   "index.html": {

@@ -15,8 +15,39 @@ TARGET_NEURONS = 1_156_800
 TARGET_SYNAPSES = 1_500_000_000
 SYNAPSE_PATHWAY_GROUPS = 64
 
-# fraction of the network is dialled by SCALE; architecture is scale-invariant
-SCALE = float(os.environ.get("JARVIS_BRAIN_SCALE", "0.02"))
+# fraction of the network is dialled by SCALE; architecture is scale-invariant.
+# JARVIS_BRAIN_SCALE accepts three forms (Directive 1.4 memmap scale):
+#   • a plain fraction of the target, e.g. "0.02"  → 0.02 × 1,156,800 ≈ 23k neurons
+#   • an absolute neuron count, e.g. "115.6K" / "115600" / "1.15M" → that many neurons
+#   • either of the above with a "_MEMMAP" suffix, e.g. "115.6K_MEMMAP", which additionally
+#     backs the large per-neuron arrays with HDD memory-maps instead of RAM, so a big brain
+#     fits on the 16GB box (checkpoints already live on the HDD — brain/brain.py).
+def _parse_brain_scale(raw: str):
+    """Return (scale_fraction, use_memmap). Never raises — falls back to 0.02."""
+    s = (raw or "").strip()
+    use_memmap = False
+    if s.upper().endswith("_MEMMAP"):
+        use_memmap = True
+        s = s[: -len("_MEMMAP")]
+    s = s.strip().rstrip("_")
+    if not s:
+        return 0.02, use_memmap
+    try:
+        mult = 1.0
+        low = s.lower()
+        if low.endswith("k"):
+            mult, s = 1_000.0, s[:-1]
+        elif low.endswith("m"):
+            mult, s = 1_000_000.0, s[:-1]
+        val = float(s) * mult
+        # A value > 1 is an absolute neuron count; ≤ 1 is a direct fraction of target.
+        frac = (val / TARGET_NEURONS) if val > 1.0 else val
+        return max(0.0, frac), use_memmap
+    except (ValueError, TypeError):
+        return 0.02, use_memmap
+
+
+SCALE, USE_MEMMAP = _parse_brain_scale(os.environ.get("JARVIS_BRAIN_SCALE", "0.02"))
 
 EXC_FRACTION = 0.80          # 80% excitatory / 20% inhibitory
 APICAL_AMPLIFY = 2.5         # apical dendrite amplification

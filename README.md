@@ -226,6 +226,25 @@ PERFORMANCE · FILES · TERMINAL · RESEARCH · BRAIN · SETTINGS.
 **Why Atlas M0:** 512MB free forever, no credit card, and — critically — **it never pauses on
 inactivity** (other free tiers sleep after a few idle days, which would take JARVIS's memory offline).
 
+> **"Is 512MB really enough?" — yes, with room to spare. Here's the actual math.**
+> The heavy data does **not** live in MongoDB. Only small text records do:
+>
+> | What | Where it lives | In MongoDB? |
+> |---|---|---|
+> | Brain state (1M+ neurons) | local HDD `data/BrainState` (+ memmap) | ❌ no |
+> | Knowledge graph / notes | OneDrive vault | ❌ no |
+> | Charts, PDFs, screenshots | local `JARVIS_ASSETS` | ❌ no |
+> | Trade signals + outcomes | MongoDB | ✅ ~300 bytes each |
+> | Genetic generations + elites | MongoDB | ✅ ~200–400 bytes each |
+> | Vibe research logs | MongoDB | ✅ small |
+>
+> Worst case that's **~90MB per year** of continuous 24/7 running — so 512MB is **5+ years**. And JARVIS
+> now **auto-prunes** the two collections that grow: elite chromosomes and vibe research logs get a
+> **TTL index** so rows older than a year (chromosomes) / 180 days (vibe runs) expire automatically — the
+> lasting value is already mirrored to the vault + HDD. Tune with `GLE_CHROMO_TTL_DAYS` / `VIBE_RUN_TTL_DAYS`
+> (set either to `0` to keep forever). **You do not need a bigger database, and there isn't a better free
+> one** — M0's never-pauses guarantee is exactly what a 24/7 system needs.
+
 1. Go to **https://www.mongodb.com/cloud/atlas/register** → create a free account.
 2. **Deploy a free cluster:** choose the **M0 (Free)** tier → pick a nearby region → Create.
 3. **Create a database user:** Atlas → *Database Access* → *Add New Database User* → username +
@@ -244,8 +263,9 @@ inactivity** (other free tiers sleep after a few idle days, which would take JAR
    ```
 7. Restart `node start.mjs`. The Hermes daemon logs `MongoDB connected · jarvis` when it works.
 
-> ✅ **Checkpoint F:** the daemon prints `signal persistence: MongoDB Atlas`. Signals, brain
-> checkpoints, and genetic generations now persist to the cloud and stream live to the dashboard.
+> ✅ **Checkpoint F:** the daemon prints `signal persistence: MongoDB Atlas`. Trade signals and genetic
+> generations/elites now persist to the cloud and stream live to the dashboard. (Brain checkpoints stay on
+> the local HDD by design — they're large and machine-specific; see Part G.7 + the storage table above.)
 
 ---
 
@@ -263,6 +283,47 @@ recall prior context instead of re-reading files every turn — the token-cost c
 > 2. Obsidian opens every **new** vault in **Restricted Mode**, which blocks community plugins from
 >    loading until you flip **one switch in the UI**. No script can bypass this (it is a deliberate
 >    security gate). Until you do, the Local REST API port `:27124` stays closed.
+
+### G.0 — Where the vault lives, and WHY (OneDrive residency — read this first) ⭐
+
+**The JARVIS vault must live inside your OneDrive-synced folder**, not a normal local folder. On the
+reference machine that is:
+
+```
+C:\Users\NAAHE\OneDrive\JARVIS-Vault
+```
+
+set in `.env` as `OBSIDIAN_VAULT_PATH=C:/Users/<YOU>/OneDrive/JARVIS-Vault`.
+
+**Why OneDrive (Directive §2.7 — cloud continuity):** the vault is JARVIS's entire long-term memory —
+every note, the knowledge graph, genetic winners, trade history summaries, task history. If it sat in a
+plain local folder and your PC died, that memory would be gone. By living in OneDrive, the operating
+system syncs it to the cloud automatically, with **no custom sync code**. So on **any new PC**, you just
+sign into OneDrive, wait for `JARVIS-Vault` to download, and JARVIS wakes up with its full memory intact.
+Three components all read/write this same OneDrive path: **Hermes** (the agent), the **Obsidian Local
+REST API** plugin, and the **brain's Neuro-Symbolic Graph Interface**.
+
+**The text-only rule (protects the free 5GB OneDrive tier):** every note is pure text (Markdown / JSON in
+a code block). Binaries — chart images, PDFs, screenshots — are **never** put in the vault; they go to a
+**local-only folder outside OneDrive** (`JARVIS_ASSETS`, e.g. `D:\JARVIS-Assets`), and a note just stores
+a text link pointing at them. Two background services enforce this automatically — see **G.7**.
+
+**Restoring JARVIS on a brand-new PC (the whole point of OneDrive residency):**
+1. Install OneDrive and **sign into the same Microsoft account**. Let it finish syncing so
+   `C:\Users\<YOU>\OneDrive\JARVIS-Vault` exists and is fully downloaded (not "online-only" — right-click
+   the folder → **Always keep on this device**).
+2. Copy the JARVIS code folder to the Desktop (Part B) and run the dependency install (Part C).
+3. In `.env` set `OBSIDIAN_VAULT_PATH` to the new machine's OneDrive vault path, and `JARVIS_ASSETS` to a
+   local drive on the new machine. **`MONGODB_URI` is the same string as before** — the cloud DB is shared,
+   so trade history and genetic generations are already there, nothing to migrate.
+4. Open the vault once in Obsidian and turn off **Restricted Mode** (G.2). That's it — JARVIS is back with
+   its full memory. The knowledge graph re-hydrates from the synced notes; the memory layer re-loads from
+   `JARVIS/Memory.md`.
+
+> ⚠️ Binaries (`JARVIS_ASSETS`) and brain checkpoints (`JARVIS_HDD` → `data/BrainState`) are **local to each
+> machine** by design and do **not** follow you across PCs — that's intentional (they're large and
+> machine-specific). Only the OneDrive vault (memory/graph) and MongoDB (trade history) are portable, and
+> together they're everything JARVIS needs to feel continuous.
 
 ### G.1 — Automated setup (one command)
 

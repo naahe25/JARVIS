@@ -239,6 +239,17 @@ control room. Vibe-Trading is **research-and-backtest-only by default**; its bro
 installed but hard-disabled behind a **LIVE BROKER TRADING** toggle in SETTINGS (defaults OFF),
 with Vibe-Trading's own mandate + kill switch + audit ledger as a second protection layer.
 
+**Session-10 delta (2026-07-18):** Fixed a **latent bug** — the daemon imported `initDb`/`watchSignals`
+but never called them, so Atlas never connected at boot and the **Change-Stream→bus bridge never
+started** (confirmed signals wouldn't push live to the dashboard). Now wired into the `.listen()`
+startup callback. Hardened `server/db.mjs` against transient Atlas `ECONNRESET` (4-attempt backoff +
+ping-verify + retry-able state model, no longer latches to bus-only on one blip). **Rotated the
+git-exposed Obsidian REST API key** (old `60ac18…` was in pushed commit `bb3ca90` → dead; new key
+`35b524…` live in both `data.json` + `.env`) and **verified against the live server** (new→200,
+old→401, no-auth→401). **Corrected `OBSIDIAN_URL` 27124→27123** (the plugin actually listens on HTTP
+27123; the `data.json` `insecure:27124` was not honored). All green: tsc EXIT 0, node --check, GLE
+11/11. Full detail in Section B top entry.
+
 **Current state (2026-07-10, session 3):** Directive is **v2 (5 layers, Vibe-Trading fusion)**;
 Sections 0–4 verbatim (re-confirmed against the operator's re-issued directive this session — an
 exact match, no wording/number drift). The **entire codebase was read end-to-end this session**
@@ -278,10 +289,109 @@ sessions, so `tsc`/`npm install`/tests may be unrun — verify the shell before 
 **Toolchain (verified 2026-07-05):** Node v24.7.0, npm 11.15.0, Python 3.13.7, Vite 5.4,
 Playwright 1.61.1 (npx). Ollama 0.31.1 present (driven only via Hermes).
 **Ports:** 3000 frontend · 3001 TradingView MCP · 3002 Hermes daemon · 3003 PC control ·
-4222 NATS · 5002 Chatterbox · 5003 Whisper · 8787 bus↔browser WS · 27124 Obsidian REST ·
+4222 NATS · 5002 Chatterbox · 5003 Whisper · 8787 bus↔browser WS · **27123 Obsidian REST (live HTTP
+port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` in `data.json`
+`ports.insecure` is NOT honored by the running server — do not use it)** ·
 **+ Vibe-Trading MCP server (register inside Hermes runtime — port TBD at install, Task 1.2).**
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
+
+- **2026-07-18 (session 10) — MongoDB startup wiring FIXED + Atlas connect resilience + Obsidian API-key ROTATION + REST port alignment. Full green.**
+  This session found and fixed a real latent bug, hardened the DB connect path, and closed out the
+  git-exposed Obsidian secret end-to-end. All verified live against the operator's real Atlas cluster
+  and running Obsidian.
+  - **`server/hermes/daemon.mjs` — DB was imported but never started (the bug).** `initDb` and
+    `watchSignals` were in the import list at the top of the daemon but **never actually called
+    anywhere**. Consequence: the daemon never eagerly connected to Atlas at boot, and — more
+    importantly — the **Change-Stream→bus bridge never started**, so a confirmed trade signal
+    written to Atlas (`recordSignal`) would **not** push live to the dashboard via
+    `jarvis.signal.confirmed`. The `/db/*` read endpoints only appeared to work because
+    `getActiveSignal`/`getRecentSignals` lazily call `getDb()` internally. Fix: in the `.listen()`
+    startup callback, after the `signal persistence:` log, added a guarded block —
+    `if (dbConfigured()) { const ready = await initDb(); if (ready) { await watchSignals(bus); … } }`
+    — that connects to Atlas and starts the change-stream bridge at boot, logging
+    `MongoDB Atlas connected · change-stream→bus bridge live`. No-op when `MONGODB_URI` is unset, so
+    the daemon still boots bus-only offline (dormant-safe).
+  - **`server/db.mjs` — transient `ECONNRESET` on first connect was fatal for the whole session (the
+    hazard).** Atlas intermittently resets the very first TLS handshake (~1-in-3 boots observed).
+    The old `getDb()` set `state = 'failed'` on **any** error, latching the daemon into bus-only mode
+    permanently — one blip = silent loss of persistence for the entire run. Rewrote `getDb()`:
+    (a) **4-attempt connect with backoff** (1.2s × attempt) before giving up; (b) a `{ ping: 1 }`
+    command after `connect()` to prove the link is actually usable, not just opened;
+    (c) `retryWrites`/`retryReads` enabled on the client; (d) an in-flight `connecting` promise so
+    concurrent callers share one attempt (no thundering herd); (e) **state model changed** from
+    `idle|ready|failed` → `idle|ready|nouri` — a transient failure now leaves state `'idle'` (retry-able
+    on the next call) and only a missing `URI` is permanent (`'nouri'`). `mongoReady()` still keys off
+    `=== 'ready'`, unchanged. **Verified 6/6 clean connects** in a stress loop; the E2E change-stream
+    test (Atlas insert → stream → `jarvis.signal.confirmed` on a fake bus, then cleanup) passed
+    `→ XAUUSD LONG`.
+  - **Obsidian Local REST API key ROTATED (git-exposed secret killed).** The old key
+    `60ac18…f3cbe` was committed once in `bb3ca90` (`.env`) and **pushed to public GitHub**, so it had
+    to be treated as compromised. Rotated in one atomic Node script (with a safety guard that aborts
+    unless `.env` currently matches `data.json`'s key): generated a fresh 32-byte/64-hex key, wrote it
+    to **both** the plugin config
+    `C:/Users/NAAHE/OneDrive/JARVIS-Vault/.obsidian/plugins/obsidian-local-rest-api/data.json`
+    (`apiKey`) **and** `.env` (`OBSIDIAN_API_KEY`) → new key `35b524…6904`. Backed up the original
+    `data.json` first (`data.json.bak.20260718224320`, still holds old key — harmless now, safe to
+    delete). Also purged the dead key from two stale approved-command entries in
+    `.claude/settings.local.json` (local-only + git-ignored, never reached GitHub).
+  - **Rotation VERIFIED against the live server** after the operator reloaded the plugin: new key →
+    `GET /vault/` **200** (real content: `Graph/`, `JARVIS/`); old key → **401** (dead); no-auth →
+    **401** (auth enforced); server identity `obsidian 1.12.7 / REST API 4.1.7, authenticated:true`.
+    JARVIS's own client (`server/obsidian/client.mjs`) exercised through `.env`: `vaultTree()` reads
+    the vault and a write→read→delete round-trip succeeds (204 on cleanup).
+  - **`.env` `OBSIDIAN_URL` corrected 27124 → 27123 (port mismatch fixed).** The running plugin
+    listens on **HTTP 27123** (its actual default), **not** the 27124 declared in `data.json`
+    (`ports.insecure` — the running server did not honor it). `OBSIDIAN_URL` was pointing at 27124, so
+    JARVIS would have failed to reach Obsidian. Aligned `.env` to the empirically-live endpoint
+    `http://127.0.0.1:27123`. **NOTE for future sessions: the master-context "Ports" line and any
+    `:27124 Obsidian REST` reference are now stale — the live insecure REST port is 27123.**
+  - **Security decision (operator chose "A"):** key is rotated + dead, `.env` untracked + git-ignored,
+    working tree scrubbed. The dead old key still exists in git history commit `bb3ca90` — left as-is
+    per operator's call (harmless: it authenticates nothing). History-rewrite + force-push was declined
+    (destructive, and unnecessary once the key is dead).
+  - **Verified green:** `tsc --noEmit` EXIT 0; `node --check` on daemon.mjs + db.mjs OK; GLE
+    `python -m brain.genetic.test_gle` 11/11 (gen0 +5.234 → gen39 +6.451). Daemon boots showing the
+    live bridge log.
+
+- **2026-07-18 (session 9, cont.) — Directive 1.4 brain memmap-scale parser + big-brain HDD memory-mapping IMPLEMENTED.**
+  `brain/config.py` `SCALE` was a bare `float(env)` that would **crash** on the directive's mandated value
+  `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`. Rewrote it as `_parse_brain_scale()`:
+  - Accepts **three forms** — a plain fraction (`0.02`), an absolute neuron count (`115.6K`, `1.15M`, `115600`),
+    or either with a **`_MEMMAP`** suffix. Emits `(SCALE, USE_MEMMAP)`. Bad input falls back to `0.02`, never raises.
+  - `115.6K_MEMMAP` → 115,600 neurons + memmap ON (verified). `1.15M` → ~full target. Absolute counts convert to
+    the fraction of `TARGET_NEURONS` the rest of the sim already uses, so `scaled_sizes()` is untouched.
+  - **`brain/neurons.py`**: new `_zeros()` allocator — when `USE_MEMMAP` is set it backs each per-neuron array
+    (`v`, `refrac`, `spikes`, 4 compartments, rate, theta, 2 STDP traces) with an `np.memmap` on the HDD
+    (`JARVIS_HDD/memmap/`), so a 100k+-neuron brain fits on the 16GB box instead of exhausting RAM. Any memmap
+    failure transparently falls back to a RAM array — never fatal. Brain checkpoints already live on the HDD.
+  - **Verified:** instantiated `BiologicalBrain` at `115.6K_MEMMAP` (109k neurons across 15 regions), confirmed
+    `.v` arrays are real `np.memmap`, 165 memmap files created on the HDD, and stepped the sim 5× with no error.
+    Parser unit-tested across 7 input forms. GLE test still green.
+
+- **2026-07-18 (session 9, cont.) — MongoDB M0 512MB storage discipline: TTL auto-pruning (Directive 2.8) + operator storage explainer.**
+  Operator was worried the free 512MB M0 tier is too small. Traced the real data model: brain state → HDD,
+  vault/graph → OneDrive, binaries → `JARVIS_ASSETS`; **only tiny text rows hit Mongo** (~90MB/yr worst case =
+  5+ yrs). To make it permanently safe:
+  - **`brain/genetic/store.py`**: `_ensure_retention()` puts a **TTL index** on the fastest-growing collection
+    `chromosomes` — elite rows older than `GLE_CHROMO_TTL_DAYS` (default 365) auto-expire; added a native
+    `created_at` datetime to elite rows for the TTL to act on. Long-term winners still live in the vault + HDD.
+  - **`server/db.mjs`**: `ensureRetention()` (called from `initDb` once connected) puts a TTL index on
+    `vibe_runs` (`VIBE_RUN_TTL_DAYS`, default 180); `recordVibeRun` now writes a `created_at_date` BSON Date for
+    it. `trade_signals` intentionally left uncapped (operator's own trade record, tiny). Both idempotent, both
+    dormant-safe (no-op without a URI).
+  - **Docs:** README Part F gained a "is 512MB enough?" table + math + the TTL knobs; fixed a factual error
+    (old Checkpoint F wrongly claimed brain checkpoints persist to the cloud — they're HDD). `.env.example`
+    documents `GLE_CHROMO_TTL_DAYS` / `VIBE_RUN_TTL_DAYS` and the storage rationale.
+
+- **2026-07-18 (session 9, cont.) — OneDrive residency + new-PC restore fully DOCUMENTED (operator request).**
+  Added README **Part G.0** ("Where the vault lives, and WHY") — a prominent, first-in-Part-G walkthrough: why
+  the vault must sit in OneDrive (cloud continuity, no custom sync code, the 3 components that share the path),
+  the text-only rule, and a **4-step "restore JARVIS on a brand-new PC"** procedure (sign into OneDrive → always-
+  keep-on-device → copy code → same `MONGODB_URI` → flip Restricted Mode). Clarified that `JARVIS_ASSETS` +
+  brain checkpoints are machine-local by design and don't follow across PCs — only the OneDrive vault + Mongo do,
+  and together they're everything JARVIS needs to feel continuous. `.env.example` `JARVIS_HDD` now notes it's
+  local-per-PC.
 
 - **2026-07-18 (session 9, cont.) — Directive §2.7 vault size-check IMPLEMENTED (last pending §2.7 code piece).**
   §2.7's single-writer lock (`server/pc/vault-lock.mjs`) + PC scan already existed; the missing piece was the
@@ -1144,7 +1254,8 @@ python -m brain.genetic.test_gle
 - **1.4** Operator (AMENDED model stack): `hermes deploy glm-5.2:cloud` + configure the
   **opencode-zen** (DeepSeek v4 Flash) and **openai-codex** (gpt-5.6-terra) providers in Hermes +
   `ollama pull ornith-1.0:9b` (offline). Then nats-server;
-  `TV_COMPUTER_USE=1`, `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`; voice sample. Code: parse memmap scale.
+  `TV_COMPUTER_USE=1`, `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`; voice sample.
+  (Code piece "parse memmap scale" + HDD memory-mapping is now DONE — Section B.)
 - **1.10** The **desktop computer_use drawing** path (entry/TP/SL lines onto the real app) is coded but
   unverified — needs `TV_COMPUTER_USE=1` + the desktop app to confirm end-to-end.
 - **1.11** Research vault notes — DONE (session 9, Section B): RESEARCH now reads the real vault via the
@@ -1179,7 +1290,9 @@ python -m brain.genetic.test_gle
    operator setting `MONGODB_URI` + connecting the live bus (§D blockers); no code remains.
    (1.8 Slack is code-complete — §D token. 1.13 self-update + DB-migration leftovers are DONE, Section B.)
    Suggested next code work: the desktop computer_use drawing path (1.10, needs `TV_COMPUTER_USE=1` to
-   verify). (§2.7 vault size-check + single-writer lock are now both DONE — Section B.)
+   verify) — this is now the ONLY remaining code-only task; everything else pending is an operator/env
+   blocker (§D). (§2.7 vault size-check + single-writer lock, 1.4 memmap scale, and MongoDB TTL pruning are
+   all DONE — Section B.)
 
 ## D. OPERATOR (BOSS) RUNBOOK — blockers a session cannot do alone
 
@@ -1190,8 +1303,13 @@ python -m brain.genetic.test_gle
       `C:\Users\NAAHE\Documents\JARVIS-Vault` created (14 JARVIS nodes + `Graph/`), Local REST API
       v4.1.7 installed + key in `.env`, Graphify CLI installed + graph exported. **You must:** open
       Obsidian (already opens JARVIS-Vault) → Settings → Community plugins → **Turn on community
-      plugins** (clears first-run Restricted Mode) → Local REST API loads and `:27124` starts. That is
-      the only step no script can do (Obsidian gates plugin loading behind a deliberate human click).
+      plugins** (clears first-run Restricted Mode) → Local REST API loads and the REST server starts.
+      That is the only step no script can do (Obsidian gates plugin loading behind a deliberate human
+      click). **NOTE (session 10):** the plugin listens on **HTTP `:27123`** (its actual default), and
+      `.env` `OBSIDIAN_URL` is set to `http://127.0.0.1:27123` to match. The `:27124` in the plugin's
+      `data.json` (`ports.insecure`) is NOT honored by the running server — use 27123. Also: the vault
+      now lives at `C:\Users\NAAHE\OneDrive\JARVIS-Vault` (OneDrive residency), not the old Documents
+      path some earlier entries mention.
       NOTE: "Graphifyy" is NOT an Obsidian plugin — it is the `graphifyy` PyPI CLI that *exports into*
       the vault; the built-in Graph View renders it. Nothing else to install.
 - [ ] **Vibe-Trading (1.2):** `pip install -U vibe-trading-ai` → `vibe-trading init` → point the

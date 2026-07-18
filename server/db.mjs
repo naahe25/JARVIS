@@ -22,7 +22,8 @@ const COLL = {
 }
 
 let db = null
-let state = 'idle' // idle | ready | failed
+let state = 'idle' // idle | ready | nouri (no URI, permanent) — 'idle' after a
+                   // transient failure so a later call can retry the connection
 
 /** True if a MONGODB_URI is configured (boot-time log only). */
 export function dbConfigured() {
@@ -34,29 +35,62 @@ export function mongoReady() {
   return state === 'ready'
 }
 
+let connecting = null   // in-flight connect promise, so concurrent callers share one attempt
+
 async function getDb() {
   if (state === 'ready') return db
-  if (state === 'failed') return null
-  if (!URI) { state = 'failed'; return null }
-  try {
+  if (state === 'nouri') return null
+  if (!URI) { state = 'nouri'; return null }
+  if (connecting) return connecting
+  connecting = (async () => {
     const { MongoClient } = await import('mongodb')
-    const client = new MongoClient(URI, { serverSelectionTimeoutMS: 8000 })
-    await client.connect()
-    db = client.db(DB_NAME)
-    state = 'ready'
-    console.log(`[db] MongoDB connected · ${DB_NAME}`)
-    return db
-  } catch (e) {
-    state = 'failed'
-    console.log(`[db] MongoDB unavailable (${e.message}); bus-only mode.`)
+    // Atlas occasionally resets the very first TLS handshake (transient ECONNRESET);
+    // retry a few times with backoff before giving up so a blip doesn't drop the
+    // daemon into bus-only mode for its whole lifetime.
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      try {
+        const client = new MongoClient(URI, {
+          serverSelectionTimeoutMS: 8000, retryWrites: true, retryReads: true,
+        })
+        await client.connect()
+        await client.db(DB_NAME).command({ ping: 1 })   // prove the link is actually usable
+        db = client.db(DB_NAME)
+        state = 'ready'
+        console.log(`[db] MongoDB connected · ${DB_NAME}`)
+        return db
+      } catch (e) {
+        try { /* client may hold a half-open socket */ } catch {}
+        const last = attempt === 4
+        console.log(`[db] connect attempt ${attempt}/4 failed (${e.message})${last ? ' · bus-only mode' : ' · retrying'}`)
+        if (last) { state = 'idle'; return null }   // stay 'idle' (not permanently failed) so later calls can retry
+        await new Promise(r => setTimeout(r, attempt * 1200))
+      }
+    }
     return null
-  }
+  })()
+  try { return await connecting } finally { connecting = null }
 }
 
 /** Eagerly connect at boot so mongoReady() is accurate; safe to await or ignore. */
 export async function initDb() {
   await getDb()
+  if (mongoReady()) await ensureRetention()
   return mongoReady()
+}
+
+// Keep the free 512MB Atlas M0 tier from ever filling (Directive 2.8). vibe_runs
+// is a high-volume research log, so old entries auto-expire via a TTL index; the
+// value distilled from them lives in the vault + behaviour profiles anyway.
+// trade_signals is intentionally NOT expired — it's the operator's own trade
+// record and is tiny (~300 bytes/row). Idempotent: createIndex is a no-op if the
+// index already exists. VIBE_RUN_TTL_DAYS=0 disables expiry (keep forever).
+async function ensureRetention() {
+  const ttlDays = Number(process.env.VIBE_RUN_TTL_DAYS ?? 180)
+  if (!Number.isFinite(ttlDays) || ttlDays <= 0) return
+  try {
+    await db.collection(COLL.vibeRuns).createIndex(
+      { created_at_date: 1 }, { expireAfterSeconds: ttlDays * 86400, name: 'vibe_run_ttl' })
+  } catch (e) { console.log('[db] retention index skipped:', e.message) }
 }
 
 // ── writes ───────────────────────────────────────────────────────────────────
@@ -106,12 +140,14 @@ export async function recordVibeRun(run) {
   const d = await getDb()
   if (!d) return
   try {
+    const when = new Date(run.at || Date.now())
     await d.collection(COLL.vibeRuns).insertOne({
       tool: run.tool,
       ok: Boolean(run.ok),
       args: run.args ?? null,
       result: run.result ?? null,
-      created_at: new Date(run.at || Date.now()).toISOString(),
+      created_at: when.toISOString(),
+      created_at_date: when, // BSON Date the TTL index (vibe_run_ttl) expires on
     })
   } catch (e) { console.log('[db] recordVibeRun failed:', e.message) }
 }

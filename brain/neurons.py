@@ -8,8 +8,29 @@ Each neuron integrates four compartment currents:
 BCM metaplasticity keeps a per-neuron sliding threshold (theta) that follows the
 squared firing rate, raising the LTP/LTD crossover as a neuron becomes more active.
 """
+import os
 import numpy as np
 from . import config as cfg
+
+
+def _zeros(n, dtype, tag=None, fill=None):
+    """Allocate a per-neuron array. When cfg.USE_MEMMAP is set (big-brain mode,
+    Directive 1.4), back it with an HDD memory-map so a 100k+-neuron network fits
+    on the 16GB box instead of exhausting RAM; otherwise a plain in-RAM array.
+    Never fatal: if the memmap can't be created we transparently fall back to RAM."""
+    if getattr(cfg, "USE_MEMMAP", False) and tag is not None:
+        try:
+            mm_dir = os.path.join(cfg.CHECKPOINT_DIR, "memmap")
+            os.makedirs(mm_dir, exist_ok=True)
+            path = os.path.join(mm_dir, f"{tag}.dat")
+            arr = np.memmap(path, dtype=dtype, mode="w+", shape=(n,))
+            arr[:] = 0 if fill is None else fill
+            return arr
+        except Exception:  # noqa: BLE001 — any failure → RAM, never break the brain
+            pass
+    if fill is not None:
+        return np.full(n, fill, dtype=dtype)
+    return np.zeros(n, dtype=dtype)
 
 
 class Population:
@@ -21,20 +42,20 @@ class Population:
         self.exc = rng.random(n) < cfg.EXC_FRACTION
         self.sign = np.where(self.exc, 1.0, -1.0).astype(np.float32)
 
-        self.v = np.zeros(n, dtype=np.float32)                 # membrane potential
-        self.refrac = np.zeros(n, dtype=np.int32)              # refractory counters
-        self.spikes = np.zeros(n, dtype=np.float32)            # last-step spikes (0/1)
+        self.v = _zeros(n, np.float32, f"{name}_v")            # membrane potential
+        self.refrac = _zeros(n, np.int32, f"{name}_refrac")    # refractory counters
+        self.spikes = _zeros(n, np.float32, f"{name}_spikes")  # last-step spikes (0/1)
 
         # incoming current per compartment (filled by synapse groups each step)
-        self.comp = {c: np.zeros(n, dtype=np.float32) for c in cfg.COMPARTMENTS}
+        self.comp = {c: _zeros(n, np.float32, f"{name}_comp_{c}") for c in cfg.COMPARTMENTS}
 
         # firing-rate trackers
-        self.rate = np.full(n, cfg.SYNAPTIC_SCALING_TARGET, dtype=np.float32)
-        self.theta = np.full(n, 0.05, dtype=np.float32)        # BCM sliding threshold
+        self.rate = _zeros(n, np.float32, f"{name}_rate", fill=cfg.SYNAPTIC_SCALING_TARGET)
+        self.theta = _zeros(n, np.float32, f"{name}_theta", fill=0.05)  # BCM sliding threshold
 
         # STDP eligibility traces
-        self.trace_pre = np.zeros(n, dtype=np.float32)
-        self.trace_post = np.zeros(n, dtype=np.float32)
+        self.trace_pre = _zeros(n, np.float32, f"{name}_trace_pre")
+        self.trace_post = _zeros(n, np.float32, f"{name}_trace_post")
 
     def reset_input(self):
         for c in self.comp.values():

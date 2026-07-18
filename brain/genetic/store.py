@@ -41,10 +41,30 @@ class GLEStore:
             self.client.admin.command("ping")
             self.db = self.client[db_name]
             self.enabled = True
+            self._ensure_retention()
             print(f"[gle] MongoDB persistence on · db={db_name}")
         except Exception as e:  # noqa: BLE001 — any failure → HDD-only, never fatal
             print(f"[gle] MongoDB unavailable ({e}); HDD-only.")
             self.client = None
+
+    def _ensure_retention(self) -> None:
+        """Keep the free 512MB M0 tier from ever filling (Directive 2.8 storage
+        discipline). The `chromosomes` collection is the fastest-growing one, so we
+        put a TTL index on it: elite rows older than GLE_CHROMO_TTL_DAYS (default
+        365) auto-expire. The long-term winners also live in Obsidian JARVIS/Genetics
+        and on the HDD, so this only prunes the redundant DB copy of old elites.
+        Idempotent — MongoDB ignores a create_index that already exists."""
+        ttl_days = int(os.environ.get("GLE_CHROMO_TTL_DAYS", "365"))
+        if ttl_days <= 0:
+            return  # 0/negative disables the TTL (keep forever)
+        try:
+            from pymongo import ASCENDING  # type: ignore
+            self.db[COLL_CHROMOSOMES].create_index(
+                [("created_at", ASCENDING)], expireAfterSeconds=ttl_days * 86400,
+                name="chromo_ttl",
+            )
+        except Exception as e:  # noqa: BLE001 — never fatal
+            print(f"[gle] TTL index setup skipped: {e}")
 
     def record_generation(self, stats: dict) -> None:
         """Upsert the per-generation rollup (unique on `generation`)."""
@@ -77,6 +97,8 @@ class GLEStore:
         elites (not all 200) keeps the collection bounded over long evolution."""
         if not self.enabled or self.db is None or not elites:
             return
+        from datetime import datetime, timezone
+        now = datetime.now(timezone.utc)  # native datetime → the TTL index acts on this
         rows = [{
             "generation": generation,
             "rank": i,
@@ -88,6 +110,7 @@ class GLEStore:
             "trades": c.trades,
             "origin": c.origin,
             "genome": c.genome,
+            "created_at": now,
         } for i, c in enumerate(elites)]
         try:
             self.db[COLL_CHROMOSOMES].insert_many(rows)

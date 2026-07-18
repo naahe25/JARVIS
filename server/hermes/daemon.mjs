@@ -529,6 +529,19 @@ http.createServer((req, res) => {
   console.log(`[hermes] reasoning backend: Hermes Agent (sole) · model ${HERMES_MODEL || '(hermes default)'}`)
   console.log(`[hermes] all profiles + operator chat + consensus route through hermes -z`)
   console.log(`[hermes] signal persistence: ${dbConfigured() ? 'MongoDB Atlas (trade_signals)' : 'bus-only (set MONGODB_URI)'}`)
+  // Connect to MongoDB Atlas + start the Change-Stream→bus bridge (2.8). Both are
+  // no-ops when MONGODB_URI is unset, so the daemon still boots bus-only offline.
+  if (dbConfigured()) {
+    try {
+      const ready = await initDb()
+      if (ready) {
+        await watchSignals(bus)   // republishes Atlas inserts/updates → jarvis.signal.*
+        console.log('[hermes] MongoDB Atlas connected · change-stream→bus bridge live')
+      } else {
+        console.log('[hermes] MongoDB configured but unreachable · degraded to bus-only')
+      }
+    } catch (e) { console.log(`[hermes] MongoDB init failed (${e.message}) · bus-only`) }
+  }
   console.log(`[hermes] OpenAI-compatible shim: POST http://localhost:${PORT}/v1/chat/completions → Hermes/GLM-5.2 (point Vibe-Trading's LLM base_url here)`)
   // Long-term memory (1.7): re-hydrate the local mirror from Obsidian JARVIS/Memory
   // on a fresh machine, then report what's loaded. Recall runs off the mirror.

@@ -1,1 +1,9 @@
 node_modules
+
+# secrets — never commit real env files
+.env
+.env.local
+
+# big-brain memory-mapped neuron arrays (Directive 1.4, JARVIS_BRAIN_SCALE=*_MEMMAP):
+# large, machine-local, regenerated every boot — must never be committed.
+**/memmap/
