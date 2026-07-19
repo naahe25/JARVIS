@@ -1,7 +1,7 @@
-# Graph Report - JARVIS  (2026-07-18)
+# Graph Report - JARVIS  (2026-07-19)
 
 ## Corpus Check
-- 195 files · ~127,585 words
+- 195 files · ~127,643 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bb3ca90b`
+- Built from commit: `f68e83a1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -143,9 +143,9 @@
 
 ## Import Cycles
 - 3-file cycle: `brain/genetic/__init__.py -> brain/genetic/engine.py -> brain/genetic/seed.py -> brain/genetic/__init__.py`
-- 3-file cycle: `brain/__init__.py -> brain/brain.py -> brain/synapses.py -> brain/__init__.py`
 - 3-file cycle: `brain/__init__.py -> brain/brain.py -> brain/neuromod.py -> brain/__init__.py`
 - 3-file cycle: `brain/__init__.py -> brain/brain.py -> brain/neurons.py -> brain/__init__.py`
+- 3-file cycle: `brain/__init__.py -> brain/brain.py -> brain/synapses.py -> brain/__init__.py`
 
 ## Communities (105 total, 13 thin omitted)
 
@@ -279,7 +279,7 @@ Nodes (9): The Biological Adaptive Brain — assembles the 15 regions and their 
 
 ### Community 32 - "dependencies"
 Cohesion: 0.12
-Nodes (17): @fontsource/ibm-plex-mono, @fontsource/orbitron, mongodb, dependencies, @fontsource/ibm-plex-mono, @fontsource/orbitron, mongodb, postprocessing (+9 more)
+Nodes (17): @fontsource/orbitron, mongodb, dependencies, dotenv, @fontsource/orbitron, mongodb, postprocessing, react-dom (+9 more)
 
 ### Community 33 - "seed.py"
 Cohesion: 0.14

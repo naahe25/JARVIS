@@ -1966,8 +1966,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "package_dependencies_fontsource_ibm_plex_mono",
-      "community": 32,
-      "community_name": "dependencies",
+      "community": 87,
+      "community_name": ".to_row",
       "norm_label": "@fontsource/ibm-plex-mono"
     },
     {
@@ -1977,8 +1977,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "fontsource_ibm_plex_mono",
-      "community": 32,
-      "community_name": "dependencies",
+      "community": 87,
+      "community_name": ".to_row",
       "norm_label": "@fontsource/ibm-plex-mono"
     },
     {
@@ -2076,8 +2076,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "package_dependencies_dotenv",
-      "community": 87,
-      "community_name": ".to_row",
+      "community": 32,
+      "community_name": "dependencies",
       "norm_label": "dotenv"
     },
     {
@@ -2087,8 +2087,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "package_json_dotenv",
-      "community": 87,
-      "community_name": ".to_row",
+      "community": 32,
+      "community_name": "dependencies",
       "norm_label": "dotenv"
     },
     {
@@ -11989,7 +11989,7 @@
       "label": "E. KEY FILES MAP",
       "file_type": "document",
       "source_file": "JARVIS_MASTER_CONTEXT.md",
-      "source_location": "L1332",
+      "source_location": "L1337",
       "_origin": "ast",
       "id": "jarvis_master_context_e_key_files_map",
       "community": 65,
@@ -40500,7 +40500,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "JARVIS_MASTER_CONTEXT.md",
-      "source_location": "L1332",
+      "source_location": "L1337",
       "weight": 1.0,
       "_origin": "ast",
       "source": "jarvis_master_context_management_sections_required_by_directive_section_0_the_only_sections_a_session_edits",
@@ -42676,5 +42676,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "bb3ca90bb2bad2d45a29c9716f11cf96f0f2ecdf"
+  "built_at_commit": "f68e83a1a618bc9582a3eba771037346c0abfb74"
 }
