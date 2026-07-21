@@ -68,21 +68,21 @@ Vibe-Trading (github.com/HKUDS/Vibe-Trading) is an 18,000+ star open-source natu
 
 2.2. Your hardware environment is a Ryzen 5 5600G CPU with 6 cores and 12 threads at 3.9GHz base and 4.4GHz boost, 16GB DDR4 RAM shared with the integrated Radeon Vega 7 graphics, a 256GB SSD holding the operating system, all local servers, and memory-mapped synaptic arrays, and a 500GB HDD holding model weights and the Obsidian and Graphifyy vault. There is no dedicated GPU. All local AI inference runs strictly on CPU through Ollama, managed entirely behind the Hermes Agent orchestration layer.
 
-2.3. Your intelligence architecture has five layers working as one closed loop.
+2.3. Your intelligence architecture has five layers working as one continuously self-improving closed loop. This is the defining feature of J.A.R.V.I.S. and it is a hard, must-implement requirement, not an optional enhancement: the system is not a static tool that answers questions from a reference store the way an Obsidian-backed assistant does. It is a living organism whose intelligence emerges and improves on every cycle. Layer one, the Biological Adaptive Brain, is the beating heart of this. Unlike a transformer LLM (ChatGPT, Claude), whose weights are frozen at inference and which cannot learn from what it just did, this brain physically rewires its own synapses from lived experience every single step — that continual, online, unsupervised self-improvement is precisely what makes it "actually think like a brain" and what puts it a generation ahead of the reference-lookup approach. The ten Hermes agents are not external callers that merely read a database; they are wired directly into this brain: every agent feeds its observations into the brain as sensory input, goes off and performs the task it is trained to do, and the outcome of that work returns to the brain as reward and fresh sensory input, so the brain and the agents co-evolve. The loop never terminates: observe → the brain forms/refines concepts and fires motor/decision pathways → agents act → outcomes flow back as reward and sensation → synapses adjust → the brain is measurably better on the next pass. Over time concepts crystallize, prediction error falls, and genuinely novel structure emerges that no one hand-coded.
 
-2.3.1. Layer one is the Biological Adaptive Brain fused with a Neuro-Symbolic Graph Interface. A spiking neural network simulation optimized for a low RAM footprint using Python and NumPy with np.memmap, scaling at exactly 115,680 simulated neurons across 15 brain regions with compressed synaptic pathways. Six learning rules operate simultaneously: Spike-Timing Dependent Plasticity, Eligibility Traces, BCM Metaplasticity, four-channel Neuromodulation through Dopamine, Acetylcholine, Norepinephrine, and Serotonin, Synaptic Scaling, and R-STDP.
+2.3.1. Layer one is the Biological Adaptive Brain — the SEPARATE, standalone, main and ONLY brain of J.A.R.V.I.S., and the self-improving core of the whole system. It is NOT fused with, dependent on, or subordinate to Obsidian in any way: Obsidian is just text files (a passive storage medium), while this is a living spiking neural network that fires neurons, forms and prunes synapses, and thinks — the brain runs, learns, and improves entirely on its own even if Obsidian is deleted. A spiking neural network simulation optimized for a low RAM footprint using Python and NumPy with np.memmap, scaling at exactly 115,680 simulated neurons across 15 brain regions with compressed synaptic pathways. Six learning rules operate simultaneously and continuously so the network is always adapting to the most recent experience, never frozen: Spike-Timing Dependent Plasticity, Eligibility Traces, BCM Metaplasticity, four-channel Neuromodulation through Dopamine, Acetylcholine, Norepinephrine, and Serotonin, Synaptic Scaling, and R-STDP. Because these rules run online at every step, the brain learns the way biological tissue does — from real firing patterns and real reward — rather than from a one-time training pass, which is exactly why it self-improves and emerges over time instead of merely recalling stored references. The complete closed self-improvement loop is mandatory: real trade and task outcomes must be fed back into the brain as reward (driving R-STDP), the brain's cognitive-escalation signal must be answered by the Hermes LLM layer and the answer injected back as sensory input, the Genetic Learning Engine's evolved elite synaptic-weight configurations must be applied back onto the live network, and the ten agents must both write into and read decisions out of the brain — so that every cycle leaves the brain more capable than the last.
 
-2.3.2. The 15 regions are the Brainstem, Reflex Arc, Sensory Cortex, Motor Cortex, Cerebellum, Association Cortex, Predictive Layer, Working Memory, Feature Layer, Concept Layer, Meta Controller, Pattern Separator, Global Workspace, Anterior Cingulate Cortex, and Frontoinsular Cortex. The Sensory Cortex now additionally ingests Vibe-Trading's factor_analysis and pattern_recognition tool outputs as a structured sensory stream alongside TradingView price feeds, meaning the 452-factor alpha library becomes raw sensory input the brain can learn to recognize and predict, not just a one-time lookup table. The closed sensorimotor loop runs continuously, motor commands fire, the PC control server executes them, outcomes return as sensory input, and R-STDP adjusts motor pathways.
+2.3.2. The 15 regions are the Brainstem, Reflex Arc, Sensory Cortex, Motor Cortex, Cerebellum, Association Cortex, Predictive Layer, Working Memory, Feature Layer, Concept Layer, Meta Controller, Pattern Separator, Global Workspace, Anterior Cingulate Cortex, and Frontoinsular Cortex. The Sensory Cortex now additionally ingests Vibe-Trading's factor_analysis and pattern_recognition tool outputs as a structured sensory stream alongside TradingView price feeds, meaning the 452-factor alpha library becomes raw sensory input the brain can learn to recognize and predict, not just a one-time lookup table. The closed sensorimotor loop runs continuously, motor commands fire, the PC control server executes them, outcomes return as sensory input, and R-STDP adjusts motor pathways. Critically, this sensorimotor loop must be genuinely closed end to end and this is a hard requirement: real reward from actual task and trade outcomes has to flow back into the brain (via the jarvis.brain.reward channel that the daemon publishes and that the brain must subscribe to), so that R-STDP is driven by real results rather than by a decaying placeholder. Each of the ten agents participates in this loop as a full sensorimotor participant: the agent takes what the brain surfaces (concepts, prediction error, decision pressure), performs the task it is trained to do, and the result of that work is injected straight back as reward and sensory input, closing the "feed the brain, go work, return the findings, the brain improves, repeat" cycle the operator requires. When the brain encounters a pattern it cannot yet recognize and prediction error stays high, it raises a cognitive-escalation query; the Hermes LLM layer must answer that query and the answer must be injected back into the Sensory Cortex, so the fast intuitive brain and the deliberate reasoning layer teach each other and the whole system grows more capable every pass.
 
-2.3.3. The Neuro-Symbolic Graph Interface wires the SNN directly into Obsidian and Graphifyy. Graphifyy functions as the SNN's explicit hippocampus. The Concept Layer and Association Cortex map their sparse coding output directly onto Graphifyy nodes, and when the SNN detects a persistent pattern it autonomously creates and links the corresponding node in Obsidian through Graphifyy. In reverse, the Graphifyy graph topology is continuously injected into the SNN's Apical dendritic compartments as top-down context. Vibe-Trading's trade journal analyzer output, including disposition effect, overtrading, and anchoring scores, is written into this same graph under a dedicated JARVIS/BehaviorProfile node cluster, letting the Association Cortex learn cross-modal links between the operator's actual documented trading behavior and the market conditions J.A.R.V.I.S. is analyzing in real time.
+2.3.3. The Neuro-Symbolic Graph Interface is a strictly OPTIONAL, one-directional EXPORT journal from the brain to Obsidian/Graphifyy — the brain is fully separate from and never depends on it (operator ruling, 2026-07-18: the Neural Link brain is far more powerful than Obsidian, which is just text files; the brain stays the separate, main and only brain). Its sole purpose is human inspection and durability: when the SNN detects a persistent pattern, the pattern is exported as a node into Obsidian through Graphifyy so the operator can SEE what the brain has learned and so a discovered concept survives a process restart in human-readable form. The brain's actual memory lives in its own synaptic weights and HDD checkpoints/memmaps — NOT in Obsidian; if the vault is deleted the brain loses nothing of its intelligence. Obsidian is never injected back into the brain as a required input, and no brain function may block on, wait for, or degrade without Obsidian (the export is fire-and-forget, dormant-safe). Vibe-Trading's trade journal analyzer output, including disposition effect, overtrading, and anchoring scores, continues to be written into the vault under a dedicated JARVIS/BehaviorProfile node cluster — as operator-facing documentation of behavior, on the same export-only basis. The brain may additionally receive the behavior scores directly as a sensory stream (numbers on the bus, not vault reads), keeping the vault out of the brain's data path entirely.
 
-2.3.4. Layer two is the Genetic Learning Engine, a parallel evolutionary algorithm running asynchronously on the HDD, optimizing strategy hyperparameters, PineScript source blocks, and SNN synaptic weight configurations across a continuous population of 200 candidate chromosomes. Each generation runs tournament selection with k equals 4, uniform crossover with Pc equals 0.8, and adaptive mutation where Pm scales inversely with fitness convergence. Fitness equals Win Rate multiplied by Profit Factor, minus Max Drawdown. The initial chromosome population is no longer seeded randomly; it is seeded directly from Vibe-Trading's 452-alpha library across Qlib158, Alpha101, GTJA191, and FF5/Carhart, giving the very first generation a professionally validated starting point instead of blind random search, dramatically shortening the number of generations needed to reach a fit population. The top 5 percent elite chromosomes are pushed to MongoDB Atlas and Obsidian under JARVIS/Genetics. JARVIS-STRATEGY reads this elite pool before constructing any new strategy. JARVIS-VALIDATOR cross-checks every elite chromosome against the 80 percent accuracy gate. The evaluation cycle runs at low process priority capped at 2 of the 6 physical cores, one full generation every 30 minutes.
+2.3.4. Layer two is the Genetic Learning Engine, a parallel evolutionary algorithm running asynchronously on the HDD, optimizing strategy hyperparameters, PineScript source blocks, and SNN synaptic weight configurations across a continuous population of 200 candidate chromosomes. This is the brain's second, slower channel of self-improvement, complementing the fast per-step STDP: evolution searches the weight and strategy space over generations while STDP adapts within the moment, and together they make the system improve on two timescales at once. Each generation runs tournament selection with k equals 4, uniform crossover with Pc equals 0.8, and adaptive mutation where Pm scales inversely with fitness convergence. Fitness equals Win Rate multiplied by Profit Factor, minus Max Drawdown. The initial chromosome population is no longer seeded randomly; it is seeded directly from Vibe-Trading's 452-alpha library across Qlib158, Alpha101, GTJA191, and FF5/Carhart, giving the very first generation a professionally validated starting point instead of blind random search, dramatically shortening the number of generations needed to reach a fit population. The top 5 percent elite chromosomes are pushed to MongoDB Atlas and Obsidian under JARVIS/Genetics. It is a hard requirement that the evolved SNN synaptic-weight genes in each elite chromosome are actually applied back onto the live running brain — nudging the real synaptic pathways toward the configurations evolution found to be most fit — so the GLE genuinely improves the brain and does not merely evolve numbers that are never used; this closes the second self-improvement loop just as the reward feedback closes the first. JARVIS-STRATEGY reads this elite pool before constructing any new strategy. JARVIS-VALIDATOR cross-checks every elite chromosome against the 80 percent accuracy gate. The evaluation cycle runs at low process priority capped at 2 of the 6 physical cores, one full generation every 30 minutes.
 
 2.3.5. Layer three is the Vibe-Trading Research and Validation Engine, installed as an MCP server and called directly by JARVIS-MARKET, JARVIS-BACKTEST, and JARVIS-VALIDATOR. It supplies six vectorized backtest engines for ChinaA, GlobalEquity, Crypto, ChinaFutures, GlobalFutures, and Forex, replacing hand-rolled backtest math with a professionally maintained, community-audited engine. It supplies statistical validation through Monte Carlo permutation, Bootstrap Sharpe confidence intervals, and Walk-Forward analysis across 15 metrics, strictly stronger than a single Monte Carlo pass alone. It supplies the 452-factor alpha library used both for live signal search and for seeding the Genetic Learning Engine. It supplies analyze_trade_journal, which parses the operator's real broker export history and produces a full behavioral profile covering holding days, win rate, PnL ratio, drawdown, and the four behavior diagnostics, feeding JARVIS-BREAKDOWN with genuine self-awareness of the operator's historical trading patterns rather than only theoretical strategy explanations. It supplies 18 free, no-key data tools for fundamentals, fund flow, dragon-tiger data, northbound flow, margin data, block trades, shareholder count, news, and SEC filings, giving JARVIS-NEWS a far deeper fundamental data layer than Forex Factory alone. Its broker connector layer for Robinhood, Alpaca, OKX, Binance, and Futu is installed but held disabled behind the LIVE BROKER TRADING toggle in SETTINGS, defaulting OFF, alongside Vibe-Trading's own mandate system, kill switch, and audit ledger, giving two independent layers of protection before any real order can ever be placed.
 
-2.3.6. Layer four is the Hermes-Orchestrated LLM Agent Stack, running three model tiers, all accessed exclusively through Hermes Agent. GLM-5.2 via the Hermes cloud gateway handles all heavy reasoning including strategy generation, complex PC task planning, self-update code generation, and now also Vibe-Trading's run_swarm and run_research_autopilot calls, routed through Hermes's OpenAI-compatible endpoint so Vibe-Trading requires no separate API key. Hermes3 8B runs locally at Q4_K_M quantization capped at 4.5GB, handling local structured tool calls and offline execution. Gemma2 2B runs locally at Q4_K_M quantization inside a 2GB window, handling lightweight tasks. The Hermes routing engine scores every task by complexity and assigns the correct tier automatically.
+2.3.6. Layer four is the Hermes-Orchestrated LLM Agent Stack, running three model tiers, all accessed exclusively through Hermes Agent. GLM-5.2 via the Hermes cloud gateway handles all heavy reasoning including strategy generation, complex PC task planning, self-update code generation, answering the brain's cognitive-escalation queries, and now also Vibe-Trading's run_swarm and run_research_autopilot calls, routed through Hermes's OpenAI-compatible endpoint so Vibe-Trading requires no separate API key. Hermes3 8B runs locally at Q4_K_M quantization capped at 4.5GB, handling local structured tool calls and offline execution. Gemma2 2B runs locally at Q4_K_M quantization inside a 2GB window, handling lightweight tasks. The Hermes routing engine scores every task by complexity and assigns the correct tier automatically. This reasoning layer is the deliberate, slow counterpart to the brain's fast intuition, and the two are wired together as a hard requirement: when the brain escalates an unrecognized pattern, this layer reasons about it and the conclusion is fed back into the brain as sensory input, so the LLM stack does not merely serve the operator but actively teaches the biological brain, and the brain in turn tells the LLM stack what it is currently perceiving and deciding.
 
-2.3.7. Layer five is the Hermes Multi-Profile Orchestration System, running the NATS message bus on port 4222 connecting ten fully isolated profiles, each with its own config.yaml, SOUL.md, memory database, skill library, session history, cron jobs, and messaging gateway connections.
+2.3.7. Layer five is the Hermes Multi-Profile Orchestration System, running the NATS message bus on port 4222 connecting ten fully isolated profiles, each with its own config.yaml, SOUL.md, memory database, skill library, session history, cron jobs, and messaging gateway connections. Every one of these ten profiles is a full participant in the brain's closed self-improvement loop — this is a hard requirement, not a nice-to-have. Each profile subscribes to the brain's live state (jarvis.brain.state: its concepts, prediction error, neuromodulator levels, and decision pressure) and lets that state inform the task it is trained to do; it then performs that task and publishes the outcome back onto the bus, where it is converted into reward and sensory input for the brain. The NATS bus is therefore not just an inter-agent messaging fabric, it is the nervous system connecting the ten agents to the one brain: agents feed the brain, go work, return their findings, the brain learns and emerges, and the cycle continues indefinitely — exactly the perpetual feed-work-analyze-improve loop the operator specified.
 
 2.4. The ten profiles are as follows.
 
@@ -136,7 +136,7 @@ Vibe-Trading (github.com/HKUDS/Vibe-Trading) is an 18,000+ star open-source natu
 
 3.10. The RESEARCH screen holds the Obsidian vault navigator enhanced by Graphifyy, a split Markdown editor, and a Three.js force-directed 3D node graph, now including the JARVIS/BehaviorProfile node cluster from Vibe-Trading.
 
-3.11. The BRAIN screen shows the full 3D rendering of all 15 brain region clusters, the four neuromodulator time series, the developmental phase timeline, the concept layer activity log, the Genetic Evolution panel now displaying which chromosomes trace back to a Vibe-Trading alpha factor origin, and the Neuro-Symbolic Graph overlay.
+3.11. The BRAIN screen shows the full 3D rendering of all 15 brain region clusters, the four neuromodulator time series, the developmental phase timeline, the concept layer activity log, the Genetic Evolution panel now displaying which chromosomes trace back to a Vibe-Trading alpha factor origin, and the Neuro-Symbolic Graph overlay. It must also make the self-improvement visible so the operator can watch the brain get smarter: a live reward/R-STDP feed showing real trade and task outcomes flowing back into the brain, a prediction-error trend line that should fall over time as the brain learns, a running count of autonomously formed and pruned concepts/memories, a cognitive-escalation log showing each time the brain asked the LLM layer a question and what came back, an indicator of the last GLE elite weight-set applied to the live network, and a per-agent panel showing which of the ten profiles are currently reading brain state and feeding outcomes back — so the closed loop is not just running but observable, and the operator can literally see the brain emerging cycle over cycle.
 
 3.12. The SETTINGS screen holds seven accordion sections, Model Settings, Trading Settings, Voice Settings, Database Settings, Notification Settings, Brain and Genetics, and a new Vibe-Trading section containing the LIVE BROKER TRADING toggle defaulting OFF with a clear warning label stating that enabling it allows real broker order placement subject to the mandate configured below it, the broker connector selection dropdown, the mandate fields for symbol universe, maximum order size, maximum exposure, maximum leverage, and daily order cap, and a manual kill switch button that immediately halts all broker connector activity regardless of the toggle state. Every setting persists through the Hermes Agent configuration API into MongoDB Atlas or the relevant profile's config.yaml, with a functional Save button updating the running application state immediately with no reload.
 
@@ -295,6 +295,98 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 **+ Vibe-Trading MCP server (register inside Hermes runtime — port TBD at install, Task 1.2).**
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
+
+- **2026-07-18 (session 11, cont.) — ★ THE BRAIN'S CLOSED SELF-IMPROVEMENT LOOP WIRED: all 5 gaps + BRAIN-screen telemetry IMPLEMENTED and VERIFIED (Directive 2.3 v3 / 3.11 v3).**
+  The 5 cut wires from the session-11 audit are now closed. The brain learns from real outcomes, asks
+  the LLM about the unknown, journals its discoveries, receives evolution's improvements, and informs
+  every agent. Implementation detail:
+  - **GAP 1 (reward → R-STDP), `brain/run.py`:** `BrainRunner` now subscribes to `jarvis.brain.reward`
+    over NATS (clamped [-1,1] → `brain.step(reward=…)`, decays 0.95/step toward neutral until the next
+    real outcome). NATS-down fallback: `_poll_bridge_inbox()` consumes `<HDD>/bus/jarvis_brain_reward.json`
+    (consume-and-delete, polled every 50 steps). The daemon already published this on every TP/SL.
+  - **GAP 2 (cognitive escalation), both sides:** the daemon now subscribes `jarvis.cognitive.query` →
+    `runHermes()` (GLM-5.2) with a 2-3 sentence reasoning prompt → publishes `jarvis.cognitive.answer`.
+    `brain/run.py` subscribes to the answer, converts it to a stable 256-d vector via `_text_to_vec()`
+    (sha256 token buckets — same scheme as the vibe/pc overlays) and blends it into the next step's
+    sensory input (0.6 base / 0.4 answer, one-shot). Queries rate-limited to 1 per 2,000 steps.
+    Recent query/answer pairs ride along in published brain state (`cognitive_log`, last 10).
+  - **GAP 3 (one-way concept journal — separation ruling):** a concept staying in the top-5 (strength
+    >0.5) for 12 consecutive publishes (~120 steps) fires `jarvis.brain.concept`; the daemon writes it
+    fire-and-forget to vault `JARVIS/BrainConcepts.md` via new `appendBrainConcept()` in
+    `server/obsidian/client.mjs` (+ `VAULT.brainConcepts`). The brain NEVER reads the vault back.
+  - **GAP 4 (GLE elites → live weights), `brain/run.py`:** subscribes `jarvis.gle.elite` (+ bridge-file
+    fallback); `_apply_elite()` maps the 5 evolved genes (`w_sensory_feature`…`w_workmem_assoc`) onto
+    their named live pathways via `_GENE_PATHWAYS`, nudges `SynapseGroup.w` additively, re-clips to
+    `[W_MIN, W_MAX]`, ignores stale generations (monotonic guard). Applied generation is published in
+    brain state (`applied_elite_gen`).
+  - **GAP 5 (agents ↔ brain), `server/hermes/daemon.mjs`:** the daemon caches `jarvis.brain.state`;
+    `brainContext()` distills it ("BRAIN: concepts […] · pred-err · dopamine · phase") and `maybeLLM()`
+    injects it into EVERY profile's prompt — the brain's live perception now biases what all ten agents
+    attend to. Completing an 8-agent consensus publishes `jarvis.brain.reward {reward:0.3,
+    source:'consensus_confirmed'}` (agent work feeds the brain; the big ±1 still lands on TP/SL).
+  - **Telemetry (3.11 v3):** new `SelfImprovementLoop` panel on the BRAIN screen — reward feed +
+    last reward, prediction-error trend sparkline (labeled falling=learning), brain↔LLM escalation log,
+    last-applied elite generation, journaled concepts; honest awaiting-live-traffic empty state. Store
+    (`useStore.ts`): `lastReward/rewardLog/appliedEliteGen/cognitiveLog/brainConcepts` + `pushReward`/
+    `pushBrainConcept`; `liveBus.ts` handles `jarvis.brain.reward` + `jarvis.brain.concept` and reads the
+    3 new state fields. New subjects registered in `server/bus.mjs` SUBS (`jarvis.cognitive.answer`,
+    `jarvis.brain.concept`, `jarvis.brain.reward`).
+  - **Verified:** live loop test (bridge-inbox path): reward 1.0 picked up ✓, answer→vec ✓, elite gen 7
+    applied (pathway w mean 0.2003→0.3003) ✓, stale gen ignored ✓, step with real reward runs ✓.
+    `py_compile` ✓ · `node --check` daemon/obsidian/bus ✓ · `tsc --noEmit` EXIT 0 · `vite build` green ·
+    GLE test green. The brain is now a CLOSED loop end-to-end in code; full-scale live verification
+    happens at the FINAL integration run (needs nats-server + model stack — §D).
+
+- **2026-07-18 (session 11, cont.) — OPERATOR RULING: Neural Link brain SEPARATED from Obsidian. Directive 2.3.1/2.3.3 revised in place; docs + tasks aligned.**
+  Boss ruled: do NOT combine the brain with Obsidian — "obsidian is just a text file"; the brain is the
+  separate, main and ONLY brain of JARVIS. Recommendation given (see below) and applied:
+  - **2.3.1** now states the brain is standalone — not fused with/dependent on Obsidian; its real memory
+    is its own synaptic weights + HDD checkpoints; it runs and improves even if the vault is deleted.
+  - **2.3.3** re-scoped from a two-way "hippocampus" interface to a strictly **one-way, optional EXPORT
+    journal**: persistent SNN concepts are exported to the vault fire-and-forget so the operator can read
+    what the brain learned; the vault is NEVER injected back into the brain; no brain function may block
+    on or degrade without Obsidian. The reverse topology→apical injection was DROPPED. BehaviorProfile
+    stays export-only; behavior scores may reach the brain directly as bus numbers, not vault reads.
+  - **Recommendation recorded (separate vs combine):** SEPARATE is architecturally correct here — the
+    brain's intelligence must never have a text-file dependency in its data path; export-only keeps the
+    inspection benefit at zero coupling. The one real cost: emergent concepts influence future perception
+    only through the brain's own weights (which persist via checkpoints), not through a symbolic
+    re-injection — acceptable, since checkpoints already carry learned structure across restarts.
+  - **Aligned:** README §1a rewritten (separation ruling, gap-3 now "concept export journal, one-way");
+    Section C GAP 3 rewritten; task #15 retitled/re-scoped. Gaps 1, 2, 4, 5 + telemetry unchanged.
+
+- **2026-07-18 (session 11) — NEURALINK SELF-IMPROVING BRAIN AUDIT + directive upgrade (Directive v3). Docs/context only, no code changed this turn (operator instruction).**
+  Operator asked whether the neuralink/biological brain is actually built and self-improving "like an
+  actual brain," and to upgrade directive points 2.3–2.3.7 + 3.11 to make the self-improving,
+  agents-connected, closed-loop nature a hard requirement. **Read the entire brain end-to-end**
+  (`brain/brain.py`, `neurons.py`, `synapses.py`, `neuromod.py`, `config.py`, `run.py`, and all of
+  `brain/genetic/*`) and traced every wire in/out via the bus. **Honest verdict: the SNN *simulation*
+  is real and high-quality — NOT a mock — but the closed self-improvement LOOP is OPEN. The pieces
+  exist; the wires between them are cut.** What is genuinely built: 115,680-neuron LIF SNN, 4 dendritic
+  compartments, 15 regions, 19 pathways, ALL SIX learning rules actually implemented in
+  `synapses.py:39` (STDP/eligibility/BCM/neuromod/synaptic-scaling/R-STDP), 4 neuromodulators, memmap
+  scaling, checkpointing, concept extraction, developmental pruning. It *does* self-rewire online via
+  STDP every step (real continual learning — which LLMs cannot do). **The 5 CUT WIRES (now the core of
+  Section C):** (1) `brain/run.py` sets `reward=0.0` and only decays it — it **never subscribes** to
+  `jarvis.brain.reward` that the daemon publishes at `daemon.mjs:242`, so R-STDP learns from nothing;
+  (2) the brain publishes `jarvis.cognitive.query` at `run.py:147` but **nothing answers it** — no
+  Hermes handler — so the brain→LLM→brain escalation fires into the void; (3) the Neuro-Symbolic Graph
+  Interface (2.3.3) is **not wired on the brain side** — the SNN never writes concept nodes to
+  Obsidian/Graphify and graph topology is never injected into apical dendrites; (4) the GLE evolves
+  `w_sensory_feature`… SNN weight genes (`genetic/config.py`) but the live brain **never reads elite
+  chromosomes** to apply them — genes evolve then go nowhere; (5) **agents aren't connected to the
+  brain** — the daemon only *publishes* reward; no profile *reads* `jarvis.brain.state` to drive
+  decisions, so the "feed the brain → work → return → improve → repeat" cycle is not implemented.
+  **Correction recorded for the operator:** an SNN will not "think like ChatGPT/Claude" (those are
+  frozen-weight transformers); what is designed here is *better* for this purpose — the SNN is the
+  continual-learning intuition layer and Hermes GLM-5.2 is the reasoning layer, and the "brain that
+  emerges every time" is the *fusion via the closed loop* — which is exactly what is unwired.
+  **Actions this turn:** upgraded the VERBATIM directive in place (operator authorized, chose
+  edit-in-place over an amendment block) — 2.3 preamble, 2.3.1, 2.3.2, 2.3.3, 2.3.4, 2.3.6, 2.3.7, and
+  3.11 now state the self-improving/agents-connected/closed-loop requirement explicitly while keeping
+  every original point. Added the 5 gaps as pending work in Section C + the todo list; README updated
+  with an honest brain-status section. **No application code changed — per the operator's "docs + todos
+  only for now" instruction; the 5 wiring tasks are queued for a following session.**
 
 - **2026-07-18 (session 10) — MongoDB startup wiring FIXED + Atlas connect resilience + Obsidian API-key ROTATION + REST port alignment. Full green.**
   This session found and fixed a real latent bug, hardened the DB connect path, and closed out the
@@ -1240,59 +1332,70 @@ python -m brain.genetic.test_gle
 > This section lists ONLY pending work. Anything finished has been moved to Section B (Completed
 > Steps Changelog) — do not re-list completed items here.
 
-**Vibe-Trading fusion — remaining (Directive 1.2):**
-- [ ] **Install (operator + code):** `pip install -U vibe-trading-ai`; `vibe-trading init`; set
-      `VIBE_ENABLED=1` + `VIBE_BIN` if not on PATH. In Vibe's own `.env` set
-      `OPENAI_BASE_URL=http://localhost:3002/v1` so `run_swarm`/`run_research_autopilot` route through
-      the Hermes shim → GLM-5.2 (the shim itself is already built — Section B).
-- [ ] **Confirm the real vibe CLI surface** and adjust the ONE seam `callVibeTool()` in
-      `server/vibe/client.mjs` if `vibe-trading tool <name> --json -` isn't the actual command.
+**★ NEURALINK SELF-IMPROVING BRAIN — 5 CUT WIRES: DONE (session 11, Section B).** The closed
+self-improvement loop is now wired end-to-end in code (GAP 1 reward→R-STDP, GAP 2 cognitive↔LLM,
+GAP 3 one-way concept journal, GAP 4 GLE elites→live weights, GAP 5 agents↔brain) plus the BRAIN-screen
+`SelfImprovementLoop` telemetry. All verified (tsc/vite/py_compile/GLE green + live loop test). Nothing
+code-side remains for the brain loop; full-scale live proof happens at the FINAL integration run (§D env).
 
-**Remaining directive tasks (by v2 number) — pending pieces ONLY (completed parts are in Section B):**
-- **1.1** MongoDB Atlas M0 cluster (operator, runbook §D) + the ONE Obsidian Restricted-Mode click,
-  then integrate Atlas into the running system.
-- **1.4** Operator (AMENDED model stack): `hermes deploy glm-5.2:cloud` + configure the
-  **opencode-zen** (DeepSeek v4 Flash) and **openai-codex** (gpt-5.6-terra) providers in Hermes +
-  `ollama pull ornith-1.0:9b` (offline). Then nats-server;
-  `TV_COMPUTER_USE=1`, `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`; voice sample.
-  (Code piece "parse memmap scale" + HDD memory-mapping is now DONE — Section B.)
-- **1.10** The **desktop computer_use drawing** path (entry/TP/SL lines onto the real app) is coded but
-  unverified — needs `TV_COMPUTER_USE=1` + the desktop app to confirm end-to-end.
-- **1.11** Research vault notes — DONE (session 9, Section B): RESEARCH now reads the real vault via the
-  PC server (REST-first, filesystem fallback). Performance/Signals compute honestly from the real store
-  (no mock numbers) and now show a `DataSourceBadge` (sim/live/db) so the operator always knows the
-  provenance; they flip from SIMULATION to live data automatically once the bus connects or `MONGODB_URI`
-  is set (data path already exists). No demo data remains on any screen.
-- **1.13** Self-update — DONE end-to-end incl. UI (Section B). Remaining is operator-side only: set
-  `SELF_UPDATE_ENABLED=1` (+ optionally `SELF_UPDATE_AUTO_APPLY=1`) to arm it.
+**THE REMAINING ROAD TO FULL COMPLETION — every task, in order (numbered; keep this list authoritative):**
+Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only Boss, see §D) · ⬜ optional.
 
-**Operator idea (2026-07-17) — cloud-sync the vault + NotebookLM Q&A layer ("access from anywhere"):**
-- [ ] **Cloud sync is the real "from anywhere" mechanism** (NOT NotebookLM itself). Put
-      `JARVIS-Vault` under a cloud-synced folder: Google Drive Desktop, Obsidian Sync, or a private
-      git remote. Then the memory + `Graph/` export are reachable on any device that opens the vault.
-      Lowest-effort: move the vault into a Google-Drive-synced path and set `JARVIS_VAULT` to it (the
-      setup script + `OBSIDIAN_URL` already honor an override). Zero code needed.
-- [ ] **NotebookLM sits ON TOP of the Drive-synced vault as an optional Q&A layer.** ⚠ Reality check
-      (verify against Google's current docs before building): NotebookLM has **no official public API**
-      for programmatically pushing sources, and Drive sources import as **snapshots with manual
-      re-sync**, not live auto-update. So the pattern is: vault → Google Drive → point a NotebookLM
-      notebook at that Drive folder → NotebookLM ingests the JARVIS notes + `Graph/` export as sources.
-      This gives web/phone Q&A over JARVIS's memory, but it is a **read/ask layer**, not a write-back
-      store — JARVIS's source of truth stays the local mirror + Obsidian. Do NOT wire it as a live
-      memory backend (the token-cost cut already lives in `server/memory/store.mjs`).
-- [ ] If a NotebookLM Enterprise / Agentspace (Vertex AI) API path is confirmed available, a small
-      `server/notebooklm/` uploader could push the vault export on a schedule — gate behind an env flag,
-      keep it OFF by default (external upload of project data = operator-authorized action only).
+1. 🟦 **[1.1] MongoDB Atlas live** — create the free M0 cluster + set `MONGODB_URI` (runbook §D). The code
+   path (driver, TTL prune, change-stream, DataSourceBadge flip) is DONE; this only needs the connection
+   string for Performance/Signals to show *real* numbers instead of SIMULATION.
+2. 🟦 **[1.1] Obsidian Restricted-Mode click** — one human click in Obsidian → Community Plugins → trust,
+   so the Local REST API (:27124) answers. No headless bypass exists.
+3. 🟦 **[1.2] Install Vibe-Trading + verify one MCP tool call** — `pip install -U vibe-trading-ai`;
+   `vibe-trading init`; `VIBE_ENABLED=1` (+ `VIBE_BIN` if off PATH); in Vibe's `.env` set
+   `OPENAI_BASE_URL=http://localhost:3002/v1` (routes through the Hermes shim → GLM-5.2). Then confirm the
+   real CLI surface and adjust the ONE seam `callVibeTool()` in `server/vibe/client.mjs` if
+   `vibe-trading tool <name> --json -` isn't the actual invocation.
+4. 🟦 **[1.4] Deploy the Hermes 4-tier model stack** — `hermes deploy glm-5.2:cloud`; configure the
+   opencode-zen (DeepSeek v4 Flash) + openai-codex (gpt-5.6-terra) providers in Hermes;
+   `ollama pull ornith-1.0:9b` (offline tier). Router code already picks tiers by complexity.
+5. 🟦 **[1.4] Install nats-server + set runtime env** — start `nats-server`; set `TV_COMPUTER_USE=1` and
+   `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`. (memmap-scale parsing + HDD mapping code is DONE.)
+6. 🟦 **[1.5] Voice sample for Chatterbox cloning** — drop a 10-30s clean WAV at
+   `servers/voice/voice_sample.wav` (path already wired) so the cloned JARVIS voice matches Boss's target.
+7. 🟦 **[1.8] Slack app + bot token** — create the app, add bot scopes (chat:write, channels:history,
+   groups:history), install, set `SLACK_BOT_TOKEN` + `SLACK_CHANNEL`, `/invite` the bot. Bridge code is
+   DONE + dormant until the token is set; optional `SLACK_POLL_MS=6000` enables reply flow-back.
+8. 🟩 **[1.10] Verify the desktop computer_use TradingView drawing path** — the entry/TP/SL line-drawing
+   onto the real TradingView desktop app is coded but UNVERIFIED; needs `TV_COMPUTER_USE=1` + the desktop
+   app open to confirm end-to-end. This is the last code-only item (verification, not new code).
+9. 🟦 **[1.13] Arm self-update + one supervised live run** — set `SELF_UPDATE_ENABLED=1`
+   (+ optionally `SELF_UPDATE_AUTO_APPLY=1`), then trigger one real self-update and APPROVE the commit in
+   the HUD to confirm the full plan→stage→apply→verify→operator-commit path (never auto-pushes).
+10. ⬜ **[opt] Broker trade CSV → real behavioral profile** — export real trade history so Vibe's
+    trade-journal analyzer replaces the neutral default disposition/overtrading/anchoring scores.
+11. ⬜ **[opt] NotebookLM Q&A layer on the OneDrive vault** — verify Google's current API reality first
+    (no official public push API; Drive sources import as manual-resync snapshots). If viable, a
+    schedule-gated `server/notebooklm/` uploader could push the vault export; keep OFF by default.
+12. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
+    whole system, watch the BRAIN screen's `SelfImprovementLoop` prove the loop live (reward flowing,
+    pred-error falling, concepts journaling, elites applying, agents brain-informed), confirm every screen
+    shows live/db provenance, and declare the project complete.
 
-**XAUUSD focus (operator's stated core purpose) — suggested next, in priority order:**
-1. Directive 1.11 is now CODE-COMPLETE — every screen is purged of demo data and shows honest provenance
-   (session 9, Section B). The only thing left to make Performance/Signals show *real* numbers is the
-   operator setting `MONGODB_URI` + connecting the live bus (§D blockers); no code remains.
-   (1.8 Slack is code-complete — §D token. 1.13 self-update + DB-migration leftovers are DONE, Section B.)
-   Suggested next code work: the desktop computer_use drawing path (1.10, needs `TV_COMPUTER_USE=1` to
-   verify) — this is now the ONLY remaining code-only task; everything else pending is an operator/env
-   blocker (§D). (§2.7 vault size-check + single-writer lock, 1.4 memmap scale, and MongoDB TTL pruning are
-   all DONE — Section B.)
+**Detail notes for specific numbered tasks above (the numbered list is authoritative; these only add
+context a session/operator may want when picking one up):**
+- **Task 3 (Vibe fusion seam):** the Hermes `/v1` shim is already built (Section B) — Vibe just needs its
+  `.env` `OPENAI_BASE_URL` pointed at it. The single code seam that may need adjustment is
+  `callVibeTool()` in `server/vibe/client.mjs` (if `vibe-trading tool <name> --json -` isn't the real
+  invocation once the CLI surface is confirmed).
+- **Task 8 (1.10 drawing):** entry/TP/SL line-drawing onto the real TradingView desktop app is fully
+  coded; verification just needs `TV_COMPUTER_USE=1` + the app open. This is the ONLY remaining code-only
+  task — everything else pending is an operator/env blocker (§D) or optional.
+- **Task 11 (NotebookLM) reality check:** cloud "access from anywhere" is really the OneDrive vault sync,
+  NOT NotebookLM. NotebookLM has no official public push API and Drive sources import as manual-resync
+  snapshots — so it can only ever be an optional read/ask layer on top of the synced vault, never a
+  write-back memory backend (that stays `server/memory/store.mjs` + Obsidian). If an Enterprise/Agentspace
+  (Vertex AI) API path is later confirmed, a schedule-gated `server/notebooklm/` uploader could push the
+  export — env-gated, OFF by default (external upload = operator-authorized only).
+- **Already DONE (do not re-list, see Section B):** 1.11 (all screens purged of demo data + DataSourceBadge
+  provenance, RESEARCH reads the real vault), 1.13 self-update end-to-end incl. UI, §2.7 vault size-check +
+  single-writer lock, 1.4 memmap-scale parsing + HDD mapping, MongoDB TTL pruning + change-stream, and the
+  entire 5-wire brain self-improvement loop + telemetry.
 
 ## D. OPERATOR (BOSS) RUNBOOK — blockers a session cannot do alone
 

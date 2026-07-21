@@ -154,9 +154,18 @@ interface State {
   regionActivity: number[] // 15 regions, 0..1
   memoryFormations: number
   pruningEvents: number
+  // closed self-improvement loop telemetry (Directive 2.3 v3 / 3.11)
+  lastReward: number            // most recent real reward fed to R-STDP
+  rewardLog: { reward: number; source: string; t: number }[]
+  appliedEliteGen: number       // last GLE generation applied to live weights (-1 = none)
+  cognitiveLog: { step?: number; answer: string }[] // brain↔LLM escalation history
+  brainConcepts: { label: string; step: number; t: number }[] // exported persistent concepts
   setBrain: (p: Partial<Pick<State,
     'step' | 'phaseIndex' | 'neuromods' | 'predErr' | 'concepts' |
-    'regionActivity' | 'memoryFormations' | 'pruningEvents'>>) => void
+    'regionActivity' | 'memoryFormations' | 'pruningEvents' |
+    'lastReward' | 'appliedEliteGen' | 'cognitiveLog'>>) => void
+  pushReward: (r: { reward: number; source: string }) => void
+  pushBrainConcept: (c: { label: string; step: number }) => void
 
   // live signal
   signal: Signal | null
@@ -262,7 +271,19 @@ export const useStore = create<State>((set, get) => ({
   regionActivity: Array.from({ length: 15 }, () => 0.3),
   memoryFormations: 0,
   pruningEvents: 0,
+  lastReward: 0,
+  rewardLog: [],
+  appliedEliteGen: -1,
+  cognitiveLog: [],
+  brainConcepts: [],
   setBrain: (p) => set(p),
+  pushReward: (r) => set((st) => ({
+    lastReward: r.reward,
+    rewardLog: [{ ...r, t: Date.now() }, ...st.rewardLog].slice(0, 30),
+  })),
+  pushBrainConcept: (c) => set((st) => ({
+    brainConcepts: [{ ...c, t: Date.now() }, ...st.brainConcepts].slice(0, 30),
+  })),
 
   signal: null,
   signalStatus: 'AWAITING',

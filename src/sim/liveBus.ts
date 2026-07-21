@@ -54,6 +54,10 @@ export function connectLiveBus(onLive: () => void): void {
           regionActivity: p.region_rates ? Object.values(p.region_rates as Record<string, number>).slice(0, 15).map((v) => Math.min(1, v * 6)) : s.regionActivity,
           memoryFormations: p.memory_formations ?? s.memoryFormations,
           pruningEvents: p.pruning_events ?? s.pruningEvents,
+          // closed-loop telemetry (Directive 3.11 v3) — present once brain/run.py publishes them
+          lastReward: p.last_reward ?? s.lastReward,
+          appliedEliteGen: p.applied_elite_gen ?? s.appliedEliteGen,
+          cognitiveLog: p.cognitive_log ?? s.cognitiveLog,
         })
         break
       }
@@ -80,6 +84,15 @@ export function connectLiveBus(onLive: () => void): void {
         s.setStatus(p.status, won ? 'signal' : 'warn')
         break
       }
+      case 'jarvis.brain.reward':
+        // real outcome flowing into R-STDP — show it on the BRAIN screen feed
+        s.pushReward({ reward: Number(p.reward) || 0, source: p.source ?? 'outcome' })
+        break
+      case 'jarvis.brain.concept':
+        // a pattern the brain discovered persisted long enough to be journaled
+        s.pushBrainConcept({ label: String(p.label ?? '?'), step: Number(p.step) || 0 })
+        s.emit('brain', `concept persisted · "${p.label}" → journaled to vault`)
+        break
       case 'jarvis.voice.say':
         s.speak(p.text ?? '')
         break

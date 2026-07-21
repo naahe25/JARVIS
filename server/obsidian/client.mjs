@@ -120,11 +120,20 @@ export const VAULT = {
   germany: 'JARVIS/Germany.md',
   memory: 'JARVIS/Memory.md',
   brainState: 'JARVIS/BrainState.md',
+  brainConcepts: 'JARVIS/BrainConcepts.md',
   genetics: 'JARVIS/Genetics.md',
   behaviorProfile: 'JARVIS/BehaviorProfile.md',
 }
 
 export const appendTaskHistory = (text) => appendNote(VAULT.taskHistory, `- ${stamp()} — ${text}\n`)
+
+// Directive 2.3.3 (v3, separation ruling) — ONE-WAY concept export journal.
+// The SNN publishes jarvis.brain.concept when a pattern persists; this writes it
+// into the vault so the operator can read what the brain learned. Fire-and-forget
+// only — the brain never reads the vault back, and nothing blocks on this write.
+export const appendBrainConcept = (c) =>
+  appendNote(VAULT.brainConcepts,
+    `- ${stamp()} — **${c.label}** persisted (step ${c.step ?? '—'}, pred-err ${c.prediction_error ?? '—'})\n`)
 export const appendSignal = (s) =>
   appendNote(VAULT.signals, `- ${stamp()} — **${s.direction} ${s.symbol}** entry ${s.entry} TP ${s.tp} SL ${s.sl} RR ${s.rr} acc ${s.accuracy}% → ${s.status ?? 'ACTIVE'}\n`)
 

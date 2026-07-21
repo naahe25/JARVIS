@@ -1,7 +1,7 @@
 {
   ".claude/settings.local.json": {
-    "mtime": 1784393166.045895,
-    "ast_hash": "378effc00541fb8af5cc2e6d613e4367",
+    "mtime": 1784548678.1425393,
+    "ast_hash": "aba76769778d3a54445a486cbdeb9499",
     "semantic_hash": ""
   },
   ".mcp.json": {
@@ -80,9 +80,9 @@
     "semantic_hash": ""
   },
   "brain/run.py": {
-    "mtime": 1784301912.4549778,
-    "ast_hash": "abe5e570ca38f549fee76e5f1dfb0796",
-    "semantic_hash": "abe5e570ca38f549fee76e5f1dfb0796"
+    "mtime": 1784606823.0042808,
+    "ast_hash": "b40ed0ca452732a80b0ff862cbfcaecf",
+    "semantic_hash": ""
   },
   "brain/synapses.py": {
     "mtime": 1783085519.4515562,
@@ -100,8 +100,8 @@
     "semantic_hash": "fdc721a0a8c01b79daaf1443fcfde6cc"
   },
   "server/bus.mjs": {
-    "mtime": 1784389566.1974218,
-    "ast_hash": "050547b305f709b97a9c416daa5bd621",
+    "mtime": 1784606977.6104398,
+    "ast_hash": "af240d2dd0c9bd840ddf70d5e24b1b24",
     "semantic_hash": ""
   },
   "server/config.mjs": {
@@ -115,8 +115,8 @@
     "semantic_hash": ""
   },
   "server/hermes/daemon.mjs": {
-    "mtime": 1784392382.749201,
-    "ast_hash": "252abe582deef76e40b59ba11b2dd604",
+    "mtime": 1784606965.1983032,
+    "ast_hash": "578b35f1e0c929b26cb86a9c0c55f179",
     "semantic_hash": ""
   },
   "server/hermes/gen_profiles.mjs": {
@@ -160,9 +160,9 @@
     "semantic_hash": "0fec44c199dcebb5c0495695f5c5929d"
   },
   "server/obsidian/client.mjs": {
-    "mtime": 1784316809.4077451,
-    "ast_hash": "b7e10ab6c00e55c6f1d4e03948951860",
-    "semantic_hash": "b7e10ab6c00e55c6f1d4e03948951860"
+    "mtime": 1784606873.4274726,
+    "ast_hash": "c53c472473a0b284dac5dc83684388bc",
+    "semantic_hash": ""
   },
   "server/package.json": {
     "mtime": 1783796765.504689,
@@ -375,9 +375,9 @@
     "semantic_hash": "fa502db8399d6aacc03233c984c7336a"
   },
   "src/screens/Brain.tsx": {
-    "mtime": 1783484639.9133904,
-    "ast_hash": "491762d8f099d66f9fd95a6981c734ca",
-    "semantic_hash": "491762d8f099d66f9fd95a6981c734ca"
+    "mtime": 1784625947.1762378,
+    "ast_hash": "ca7d4a383b2af215aacb724199a2cb5b",
+    "semantic_hash": ""
   },
   "src/screens/Files.tsx": {
     "mtime": 1783676805.7232258,
@@ -435,8 +435,8 @@
     "semantic_hash": "bb735f5606bd3e9739c04fa13704aec8"
   },
   "src/sim/liveBus.ts": {
-    "mtime": 1784389753.8962538,
-    "ast_hash": "d197000483da71bbc33bffc889af0ed3",
+    "mtime": 1784625895.834008,
+    "ast_hash": "d264e0c0ed97150776885d84c09f0710",
     "semantic_hash": ""
   },
   "src/solar.ts": {
@@ -445,9 +445,9 @@
     "semantic_hash": "ec94d2fb301b35df3284fb96b95e508b"
   },
   "src/store/useStore.ts": {
-    "mtime": 1784386443.6416874,
-    "ast_hash": "49933d26a5506506b9e5149632c8f540",
-    "semantic_hash": "49933d26a5506506b9e5149632c8f540"
+    "mtime": 1784625867.9425366,
+    "ast_hash": "4fbc76adf71e4df52767256a39c6709e",
+    "semantic_hash": ""
   },
   "src/theme.ts": {
     "mtime": 1783412521.9022443,
@@ -810,13 +810,13 @@
     "semantic_hash": "f89ccc5690206373c71d6c4a2ceb66e0"
   },
   "JARVIS_MASTER_CONTEXT.md": {
-    "mtime": 1784394153.302443,
-    "ast_hash": "908231a54208d94e891c2652646ca236",
+    "mtime": 1784626503.8556306,
+    "ast_hash": "98e03127e892e89f3c064e232c4e8f5e",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1784390674.809384,
-    "ast_hash": "8fa8cbe84575a444d0f2111001be0472",
+    "mtime": 1784530561.262241,
+    "ast_hash": "0388b7facf69320c5a5f36fea5fe6f5d",
     "semantic_hash": ""
   },
   "index.html": {

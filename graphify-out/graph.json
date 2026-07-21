@@ -371,8 +371,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "brain_genetic_chromosome_py_any",
-      "community": 89,
-      "community_name": ".to_row",
+      "community": 18,
+      "community_name": "client.mjs",
       "norm_label": "any"
     },
     {
@@ -382,8 +382,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "brain_genetic_chromosome_gene_range",
-      "community": 16,
-      "community_name": "connection.js",
+      "community": 51,
+      "community_name": "gene_range",
       "norm_label": "gene_range()"
     },
     {
@@ -393,8 +393,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "brain_genetic_chromosome_random_genome",
-      "community": 42,
-      "community_name": "index.js",
+      "community": 18,
+      "community_name": "client.mjs",
       "norm_label": "random_genome()"
     },
     {
@@ -437,8 +437,8 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "brain_genetic_chromosome_chromosome_distance",
-      "community": 16,
-      "community_name": "connection.js",
+      "community": 51,
+      "community_name": "gene_range",
       "norm_label": ".distance()"
     },
     {
@@ -448,8 +448,8 @@
       "source_location": "L89",
       "_origin": "ast",
       "id": "brain_genetic_chromosome_chromosome_to_row",
-      "community": 89,
-      "community_name": ".to_row",
+      "community": 18,
+      "community_name": "client.mjs",
       "norm_label": ".to_row()"
     },
     {
@@ -481,8 +481,8 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "brain_genetic_chromosome_rationale_38",
-      "community": 42,
-      "community_name": "index.js",
+      "community": 18,
+      "community_name": "client.mjs",
       "norm_label": "a fresh genome sampled uniformly across the whole gene space."
     },
     {
@@ -492,8 +492,8 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "brain_genetic_chromosome_rationale_81",
-      "community": 16,
-      "community_name": "connection.js",
+      "community": 51,
+      "community_name": "gene_range",
       "norm_label": "normalized genotype distance in [0,1], averaged over genes. used to         meas"
     },
     {
@@ -503,8 +503,8 @@
       "source_location": "L90",
       "_origin": "ast",
       "id": "brain_genetic_chromosome_rationale_90",
-      "community": 89,
-      "community_name": ".to_row",
+      "community": 18,
+      "community_name": "client.mjs",
       "norm_label": "flat record for the mongodb `chromosomes` collection / the dashboard."
     },
     {
@@ -690,8 +690,8 @@
       "source_location": "L155",
       "_origin": "ast",
       "id": "brain_genetic_engine_geneticengine_run",
-      "community": 50,
-      "community_name": "config.mjs",
+      "community": 16,
+      "community_name": "connection.js",
       "norm_label": ".run()"
     },
     {
@@ -778,8 +778,8 @@
       "source_location": "L156",
       "_origin": "ast",
       "id": "brain_genetic_engine_rationale_156",
-      "community": 50,
-      "community_name": "config.mjs",
+      "community": 16,
+      "community_name": "connection.js",
       "norm_label": "evolve `generations` steps synchronously; return the stats stream."
     },
     {
@@ -1600,7 +1600,7 @@
       "label": ".connect()",
       "file_type": "code",
       "source_file": "brain/run.py",
-      "source_location": "L119",
+      "source_location": "L125",
       "_origin": "ast",
       "id": "brain_run_brainrunner_connect",
       "community": 64,
@@ -1608,10 +1608,32 @@
       "norm_label": ".connect()"
     },
     {
+      "label": "._poll_bridge_inbox()",
+      "file_type": "code",
+      "source_file": "brain/run.py",
+      "source_location": "L161",
+      "_origin": "ast",
+      "id": "brain_run_brainrunner_poll_bridge_inbox",
+      "community": 64,
+      "community_name": "Neuromodulators",
+      "norm_label": "._poll_bridge_inbox()"
+    },
+    {
+      "label": "._apply_elite()",
+      "file_type": "code",
+      "source_file": "brain/run.py",
+      "source_location": "L190",
+      "_origin": "ast",
+      "id": "brain_run_brainrunner_apply_elite",
+      "community": 64,
+      "community_name": "Neuromodulators",
+      "norm_label": "._apply_elite()"
+    },
+    {
       "label": ".publish()",
       "file_type": "code",
       "source_file": "brain/run.py",
-      "source_location": "L128",
+      "source_location": "L209",
       "_origin": "ast",
       "id": "brain_run_brainrunner_publish",
       "community": 64,
@@ -1622,7 +1644,7 @@
       "label": ".loop()",
       "file_type": "code",
       "source_file": "brain/run.py",
-      "source_location": "L136",
+      "source_location": "L217",
       "_origin": "ast",
       "id": "brain_run_brainrunner_loop",
       "community": 64,
@@ -1633,7 +1655,7 @@
       "label": ".inject_trade_outcome()",
       "file_type": "code",
       "source_file": "brain/run.py",
-      "source_location": "L159",
+      "source_location": "L270",
       "_origin": "ast",
       "id": "brain_run_brainrunner_inject_trade_outcome",
       "community": 64,
@@ -1641,14 +1663,25 @@
       "norm_label": ".inject_trade_outcome()"
     },
     {
+      "label": "_text_to_vec()",
+      "file_type": "code",
+      "source_file": "brain/run.py",
+      "source_location": "L277",
+      "_origin": "ast",
+      "id": "brain_run_text_to_vec",
+      "community": 52,
+      "community_name": "Brain.tsx",
+      "norm_label": "_text_to_vec()"
+    },
+    {
       "label": "payload_to_json()",
       "file_type": "code",
       "source_file": "brain/run.py",
-      "source_location": "L164",
+      "source_location": "L289",
       "_origin": "ast",
       "id": "brain_run_payload_to_json",
-      "community": 52,
-      "community_name": "Brain.tsx",
+      "community": 64,
+      "community_name": "Neuromodulators",
       "norm_label": "payload_to_json()"
     },
     {
@@ -1696,12 +1729,23 @@
       "norm_label": "sensory vector for one step. base is the market oscillation placeholder     (fe"
     },
     {
+      "label": "NATS-down fallback for the same three inbound channels: the daemon's         fi",
+      "file_type": "rationale",
+      "source_file": "brain/run.py",
+      "source_location": "L162",
+      "_origin": "ast",
+      "id": "brain_run_rationale_162",
+      "community": 64,
+      "community_name": "Neuromodulators",
+      "norm_label": "nats-down fallback for the same three inbound channels: the daemon's         fi"
+    },
+    {
       "label": "R-STDP hook: a closed trade injects reward into the motor pathways.",
       "file_type": "rationale",
       "source_file": "brain/run.py",
-      "source_location": "L160",
+      "source_location": "L271",
       "_origin": "ast",
-      "id": "brain_run_rationale_160",
+      "id": "brain_run_rationale_271",
       "community": 64,
       "community_name": "Neuromodulators",
       "norm_label": "r-stdp hook: a closed trade injects reward into the motor pathways."
@@ -2667,7 +2711,7 @@
       "label": "connectNats()",
       "file_type": "code",
       "source_file": "server/bus.mjs",
-      "source_location": "L97",
+      "source_location": "L98",
       "_origin": "ast",
       "id": "server_bus_connectnats",
       "community": 34,
@@ -2678,7 +2722,7 @@
       "label": "pollFileBridge()",
       "file_type": "code",
       "source_file": "server/bus.mjs",
-      "source_location": "L114",
+      "source_location": "L115",
       "_origin": "ast",
       "id": "server_bus_pollfilebridge",
       "community": 34,
@@ -3173,7 +3217,7 @@
       "label": "monitor()",
       "file_type": "code",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L228",
+      "source_location": "L231",
       "_origin": "ast",
       "id": "server_hermes_daemon_monitor",
       "community": 1,
@@ -3184,7 +3228,7 @@
       "label": "maybeLLM()",
       "file_type": "code",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L254",
+      "source_location": "L259",
       "_origin": "ast",
       "id": "server_hermes_daemon_maybellm",
       "community": 1,
@@ -3195,7 +3239,7 @@
       "label": "pineFor()",
       "file_type": "code",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L266",
+      "source_location": "L272",
       "_origin": "ast",
       "id": "server_hermes_daemon_pinefor",
       "community": 1,
@@ -3203,10 +3247,21 @@
       "norm_label": "pinefor()"
     },
     {
+      "label": "brainContext()",
+      "file_type": "code",
+      "source_file": "server/hermes/daemon.mjs",
+      "source_location": "L290",
+      "_origin": "ast",
+      "id": "server_hermes_daemon_braincontext",
+      "community": 1,
+      "community_name": "server.js",
+      "norm_label": "braincontext()"
+    },
+    {
       "label": "realStructure",
       "file_type": "code",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L309",
+      "source_location": "L352",
       "_origin": "ast",
       "id": "server_hermes_daemon_realstructure",
       "community": 1,
@@ -3217,7 +3272,7 @@
       "label": "FRESH_MS",
       "file_type": "code",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L316",
+      "source_location": "L359",
       "_origin": "ast",
       "id": "server_hermes_daemon_fresh_ms",
       "community": 1,
@@ -3228,7 +3283,7 @@
       "label": "freshStructure()",
       "file_type": "code",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L317",
+      "source_location": "L360",
       "_origin": "ast",
       "id": "server_hermes_daemon_freshstructure",
       "community": 1,
@@ -3239,7 +3294,7 @@
       "label": "NEWS_MS",
       "file_type": "code",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L325",
+      "source_location": "L368",
       "_origin": "ast",
       "id": "server_hermes_daemon_news_ms",
       "community": 1,
@@ -3250,7 +3305,7 @@
       "label": "pullNewsContext()",
       "file_type": "code",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L326",
+      "source_location": "L369",
       "_origin": "ast",
       "id": "server_hermes_daemon_pullnewscontext",
       "community": 22,
@@ -3261,7 +3316,7 @@
       "label": "AUTO",
       "file_type": "code",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L341",
+      "source_location": "L384",
       "_origin": "ast",
       "id": "server_hermes_daemon_auto",
       "community": 1,
@@ -3272,7 +3327,7 @@
       "label": "jidFor()",
       "file_type": "code",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L352",
+      "source_location": "L395",
       "_origin": "ast",
       "id": "server_hermes_daemon_jidfor",
       "community": 1,
@@ -3283,7 +3338,7 @@
       "label": "flattenMessages()",
       "file_type": "code",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L360",
+      "source_location": "L403",
       "_origin": "ast",
       "id": "server_hermes_daemon_flattenmessages",
       "community": 1,
@@ -3294,7 +3349,7 @@
       "label": "agentChat()",
       "file_type": "code",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L373",
+      "source_location": "L416",
       "_origin": "ast",
       "id": "server_hermes_daemon_agentchat",
       "community": 1,
@@ -3305,7 +3360,7 @@
       "label": "isMemorable()",
       "file_type": "code",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L392",
+      "source_location": "L435",
       "_origin": "ast",
       "id": "server_hermes_daemon_ismemorable",
       "community": 1,
@@ -3429,8 +3484,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_hermes_nats",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 19,
+      "community_name": "Decision Tree \u2014 Which Tool When",
       "norm_label": "nats.mjs"
     },
     {
@@ -3440,8 +3495,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "server_hermes_nats_makebus",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 19,
+      "community_name": "Decision Tree \u2014 Which Tool When",
       "norm_label": "makebus()"
     },
     {
@@ -3451,8 +3506,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "server_hermes_nats_match",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 19,
+      "community_name": "Decision Tree \u2014 Which Tool When",
       "norm_label": "match()"
     },
     {
@@ -3550,8 +3605,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_index",
-      "community": 51,
-      "community_name": "index.mjs",
+      "community": 2,
+      "community_name": "evaluate",
       "norm_label": "index.mjs"
     },
     {
@@ -3561,8 +3616,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "server_index_clients",
-      "community": 51,
-      "community_name": "index.mjs",
+      "community": 2,
+      "community_name": "evaluate",
       "norm_label": "clients"
     },
     {
@@ -3572,8 +3627,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "server_index_accept",
-      "community": 51,
-      "community_name": "index.mjs",
+      "community": 2,
+      "community_name": "evaluate",
       "norm_label": "accept()"
     },
     {
@@ -3583,8 +3638,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "server_index_frame",
-      "community": 51,
-      "community_name": "index.mjs",
+      "community": 2,
+      "community_name": "evaluate",
       "norm_label": "frame()"
     },
     {
@@ -3594,8 +3649,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "server_index_server",
-      "community": 51,
-      "community_name": "index.mjs",
+      "community": 2,
+      "community_name": "evaluate",
       "norm_label": "server"
     },
     {
@@ -3605,8 +3660,8 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "server_index_broadcast",
-      "community": 51,
-      "community_name": "index.mjs",
+      "community": 2,
+      "community_name": "evaluate",
       "norm_label": "broadcast()"
     },
     {
@@ -3616,8 +3671,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "server_index_synthesize",
-      "community": 51,
-      "community_name": "index.mjs",
+      "community": 2,
+      "community_name": "evaluate",
       "norm_label": "synthesize()"
     },
     {
@@ -3627,8 +3682,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "server_index_mjs_docref_rfc_6455",
-      "community": 51,
-      "community_name": "index.mjs",
+      "community": 2,
+      "community_name": "evaluate",
       "norm_label": "rfc-6455"
     },
     {
@@ -3987,7 +4042,7 @@
       "label": "appendTaskHistory()",
       "file_type": "code",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L127",
+      "source_location": "L128",
       "_origin": "ast",
       "id": "server_obsidian_client_appendtaskhistory",
       "community": 14,
@@ -3995,10 +4050,21 @@
       "norm_label": "appendtaskhistory()"
     },
     {
+      "label": "appendBrainConcept()",
+      "file_type": "code",
+      "source_file": "server/obsidian/client.mjs",
+      "source_location": "L134",
+      "_origin": "ast",
+      "id": "server_obsidian_client_appendbrainconcept",
+      "community": 14,
+      "community_name": "test_gle.py",
+      "norm_label": "appendbrainconcept()"
+    },
+    {
       "label": "appendSignal()",
       "file_type": "code",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L128",
+      "source_location": "L137",
       "_origin": "ast",
       "id": "server_obsidian_client_appendsignal",
       "community": 14,
@@ -4009,7 +4075,7 @@
       "label": "_pct()",
       "file_type": "code",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L134",
+      "source_location": "L143",
       "_origin": "ast",
       "id": "server_obsidian_client_pct",
       "community": 14,
@@ -4020,7 +4086,7 @@
       "label": "_num()",
       "file_type": "code",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L135",
+      "source_location": "L144",
       "_origin": "ast",
       "id": "server_obsidian_client_num",
       "community": 14,
@@ -4031,7 +4097,7 @@
       "label": "appendElite()",
       "file_type": "code",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L136",
+      "source_location": "L145",
       "_origin": "ast",
       "id": "server_obsidian_client_appendelite",
       "community": 14,
@@ -4042,7 +4108,7 @@
       "label": "_fmt()",
       "file_type": "code",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L145",
+      "source_location": "L154",
       "_origin": "ast",
       "id": "server_obsidian_client_fmt",
       "community": 14,
@@ -4053,7 +4119,7 @@
       "label": "appendBehaviorProfile()",
       "file_type": "code",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L146",
+      "source_location": "L155",
       "_origin": "ast",
       "id": "server_obsidian_client_appendbehaviorprofile",
       "community": 14,
@@ -5222,8 +5288,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "cdp-quote.mjs"
     },
     {
@@ -5233,8 +5299,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote_cdp_port",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "cdp_port"
     },
     {
@@ -5244,8 +5310,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote_poll_ms",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "poll_ms"
     },
     {
@@ -5255,8 +5321,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote_ema_fast",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "ema_fast"
     },
     {
@@ -5266,8 +5332,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote_ema_slow",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "ema_slow"
     },
     {
@@ -5277,8 +5343,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote_rsi_len",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "rsi_len"
     },
     {
@@ -5288,8 +5354,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote_swing_lookback",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "swing_lookback"
     },
     {
@@ -5299,8 +5365,8 @@
       "source_location": "L63",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote_normalizesymbol",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "normalizesymbol()"
     },
     {
@@ -5310,8 +5376,8 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote_ema",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "ema()"
     },
     {
@@ -5321,8 +5387,8 @@
       "source_location": "L77",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote_rsi",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "rsi()"
     },
     {
@@ -5332,8 +5398,8 @@
       "source_location": "L92",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote_findfvg",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "findfvg()"
     },
     {
@@ -5343,8 +5409,8 @@
       "source_location": "L101",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote_analyse",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "analyse()"
     },
     {
@@ -5354,8 +5420,8 @@
       "source_location": "L131",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote_loadcdp",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "loadcdp()"
     },
     {
@@ -5365,8 +5431,8 @@
       "source_location": "L136",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote_findcharttarget",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "findcharttarget()"
     },
     {
@@ -5376,8 +5442,8 @@
       "source_location": "L141",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote_ensureclient",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "ensureclient()"
     },
     {
@@ -5387,8 +5453,8 @@
       "source_location": "L155",
       "_origin": "ast",
       "id": "server_tradingview_cdp_quote_tick",
-      "community": 17,
-      "community_name": "package.json",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "tick()"
     },
     {
@@ -5871,8 +5937,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app",
-      "community": 55,
-      "community_name": "Multi-Symbol Scanner",
+      "community": 2,
+      "community_name": "evaluate",
       "norm_label": "app.tsx"
     },
     {
@@ -5882,8 +5948,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "src_app_app",
-      "community": 55,
-      "community_name": "Multi-Symbol Scanner",
+      "community": 2,
+      "community_name": "evaluate",
       "norm_label": "app()"
     },
     {
@@ -5970,8 +6036,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_ai_voice_checkmic",
-      "community": 15,
-      "community_name": "getClient",
+      "community": 106,
+      "community_name": "cdp-quote.mjs",
       "norm_label": "checkmic()"
     },
     {
@@ -6014,8 +6080,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_hexring",
-      "community": 10,
-      "community_name": "compilerOptions",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "hexring.tsx"
     },
     {
@@ -6025,8 +6091,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "src_components_hexring_hexring",
-      "community": 10,
-      "community_name": "compilerOptions",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "hexring()"
     },
     {
@@ -6036,8 +6102,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "src_components_hexring_hexcard",
-      "community": 10,
-      "community_name": "compilerOptions",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "hexcard()"
     },
     {
@@ -6047,8 +6113,8 @@
       "source_location": "L92",
       "_origin": "ast",
       "id": "src_components_hexring_dot",
-      "community": 10,
-      "community_name": "compilerOptions",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "dot()"
     },
     {
@@ -6058,8 +6124,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_layout_commandbar",
-      "community": 10,
-      "community_name": "compilerOptions",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "commandbar.tsx"
     },
     {
@@ -6113,8 +6179,8 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "src_components_layout_shell_appframe",
-      "community": 55,
-      "community_name": "Multi-Symbol Scanner",
+      "community": 2,
+      "community_name": "evaluate",
       "norm_label": "appframe()"
     },
     {
@@ -6124,8 +6190,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_layout_sidebar",
-      "community": 10,
-      "community_name": "compilerOptions",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "sidebar.tsx"
     },
     {
@@ -6146,8 +6212,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_layout_statusbar",
-      "community": 10,
-      "community_name": "compilerOptions",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "statusbar.tsx"
     },
     {
@@ -6168,8 +6234,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_panels_braindashboard",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "braindashboard.tsx"
     },
     {
@@ -6179,8 +6245,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_components_panels_braindashboard_braindashboard",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "braindashboard()"
     },
     {
@@ -6190,8 +6256,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_panels_contextfabric",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "contextfabric.tsx"
     },
     {
@@ -6201,8 +6267,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_components_panels_contextfabric_rows",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "rows"
     },
     {
@@ -6212,8 +6278,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_components_panels_contextfabric_contextfabric",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "contextfabric()"
     },
     {
@@ -6223,8 +6289,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_panels_glegenerations",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "glegenerations.tsx"
     },
     {
@@ -6234,8 +6300,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_components_panels_glegenerations_glegenerations",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "glegenerations()"
     },
     {
@@ -6245,8 +6311,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "src_components_panels_glegenerations_empty",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "empty()"
     },
     {
@@ -6256,8 +6322,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_panels_livesignal",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "livesignal.tsx"
     },
     {
@@ -6267,8 +6333,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_components_panels_livesignal_livesignal",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "livesignal()"
     },
     {
@@ -6278,8 +6344,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_panels_nextentry",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "nextentry.tsx"
     },
     {
@@ -6289,8 +6355,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_components_panels_nextentry_arc",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "arc()"
     },
     {
@@ -6300,8 +6366,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_components_panels_nextentry_nextentry",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "nextentry()"
     },
     {
@@ -6344,8 +6410,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_panels_statusbox",
-      "community": 10,
-      "community_name": "compilerOptions",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "statusbox.tsx"
     },
     {
@@ -6410,8 +6476,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_panels_viberesearch",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "viberesearch.tsx"
     },
     {
@@ -6421,8 +6487,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_components_panels_viberesearch_pct",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "pct()"
     },
     {
@@ -6432,8 +6498,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_components_panels_viberesearch_viberesearch",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "viberesearch()"
     },
     {
@@ -6443,8 +6509,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_panels_workerlanes",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "workerlanes.tsx"
     },
     {
@@ -6454,8 +6520,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_components_panels_workerlanes_cols",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "cols"
     },
     {
@@ -6465,8 +6531,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_components_panels_workerlanes_workerlanes",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "workerlanes()"
     },
     {
@@ -6630,8 +6696,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_ui_bits",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "bits.tsx"
     },
     {
@@ -6641,8 +6707,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_components_ui_bits_bar",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "bar()"
     },
     {
@@ -6652,8 +6718,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_components_ui_bits_pill",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "pill()"
     },
     {
@@ -6663,8 +6729,8 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "src_components_ui_bits_row",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "row()"
     },
     {
@@ -6674,8 +6740,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "src_components_ui_bits_sep",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "sep()"
     },
     {
@@ -6685,8 +6751,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_ui_panel",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "panel.tsx"
     },
     {
@@ -6696,8 +6762,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_components_ui_panel_props",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "props"
     },
     {
@@ -6707,8 +6773,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_components_ui_panel_panel",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "panel()"
     },
     {
@@ -6718,8 +6784,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_ui_spark",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "spark.tsx"
     },
     {
@@ -6729,8 +6795,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_components_ui_spark_spark",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "spark()"
     },
     {
@@ -7147,8 +7213,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main",
-      "community": 55,
-      "community_name": "Multi-Symbol Scanner",
+      "community": 2,
+      "community_name": "evaluate",
       "norm_label": "main.tsx"
     },
     {
@@ -7158,8 +7224,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_screens_brain",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "brain.tsx"
     },
     {
@@ -7169,8 +7235,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_screens_brain_regions",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "regions"
     },
     {
@@ -7180,8 +7246,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_screens_brain_regioncluster",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "regioncluster()"
     },
     {
@@ -7191,9 +7257,20 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "src_screens_brain_brainscreen",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 10,
+      "community_name": "compilerOptions",
       "norm_label": "brainscreen()"
+    },
+    {
+      "label": "SelfImprovementLoop()",
+      "file_type": "code",
+      "source_file": "src/screens/Brain.tsx",
+      "source_location": "L136",
+      "_origin": "ast",
+      "id": "src_screens_brain_selfimprovementloop",
+      "community": 6,
+      "community_name": "daemon.mjs",
+      "norm_label": "selfimprovementloop()"
     },
     {
       "label": "Files.tsx",
@@ -7257,8 +7334,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "src_screens_files_files",
-      "community": 7,
-      "community_name": "scripts",
+      "community": 10,
+      "community_name": "compilerOptions",
       "norm_label": "files()"
     },
     {
@@ -7290,8 +7367,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_screens_hud",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "hud.tsx"
     },
     {
@@ -7301,8 +7378,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_screens_hud_hud",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "hud()"
     },
     {
@@ -7312,8 +7389,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_screens_performance",
-      "community": 37,
-      "community_name": "scalper-run.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "performance.tsx"
     },
     {
@@ -7323,8 +7400,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "src_screens_performance_performance",
-      "community": 37,
-      "community_name": "scalper-run.js",
+      "community": 10,
+      "community_name": "compilerOptions",
       "norm_label": "performance()"
     },
     {
@@ -7334,8 +7411,8 @@
       "source_location": "L102",
       "_origin": "ast",
       "id": "src_screens_performance_behavioraldiagnostics",
-      "community": 37,
-      "community_name": "scalper-run.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "behavioraldiagnostics()"
     },
     {
@@ -7345,8 +7422,8 @@
       "source_location": "L134",
       "_origin": "ast",
       "id": "src_screens_performance_donut",
-      "community": 37,
-      "community_name": "scalper-run.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "donut()"
     },
     {
@@ -7510,8 +7587,8 @@
       "source_location": "L186",
       "_origin": "ast",
       "id": "src_screens_settings_settings",
-      "community": 40,
-      "community_name": "db-up.mjs",
+      "community": 10,
+      "community_name": "compilerOptions",
       "norm_label": "settings()"
     },
     {
@@ -7521,8 +7598,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_screens_signals",
-      "community": 37,
-      "community_name": "scalper-run.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "signals.tsx"
     },
     {
@@ -7532,8 +7609,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_screens_signals_filters",
-      "community": 37,
-      "community_name": "scalper-run.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "filters"
     },
     {
@@ -7543,8 +7620,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_screens_signals_signals",
-      "community": 37,
-      "community_name": "scalper-run.js",
+      "community": 10,
+      "community_name": "compilerOptions",
       "norm_label": "signals()"
     },
     {
@@ -7554,8 +7631,8 @@
       "source_location": "L94",
       "_origin": "ast",
       "id": "src_screens_signals_td",
-      "community": 37,
-      "community_name": "scalper-run.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "td"
     },
     {
@@ -7598,8 +7675,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_screens_trading",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "trading.tsx"
     },
     {
@@ -7609,8 +7686,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_screens_trading_empty",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "empty()"
     },
     {
@@ -7620,8 +7697,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_screens_trading_tf",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 37,
+      "community_name": "scalper-run.js",
       "norm_label": "tf"
     },
     {
@@ -7631,8 +7708,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_screens_trading_trading",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 10,
+      "community_name": "compilerOptions",
       "norm_label": "trading()"
     },
     {
@@ -7642,8 +7719,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_screens_shared",
-      "community": 37,
-      "community_name": "scalper-run.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "_shared.tsx"
     },
     {
@@ -7653,8 +7730,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_screens_shared_datasourcebadge",
-      "community": 37,
-      "community_name": "scalper-run.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "datasourcebadge()"
     },
     {
@@ -7664,8 +7741,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "src_screens_shared_screenframe",
-      "community": 37,
-      "community_name": "scalper-run.js",
+      "community": 6,
+      "community_name": "daemon.mjs",
       "norm_label": "screenframe()"
     },
     {
@@ -7785,8 +7862,8 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "src_sim_engine_stopengine",
-      "community": 55,
-      "community_name": "Multi-Symbol Scanner",
+      "community": 2,
+      "community_name": "evaluate",
       "norm_label": "stopengine()"
     },
     {
@@ -7829,8 +7906,8 @@
       "source_location": "L116",
       "_origin": "ast",
       "id": "src_sim_engine_startengine",
-      "community": 55,
-      "community_name": "Multi-Symbol Scanner",
+      "community": 2,
+      "community_name": "evaluate",
       "norm_label": "startengine()"
     },
     {
@@ -7873,8 +7950,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_sim_livebus",
-      "community": 55,
-      "community_name": "Multi-Symbol Scanner",
+      "community": 15,
+      "community_name": "getClient",
       "norm_label": "livebus.ts"
     },
     {
@@ -7884,8 +7961,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_sim_livebus_bussend",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 15,
+      "community_name": "getClient",
       "norm_label": "bussend()"
     },
     {
@@ -7895,8 +7972,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "src_sim_livebus_connectlivebus",
-      "community": 55,
-      "community_name": "Multi-Symbol Scanner",
+      "community": 2,
+      "community_name": "evaluate",
       "norm_label": "connectlivebus()"
     },
     {
@@ -8104,8 +8181,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_store_usestore_direction",
-      "community": 55,
-      "community_name": "Multi-Symbol Scanner",
+      "community": 15,
+      "community_name": "getClient",
       "norm_label": "direction"
     },
     {
@@ -8255,7 +8332,7 @@
       "label": "useStore",
       "file_type": "code",
       "source_file": "src/store/useStore.ts",
-      "source_location": "L239",
+      "source_location": "L248",
       "_origin": "ast",
       "id": "src_store_usestore_usestore",
       "community": 10,
@@ -8269,8 +8346,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_theme",
-      "community": 10,
-      "community_name": "compilerOptions",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "theme.ts"
     },
     {
@@ -8280,8 +8357,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_theme_c",
-      "community": 6,
-      "community_name": "daemon.mjs",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "c"
     },
     {
@@ -8291,8 +8368,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "src_theme_f",
-      "community": 72,
-      "community_name": "capture.js",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "f"
     },
     {
@@ -8302,8 +8379,8 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "src_theme_profile",
-      "community": 10,
-      "community_name": "compilerOptions",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "profile"
     },
     {
@@ -8313,8 +8390,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "src_theme_profiles",
-      "community": 10,
-      "community_name": "compilerOptions",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "profiles"
     },
     {
@@ -8335,8 +8412,8 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "src_theme_nav",
-      "community": 10,
-      "community_name": "compilerOptions",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "nav"
     },
     {
@@ -8346,8 +8423,8 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "src_theme_screen",
-      "community": 10,
-      "community_name": "compilerOptions",
+      "community": 55,
+      "community_name": "Multi-Symbol Scanner",
       "norm_label": "screen"
     },
     {
@@ -9539,8 +9616,8 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_connection_gettargetinfo",
-      "community": 49,
-      "community_name": "engine.py",
+      "community": 20,
+      "community_name": "run.py",
       "norm_label": "gettargetinfo()"
     },
     {
@@ -9594,8 +9671,8 @@
       "source_location": "L128",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_connection_getchartapi",
-      "community": 44,
-      "community_name": "chatterbox_server.py",
+      "community": 36,
+      "community_name": "Settings.tsx",
       "norm_label": "getchartapi()"
     },
     {
@@ -9693,8 +9770,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_batch",
-      "community": 44,
-      "community_name": "chatterbox_server.py",
+      "community": 36,
+      "community_name": "Settings.tsx",
       "norm_label": "batch.js"
     },
     {
@@ -9704,8 +9781,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_batch_dirname",
-      "community": 44,
-      "community_name": "chatterbox_server.py",
+      "community": 36,
+      "community_name": "Settings.tsx",
       "norm_label": "__dirname"
     },
     {
@@ -9715,8 +9792,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_batch_screenshot_dir",
-      "community": 44,
-      "community_name": "chatterbox_server.py",
+      "community": 36,
+      "community_name": "Settings.tsx",
       "norm_label": "screenshot_dir"
     },
     {
@@ -9726,8 +9803,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_batch_batchrun",
-      "community": 44,
-      "community_name": "chatterbox_server.py",
+      "community": 36,
+      "community_name": "Settings.tsx",
       "norm_label": "batchrun()"
     },
     {
@@ -10067,8 +10144,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_drawing",
-      "community": 44,
-      "community_name": "chatterbox_server.py",
+      "community": 36,
+      "community_name": "Settings.tsx",
       "norm_label": "drawing.js"
     },
     {
@@ -10078,8 +10155,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_drawing_drawshape",
-      "community": 44,
-      "community_name": "chatterbox_server.py",
+      "community": 36,
+      "community_name": "Settings.tsx",
       "norm_label": "drawshape()"
     },
     {
@@ -10089,8 +10166,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_drawing_listdrawings",
-      "community": 44,
-      "community_name": "chatterbox_server.py",
+      "community": 36,
+      "community_name": "Settings.tsx",
       "norm_label": "listdrawings()"
     },
     {
@@ -10100,8 +10177,8 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_drawing_getproperties",
-      "community": 44,
-      "community_name": "chatterbox_server.py",
+      "community": 36,
+      "community_name": "Settings.tsx",
       "norm_label": "getproperties()"
     },
     {
@@ -10111,8 +10188,8 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_drawing_removeone",
-      "community": 44,
-      "community_name": "chatterbox_server.py",
+      "community": 36,
+      "community_name": "Settings.tsx",
       "norm_label": "removeone()"
     },
     {
@@ -10122,8 +10199,8 @@
       "source_location": "L99",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_drawing_clearall",
-      "community": 44,
-      "community_name": "chatterbox_server.py",
+      "community": 36,
+      "community_name": "Settings.tsx",
       "norm_label": "clearall()"
     },
     {
@@ -10133,8 +10210,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_health",
-      "community": 49,
-      "community_name": "engine.py",
+      "community": 20,
+      "community_name": "run.py",
       "norm_label": "health.js"
     },
     {
@@ -10144,8 +10221,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_health_healthcheck",
-      "community": 49,
-      "community_name": "engine.py",
+      "community": 20,
+      "community_name": "run.py",
       "norm_label": "healthcheck()"
     },
     {
@@ -10155,8 +10232,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_health_discover",
-      "community": 49,
-      "community_name": "engine.py",
+      "community": 20,
+      "community_name": "run.py",
       "norm_label": "discover()"
     },
     {
@@ -10166,8 +10243,8 @@
       "source_location": "L91",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_health_uistate",
-      "community": 49,
-      "community_name": "engine.py",
+      "community": 20,
+      "community_name": "run.py",
       "norm_label": "uistate()"
     },
     {
@@ -10177,8 +10254,8 @@
       "source_location": "L162",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_health_launch",
-      "community": 49,
-      "community_name": "engine.py",
+      "community": 20,
+      "community_name": "run.py",
       "norm_label": "launch()"
     },
     {
@@ -10199,8 +10276,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_indicators",
-      "community": 30,
-      "community_name": "brain.py",
+      "community": 9,
+      "community_name": "Trading.tsx",
       "norm_label": "indicators.js"
     },
     {
@@ -10210,8 +10287,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_indicators_setinputs",
-      "community": 30,
-      "community_name": "brain.py",
+      "community": 9,
+      "community_name": "Trading.tsx",
       "norm_label": "setinputs()"
     },
     {
@@ -10221,8 +10298,8 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_indicators_togglevisibility",
-      "community": 30,
-      "community_name": "brain.py",
+      "community": 9,
+      "community_name": "Trading.tsx",
       "norm_label": "togglevisibility()"
     },
     {
@@ -10232,8 +10309,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_morning",
-      "community": 101,
-      "community_name": "morning.js",
+      "community": 44,
+      "community_name": "chatterbox_server.py",
       "norm_label": "morning.js"
     },
     {
@@ -10243,8 +10320,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_morning_dirname",
-      "community": 101,
-      "community_name": "morning.js",
+      "community": 44,
+      "community_name": "chatterbox_server.py",
       "norm_label": "__dirname"
     },
     {
@@ -10254,8 +10331,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_morning_project_root",
-      "community": 101,
-      "community_name": "morning.js",
+      "community": 44,
+      "community_name": "chatterbox_server.py",
       "norm_label": "project_root"
     },
     {
@@ -10265,8 +10342,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_morning_sessions_dir",
-      "community": 101,
-      "community_name": "morning.js",
+      "community": 44,
+      "community_name": "chatterbox_server.py",
       "norm_label": "sessions_dir"
     },
     {
@@ -10276,8 +10353,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_morning_user_data_dir",
-      "community": 101,
-      "community_name": "morning.js",
+      "community": 44,
+      "community_name": "chatterbox_server.py",
       "norm_label": "user_data_dir"
     },
     {
@@ -10287,8 +10364,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_morning_assertsaferulespath",
-      "community": 101,
-      "community_name": "morning.js",
+      "community": 44,
+      "community_name": "chatterbox_server.py",
       "norm_label": "assertsaferulespath()"
     },
     {
@@ -10298,8 +10375,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_morning_assertsafedate",
-      "community": 101,
-      "community_name": "morning.js",
+      "community": 44,
+      "community_name": "chatterbox_server.py",
       "norm_label": "assertsafedate()"
     },
     {
@@ -10309,8 +10386,8 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_morning_loadrules",
-      "community": 101,
-      "community_name": "morning.js",
+      "community": 44,
+      "community_name": "chatterbox_server.py",
       "norm_label": "loadrules()"
     },
     {
@@ -10331,8 +10408,8 @@
       "source_location": "L141",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_morning_savesession",
-      "community": 101,
-      "community_name": "morning.js",
+      "community": 44,
+      "community_name": "chatterbox_server.py",
       "norm_label": "savesession()"
     },
     {
@@ -10342,8 +10419,8 @@
       "source_location": "L161",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_morning_getsession",
-      "community": 101,
-      "community_name": "morning.js",
+      "community": 44,
+      "community_name": "chatterbox_server.py",
       "norm_label": "getsession()"
     },
     {
@@ -10661,8 +10738,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "stream.js"
     },
     {
@@ -10672,8 +10749,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_pollloop",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "pollloop()"
     },
     {
@@ -10683,8 +10760,8 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_sleep",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "sleep()"
     },
     {
@@ -10694,8 +10771,8 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_fetchquote",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "fetchquote()"
     },
     {
@@ -10705,8 +10782,8 @@
       "source_location": "L84",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_streamquote",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "streamquote()"
     },
     {
@@ -10716,8 +10793,8 @@
       "source_location": "L90",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_fetchlastbar",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "fetchlastbar()"
     },
     {
@@ -10727,8 +10804,8 @@
       "source_location": "L114",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_streambars",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "streambars()"
     },
     {
@@ -10738,8 +10815,8 @@
       "source_location": "L120",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_fetchvalues",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "fetchvalues()"
     },
     {
@@ -10749,8 +10826,8 @@
       "source_location": "L148",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_streamvalues",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "streamvalues()"
     },
     {
@@ -10760,8 +10837,8 @@
       "source_location": "L154",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_fetchlines",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "fetchlines()"
     },
     {
@@ -10771,8 +10848,8 @@
       "source_location": "L194",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_streamlines",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "streamlines()"
     },
     {
@@ -10782,8 +10859,8 @@
       "source_location": "L200",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_fetchlabels",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "fetchlabels()"
     },
     {
@@ -10793,8 +10870,8 @@
       "source_location": "L237",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_streamlabels",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "streamlabels()"
     },
     {
@@ -10804,8 +10881,8 @@
       "source_location": "L243",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_fetchtables",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "fetchtables()"
     },
     {
@@ -10815,8 +10892,8 @@
       "source_location": "L287",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_streamtables",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "streamtables()"
     },
     {
@@ -10826,8 +10903,8 @@
       "source_location": "L295",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_fetchallpanes",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "fetchallpanes()"
     },
     {
@@ -10837,8 +10914,8 @@
       "source_location": "L333",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_core_stream_streamallpanes",
-      "community": 0,
-      "community_name": "engine.ts",
+      "community": 72,
+      "community_name": "stream.js",
       "norm_label": "streamallpanes()"
     },
     {
@@ -11464,8 +11541,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_wait",
-      "community": 9,
-      "community_name": "Trading.tsx",
+      "community": 36,
+      "community_name": "Settings.tsx",
       "norm_label": "wait.js"
     },
     {
@@ -11475,8 +11552,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "tradingview_mcp_jackson_src_wait_waitforchartready",
-      "community": 9,
-      "community_name": "Trading.tsx",
+      "community": 36,
+      "community_name": "Settings.tsx",
       "norm_label": "waitforchartready()"
     },
     {
@@ -11967,7 +12044,7 @@
       "label": "C. NEXT IMMEDIATE STEPS (exact tasks next)",
       "file_type": "document",
       "source_file": "JARVIS_MASTER_CONTEXT.md",
-      "source_location": "L1231",
+      "source_location": "L1323",
       "_origin": "ast",
       "id": "jarvis_master_context_c_next_immediate_steps_exact_tasks_next",
       "community": 65,
@@ -11978,7 +12055,7 @@
       "label": "D. OPERATOR (BOSS) RUNBOOK \u2014 blockers a session cannot do alone",
       "file_type": "document",
       "source_file": "JARVIS_MASTER_CONTEXT.md",
-      "source_location": "L1297",
+      "source_location": "L1400",
       "_origin": "ast",
       "id": "jarvis_master_context_d_operator_boss_runbook_blockers_a_session_cannot_do_alone",
       "community": 65,
@@ -11989,7 +12066,7 @@
       "label": "E. KEY FILES MAP",
       "file_type": "document",
       "source_file": "JARVIS_MASTER_CONTEXT.md",
-      "source_location": "L1337",
+      "source_location": "L1440",
       "_origin": "ast",
       "id": "jarvis_master_context_e_key_files_map",
       "community": 65,
@@ -12022,7 +12099,7 @@
       "label": "Table of contents",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L19",
+      "source_location": "L21",
       "_origin": "ast",
       "id": "readme_table_of_contents",
       "community": 4,
@@ -12033,7 +12110,7 @@
       "label": "1. What you are installing (plain English)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L42",
+      "source_location": "L44",
       "_origin": "ast",
       "id": "readme_1_what_you_are_installing_plain_english",
       "community": 4,
@@ -12041,10 +12118,21 @@
       "norm_label": "1. what you are installing (plain english)"
     },
     {
+      "label": "1a. The Neuralink Brain \u2014 what it is, and its honest status \u2b50",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L67",
+      "_origin": "ast",
+      "id": "readme_1a_the_neuralink_brain_what_it_is_and_its_honest_status",
+      "community": 4,
+      "community_name": "solar.ts",
+      "norm_label": "1a. the neuralink brain \u2014 what it is, and its honest status \u2b50"
+    },
+    {
       "label": "Part A \u2014 Prerequisites (install these programs first)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L65",
+      "source_location": "L111",
       "_origin": "ast",
       "id": "readme_part_a_prerequisites_install_these_programs_first",
       "community": 4,
@@ -12055,7 +12143,7 @@
       "label": "A1. Node.js (runs the dashboard + servers) \u2014 **required**",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L76",
+      "source_location": "L122",
       "_origin": "ast",
       "id": "readme_a1_node_js_runs_the_dashboard_servers_required",
       "community": 4,
@@ -12066,7 +12154,7 @@
       "label": "A2. Python 3.11+ (runs the brain + voice) \u2014 **required for the brain**",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L87",
+      "source_location": "L133",
       "_origin": "ast",
       "id": "readme_a2_python_3_11_runs_the_brain_voice_required_for_the_brain",
       "community": 4,
@@ -12077,7 +12165,7 @@
       "label": "A3. Git (downloads the code) \u2014 **required**",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L97",
+      "source_location": "L143",
       "_origin": "ast",
       "id": "readme_a3_git_downloads_the_code_required",
       "community": 4,
@@ -12088,7 +12176,7 @@
       "label": "A4. A code editor \u2014 **strongly recommended**",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L102",
+      "source_location": "L148",
       "_origin": "ast",
       "id": "readme_a4_a_code_editor_strongly_recommended",
       "community": 4,
@@ -12099,7 +12187,7 @@
       "label": "A5. TradingView Desktop \u2014 **required for live XAUUSD chart reading** (details in Part L)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L108",
+      "source_location": "L154",
       "_origin": "ast",
       "id": "readme_a5_tradingview_desktop_required_for_live_xauusd_chart_reading_details_in_part_l",
       "community": 4,
@@ -12110,7 +12198,7 @@
       "label": "Part B \u2014 Get the JARVIS code",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L117",
+      "source_location": "L163",
       "_origin": "ast",
       "id": "readme_part_b_get_the_jarvis_code",
       "community": 4,
@@ -12121,7 +12209,7 @@
       "label": "Part C \u2014 Install JARVIS's own dependencies",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L136",
+      "source_location": "L182",
       "_origin": "ast",
       "id": "readme_part_c_install_jarvis_s_own_dependencies",
       "community": 4,
@@ -12132,7 +12220,7 @@
       "label": "Part D \u2014 Configure environment (.env)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L162",
+      "source_location": "L208",
       "_origin": "ast",
       "id": "readme_part_d_configure_environment_env",
       "community": 4,
@@ -12143,7 +12231,7 @@
       "label": "Part E \u2014 First launch (the dashboard)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L193",
+      "source_location": "L239",
       "_origin": "ast",
       "id": "readme_part_e_first_launch_the_dashboard",
       "community": 4,
@@ -12154,7 +12242,7 @@
       "label": "Part F \u2014 MongoDB Atlas (cloud database)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L224",
+      "source_location": "L270",
       "_origin": "ast",
       "id": "readme_part_f_mongodb_atlas_cloud_database",
       "community": 4,
@@ -12165,7 +12253,7 @@
       "label": "Part G \u2014 Obsidian + Graphify (knowledge graph + long-term memory)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L272",
+      "source_location": "L318",
       "_origin": "ast",
       "id": "readme_part_g_obsidian_graphify_knowledge_graph_long_term_memory",
       "community": 4,
@@ -12176,7 +12264,7 @@
       "label": "G.0 \u2014 Where the vault lives, and WHY (OneDrive residency \u2014 read this first) \u2b50",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L287",
+      "source_location": "L333",
       "_origin": "ast",
       "id": "readme_g_0_where_the_vault_lives_and_why_onedrive_residency_read_this_first",
       "community": 4,
@@ -12187,7 +12275,7 @@
       "label": "G.1 \u2014 Automated setup (one command)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L328",
+      "source_location": "L374",
       "_origin": "ast",
       "id": "readme_g_1_automated_setup_one_command",
       "community": 4,
@@ -12198,7 +12286,7 @@
       "label": "G.2 \u2014 The one manual step (Restricted Mode \u2014 ~15 seconds, only a human can do it)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L345",
+      "source_location": "L391",
       "_origin": "ast",
       "id": "readme_g_2_the_one_manual_step_restricted_mode_15_seconds_only_a_human_can_do_it",
       "community": 4,
@@ -12209,7 +12297,7 @@
       "label": "G.3 \u2014 Verify",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L352",
+      "source_location": "L398",
       "_origin": "ast",
       "id": "readme_g_3_verify",
       "community": 4,
@@ -12220,7 +12308,7 @@
       "label": "G.4 \u2014 Keeping the graph fresh (two ways)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L361",
+      "source_location": "L407",
       "_origin": "ast",
       "id": "readme_g_4_keeping_the_graph_fresh_two_ways",
       "community": 4,
@@ -12231,7 +12319,7 @@
       "label": "G.6 \u2014 Make the watcher permanent (auto-start at logon)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L417",
+      "source_location": "L463",
       "_origin": "ast",
       "id": "readme_g_6_make_the_watcher_permanent_auto_start_at_logon",
       "community": 4,
@@ -12242,7 +12330,7 @@
       "label": "G.5 \u2014 How the memory layer works (`server/memory/store.mjs`)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L457",
+      "source_location": "L503",
       "_origin": "ast",
       "id": "readme_g_5_how_the_memory_layer_works_server_memory_store_mjs",
       "community": 4,
@@ -12253,7 +12341,7 @@
       "label": "G.7 \u2014 Keeping the vault inside the OneDrive 5GB tier (Directive \u00a72.7)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L468",
+      "source_location": "L514",
       "_origin": "ast",
       "id": "readme_g_7_keeping_the_vault_inside_the_onedrive_5gb_tier_directive_2_7",
       "community": 4,
@@ -12264,7 +12352,7 @@
       "label": "Part H \u2014 Hermes Agent + the 3 AI models",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L490",
+      "source_location": "L536",
       "_origin": "ast",
       "id": "readme_part_h_hermes_agent_the_3_ai_models",
       "community": 4,
@@ -12275,7 +12363,7 @@
       "label": "Part I \u2014 NATS message bus",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L535",
+      "source_location": "L581",
       "_origin": "ast",
       "id": "readme_part_i_nats_message_bus",
       "community": 4,
@@ -12286,7 +12374,7 @@
       "label": "Part J \u2014 Voice (Chatterbox + Whisper)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L548",
+      "source_location": "L594",
       "_origin": "ast",
       "id": "readme_part_j_voice_chatterbox_whisper",
       "community": 4,
@@ -12297,7 +12385,7 @@
       "label": "Part K \u2014 Vibe-Trading research engine",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L562",
+      "source_location": "L608",
       "_origin": "ast",
       "id": "readme_part_k_vibe_trading_research_engine",
       "community": 4,
@@ -12308,7 +12396,7 @@
       "label": "Part L \u2014 TradingView MCP (JARVIS reads your live chart) \u2b50 XAUUSD",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L594",
+      "source_location": "L640",
       "_origin": "ast",
       "id": "readme_part_l_tradingview_mcp_jarvis_reads_your_live_chart_xauusd",
       "community": 4,
@@ -12319,7 +12407,7 @@
       "label": "L1. Install the MCP server",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L603",
+      "source_location": "L649",
       "_origin": "ast",
       "id": "readme_l1_install_the_mcp_server",
       "community": 4,
@@ -12330,7 +12418,7 @@
       "label": "L2. Register it with Claude Code (project-scoped config)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L614",
+      "source_location": "L660",
       "_origin": "ast",
       "id": "readme_l2_register_it_with_claude_code_project_scoped_config",
       "community": 4,
@@ -12341,7 +12429,7 @@
       "label": "L3. \u26a0 The critical Windows step \u2014 launch TradingView with CDP",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L634",
+      "source_location": "L680",
       "_origin": "ast",
       "id": "readme_l3_the_critical_windows_step_launch_tradingview_with_cdp",
       "community": 4,
@@ -12352,7 +12440,7 @@
       "label": "L4. Verify JARVIS is reading gold",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L658",
+      "source_location": "L704",
       "_origin": "ast",
       "id": "readme_l4_verify_jarvis_is_reading_gold",
       "community": 4,
@@ -12363,7 +12451,7 @@
       "label": "L5. Make it XAUUSD-first",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L666",
+      "source_location": "L712",
       "_origin": "ast",
       "id": "readme_l5_make_it_xauusd_first",
       "community": 4,
@@ -12374,7 +12462,7 @@
       "label": "Part M \u2014 Slack multi-agent channels (optional)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L687",
+      "source_location": "L733",
       "_origin": "ast",
       "id": "readme_part_m_slack_multi_agent_channels_optional",
       "community": 4,
@@ -12385,7 +12473,7 @@
       "label": "Part N \u2014 Broker trading (OFF by default \u2014 safety)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L707",
+      "source_location": "L753",
       "_origin": "ast",
       "id": "readme_part_n_broker_trading_off_by_default_safety",
       "community": 4,
@@ -12396,7 +12484,7 @@
       "label": "Everyday operating procedure",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L727",
+      "source_location": "L773",
       "_origin": "ast",
       "id": "readme_everyday_operating_procedure",
       "community": 4,
@@ -12407,7 +12495,7 @@
       "label": "All ports & all repository links",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L746",
+      "source_location": "L792",
       "_origin": "ast",
       "id": "readme_all_ports_all_repository_links",
       "community": 4,
@@ -12418,7 +12506,7 @@
       "label": "Troubleshooting",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L779",
+      "source_location": "L825",
       "_origin": "ast",
       "id": "readme_troubleshooting",
       "community": 4,
@@ -17456,7 +17544,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "brain/run.py",
-      "source_location": "L164",
+      "source_location": "L289",
       "weight": 1.0,
       "_origin": "ast",
       "source": "brain_run",
@@ -17483,6 +17571,17 @@
       "_origin": "ast",
       "source": "brain_run",
       "target": "brain_run_sensory_from_market",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "brain/run.py",
+      "source_location": "L277",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "brain_run",
+      "target": "brain_run_text_to_vec",
       "confidence_score": 1.0
     },
     {
@@ -17558,7 +17657,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "brain/run.py",
-      "source_location": "L142",
+      "source_location": "L226",
       "weight": 1.0,
       "_origin": "ast",
       "source": "brain_run_brainrunner_loop",
@@ -17589,10 +17688,33 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "brain/run.py",
+      "source_location": "L277",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "brain_run_text_to_vec",
+      "target": "brain_run_py_ndarray",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "brain/run.py",
-      "source_location": "L119",
+      "source_location": "L190",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "brain_run_brainrunner",
+      "target": "brain_run_brainrunner_apply_elite",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "brain/run.py",
+      "source_location": "L125",
       "weight": 1.0,
       "_origin": "ast",
       "source": "brain_run_brainrunner",
@@ -17614,7 +17736,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "brain/run.py",
-      "source_location": "L159",
+      "source_location": "L270",
       "weight": 1.0,
       "_origin": "ast",
       "source": "brain_run_brainrunner",
@@ -17625,7 +17747,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "brain/run.py",
-      "source_location": "L136",
+      "source_location": "L217",
       "weight": 1.0,
       "_origin": "ast",
       "source": "brain_run_brainrunner",
@@ -17636,7 +17758,18 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "brain/run.py",
-      "source_location": "L128",
+      "source_location": "L161",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "brain_run_brainrunner",
+      "target": "brain_run_brainrunner_poll_bridge_inbox",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "brain/run.py",
+      "source_location": "L209",
       "weight": 1.0,
       "_origin": "ast",
       "source": "brain_run_brainrunner",
@@ -17648,7 +17781,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "brain/run.py",
-      "source_location": "L137",
+      "source_location": "L218",
       "weight": 1.0,
       "_origin": "ast",
       "source": "brain_run_brainrunner_loop",
@@ -17660,7 +17793,42 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "brain/run.py",
-      "source_location": "L147",
+      "source_location": "L224",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "brain_run_brainrunner_loop",
+      "target": "brain_run_brainrunner_poll_bridge_inbox",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "brain/run.py",
+      "source_location": "L166",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "brain_run_brainrunner_poll_bridge_inbox",
+      "target": "brain_run_text_to_vec",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "brain/run.py",
+      "source_location": "L162",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "brain_run_rationale_162",
+      "target": "brain_run_brainrunner_poll_bridge_inbox",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "brain/run.py",
+      "source_location": "L238",
       "weight": 1.0,
       "_origin": "ast",
       "source": "brain_run_brainrunner_loop",
@@ -17672,7 +17840,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "brain/run.py",
-      "source_location": "L134",
+      "source_location": "L215",
       "weight": 1.0,
       "_origin": "ast",
       "source": "brain_run_brainrunner_publish",
@@ -17683,10 +17851,10 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "brain/run.py",
-      "source_location": "L160",
+      "source_location": "L271",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "brain_run_rationale_160",
+      "source": "brain_run_rationale_271",
       "target": "brain_run_brainrunner_inject_trade_outcome",
       "confidence_score": 1.0
     },
@@ -18549,7 +18717,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/bus.mjs",
-      "source_location": "L97",
+      "source_location": "L98",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_bus",
@@ -18571,7 +18739,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/bus.mjs",
-      "source_location": "L114",
+      "source_location": "L115",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_bus",
@@ -18672,7 +18840,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/bus.mjs",
-      "source_location": "L105",
+      "source_location": "L106",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_bus_connectnats",
@@ -18684,7 +18852,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/bus.mjs",
-      "source_location": "L122",
+      "source_location": "L123",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_bus_pollfilebridge",
@@ -18708,7 +18876,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/bus.mjs",
-      "source_location": "L109",
+      "source_location": "L110",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_bus_connectnats",
@@ -19294,7 +19462,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L218",
+      "source_location": "L221",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_runconsensus",
@@ -19318,7 +19486,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L241",
+      "source_location": "L244",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_monitor",
@@ -19436,7 +19604,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L373",
+      "source_location": "L416",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon",
@@ -19447,7 +19615,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L341",
+      "source_location": "L384",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon",
@@ -19458,7 +19626,18 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L360",
+      "source_location": "L290",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_hermes_daemon",
+      "target": "server_hermes_daemon_braincontext",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/hermes/daemon.mjs",
+      "source_location": "L403",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon",
@@ -19469,7 +19648,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L316",
+      "source_location": "L359",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon",
@@ -19480,7 +19659,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L317",
+      "source_location": "L360",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon",
@@ -19491,7 +19670,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L392",
+      "source_location": "L435",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon",
@@ -19502,7 +19681,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L352",
+      "source_location": "L395",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon",
@@ -19524,7 +19703,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L254",
+      "source_location": "L259",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon",
@@ -19568,7 +19747,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L228",
+      "source_location": "L231",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon",
@@ -19579,7 +19758,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L325",
+      "source_location": "L368",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon",
@@ -19601,7 +19780,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L266",
+      "source_location": "L272",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon",
@@ -19623,7 +19802,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L326",
+      "source_location": "L369",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon",
@@ -19634,7 +19813,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L309",
+      "source_location": "L352",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon",
@@ -19931,6 +20110,18 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon",
+      "target": "server_obsidian_client_appendbrainconcept",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server/hermes/daemon.mjs",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_hermes_daemon",
       "target": "server_obsidian_client_appendelite",
       "confidence_score": 1.0
     },
@@ -19999,7 +20190,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L382",
+      "source_location": "L425",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_agentchat",
@@ -20011,7 +20202,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L262",
+      "source_location": "L268",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_maybellm",
@@ -20023,7 +20214,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L332",
+      "source_location": "L375",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_pullnewscontext",
@@ -20059,7 +20250,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L243",
+      "source_location": "L246",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_monitor",
@@ -20119,7 +20310,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L224",
+      "source_location": "L227",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_runconsensus",
@@ -20143,7 +20334,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L221",
+      "source_location": "L224",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_runconsensus",
@@ -20179,7 +20370,19 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L258",
+      "source_location": "L261",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_hermes_daemon_maybellm",
+      "target": "server_hermes_daemon_braincontext",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/hermes/daemon.mjs",
+      "source_location": "L264",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_maybellm",
@@ -20191,7 +20394,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L256",
+      "source_location": "L262",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_maybellm",
@@ -20203,7 +20406,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L329",
+      "source_location": "L372",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_pullnewscontext",
@@ -20215,7 +20418,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L327",
+      "source_location": "L370",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_pullnewscontext",
@@ -20227,7 +20430,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L374",
+      "source_location": "L417",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_agentchat",
@@ -20239,7 +20442,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L385",
+      "source_location": "L428",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_agentchat",
@@ -20251,7 +20454,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L381",
+      "source_location": "L424",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_agentchat",
@@ -20263,7 +20466,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L381",
+      "source_location": "L424",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_agentchat",
@@ -20275,7 +20478,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L379",
+      "source_location": "L422",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_agentchat",
@@ -20287,7 +20490,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/hermes/daemon.mjs",
-      "source_location": "L385",
+      "source_location": "L428",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_hermes_daemon_agentchat",
@@ -21575,7 +21778,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L146",
+      "source_location": "L155",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client",
@@ -21586,7 +21789,18 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L136",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_obsidian_client",
+      "target": "server_obsidian_client_appendbrainconcept",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/obsidian/client.mjs",
+      "source_location": "L145",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client",
@@ -21608,7 +21822,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L128",
+      "source_location": "L137",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client",
@@ -21619,7 +21833,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L127",
+      "source_location": "L128",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client",
@@ -21630,7 +21844,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L145",
+      "source_location": "L154",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client",
@@ -21641,7 +21855,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L135",
+      "source_location": "L144",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client",
@@ -21652,7 +21866,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L134",
+      "source_location": "L143",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client",
@@ -21800,7 +22014,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L147",
+      "source_location": "L156",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client_appendbehaviorprofile",
@@ -21812,7 +22026,19 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L137",
+      "source_location": "L135",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_obsidian_client_appendbrainconcept",
+      "target": "server_obsidian_client_appendnote",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/obsidian/client.mjs",
+      "source_location": "L146",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client_appendelite",
@@ -21824,7 +22050,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L129",
+      "source_location": "L138",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client_appendsignal",
@@ -21836,7 +22062,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L127",
+      "source_location": "L128",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client_appendtaskhistory",
@@ -21908,7 +22134,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L148",
+      "source_location": "L157",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client_appendbehaviorprofile",
@@ -21920,7 +22146,19 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L138",
+      "source_location": "L136",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_obsidian_client_appendbrainconcept",
+      "target": "server_obsidian_client_stamp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "server/obsidian/client.mjs",
+      "source_location": "L147",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client_appendelite",
@@ -21932,7 +22170,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L129",
+      "source_location": "L138",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client_appendsignal",
@@ -21944,7 +22182,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L127",
+      "source_location": "L128",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client_appendtaskhistory",
@@ -21980,7 +22218,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L139",
+      "source_location": "L148",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client_appendelite",
@@ -21992,7 +22230,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L138",
+      "source_location": "L147",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client_appendelite",
@@ -22004,7 +22242,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/obsidian/client.mjs",
-      "source_location": "L148",
+      "source_location": "L157",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_obsidian_client_appendbehaviorprofile",
@@ -25376,7 +25614,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "src/store/useStore.ts",
-      "source_location": "L226",
+      "source_location": "L235",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_store_usestore_state",
@@ -29854,6 +30092,17 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/screens/Brain.tsx",
+      "source_location": "L136",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_screens_brain",
+      "target": "src_screens_brain_selfimprovementloop",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -29959,6 +30208,18 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_screens_brain_brainscreen",
+      "target": "src_store_usestore_usestore"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/screens/Brain.tsx",
+      "source_location": "L137",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_screens_brain_selfimprovementloop",
       "target": "src_store_usestore_usestore"
     },
     {
@@ -32224,7 +32485,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/store/useStore.ts",
-      "source_location": "L239",
+      "source_location": "L248",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_store_usestore",
@@ -40478,7 +40739,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "JARVIS_MASTER_CONTEXT.md",
-      "source_location": "L1231",
+      "source_location": "L1323",
       "weight": 1.0,
       "_origin": "ast",
       "source": "jarvis_master_context_management_sections_required_by_directive_section_0_the_only_sections_a_session_edits",
@@ -40489,7 +40750,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "JARVIS_MASTER_CONTEXT.md",
-      "source_location": "L1297",
+      "source_location": "L1400",
       "weight": 1.0,
       "_origin": "ast",
       "source": "jarvis_master_context_management_sections_required_by_directive_section_0_the_only_sections_a_session_edits",
@@ -40500,7 +40761,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "JARVIS_MASTER_CONTEXT.md",
-      "source_location": "L1337",
+      "source_location": "L1440",
       "weight": 1.0,
       "_origin": "ast",
       "source": "jarvis_master_context_management_sections_required_by_directive_section_0_the_only_sections_a_session_edits",
@@ -40522,7 +40783,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L42",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40533,7 +40794,18 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L746",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
+      "target": "readme_1a_the_neuralink_brain_what_it_is_and_its_honest_status",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L792",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40544,7 +40816,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L727",
+      "source_location": "L773",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40555,7 +40827,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L65",
+      "source_location": "L111",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40566,7 +40838,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L117",
+      "source_location": "L163",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40577,7 +40849,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L136",
+      "source_location": "L182",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40588,7 +40860,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L162",
+      "source_location": "L208",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40599,7 +40871,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L193",
+      "source_location": "L239",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40610,7 +40882,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L224",
+      "source_location": "L270",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40621,7 +40893,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L272",
+      "source_location": "L318",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40632,7 +40904,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L490",
+      "source_location": "L536",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40643,7 +40915,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L535",
+      "source_location": "L581",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40654,7 +40926,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L548",
+      "source_location": "L594",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40665,7 +40937,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L562",
+      "source_location": "L608",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40676,7 +40948,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L594",
+      "source_location": "L640",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40687,7 +40959,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L687",
+      "source_location": "L733",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40698,7 +40970,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L707",
+      "source_location": "L753",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40709,7 +40981,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40720,7 +40992,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L779",
+      "source_location": "L825",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_j_a_r_v_i_s_complete_setup_manual_zero_to_running",
@@ -40731,7 +41003,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L76",
+      "source_location": "L122",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_a_prerequisites_install_these_programs_first",
@@ -40742,7 +41014,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L87",
+      "source_location": "L133",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_a_prerequisites_install_these_programs_first",
@@ -40753,7 +41025,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L97",
+      "source_location": "L143",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_a_prerequisites_install_these_programs_first",
@@ -40764,7 +41036,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L102",
+      "source_location": "L148",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_a_prerequisites_install_these_programs_first",
@@ -40775,7 +41047,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L108",
+      "source_location": "L154",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_a_prerequisites_install_these_programs_first",
@@ -40786,7 +41058,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L287",
+      "source_location": "L333",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_g_obsidian_graphify_knowledge_graph_long_term_memory",
@@ -40797,7 +41069,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L328",
+      "source_location": "L374",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_g_obsidian_graphify_knowledge_graph_long_term_memory",
@@ -40808,7 +41080,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L345",
+      "source_location": "L391",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_g_obsidian_graphify_knowledge_graph_long_term_memory",
@@ -40819,7 +41091,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L352",
+      "source_location": "L398",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_g_obsidian_graphify_knowledge_graph_long_term_memory",
@@ -40830,7 +41102,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L361",
+      "source_location": "L407",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_g_obsidian_graphify_knowledge_graph_long_term_memory",
@@ -40841,7 +41113,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L457",
+      "source_location": "L503",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_g_obsidian_graphify_knowledge_graph_long_term_memory",
@@ -40852,7 +41124,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L417",
+      "source_location": "L463",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_g_obsidian_graphify_knowledge_graph_long_term_memory",
@@ -40863,7 +41135,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L468",
+      "source_location": "L514",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_g_obsidian_graphify_knowledge_graph_long_term_memory",
@@ -40874,7 +41146,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L603",
+      "source_location": "L649",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_l_tradingview_mcp_jarvis_reads_your_live_chart_xauusd",
@@ -40885,7 +41157,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L614",
+      "source_location": "L660",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_l_tradingview_mcp_jarvis_reads_your_live_chart_xauusd",
@@ -40896,7 +41168,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L634",
+      "source_location": "L680",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_l_tradingview_mcp_jarvis_reads_your_live_chart_xauusd",
@@ -40907,7 +41179,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L658",
+      "source_location": "L704",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_l_tradingview_mcp_jarvis_reads_your_live_chart_xauusd",
@@ -40918,7 +41190,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L666",
+      "source_location": "L712",
       "weight": 1.0,
       "_origin": "ast",
       "source": "readme_part_l_tradingview_mcp_jarvis_reads_your_live_chart_xauusd",
@@ -42676,5 +42948,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "f68e83a1a618bc9582a3eba771037346c0abfb74"
+  "built_at_commit": "cd69e5303ab998ae0971b03766b2ec96c7ace4d5"
 }

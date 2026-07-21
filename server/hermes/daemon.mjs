@@ -15,7 +15,7 @@ import { reportIntegrations } from '../integrations.mjs'
 import { callVibeTool, vibeEnabled } from '../vibe/client.mjs'
 import { saveConfig, loadConfig } from '../config.mjs'
 import { recallDigest, remember, hydrateFromVault, stats as memStats } from '../memory/store.mjs'
-import { appendElite } from '../obsidian/client.mjs'
+import { appendElite, appendBrainConcept } from '../obsidian/client.mjs'
 import {
   recordSignal, recordOutcome, dbConfigured, mongoReady, initDb, watchSignals,
   getActiveSignal, getRecentSignals, getGenerations,
@@ -215,6 +215,9 @@ async function runConsensus(symbol = SYMBOLS[Math.floor(Math.random() * SYMBOLS.
   }
   state.lastSignal = signal; state.open++
   bus.publish('jarvis.signal.confirmed', signal)
+  // GAP 5c: a completed 8-agent consensus is successful agent work — feed a small
+  // reward into the brain now; the larger ±1 lands when the trade closes (R-STDP).
+  bus.publish('jarvis.brain.reward', { reward: 0.3, source: 'consensus_confirmed' })
   recordSignal(signal).catch(() => {})   // persist to MongoDB Atlas (no-op if unconfigured)
   bus.publish('jarvis.tv.draw', { entry, tp, sl, dir })
   say(`Boss, signal confirmed. ${dir} ${symbol}. Confidence ${confidence} percent.`)
@@ -251,10 +254,13 @@ function monitor(signal) {
 }
 
 // Every reasoning call goes through the Hermes Agent framework — no Ollama path.
+// GAP 5a (2.3.7 v3): each agent's prompt carries the brain's live perception, so
+// what the brain currently senses biases what every agent attends to.
 async function maybeLLM(profileId, task) {
   const prof = byId[profileId]
+  const ctx = brainContext()
   const r = await runHermes({
-    prompt: `${prof.soul}\n\nTASK: ${task}`,
+    prompt: `${prof.soul}${ctx ? `\n\n${ctx}` : ''}\n\nTASK: ${task}`,
     profile: hermesProfileFor(profileId),
     model: HERMES_MODEL || undefined,
     yolo: true,
@@ -275,6 +281,43 @@ bus.subscribe('jarvis.core.command', (m) => {
   else if (c.includes('resume')) { state.halted = false; state.dayPnl = 0; say('Boss, systems resumed.') }
 })
 bus.subscribe('jarvis.news.flag', (m) => out('agent', `JARVIS-NEWS · red flag · ${m.title || 'high-impact event'}`))
+
+// ── Directive 2.3 v3 — the brain closed self-improvement loop, daemon side ───
+// GAP 5a: cache the brain's live state so every agent task is informed by what
+// the brain currently perceives (concepts, prediction error, dopamine).
+let brainState = null
+bus.subscribe('jarvis.brain.state', (m) => { brainState = m })
+function brainContext() {
+  if (!brainState) return ''
+  const concepts = (brainState.concepts || []).slice(0, 3).map((c) => c.label).join(', ')
+  const nm = brainState.neuromodulators || {}
+  return `BRAIN: concepts [${concepts}] · pred-err ${brainState.prediction_error} · ` +
+    `dopamine ${nm.dopamine ?? '—'} · phase ${brainState.phase}`
+}
+
+// GAP 2: answer the brain's cognitive-escalation queries via GLM-5.2 and return
+// the answer onto the bus, where brain/run.py injects it as sensory input.
+bus.subscribe('jarvis.cognitive.query', async (m) => {
+  out('brain', `cognitive escalation · pred-err ${m?.prediction_error ?? '—'} · asking GLM-5.2`)
+  const r = await runHermes({
+    prompt: `You are the reasoning layer of JARVIS. Its spiking brain reports an unrecognized ` +
+      `pattern: prediction error ${m?.prediction_error}, nearest concepts [${(m?.concepts || []).join(', ')}]. ` +
+      `In 2-3 short sentences, name what market/system condition this most likely is and what to attend to.`,
+    model: HERMES_MODEL || undefined, yolo: true,
+  }).catch(() => ({ ok: false }))
+  if (r.ok && r.content) {
+    bus.publish('jarvis.cognitive.answer', { step: m?.step, answer: r.content })
+    out('brain', `cognitive answer → injected as sensation`)
+  }
+})
+
+// GAP 3: one-way concept export journal (separation ruling) — a persistent
+// pattern the brain discovered becomes a human-readable vault entry. The brain
+// never reads this back; failure is silent (vault optional).
+bus.subscribe('jarvis.brain.concept', (m) => {
+  out('brain', `concept persisted · "${m?.label}" (step ${m?.step}) → journaled`)
+  appendBrainConcept(m || {}).catch(() => {})
+})
 
 // Directive 2.8 — mirror each new all-time-best GLE chromosome to Obsidian
 // JARVIS/Genetics (the Python engine already persists to HDD + Mongo; this adds

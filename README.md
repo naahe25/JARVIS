@@ -1,7 +1,9 @@
 # J.A.R.V.I.S. — Complete Setup Manual (Zero to Running)
 
 > **Just A Rather Very Intelligent System** — a local, zero-subscription personal AI operating
-> system for **MD Naahe Uddin Laskar** ("Boss"): a biologically-adaptive spiking brain, a genetic
+> system for **MD Naahe Uddin Laskar** ("Boss"): a **self-improving biologically-adaptive spiking
+> brain** (a "neuralink brain" that fires neurons, rewires its own synapses via STDP, and is designed
+> to learn from every outcome the ten agents feed back into it — see §1a), a genetic
 > learning engine, a 10-profile multi-agent **Forex trading intelligence (primary focus: XAUUSD /
 > gold)** built on the Vibe-Trading research engine, a full PC-automation engine, and a cinematic 3D
 > control room — unified over a NATS message bus, running on **localhost at zero subscription cost**.
@@ -59,6 +61,50 @@ simulation and lights up more features as you add each piece.
 
 **The golden rule of this project:** everything lives **inside the JARVIS folder**
 (`C:\Users\<YOU>\Desktop\JARVIS`). Don't scatter files outside it unless a step explicitly says so.
+
+---
+
+## 1a. The Neuralink Brain — what it is, and its honest status ⭐
+
+JARVIS's centerpiece is a **biological adaptive brain**, not a chatbot wrapper. It is a real
+**spiking neural network** (SNN) in `brain/` — 115,680 simulated leaky integrate-and-fire neurons
+across 15 brain regions, wired by 19 pathways, with **four dendritic compartments per neuron** and
+**six learning rules running every step**: STDP, eligibility traces, BCM metaplasticity, four-channel
+neuromodulation (dopamine/acetylcholine/norepinephrine/serotonin), synaptic scaling, and R-STDP. It
+fires neurons, forms and prunes synapses, extracts concepts by sparse coding, and passes through
+developmental phases. **Unlike ChatGPT or Claude — transformer LLMs whose weights are frozen at
+inference — this brain physically rewires itself from experience on every step.** That continual,
+online self-improvement is the whole point.
+
+**The brain is SEPARATE from Obsidian — by operator ruling (2026-07-18).** Obsidian is just text
+files; the brain is a living network that thinks. The brain is the **main and only brain** of JARVIS:
+its real memory lives in its own synaptic weights and HDD checkpoints, and it runs, learns, and
+improves fully on its own even if the vault is deleted. Obsidian's only role for the brain is an
+**optional one-way export journal** — persistent concepts the brain discovers get written out as
+notes so *you* can read what it learned; nothing from the vault is ever fed back in, and no brain
+function depends on the vault. Hermes GLM-5.2 is the brain's slow deliberate reasoning partner — the
+"emerging" intelligence is the **fusion of the fast SNN and the LLM through a closed loop.**
+
+**Honest status (audited end-to-end, session 11):** the SNN simulation itself is **real and complete
+— not a mock.** But the **closed self-improvement loop is not yet fully wired.** Five connections are
+built on one side but not the other, so today the brain runs and self-rewires via STDP, but does not
+yet learn from real trade/task outcomes or from the agents. These 5 wires are queued as a
+**must-implement** requirement (see `JARVIS_MASTER_CONTEXT.md` Section C and the task list):
+
+1. **Reward loop** — the brain must subscribe to `jarvis.brain.reward` (the daemon already publishes
+   real trade outcomes) so R-STDP learns from actual results, not a placeholder.
+2. **Cognitive escalation** — when the brain hits an unknown pattern it asks the LLM layer
+   (`jarvis.cognitive.query`); Hermes must answer and the answer must be injected back as sensation.
+3. **Concept export journal (one-way)** — persistent concepts the brain discovers get exported to
+   Obsidian for the operator to read; the brain never reads the vault back (separation ruling).
+4. **Genetic → brain** — the Genetic Learning Engine already evolves SNN weight genes; the live brain
+   must actually apply the elite weights instead of leaving them unused.
+5. **Agents ↔ brain** — the ten Hermes agents must read live brain state to inform their tasks and
+   feed outcomes back, closing the "feed → work → return → improve → repeat" cycle.
+
+Until those are wired, the BRAIN screen and simulation work, but the brain learns only from its own
+internal dynamics, not from the trading results or the agents. This is tracked as active work, not a
+finished feature.
 
 ---
 

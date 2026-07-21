@@ -121,8 +121,78 @@ export function BrainScreen() {
         </Panel>
       </div>
 
+      <SelfImprovementLoop />
+
       <GleGenerations />
       </div>
     </ScreenFrame>
+  )
+}
+
+// ── Directive 3.11 v3 — the closed self-improvement loop, made visible ────────
+// Live proof the brain is learning from reality: real rewards flowing into
+// R-STDP, LLM answers to the brain's own questions, persistent concepts it
+// journaled, and the last evolution weight-set applied to the live network.
+function SelfImprovementLoop() {
+  const rewardLog = useStore((s) => s.rewardLog)
+  const lastReward = useStore((s) => s.lastReward)
+  const appliedEliteGen = useStore((s) => s.appliedEliteGen)
+  const cognitiveLog = useStore((s) => s.cognitiveLog)
+  const brainConcepts = useStore((s) => s.brainConcepts)
+  const predErr = useStore((s) => s.predErr)
+
+  const live = rewardLog.length > 0 || cognitiveLog.length > 0 || appliedEliteGen >= 0
+  const errTrend = predErr[predErr.length - 1] - predErr[0]
+
+  return (
+    <Panel title="Self-Improvement Loop · reward → R-STDP · brain ↔ LLM · GLE → weights">
+      {!live && (
+        <div style={{ fontFamily: F.mono, fontSize: 10, color: C.goldDim, padding: '4px 0' }}>
+          Loop wired, awaiting live traffic, Boss — rewards, cognitive answers, and applied
+          elites appear here the moment the brain + daemon are running together.
+        </div>
+      )}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16 }}>
+        <div>
+          <div style={{ fontFamily: F.mono, fontSize: 9, color: C.goldDim, marginBottom: 4 }}>REWARD FEED (R-STDP)</div>
+          <div style={{ fontFamily: F.display, fontSize: 15, color: lastReward >= 0 ? C.green : C.red }}>
+            {lastReward >= 0 ? '+' : ''}{lastReward.toFixed(2)}
+          </div>
+          {rewardLog.slice(0, 4).map((r, i) => (
+            <div key={i} style={{ fontFamily: F.mono, fontSize: 8, color: r.reward >= 0 ? C.green : C.red }}>
+              {r.reward >= 0 ? '+' : ''}{r.reward.toFixed(2)} · {r.source}
+            </div>
+          ))}
+        </div>
+        <div>
+          <div style={{ fontFamily: F.mono, fontSize: 9, color: C.goldDim, marginBottom: 4 }}>PREDICTION ERROR TREND</div>
+          <Spark data={predErr} color={errTrend <= 0 ? C.green : C.amber} height={34} />
+          <div style={{ fontFamily: F.mono, fontSize: 8, color: errTrend <= 0 ? C.green : C.amber }}>
+            {errTrend <= 0 ? 'falling — the brain is learning' : 'rising — novel conditions'}
+          </div>
+        </div>
+        <div>
+          <div style={{ fontFamily: F.mono, fontSize: 9, color: C.goldDim, marginBottom: 4 }}>BRAIN ↔ LLM ESCALATION</div>
+          {cognitiveLog.length === 0 && <div style={{ fontFamily: F.mono, fontSize: 9, color: C.goldDim }}>no queries yet</div>}
+          {cognitiveLog.slice(-3).map((c, i) => (
+            <div key={i} style={{ fontFamily: F.mono, fontSize: 8, color: C.cyan, marginBottom: 3 }}>
+              step {c.step ?? '—'} · {c.answer.slice(0, 60)}…
+            </div>
+          ))}
+        </div>
+        <div>
+          <div style={{ fontFamily: F.mono, fontSize: 9, color: C.goldDim, marginBottom: 4 }}>EVOLUTION → LIVE WEIGHTS</div>
+          <div style={{ fontFamily: F.display, fontSize: 15, color: appliedEliteGen >= 0 ? C.goldBright : C.goldDim }}>
+            {appliedEliteGen >= 0 ? `gen ${appliedEliteGen}` : '—'}
+          </div>
+          <div style={{ fontFamily: F.mono, fontSize: 8, color: C.goldDim, marginBottom: 6 }}>last elite applied</div>
+          <div style={{ fontFamily: F.mono, fontSize: 9, color: C.goldDim }}>CONCEPTS JOURNALED</div>
+          {brainConcepts.slice(0, 3).map((c, i) => (
+            <div key={i} style={{ fontFamily: F.mono, fontSize: 8, color: C.gold }}>{c.label} · step {c.step}</div>
+          ))}
+          {brainConcepts.length === 0 && <div style={{ fontFamily: F.mono, fontSize: 8, color: C.goldDim }}>none yet</div>}
+        </div>
+      </div>
+    </Panel>
   )
 }

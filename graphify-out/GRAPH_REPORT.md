@@ -1,16 +1,16 @@
-# Graph Report - JARVIS  (2026-07-19)
+# Graph Report - JARVIS  (2026-07-21)
 
 ## Corpus Check
-- 195 files · ~127,643 words
+- 195 files · ~132,539 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1320 nodes · 2434 edges · 105 communities (92 shown, 13 thin omitted)
+- 1328 nodes · 2450 edges · 103 communities (91 shown, 12 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.56)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f68e83a1`
+- Built from commit: `cd69e530`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -64,9 +64,8 @@
 - theme.ts
 - Setup Guide for Claude Code
 - morning.js
-- engine.py
 - config.mjs
-- index.mjs
+- gene_range
 - Brain.tsx
 - start.mjs
 - Research.tsx
@@ -87,7 +86,7 @@
 - scripts
 - pine_push.js
 - Security Policy
-- capture.js
+- stream.js
 - e2e.test.js
 - cli.test.js
 - SOUL — JARVIS-BACKTEST
@@ -104,27 +103,26 @@
 - pine_pull.js
 - .to_row
 - tradingview
-- .to_row
 - framer-motion
 - @fontsource/ibm-plex-mono
 - react-dom
 - @react-three/postprocessing
 - launch_tv_debug_linux.sh
 - launch_tv_debug_mac.sh
-- morning.js
 - PlexusSphere.tsx
 - PlexusScene.tsx
 - lib
 - include
+- cdp-quote.mjs
 
 ## God Nodes (most connected - your core abstractions)
 1. `evaluate()` - 89 edges
-2. `useStore` - 59 edges
+2. `useStore` - 60 edges
 3. `jsonResult()` - 31 edges
 4. `C` - 29 edges
 5. `getClient()` - 28 edges
 6. `F` - 27 edges
-7. `J.A.R.V.I.S. — Complete Setup Manual (Zero to Running)` - 20 edges
+7. `J.A.R.V.I.S. — Complete Setup Manual (Zero to Running)` - 21 edges
 8. `GeneticEngine` - 19 edges
 9. `evaluateAsync()` - 19 edges
 10. `Chromosome` - 18 edges
@@ -143,23 +141,23 @@
 
 ## Import Cycles
 - 3-file cycle: `brain/genetic/__init__.py -> brain/genetic/engine.py -> brain/genetic/seed.py -> brain/genetic/__init__.py`
-- 3-file cycle: `brain/__init__.py -> brain/brain.py -> brain/neuromod.py -> brain/__init__.py`
 - 3-file cycle: `brain/__init__.py -> brain/brain.py -> brain/neurons.py -> brain/__init__.py`
+- 3-file cycle: `brain/__init__.py -> brain/brain.py -> brain/neuromod.py -> brain/__init__.py`
 - 3-file cycle: `brain/__init__.py -> brain/brain.py -> brain/synapses.py -> brain/__init__.py`
 
-## Communities (105 total, 13 thin omitted)
+## Communities (103 total, 12 thin omitted)
 
 ### Community 0 - "engine.ts"
-Cohesion: 0.11
-Nodes (23): commands, execute(), handleError(), printCommandHelp(), printHelp(), register(), run(), fetchAllPanes() (+15 more)
+Cohesion: 0.19
+Nodes (7): commands, execute(), handleError(), printCommandHelp(), printHelp(), register(), run()
 
 ### Community 1 - "server.js"
 Cohesion: 0.11
-Nodes (26): ACCOUNT, agentChat(), AUTO, FRESH_MS, freshStructure(), isMemorable(), jidFor(), lastPrice (+18 more)
+Nodes (27): ACCOUNT, agentChat(), AUTO, brainContext(), FRESH_MS, freshStructure(), isMemorable(), jidFor() (+19 more)
 
 ### Community 2 - "evaluate"
-Cohesion: 0.11
-Nodes (25): dbGet(), dbReady(), probeDb(), fetchGenerations(), GleGeneration, hydrateFromDb(), toStoreSignal(), fetchActiveSignal() (+17 more)
+Cohesion: 0.08
+Nodes (36): broadcast(), clients, frame(), RFC-6455, server, synthesize(), App(), AppFrame() (+28 more)
 
 ### Community 3 - "J.A.R.V.I.S. — Complete Setup Manual (Zero to Running)"
 Cohesion: 0.16
@@ -167,31 +165,31 @@ Nodes (18): server, transport, registerAlertTools(), registerBatchTools(), regis
 
 ### Community 4 - "solar.ts"
 Cohesion: 0.05
-Nodes (38): 1. What you are installing (plain English), A1. Node.js (runs the dashboard + servers) — **required**, A2. Python 3.11+ (runs the brain + voice) — **required for the brain**, A3. Git (downloads the code) — **required**, A4. A code editor — **strongly recommended**, A5. TradingView Desktop — **required for live XAUUSD chart reading** (details in Part L), All ports & all repository links, Everyday operating procedure (+30 more)
+Nodes (39): 1. What you are installing (plain English), 1a. The Neuralink Brain — what it is, and its honest status ⭐, A1. Node.js (runs the dashboard + servers) — **required**, A2. Python 3.11+ (runs the brain + voice) — **required for the brain**, A3. Git (downloads the code) — **required**, A4. A code editor — **strongly recommended**, A5. TradingView Desktop — **required for live XAUUSD chart reading** (details in Part L), All ports & all repository links (+31 more)
 
 ### Community 5 - "TradingView MCP Jackson"
 Cohesion: 0.19
 Nodes (11): AGENT_BY_ID, AGENT_IDS, AgentCfg, AGENTS, Entity, entityById(), isAgentId(), labelFor() (+3 more)
 
 ### Community 6 - "daemon.mjs"
-Cohesion: 0.23
-Nodes (12): LiveSignal(), NextEntry(), pct(), VibeResearch(), Bar(), Pill(), Row(), Sep() (+4 more)
+Cohesion: 0.18
+Nodes (8): GleGenerations(), Spark(), REGIONS, SelfImprovementLoop(), DataSourceBadge(), ScreenFrame(), FILTERS, td
 
 ### Community 7 - "scripts"
 Cohesion: 0.10
-Nodes (24): OutputPanel(), SelfUpdateApproval(), DirEntry, ListResult, pc, probePc(), ReadResult, SelfUpdateResult (+16 more)
+Nodes (23): OutputPanel(), SelfUpdateApproval(), DirEntry, ListResult, pc, probePc(), ReadResult, SelfUpdateResult (+15 more)
 
 ### Community 8 - "router.js"
 Cohesion: 0.07
 Nodes (28): 1. Clone and install, 2. Set up your rules, 3. Launch TradingView with CDP, 4. Add to Claude Code, 5. Verify, 6. Run your first morning brief, Architecture, Chart Control (+20 more)
 
 ### Community 9 - "Trading.tsx"
-Cohesion: 0.15
-Nodes (25): evaluate(), getState(), getVisibleRange(), manageIndicator(), scrollToDate(), setSymbol(), setTimeframe(), setType() (+17 more)
+Cohesion: 0.14
+Nodes (26): evaluate(), getState(), getVisibleRange(), manageIndicator(), scrollToDate(), setSymbol(), setTimeframe(), setType() (+18 more)
 
 ### Community 10 - "compilerOptions"
-Cohesion: 0.19
-Nodes (14): HexCard(), CommandBar(), SCREENS, Shell(), Sidebar(), StatusBar(), StatusBox(), PlexusCanvas() (+6 more)
+Cohesion: 0.22
+Nodes (15): CommandBar(), SCREENS, Shell(), Sidebar(), StatusBar(), StatusBox(), PlexusCanvas(), BrainScreen() (+7 more)
 
 ### Community 11 - "useStore.ts"
 Cohesion: 0.07
@@ -207,31 +205,31 @@ Nodes (15): compilerOptions, allowImportingTsExtensions, isolatedModules, jsx, m
 
 ### Community 14 - "test_gle.py"
 Cohesion: 0.07
-Nodes (51): hydrateFromVault(), loadMirror(), MAX_MEMORIES, MEM, MIRROR, recall(), RECALL_K, recallDigest() (+43 more)
+Nodes (52): hydrateFromVault(), loadMirror(), MAX_MEMORIES, MEM, MIRROR, recall(), RECALL_K, recallDigest() (+44 more)
 
 ### Community 15 - "getClient"
-Cohesion: 0.11
-Nodes (21): converseAgent(), ConverseArgs, ConverseResult, checkMic(), MicStatus, speechSupported(), startVoice(), VoiceHandlers (+13 more)
+Cohesion: 0.10
+Nodes (22): converseAgent(), ConverseArgs, ConverseResult, MicStatus, speechSupported(), startVoice(), VoiceHandlers, VoiceSession (+14 more)
 
 ### Community 16 - "connection.js"
-Cohesion: 0.15
-Nodes (10): Chromosome, gene_range(), Normalized genotype distance in [0,1], averaged over genes. Used to         meas, GeneticEngine, Per-gene Gaussian mutation with probability pm; step scales with each         ge, Mean pairwise genotype distance over a random sample, in [0,1].         1 = full, Pm rises as diversity falls (population converges) to escape local         optim, Tournament Selection, k=TOURNAMENT_K. Returns the fittest of k picks. (+2 more)
+Cohesion: 0.16
+Nodes (9): Chromosome, GeneticEngine, Per-gene Gaussian mutation with probability pm; step scales with each         ge, Evolve `generations` steps synchronously; return the stats stream., Mean pairwise genotype distance over a random sample, in [0,1].         1 = full, Pm rises as diversity falls (population converges) to escape local         optim, Tournament Selection, k=TOURNAMENT_K. Returns the fittest of k picks., Uniform Crossover at Pc; otherwise clone the fitter parent. (+1 more)
 
 ### Community 17 - "package.json"
-Cohesion: 0.08
-Nodes (35): makeBus(), match(), CMD_CH, flush(), FLUSH_MS, lastTs, out(), poll() (+27 more)
+Cohesion: 0.16
+Nodes (18): CMD_CH, flush(), FLUSH_MS, lastTs, out(), poll(), POLL_MS, PORT (+10 more)
 
 ### Community 18 - "client.mjs"
-Cohesion: 0.19
-Nodes (11): clamp_gene(), Chromosome — one candidate genome plus its evaluated fitness.  A genome is a pla, Coerce `value` into the gene's kind and bounds., Genetic Learning Engine — hyperparameters and gene space.  Every constant here m, GeneticEngine — the evolutionary loop.  One generation:   1. evaluate every unsc, fitness_of(), The directive objective. Kept pure so it is trivially unit-testable., J.A.R.V.I.S. Genetic Learning Engine (GLE) — Layer 1b.  A parallel, asynchronous (+3 more)
+Cohesion: 0.15
+Nodes (15): clamp_gene(), Any, random_genome(), Chromosome — one candidate genome plus its evaluated fitness.  A genome is a pla, Coerce `value` into the gene's kind and bounds., A fresh genome sampled uniformly across the whole gene space., Flat record for the MongoDB `chromosomes` collection / the dashboard., Genetic Learning Engine — hyperparameters and gene space.  Every constant here m (+7 more)
 
 ### Community 19 - "Decision Tree — Which Tool When"
-Cohesion: 0.20
-Nodes (13): hermesSend(), hermesStatus(), run(), runHermes(), HOME, INTEG, reportIntegrations(), ROOT (+5 more)
+Cohesion: 0.17
+Nodes (15): hermesSend(), hermesStatus(), run(), runHermes(), makeBus(), match(), HOME, INTEG (+7 more)
 
 ### Community 20 - "run.py"
-Cohesion: 0.14
-Nodes (15): getClient(), closeTab(), newTab(), click(), findElement(), fullscreen(), hover(), keyboard() (+7 more)
+Cohesion: 0.11
+Nodes (19): getClient(), getTargetInfo(), discover(), healthCheck(), uiState(), closeTab(), newTab(), click() (+11 more)
 
 ### Community 21 - "store.mjs"
 Cohesion: 0.11
@@ -270,8 +268,8 @@ Cohesion: 0.23
 Nodes (12): alertText(), auditTree(), auditVaultSize(), BINARY_EXT, checkVaultSize(), EVERY_MIN, maybeCheckOnMilestone(), NOTE_MILESTONE (+4 more)
 
 ### Community 30 - "brain.py"
-Cohesion: 0.12
-Nodes (14): alerts, batch, capture, chart, data, drawing, health, indicators (+6 more)
+Cohesion: 0.15
+Nodes (12): alerts, batch, capture, chart, data, drawing, health, indicators (+4 more)
 
 ### Community 31 - "run.py"
 Cohesion: 0.17
@@ -294,12 +292,12 @@ Cohesion: 0.33
 Nodes (13): calcEMA(), calcRSI(), calcVWAP(), getBalances(), getCandles(), getOrderFill(), getPrice(), getSignal() (+5 more)
 
 ### Community 36 - "Settings.tsx"
-Cohesion: 0.22
-Nodes (11): connect(), findChartTarget(), getBottomBar(), getChartCollection(), getMainSeriesBars(), KNOWN_PATHS, verifyAndReturn(), captureScreenshot() (+3 more)
+Cohesion: 0.13
+Nodes (21): connect(), findChartTarget(), getBottomBar(), getChartApi(), getChartCollection(), getMainSeriesBars(), KNOWN_PATHS, verifyAndReturn() (+13 more)
 
 ### Community 37 - "scalper-run.js"
-Cohesion: 0.25
-Nodes (6): Performance(), DataSourceBadge(), ScreenFrame(), FILTERS, Signals(), td
+Cohesion: 0.22
+Nodes (12): ROWS, LiveSignal(), NextEntry(), pct(), VibeResearch(), Bar(), Pill(), Row() (+4 more)
 
 ### Community 38 - "BiologicalBrain"
 Cohesion: 0.22
@@ -311,23 +309,23 @@ Nodes (13): devDependencies, @types/react, @types/react-dom, @types/three, types
 
 ### Community 40 - "db-up.mjs"
 Cohesion: 0.19
-Nodes (11): loadConfig(), saveConfig(), SaveResult, Accordion(), BROKERS, inp, MANDATE, Section (+3 more)
+Nodes (10): loadConfig(), saveConfig(), SaveResult, Accordion(), BROKERS, inp, MANDATE, Section (+2 more)
 
 ### Community 41 - "setup_obsidian.mjs"
 Cohesion: 0.27
 Nodes (10): compile(), ensurePineEditorOpen(), getConsole(), getErrors(), getSource(), newScript(), openScript(), save() (+2 more)
 
 ### Community 42 - "index.js"
-Cohesion: 0.22
-Nodes (13): random_genome(), A fresh genome sampled uniformly across the whole gene space., _factors_path(), _genome_from_factor(), load_factors(), Any, GLE population seeding from Vibe-Trading's 452-alpha library (Directive 2.3.4)., Return the alpha-factor list, or [] if the library isn't available yet. (+5 more)
+Cohesion: 0.26
+Nodes (11): _factors_path(), _genome_from_factor(), load_factors(), Any, GLE population seeding from Vibe-Trading's 452-alpha library (Directive 2.3.4)., Return the alpha-factor list, or [] if the library isn't available yet., Deterministic [0,1) from a factor name + gene salt (reproducible seeding)., Map one alpha factor deterministically onto a full, in-bounds genome. (+3 more)
 
 ### Community 43 - "pine.js"
 Cohesion: 0.24
 Nodes (7): ROOT, byId, PROFILES, offlineMode(), pickTier(), scoreComplexity(), TIERS
 
 ### Community 44 - "chatterbox_server.py"
-Cohesion: 0.29
-Nodes (9): getChartApi(), batchRun(), __dirname, SCREENSHOT_DIR, clearAll(), drawShape(), getProperties(), listDrawings() (+1 more)
+Cohesion: 0.27
+Nodes (9): assertSafeDate(), assertSafeRulesPath(), __dirname, getSession(), loadRules(), PROJECT_ROOT, saveSession(), SESSIONS_DIR (+1 more)
 
 ### Community 45 - "gen_profiles.mjs"
 Cohesion: 0.17
@@ -345,21 +343,13 @@ Nodes (9): listen(), _load(), _publish_command(), Whisper STT engine (:5003) —
 Cohesion: 0.22
 Nodes (9): boot(), c, children, log(), procs, [PY, ...PY_PREFIX], PY_RAW, ROOT (+1 more)
 
-### Community 49 - "engine.py"
-Cohesion: 0.40
-Nodes (4): getTargetInfo(), discover(), healthCheck(), uiState()
-
 ### Community 50 - "config.mjs"
-Cohesion: 0.23
-Nodes (9): BaseModel, Evolve `generations` steps synchronously; return the stats stream., _load(), _nats_loop(), Chatterbox voice engine (:5002) — the custom cloned JARVIS voice.  POST /say, Say, speak(), _speak_sapi() (+1 more)
-
-### Community 51 - "index.mjs"
-Cohesion: 0.32
-Nodes (6): broadcast(), clients, frame(), RFC-6455, server, synthesize()
+Cohesion: 0.29
+Nodes (8): BaseModel, _load(), _nats_loop(), Chatterbox voice engine (:5002) — the custom cloned JARVIS voice.  POST /say, Say, speak(), _speak_sapi(), _startup()
 
 ### Community 52 - "Brain.tsx"
-Cohesion: 0.24
-Nodes (9): payload_to_json(), _pc_graph_overlay(), ndarray, Continuously runs the biological brain and streams state onto the NATS bus., A 256-d overlay from the latest PC-scan (server/pc/scan.mjs), or None., A stable 256-d overlay derived from the current alpha-factor set, or None., Sensory vector for one step. Base is the market oscillation placeholder     (fe, _sensory_from_market() (+1 more)
+Cohesion: 0.27
+Nodes (9): _pc_graph_overlay(), ndarray, Continuously runs the biological brain and streams state onto the NATS bus., A 256-d overlay from the latest PC-scan (server/pc/scan.mjs), or None., A stable 256-d overlay derived from the current alpha-factor set, or None., Sensory vector for one step. Base is the market oscillation placeholder     (fe, _sensory_from_market(), _text_to_vec() (+1 more)
 
 ### Community 53 - "start.mjs"
 Cohesion: 0.20
@@ -370,8 +360,8 @@ Cohesion: 0.20
 Nodes (9): Equity Curve Assessment, Key Metrics, Step 1: Gather Data, Step 2: Capture Visuals, Step 3: Analyze, Step 4: Generate Report, Step 5: Suggest Improvements, Strategy Performance Report (+1 more)
 
 ### Community 55 - "Multi-Symbol Scanner"
-Cohesion: 0.31
-Nodes (7): App(), AppFrame(), startEngine(), stopEngine(), connectLiveBus(), Direction, PHASES
+Cohesion: 0.18
+Nodes (13): HexCard(), BrainDashboard(), ContextFabric(), COLS, WorkerLanes(), Hud(), C, F (+5 more)
 
 ### Community 56 - "Strategy Performance Report"
 Cohesion: 0.33
@@ -401,6 +391,10 @@ Nodes (7): Replay Practice Trading, Step 1: Setup, Step 2: Pre-Trade Analysis, S
 Cohesion: 0.20
 Nodes (5): Population, ndarray, Leaky Integrate-and-Fire population with four dendritic compartments.  Each ne, Allocate a per-neuron array. When cfg.USE_MEMMAP is set (big-brain mode,     Di, _zeros()
 
+### Community 64 - "Neuromodulators"
+Cohesion: 0.24
+Nodes (4): BrainRunner, payload_to_json(), NATS-down fallback for the same three inbound channels: the daemon's         fi, R-STDP hook: a closed trade injects reward into the motor pathways.
+
 ### Community 65 - "Population"
 Cohesion: 0.25
 Nodes (6): A. PROJECT OVERVIEW (brief summary + current state), B. COMPLETED STEPS CHANGELOG (exactly what has been done), C. NEXT IMMEDIATE STEPS (exact tasks next), D. OPERATOR (BOSS) RUNBOOK — blockers a session cannot do alone, E. KEY FILES MAP, MANAGEMENT SECTIONS (required by Directive Section 0 — the only sections a session edits)
@@ -425,9 +419,9 @@ Nodes (5): escaped, src, srcPath, t, targets
 Cohesion: 0.33
 Nodes (5): Best Practices for Users, Out of Scope, Reporting a Vulnerability, Scope, Security Policy
 
-### Community 72 - "capture.js"
-Cohesion: 0.18
-Nodes (13): BrainDashboard(), ContextFabric(), ROWS, GleGenerations(), COLS, WorkerLanes(), Panel(), Props (+5 more)
+### Community 72 - "stream.js"
+Cohesion: 0.23
+Nodes (16): fetchAllPanes(), fetchLabels(), fetchLastBar(), fetchLines(), fetchQuote(), fetchTables(), fetchValues(), pollLoop() (+8 more)
 
 ### Community 73 - "e2e.test.js"
 Cohesion: 0.53
@@ -481,10 +475,6 @@ Nodes (3): Analysis Framework, Data Gathering, Output
 Cohesion: 0.50
 Nodes (3): outPath, t, targets
 
-### Community 101 - "morning.js"
-Cohesion: 0.27
-Nodes (9): assertSafeDate(), assertSafeRulesPath(), __dirname, getSession(), loadRules(), PROJECT_ROOT, saveSession(), SESSIONS_DIR (+1 more)
-
 ### Community 102 - "PlexusSphere.tsx"
 Cohesion: 0.31
 Nodes (7): @react-three/fiber, dotTexture(), PlexusProps, PlexusSphere(), OrbCanvas(), SUN, types
@@ -501,25 +491,29 @@ Nodes (4): DOM, DOM.Iterable, ES2020, lib
 Cohesion: 0.50
 Nodes (3): src, vite.config.ts, include
 
+### Community 106 - "cdp-quote.mjs"
+Cohesion: 0.18
+Nodes (16): analyse(), CDP_PORT, ema(), EMA_FAST, EMA_SLOW, ensureClient(), findChartTarget(), findFVG() (+8 more)
+
 ## Knowledge Gaps
-- **428 isolated node(s):** `node`, `name`, `private`, `version`, `type` (+423 more)
+- **429 isolated node(s):** `node`, `name`, `private`, `version`, `type` (+424 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `tick()` connect `package.json` to `getClient`?**
+- **Why does `checkMic()` connect `cdp-quote.mjs` to `getClient`?**
   _High betweenness centrality (0.081) - this node is a cross-community bridge._
-- **Why does `checkMic()` connect `getClient` to `package.json`?**
-  _High betweenness centrality (0.080) - this node is a cross-community bridge._
-- **Why does `makeBus()` connect `package.json` to `server.js`, `Decision Tree — Which Tool When`, `test_gle.py`, `useStore`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+- **Why does `makeBus()` connect `Decision Tree — Which Tool When` to `server.js`, `cdp-quote.mjs`, `test_gle.py`, `package.json`, `useStore`?**
+  _High betweenness centrality (0.046) - this node is a cross-community bridge._
 - **What connects `node`, `name`, `private` to the rest of the system?**
-  _428 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `engine.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.10520487264673312 - nodes in this community are weakly interconnected._
+  _429 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `server.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.11375661375661375 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11083743842364532 - nodes in this community are weakly interconnected._
 - **Should `evaluate` be split into smaller, more focused modules?**
-  _Cohesion score 0.11491935483870967 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07678075855689177 - nodes in this community are weakly interconnected._
+- **Should `solar.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.05 - nodes in this community are weakly interconnected._
+- **Should `scripts` be split into smaller, more focused modules?**
+  _Cohesion score 0.10114942528735632 - nodes in this community are weakly interconnected._
