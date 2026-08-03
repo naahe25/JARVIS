@@ -16,6 +16,7 @@ import { callVibeTool, vibeEnabled } from '../vibe/client.mjs'
 import { saveConfig, loadConfig } from '../config.mjs'
 import { recallDigest, remember, hydrateFromVault, stats as memStats } from '../memory/store.mjs'
 import { appendElite, appendBrainConcept } from '../obsidian/client.mjs'
+import { advise } from './advisor.mjs'
 import {
   recordSignal, recordOutcome, dbConfigured, mongoReady, initDb, watchSignals,
   getActiveSignal, getRecentSignals, getGenerations,
@@ -250,7 +251,26 @@ function monitor(signal) {
       bus.publish('jarvis.risk.halt', { reason: 'daily 5% drawdown' })
       say('Boss, daily loss limit reached. Trading is halted for the session.')
     }
+    // Directive F.6 — never just report the outcome: synthesise everything into
+    // the next move + its follow-on effects, and tell Boss what we CAN do.
+    adviseNow(won ? 'take profit hit' : 'stop loss hit')
   }, 900)
+}
+
+// ── Directive F.6 — proactive advisor snapshot + emit ────────────────────────
+// Collects every live signal the daemon holds so advisor.mjs can synthesise the
+// whole picture down to one recommended next move (plus ranked alternatives).
+function adviseNow(trigger) {
+  try {
+    advise(trigger, {
+      signal: state.lastSignal,
+      // status is derived, not stored: a signal still counted in state.open is live
+      signalStatus: state.lastSignal ? (state.open > 0 ? 'MONITORING' : 'AWAITING') : 'AWAITING',
+      halted: state.halted, dayPnl: state.dayPnl, open: state.open, maxOpen: 3,
+      brain: brainState, market: realStructure[focusedSymbol] || null, focusedSymbol,
+      mongoReady: mongoReady(), vibeEnabled: vibeEnabled(),
+    }, { bus, say, out })
+  } catch (e) { out('agent', `advisor skipped · ${String(e.message).slice(0, 80)}`) }
 }
 
 // Every reasoning call goes through the Hermes Agent framework — no Ollama path.

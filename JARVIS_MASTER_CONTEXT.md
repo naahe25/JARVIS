@@ -296,6 +296,58 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-08-03 (session 12) — ★ MULTI-ROUND STRATEGY PIPELINE + PROACTIVE ADVISOR + AGENT ZERO FUSION + PERMANENT %TEMP% FIX.**
+  Five deliverables this session, all verified green (`node --check` ×4, `tsc --noEmit` EXIT 0):
+
+  **(1) `server/hermes/strategy-pipeline.mjs` — the 5-round shortlisting pipeline (Directive F.5).**
+  Narrows every candidate to ONE final selection, on REAL data only. **The real-data law is enforced in
+  code, not by convention:** `requireReal()` THROWS (halting the candidate with an explicit
+  "missing real data — <field>" report) rather than defaulting, because a silent default *is* the
+  fabricated number the directive forbids. Rounds: (1) `roundOneGenerate` builds fully-specified
+  executable rule sets from three real sources — live TradingView market structure + GLE elite pool +
+  Vibe 452-alpha library; partial/vague logic is filtered out by `isFullySpecified`. (2)
+  `roundTwoBacktest` runs the REAL Vibe Forex engine, ≥300 real trades, eliminating on win-rate
+  <80%, RR <1.5, or drawdown beyond risk rules — each with the SPECIFIC metric that caused it.
+  (3) `roundThreeValidate` requires ALL THREE simultaneously on withheld out-of-sample data: Monte-Carlo
+  p<0.05, Bootstrap-Sharpe CI excluding zero, Walk-Forward ≥60% positive windows. (4) `realFitness`
+  = WinRate × ProfitFactor − MaxDD from real metrics only; the shortlist re-seeds the GLE and loops
+  rounds 2-3-4 a minimum of **3 full cycles** (`REQUIRED_LOOPS`). (5) `roundFiveConsensus` — any single
+  concern from STRATEGY/BACKTEST/VALIDATOR sends the candidate back to round 4, never forced through;
+  degradation in the most recent real walk-forward window is an explicit veto. **LEAK GUARD:** ≥100%
+  win rate is DISQUALIFIED outright as a data-leak/overfit artifact — a perfect result is evidence the
+  test is broken. `finalSelection` picks highest real fitness inside the honest 80-99% band and returns
+  the complete evidence trail. **Verified:** real-data halt throws correctly, partial candidates
+  rejected, 100% disqualified, fitness(85%,2.0,10%)=1.600.
+
+  **(2) `server/hermes/advisor.mjs` — proactive action advisor (Directive F.6).**
+  Operator standing order: never report a bare fact. Every notable event is synthesised across ALL live
+  state (brain prediction-error/concepts, market bias, live signal, risk/drawdown, open positions, vault
+  warnings, Mongo/Vibe availability, pending self-update) into ranked concrete next moves — each with
+  **why** and its **follow-on effects**, plus a risk label. Publishes `jarvis.advisor.suggestion`
+  `{trigger, situation, actions[], at}`, logs alternatives to OUTPUT, and *speaks* the top move
+  ("Boss, we can take this action…"). **It proposes; it never executes** — that separation is deliberate.
+  Wired into `daemon.mjs` via `adviseNow()` on every trade outcome and halt. **Verified live:** with a
+  −3.5% day + live signal + high pred-error, it correctly ranked *risk reduction first* over the signal.
+
+  **(3) Agent Zero fused as JARVIS-ZERO — the 11th profile.** Source now at `server/agent-zero/`
+  (nested `.git` stripped). `jarvis_bridge.py` makes it a first-class bus citizen:
+  Hermes GLM-5.2 **plans** → Agent Zero **executes** → the SNN **learns** (task outcomes publish
+  ±0.6 on `jarvis.brain.reward`, closing GAP 1). Subscribes `jarvis.zero.task`, publishes
+  `jarvis.output`/`jarvis.zero.result`. FAIL-CLOSED behind `AGENT_ZERO_ENABLED=1` (autonomous shell
+  access). Registered as optional supervised service `zero` in `start.mjs`.
+
+  **(4) ONE-REPOSITORY FIX.** Three duplicate Agent Zero clones with nested `.git` dirs (81MB) had made
+  VS Code show two repositories; the git index was also corrupt (`fatal: bad signature`), hiding every
+  recent change. Rebuilt the index (no working-tree file touched — all work recovered) and removed the
+  nested repos. `graphify-out/**` untracked (90MB `graph.json` exceeded GitHub's 50MB warning).
+
+  **(5) PERMANENT %TEMP% PLUGIN FIX — this class of failure cannot recur.** ECC/Superpowers/Impeccable
+  were registered from `%LOCALAPPDATA%\Temp\{ecc,sp,imp}`; Windows wipes `%TEMP%`, so all three would
+  vanish on reboot (Impeccable's agents did in fact drop mid-session). Re-registered from durable
+  sources — `obra/superpowers` + `pbakaus/impeccable` from GitHub, ECC relocated to the permanent
+  `~/.claude/marketplaces/ecc` — and **verified 0 fragile / 5 durable**. New bus subjects registered:
+  `jarvis.zero.task/result`, `jarvis.advisor.suggestion`.
+
 - **2026-07-18 (session 11, cont.) — ★ THE BRAIN'S CLOSED SELF-IMPROVEMENT LOOP WIRED: all 5 gaps + BRAIN-screen telemetry IMPLEMENTED and VERIFIED (Directive 2.3 v3 / 3.11 v3).**
   The 5 cut wires from the session-11 audit are now closed. The brain learns from real outcomes, asks
   the LLM about the unknown, journals its discoveries, receives evolution's improvements, and informs
@@ -1338,6 +1390,13 @@ GAP 3 one-way concept journal, GAP 4 GLE elites→live weights, GAP 5 agents↔b
 `SelfImprovementLoop` telemetry. All verified (tsc/vite/py_compile/GLE green + live loop test). Nothing
 code-side remains for the brain loop; full-scale live proof happens at the FINAL integration run (§D env).
 
+**SESSION-12 STATUS:** the brain's closed loop, the 5-round strategy pipeline (F.5), the proactive
+advisor (F.6), Agent Zero as JARVIS-ZERO, the one-repository fix, and the permanent %TEMP% plugin repair
+are all DONE (Section B). **Everything below is what remains.** Note the hard dependency: tasks 3+5
+(Vibe-Trading + nats-server) are what actually *activate* the strategy pipeline — until Vibe is live the
+pipeline correctly HALTS every candidate rather than fabricating a backtest, so no strategy can be
+selected. That is by design, not a bug.
+
 **THE REMAINING ROAD TO FULL COMPLETION — every task, in order (numbered; keep this list authoritative):**
 Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only Boss, see §D) · ⬜ optional.
 
@@ -1372,7 +1431,26 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
 11. ⬜ **[opt] NotebookLM Q&A layer on the OneDrive vault** — verify Google's current API reality first
     (no official public push API; Drive sources import as manual-resync snapshots). If viable, a
     schedule-gated `server/notebooklm/` uploader could push the vault export; keep OFF by default.
-12. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
+12. 🟩 **[F.5] Wire the strategy pipeline into `runConsensus`** — `server/hermes/strategy-pipeline.mjs`
+    is built + unit-verified, but `daemon.mjs` still uses its older single-pass backtest/validator gates
+    (lines ~152-176). Replace them with `runStrategyPipeline({symbol, marketStructure, elitePool,
+    alphaFactors, log, evolve})`, pass the real GLE elite pool (from `jarvis.gle.elite`) and the real
+    Vibe alpha list, and hook `evolve` back into the GLE for round 4. Publish each elimination to
+    Obsidian `JARVIS/Strategies` with its specific failing metric, and persist the winner + its full
+    evidence trail to Mongo as the active strategy version. **Needs task 3 (Vibe) live to run end-to-end.**
+13. 🟩 **[F.6] Broaden advisor triggers + surface suggestions in the UI** — `advisor.mjs` currently fires
+    on trade outcome + halt. Add: new signal confirmed, consensus complete, brain cognitive-escalation,
+    vault-size warning, self-update awaiting approval, GLE new elite, JARVIS-ZERO task complete. Then add
+    a HUD/TRADING panel subscribing to `jarvis.advisor.suggestion` showing the ranked actions + follow-on
+    effects with one-tap accept (accept = operator decision; the advisor still never self-executes).
+14. 🟩 **[F.2] Wire the mapped-but-unwired skill integrations** — several installed skills are documented
+    in §F but not yet called by JARVIS code: `codebase-memory-mcp` for code lookups, `agent-reach`/
+    `firecrawl` for JARVIS-NEWS real web research, `ui-ux-pro-max` + 21st.dev MCP for UI generation,
+    `capability-evolver` for self-improvement proposals. Wire each into the profile that should own it.
+15. 🟦 **[security] Rotate the 2 exposed API keys** — the Firecrawl (`fc-…`) and 21st.dev (`21st_sk_…`)
+    keys were pasted in chat, so treat both as compromised: regenerate in each dashboard and update the
+    `.env` credentials block (`.env` is git-ignored, so no history rewrite is needed).
+16. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
     whole system, watch the BRAIN screen's `SelfImprovementLoop` prove the loop live (reward flowing,
     pred-error falling, concepts journaling, elites applying, agents brain-informed), confirm every screen
     shows live/db provenance, and declare the project complete.
