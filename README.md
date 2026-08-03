@@ -85,26 +85,38 @@ notes so *you* can read what it learned; nothing from the vault is ever fed back
 function depends on the vault. Hermes GLM-5.2 is the brain's slow deliberate reasoning partner — the
 "emerging" intelligence is the **fusion of the fast SNN and the LLM through a closed loop.**
 
-**Honest status (audited end-to-end, session 11):** the SNN simulation itself is **real and complete
-— not a mock.** But the **closed self-improvement loop is not yet fully wired.** Five connections are
-built on one side but not the other, so today the brain runs and self-rewires via STDP, but does not
-yet learn from real trade/task outcomes or from the agents. These 5 wires are queued as a
-**must-implement** requirement (see `JARVIS_MASTER_CONTEXT.md` Section C and the task list):
+**Honest status (audited session 11, then wired):** the SNN simulation is **real and complete — not a
+mock**, and as of session 11 the **closed self-improvement loop is wired end-to-end in code.** All five
+connections that were previously built on only one side are now closed (see
+`JARVIS_MASTER_CONTEXT.md` Section B for the implementation detail):
 
-1. **Reward loop** — the brain must subscribe to `jarvis.brain.reward` (the daemon already publishes
-   real trade outcomes) so R-STDP learns from actual results, not a placeholder.
-2. **Cognitive escalation** — when the brain hits an unknown pattern it asks the LLM layer
-   (`jarvis.cognitive.query`); Hermes must answer and the answer must be injected back as sensation.
-3. **Concept export journal (one-way)** — persistent concepts the brain discovers get exported to
-   Obsidian for the operator to read; the brain never reads the vault back (separation ruling).
-4. **Genetic → brain** — the Genetic Learning Engine already evolves SNN weight genes; the live brain
-   must actually apply the elite weights instead of leaving them unused.
-5. **Agents ↔ brain** — the ten Hermes agents must read live brain state to inform their tasks and
-   feed outcomes back, closing the "feed → work → return → improve → repeat" cycle.
+1. ✅ **Reward loop** — the brain subscribes to `jarvis.brain.reward` (NATS, with an HDD bus-bridge
+   fallback), so **R-STDP now learns from real trade and task outcomes** instead of a decaying
+   placeholder. Reward is clamped to [-1,1] and decays toward neutral between real events.
+2. ✅ **Cognitive escalation** — when prediction error stays high on an unrecognized pattern, the brain
+   raises `jarvis.cognitive.query`; the Hermes daemon answers it with GLM-5.2 and publishes
+   `jarvis.cognitive.answer`, which the brain converts to a stable 256-d vector and **injects back as
+   sensation.** Rate-limited to one escalation per 2,000 steps.
+3. ✅ **Concept export journal (one-way)** — a concept that stays in the top-5 for ~120 steps fires
+   `jarvis.brain.concept`, and the daemon journals it to vault `JARVIS/BrainConcepts.md`
+   fire-and-forget. **The brain never reads the vault back** (separation ruling — the vault is never in
+   the brain's data path, and nothing in the brain blocks on or degrades without Obsidian).
+4. ✅ **Genetic → brain** — the brain subscribes to `jarvis.gle.elite` and applies the five evolved
+   synaptic-weight genes onto their matching live pathways (bounded nudge, re-clipped to biological
+   bounds, stale generations ignored). **Evolution now genuinely improves the running network.**
+5. ✅ **Agents ↔ brain** — the daemon caches live brain state and injects a compact brain-context line
+   (top concepts, prediction error, dopamine, phase) into **every one of the ten profiles' prompts**, so
+   what the brain perceives biases what each agent attends to; completed agent work publishes reward
+   back into the brain — closing the "feed → work → return → improve → repeat" cycle.
 
-Until those are wired, the BRAIN screen and simulation work, but the brain learns only from its own
-internal dynamics, not from the trading results or the agents. This is tracked as active work, not a
-finished feature.
+You can **watch this happen live** on the BRAIN screen: the new **Self-Improvement Loop** panel shows the
+reward feed, the prediction-error trend (falling = the brain is learning), the brain↔LLM escalation log,
+the last evolution weight-set applied, and the concepts it has journaled.
+
+> ⚠️ **What's still unproven:** the loop is verified in code (unit + wiring tests, typecheck, build, GLE
+> all green) but has **not yet run at full scale live**, because that needs `nats-server` running and the
+> Hermes model stack deployed (operator steps 4-5 in Section C). Full-scale proof happens at the final
+> integration run.
 
 ---
 
