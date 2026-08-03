@@ -24,3 +24,9 @@ server/agent-zero/work_dir/
 # skills CLI installs these per-project; reinstallable from Section F of the context file
 .agents/skills/
 
+
+# graphify generated artifacts (90MB graph.json exceeded GitHub size limits; watcher regenerates them)
+graphify-out/*.json
+graphify-out/*.html
+graphify-out/GRAPH_REPORT.md
+graphify-out/2026-*/

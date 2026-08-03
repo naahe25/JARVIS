@@ -1608,46 +1608,92 @@ context a session/operator may want when picking one up):**
     ```bash
     npm install motion       # installed: ^12.43.0 (in package.json dependencies)
     ```
-23. **Agent Zero** (autonomous AI-agent framework — the new component to fuse into JARVIS) —
+23. **Agent Zero** (autonomous AI-agent framework — FUSED into JARVIS as the 11th profile `JARVIS-ZERO`) —
     https://github.com/agent0ai/agent-zero
     ```bash
-    git clone --depth 1 https://github.com/agent0ai/agent-zero.git agent-zero
+    # Clone, then STRIP the nested .git so JARVIS stays ONE repository (see warning below)
+    git clone --depth 1 https://github.com/agent0ai/agent-zero.git server/agent-zero
+    rm -rf server/agent-zero/.git server/agent-zero/.github
     ```
-    Cloned to `./agent-zero/` (Python: `agent.py`, `agents/`, `api/`, `extensions/`, `docker/`,
-    `DockerfileLocal`). ⚠ Its `AGENTS.md`/`README.md` must be read before running — it is a full autonomous
-    agent (blast radius); keep env-gated and OFF by default. Integration plan in F.2.
+    ⚠ **HARD-LEARNED LESSON (session 12) — DO NOT SKIP THE `rm -rf .git` STEP.** Cloning it *with* its
+    `.git` intact creates a **nested repository**: VS Code then shows TWO repositories, the source-control
+    view breaks, and the JARVIS index can corrupt (`fatal: bad signature 0x00000000` → recover with
+    `rm -f .git/index && git reset`, which touches no working-tree file). It was accidentally cloned three
+    times (`agent-zero/`, `external/agent-zero/`, `vendor/agent-zero/` = 81MB of nested `.git`); all were
+    collapsed into the single canonical `server/agent-zero/`.
+    **Integration is REAL, not a vendored copy** — see F.2 for the bridge, service registration, and the
+    brain-reward wiring. Env-gated: `AGENT_ZERO_ENABLED=1` (OFF by default; it has autonomous shell access).
 
 ### F.1b — Verified final state (session 12)
+
+> ⚠ **CRITICAL FRAGILITY FOUND (session 12 audit) — READ BEFORE TRUSTING THIS ENVIRONMENT.**
+> `ecc`, `superpowers-dev`, and `impeccable` are currently registered from **Windows TEMP directories**
+> (`C:\Users\<YOU>\AppData\Local\Temp\{ecc,sp,imp}`), not from GitHub. Windows wipes `%TEMP%`, so those
+> three plugins **will break on reboot/cleanup** and cannot be restored by copying this machine.
+> **On a NEW PC (and to repair this one), always install them from GitHub instead:**
+> ```bash
+> claude plugin marketplace add affaan-m/ECC        && claude plugin install ecc@ecc
+> claude plugin marketplace add obra/superpowers    && claude plugin install superpowers@superpowers-dev
+> claude plugin marketplace add pbakaus/impeccable  && claude plugin install impeccable@impeccable
+> ```
+> Verify with `claude plugin marketplace list` — the Source column must read `GitHub (…)`, **never**
+> `Directory (…Temp…)`. (These are large repos; a marketplace add can take several minutes.)
 
 - **`.agents/skills/` (23 dirs):** agent-browser, agent-reach, banner-design, brand, budget-negotiator,
   capability-evolver, design, design-system, find-skills, gstack, install-loop, loop-budget,
   loop-constraints, loop-triage, loop-verifier, mcp-builder, minimal-fix, playwright-cli,
   project-graveyard, slides, task-observer, ui-styling, ui-ux-pro-max
+  (Git-ignored — rebuilt by the one-liner in F.1. `skills-lock.json` IS committed and is the source of truth.)
 - **`~/.claude/skills/`:** the 8 pre-existing (graphify, obsidian suite, qmd, defuddle…) **+ 32 `firecrawl-*`**
+  **+ `codebase-memory`**
 - **Plugins (6):** claude-mem@thedotmack, ecc@ecc, impeccable@impeccable, ponytail@ponytail,
   superpowers@superpowers-dev, obsidian-second-brain@skills-dir
-- **MCP servers:** 21st (http) ✅ registered · tradingview (existing) · **codebase-memory ✅ registered**
-  (npm binary v0.9.0 + self-install; no build needed)
-- **npm:** motion ^12.43.0 · **repo:** `vendor/agent-zero` cloned (2,832 files; `agent.py`, `docker/`,
-  `DockerfileLocal`, `prompts/`, `extensions/`)
-- **ALL 23 numbered items above are now INSTALLED ✅** — nothing from Boss's session-12 list is missing.
-  The only remaining work is *integration* (F.2), not installation.
+- **MCP servers (project-scoped, `.claude.json`):** `21st` (http) ✅ · `tradingview` (stdio →
+  `node tradingview-mcp-jackson/src/server.js`) ✅ **re-registered session 12 after it went missing** ·
+  `codebase-memory-mcp` (global, npm binary v0.9.0) ✅
+- **npm:** motion ^12.43.0
+- **Agent Zero:** `server/agent-zero/` — 2,829 files, **no nested `.git`**, bridged as JARVIS-ZERO (F.2)
+- **ALL 23 numbered items above are INSTALLED ✅** and pushed in commit `e9dfff2`.
 
-### F.2 — Integration plan: fuse the new components into ONE unified JARVIS (session 12 → ongoing)
+### F.2 — Unified JARVIS: how the new components are fused (Agent Zero DONE ✅, rest mapped)
 
-The batch above is a mix of Claude-Code authoring skills (5-13, 15, 17-21), runtime tools (14, 16, 22),
-and one full agent app (23 Agent Zero). Unifying them is multi-step, not a one-shot; tracked as tasks:
-- **Agent Zero (23):** run as a subordinate executor behind an 11th bus profile `JARVIS-ZERO`; it receives
-  tasks over `jarvis.pc.command`-style subjects and reports outcomes back onto the bus → same reward path
-  as the other agents (feeds the brain, GAP 5). Keep it env-gated + OFF by default (autonomous agent = blast
-  radius); Hermes GLM-5.2 stays the planner, Agent Zero the hands.
-- **Evolver (20) + loop-engineering (19):** complement the brain's self-improvement loop + the GLE — evaluate
-  before wiring so they don't duplicate R-STDP/GLE; use for agent-prompt/skill evolution, not SNN weights.
+**Division of labour that makes JARVIS one system rather than a pile of tools:**
+
+    Hermes GLM-5.2  = PLANNER  (decides what to do)
+    Agent Zero      = HANDS    (executes long-horizon, multi-step work)
+    Biological SNN  = LEARNER  (every outcome returns as reward → R-STDP)
+    Obsidian vault  = JOURNAL  (human-readable export only; never gates the brain)
+
+**✅ Agent Zero (23) — FUSED as the 11th profile `JARVIS-ZERO` (session 12, commit `e9dfff2`):**
+- **`server/agent-zero/jarvis_bridge.py`** (new, ~170 lines) — the adapter. Uses Agent Zero's real API
+  (`initialize.initialize_agent()` → `AgentContext(config, name="JARVIS-ZERO")` →
+  `ctx.communicate(UserMessage(message=…, system_message=[…]))`), and injects a JARVIS persona so it knows
+  it serves Boss and that Hermes plans while it executes.
+- **Bus contract** (identical shape to the other ten profiles):
+  subscribes `jarvis.zero.task {task, id}` → publishes `jarvis.output {kind,text}` (live progress into the
+  OUTPUT panel), `jarvis.zero.result {id, ok, result}`, and **`jarvis.brain.reward {reward: ±0.6,
+  source:"agent_zero_task"}`** — so completed agent work drives **R-STDP** (closes GAP 1 from a second
+  source besides trade outcomes). Subjects registered in `server/bus.mjs` SUBS → reach the browser.
+- **Supervised service** `zero` added to `start.mjs` (optional, never blocks boot), with a NATS-down
+  file-bridge fallback at `<JARVIS_HDD>/bus/jarvis_zero_task.json` — same pattern as `brain/run.py`/GLE.
+- **FAIL-CLOSED:** refuses to start unless `AGENT_ZERO_ENABLED=1` (verified: prints a refusal and exits).
+  Reward magnitude tunable via `AGENT_ZERO_REWARD` (default 0.6 — deliberately below a closed trade's ±1.0,
+  since agent work is a weaker signal than realised P&L).
+- **Run it:** `AGENT_ZERO_ENABLED=1 python server/agent-zero/jarvis_bridge.py` (or via `node start.mjs`).
+  **Give it work:** publish `jarvis.zero.task {"task":"…"}`, or drop that JSON into the file-bridge path.
+
+**Mapped, not yet wired (each is its own future task — do NOT claim these are done):**
+- **Evolver (20) + loop-engineering (19):** agent/prompt/skill evolution. ⚠ Must NOT duplicate the SNN's
+  R-STDP or the GLE — scope them to evolving *prompts and skills*, never SNN weights.
 - **Agent-Reach (21) + FireCrawl (14) + Agent Browser (8) + Playwright (7):** the internet/browse layer for
-  JARVIS-NEWS + Vibe research; route through the existing MCP pattern (`server/*/mcp.mjs`).
-- **21st.dev (16) + ui-ux-pro-max (15) + motion (22):** upgrade the React control-room UI generation.
-- **Codebase Memory MCP (13) + claude-mem:** complementary code-memory; keep JARVIS_MASTER_CONTEXT.md + the
-  OneDrive vault as the human source of truth (per the separation ruling — external memories never gate the brain).
+  JARVIS-NEWS + Vibe research; expose through the existing `server/*/mcp.mjs` pattern.
+- **21st.dev (16) + ui-ux-pro-max (15) + motion (22):** upgrade React control-room UI generation/animation.
+- **Codebase Memory MCP (13) + claude-mem:** code/session memory for *the coding agent*. Per the separation
+  ruling these never gate the biological brain; `JARVIS_MASTER_CONTEXT.md` + the OneDrive vault stay the
+  human source of truth.
+- **ECC (9) + Superpowers (10) + Impeccable (11) + task-observer (12):** development-discipline layer
+  (review agents, TDD, design pipeline). Note ECC's **GateGuard** hook demands a facts-preamble before the
+  first Bash/Edit call — `ECC_GATEGUARD=off` disables it for setup/repair work.
 
 <!-- F-SECTION-APPEND -->
 
