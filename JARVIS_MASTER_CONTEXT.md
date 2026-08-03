@@ -1453,3 +1453,201 @@ context a session/operator may want when picking one up):**
 - Voice `servers/voice/`: `chatterbox_server.py`, `whisper_server.py`.
 - Config: `.env.example` (copy → `.env`; `MONGODB_URI` replaces Supabase keys; **add Vibe-Trading +
   Hermes OpenAI-endpoint + LIVE_BROKER_TRADING vars**). Vibe-Trading's own `.env` from `vibe-trading init`.
+
+## F. SKILL & REPOSITORY SECTION — MASTER SETUP GUIDE (rebuild the whole environment from scratch)
+
+> **Purpose:** every Claude Code skill, plugin, MCP server, npm dep, and external repo this project uses,
+> with its link and the EXACT install command. On a NEW PC, Boss can tell Claude "read Section F and set
+> up the environment" and Claude runs these top to bottom. **Numbering is authoritative — do not renumber.**
+>
+> **PREREQS (install once, before anything below):** Node ≥20 (built on v24.7.0), Python 3.13, `git`,
+> and `uv` (`pip install uv` or winget). Claude Code CLI ≥ 2.1.209 (`claude --version`). All commands are
+> run from the JARVIS root `C:\Users\NAAHE\Desktop\JARVIS` unless noted.
+>
+> **ENV NOTE (learned session 12):** inside a Claude Code SDK session, `git` has network egress but
+> `curl`, `npm`, and `claude mcp add --transport http` may NOT (return 000). Commands marked **[RUNTIME]**
+> must be run by Boss in a real terminal; **[GIT-OK]** ones work in-session. **[KEY]** = needs a secret,
+> which lives ONLY in `.env`'s credentials block (never in the command committed to git).
+
+### F.0 — Already installed & verified in earlier sessions (do NOT reinstall unless on a fresh box)
+
+1. **graphify** (knowledge-graph CLI + skill) — https://github.com/sponsors/safishamsi (PyPI `graphifyy`).
+   `uv tool install --with watchdog graphifyy` then `graphify install` . Skill at `~/.claude/skills/graphify`.
+2. **ponytail** (minimal-code ruleset plugin) — https://github.com/DietrichGebert/ponytail
+   `claude plugin marketplace add DietrichGebert/ponytail && claude plugin install ponytail@ponytail`
+3. **claude-mem** (cross-session memory plugin+MCP) — https://github.com/thedotmack/claude-mem
+   `claude plugin marketplace add thedotmack/claude-mem && claude plugin install claude-mem@thedotmack`
+4. **Obsidian skill suite** (skills-dir) — kepano https://github.com/kepano/obsidian-skills +
+   obsidian-mind https://github.com/breferrari/obsidian-mind (qmd) +
+   obsidian-second-brain https://github.com/eugeniughelbur/obsidian-second-brain . Installed under
+   `~/.claude/skills/{defuddle,json-canvas,obsidian-bases,obsidian-cli,obsidian-markdown,qmd,obsidian-second-brain}`.
+
+### F.1 — Session-12 batch: ALL INSTALLED ✅ VERIFIED — exact commands that actually worked
+
+> **KEY LEARNING (session 12):** the universal installer for almost every skill below is Vercel's
+> **`skills` CLI** — `npx -y skills add <github-url> -y`. It auto-detects the skill dir in a repo, installs
+> to `.agents/skills/<name>/` in the project, and **symlinks into Claude Code** (plus 16 other agents).
+> Prefer it over manual `git clone` + `cp`. The `-y` flag skips the trust prompt (skills run with full agent
+> permissions — review before use). Big monorepos may need 2-4 min; run in background if it times out.
+>
+> **A fresh PC only needs these three lines to restore the whole skill layer:**
+> ```bash
+> cd C:\Users\NAAHE\Desktop\JARVIS
+> for u in vercel-labs/skills/tree/main/skills/find-skills anthropics/skills/tree/main/skills/mcp-builder vercel-labs/agent-browser rebelytics/one-skill-to-rule-them-all nextlevelbuilder/ui-ux-pro-max-skill Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/project-graveyard garrytan/gstack cobusgreyling/loop-engineering EvoMap/evolver Panniantong/Agent-Reach; do npx -y skills add "https://github.com/$u" -y; done
+> claude plugin marketplace add affaan-m/ECC && claude plugin install ecc@ecc && claude plugin marketplace add obra/superpowers && claude plugin install superpowers@superpowers-dev && claude plugin marketplace add pbakaus/impeccable && claude plugin install impeccable@impeccable
+> ```
+
+5. **Find Skills** (skill discovery — finds/installs other skills) — https://github.com/vercel-labs/skills
+   → the `skills` CLI itself (npm pkg `skills` v1.5.21, bins `skills`/`add-skill`); bundles the `find-skills` skill.
+   ```bash
+   npx -y skills add https://github.com/vercel-labs/skills/tree/main/skills/find-skills -y
+   ```
+6. **MCP Builder** (author high-quality MCP servers, Python FastMCP + TS SDK) —
+   https://github.com/anthropics/skills/tree/main/skills/mcp-builder
+   ```bash
+   npx -y skills add https://github.com/anthropics/skills/tree/main/skills/mcp-builder -y
+   ```
+7. **Playwright** (browser automation + test authoring) — https://playwright.dev
+   ⚠ `playwright-cli install --skills` FAILED ("could not determine executable"). Installed via the
+   skills CLI instead → skill `playwright-cli` now present in `.agents/skills/`.
+   ```bash
+   npx -y skills add https://github.com/microsoft/playwright -y   # → skill `playwright-cli`
+   ```
+8. **Agent Browser** (Vercel browser-automation CLI for agents; Electron + Slack + sandbox support) —
+   https://github.com/vercel-labs/agent-browser
+   ```bash
+   npx -y skills add https://github.com/vercel-labs/agent-browser -y
+   ```
+9. **Everything Claude Code (ECC)** — https://github.com/affaan-m/ECC — the single BIGGEST addition:
+   ~90 subagents (`ecc:*-reviewer`, `*-build-resolver`, architect, security, planner…), ~200 skills, slash
+   commands, and hooks (incl. **GateGuard**, which forces a facts-preamble before the first Bash/Edit call —
+   disable with `ECC_GATEGUARD=off` or `ECC_DISABLED_HOOKS=pre:bash:gateguard-fact-force`).
+   ```bash
+   claude plugin marketplace add affaan-m/ECC && claude plugin install ecc@ecc
+   ```
+10. **Superpowers** (obra — TDD/brainstorming/systematic-debugging/worktrees discipline pack) —
+    https://github.com/obra/superpowers
+    ```bash
+    claude plugin marketplace add obra/superpowers && claude plugin install superpowers@superpowers-dev
+    ```
+11. **Impeccable** (pbakaus — design-direction → build → finish-review → document pipeline + agents) —
+    https://github.com/pbakaus/impeccable
+    ```bash
+    claude plugin marketplace add pbakaus/impeccable && claude plugin install impeccable@impeccable
+    ```
+12. **Task Observer** ("One Skill to Rule Them All" — watches sessions for reusable-skill opportunities) —
+    https://github.com/rebelytics/one-skill-to-rule-them-all
+    ```bash
+    npx -y skills add https://github.com/rebelytics/one-skill-to-rule-them-all -y
+    ```
+13. **Codebase Memory MCP** (`cbm` — code-intelligence knowledge graph; full-indexes a repo in ms, 158
+    languages via vendored tree-sitter, <1ms structural queries, 100% local, no API key) —
+    https://github.com/DeusData/codebase-memory-mcp
+    ✅ **INSTALLED + REGISTERED (session 12).** **Do NOT clone/build it** — that was a dead end. It ships a
+    **single static binary** distributed on npm; its own `install` subcommand auto-registers the MCP server,
+    skills, hooks, and instructions into Claude Code (and Gemini CLI / OpenCode / VS Code) for you.
+    ```bash
+    npm install -g codebase-memory-mcp        # add CBM_VARIANT=ui for the 3D graph UI on :9749
+    codebase-memory-mcp install               # auto-writes MCP + skill + hooks into every detected agent
+    codebase-memory-mcp --version             # verify → 0.9.0
+    ```
+    Adds `~/.local/bin` to PATH via `~/.profile` (`source ~/.profile` or restart the shell). Exposes the
+    **`codebase-memory`** skill (knowledge-graph tools). Update later with
+    `npm install -g codebase-memory-mcp@latest`. ⚠ Earlier failed approaches, recorded so nobody repeats
+    them: `npx skills add …` → `invalid index-pack output`; plain `git clone` → timeout; filtered clone
+    succeeded but the Go/Nix build was unnecessary.
+14. **FireCrawl** (web search/scrape/crawl/monitor — 32 skills incl. deep-research, SEO audit, lead-gen) —
+    https://github.com/firecrawl/firecrawl-claude-plugin · https://firecrawl.dev
+    ⚠ `claude plugin install firecrawl@claude-plugins-official` FAILED — that marketplace does not exist.
+    The CLI installer is what worked (installs 32 skills across 5 agents):
+    ```bash
+    npx -y firecrawl-cli@latest init --all -k $FIRECRAWL_API_KEY   # key from .env credentials block
+    firecrawl setup mcp        # optional: also add the FireCrawl MCP server
+    ```
+15. **ui-ux-pro-max** (UI/UX design DB: 84 styles, 192 palettes, 74 font pairings, 98 UX rules, 22 stacks;
+    also ships `design`, `design-system`, `ui-styling`, `slides`, `banner-design`, `brand`) —
+    https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+    ```bash
+    npx -y skills add https://github.com/nextlevelbuilder/ui-ux-pro-max-skill -y
+    ```
+16. **21st.dev MCP** (AI UI-component generation/search) — https://21st.dev
+    ```bash
+    claude mcp add --transport http 21st https://21st.dev/api/mcp --header "x-api-key: $TW_21ST_KEY"
+    ```
+    `$TW_21ST_KEY` lives in `.env` (§ credentials block). ⚠ The literal key was pasted in chat — **rotate it**.
+17. **project-graveyard** (scans the machine for dead side projects, autopsies via git history, picks the
+    one worth resurrecting) —
+    https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/project-graveyard
+    ```bash
+    npx -y skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/project-graveyard -y
+    ```
+    (Large monorepo — took >2 min; run in background if it appears to hang.)
+18. **gstack** (Y Combinator / Garry Tan stack skill) — https://github.com/garrytan/gstack
+    ```bash
+    npx -y skills add https://github.com/garrytan/gstack -y
+    ```
+19. **loop-engineering** (autonomous-loop discipline: `install-loop`, `loop-triage`, `loop-budget`,
+    `loop-constraints`, `loop-verifier`, `minimal-fix`, `budget-negotiator`) —
+    https://github.com/cobusgreyling/loop-engineering
+    ```bash
+    npx -y skills add https://github.com/cobusgreyling/loop-engineering -y
+    ```
+20. **Evolver / capability-evolver** (agent self-evolution engine — analyzes runtime history, applies
+    protocol-constrained evolution, talks to EvoMap Hub) — https://github.com/EvoMap/evolver
+    ```bash
+    npx -y skills add https://github.com/EvoMap/evolver -y
+    ```
+21. **Agent-Reach** (internet capability: 15 platforms — xiaohongshu, X/Twitter, bilibili, Reddit, LinkedIn,
+    YouTube, GitHub code search, V2EX, RSS…) — https://github.com/Panniantong/Agent-Reach
+    ```bash
+    npx -y skills add https://github.com/Panniantong/Agent-Reach -y
+    ```
+    Health check: `agent-reach doctor --json` (shows which backend serves each platform).
+22. **motion** (ex-framer-motion; React animation for the control-room UI) —
+    https://www.npmjs.com/package/motion · https://motion.dev
+    ```bash
+    npm install motion       # installed: ^12.43.0 (in package.json dependencies)
+    ```
+23. **Agent Zero** (autonomous AI-agent framework — the new component to fuse into JARVIS) —
+    https://github.com/agent0ai/agent-zero
+    ```bash
+    git clone --depth 1 https://github.com/agent0ai/agent-zero.git agent-zero
+    ```
+    Cloned to `./agent-zero/` (Python: `agent.py`, `agents/`, `api/`, `extensions/`, `docker/`,
+    `DockerfileLocal`). ⚠ Its `AGENTS.md`/`README.md` must be read before running — it is a full autonomous
+    agent (blast radius); keep env-gated and OFF by default. Integration plan in F.2.
+
+### F.1b — Verified final state (session 12)
+
+- **`.agents/skills/` (23 dirs):** agent-browser, agent-reach, banner-design, brand, budget-negotiator,
+  capability-evolver, design, design-system, find-skills, gstack, install-loop, loop-budget,
+  loop-constraints, loop-triage, loop-verifier, mcp-builder, minimal-fix, playwright-cli,
+  project-graveyard, slides, task-observer, ui-styling, ui-ux-pro-max
+- **`~/.claude/skills/`:** the 8 pre-existing (graphify, obsidian suite, qmd, defuddle…) **+ 32 `firecrawl-*`**
+- **Plugins (6):** claude-mem@thedotmack, ecc@ecc, impeccable@impeccable, ponytail@ponytail,
+  superpowers@superpowers-dev, obsidian-second-brain@skills-dir
+- **MCP servers:** 21st (http) ✅ registered · tradingview (existing) · **codebase-memory ✅ registered**
+  (npm binary v0.9.0 + self-install; no build needed)
+- **npm:** motion ^12.43.0 · **repo:** `vendor/agent-zero` cloned (2,832 files; `agent.py`, `docker/`,
+  `DockerfileLocal`, `prompts/`, `extensions/`)
+- **ALL 23 numbered items above are now INSTALLED ✅** — nothing from Boss's session-12 list is missing.
+  The only remaining work is *integration* (F.2), not installation.
+
+### F.2 — Integration plan: fuse the new components into ONE unified JARVIS (session 12 → ongoing)
+
+The batch above is a mix of Claude-Code authoring skills (5-13, 15, 17-21), runtime tools (14, 16, 22),
+and one full agent app (23 Agent Zero). Unifying them is multi-step, not a one-shot; tracked as tasks:
+- **Agent Zero (23):** run as a subordinate executor behind an 11th bus profile `JARVIS-ZERO`; it receives
+  tasks over `jarvis.pc.command`-style subjects and reports outcomes back onto the bus → same reward path
+  as the other agents (feeds the brain, GAP 5). Keep it env-gated + OFF by default (autonomous agent = blast
+  radius); Hermes GLM-5.2 stays the planner, Agent Zero the hands.
+- **Evolver (20) + loop-engineering (19):** complement the brain's self-improvement loop + the GLE — evaluate
+  before wiring so they don't duplicate R-STDP/GLE; use for agent-prompt/skill evolution, not SNN weights.
+- **Agent-Reach (21) + FireCrawl (14) + Agent Browser (8) + Playwright (7):** the internet/browse layer for
+  JARVIS-NEWS + Vibe research; route through the existing MCP pattern (`server/*/mcp.mjs`).
+- **21st.dev (16) + ui-ux-pro-max (15) + motion (22):** upgrade the React control-room UI generation.
+- **Codebase Memory MCP (13) + claude-mem:** complementary code-memory; keep JARVIS_MASTER_CONTEXT.md + the
+  OneDrive vault as the human source of truth (per the separation ruling — external memories never gate the brain).
+
+<!-- F-SECTION-APPEND -->
+

@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "skills": {
+    "agent-browser": {
+      "source": "vercel-labs/agent-browser",
+      "ref": "main",
+      "sourceType": "github",
+      "skillPath": "skills/agent-browser/SKILL.md",
+      "computedHash": "a674b7d81066e3cc471a7512ddb4ae724418cbfefa75cbb050b0dc430e4d57a0"
+    },
+    "agent-reach": {
+      "source": "Panniantong/Agent-Reach",
+      "sourceType": "github",
+      "skillPath": "agent_reach/skill/SKILL.md",
+      "computedHash": "e34a7049d4a4ce85fc3898c8ac8ed9f5a6eceb5e6791d8caf260b39549dc953f"
+    },
+    "banner-design": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/banner-design/SKILL.md",
+      "computedHash": "f859a951ded1109a38bcc7f18faf4581f9adbf0550df7a11c013e77a5b229541"
+    },
+    "brand": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/brand/SKILL.md",
+      "computedHash": "bd65dbd8de679805d1ad740c74a41b4f831d08ff0240390a7ed2947c62a896b9"
+    },
+    "budget-negotiator": {
+      "source": "cobusgreyling/loop-engineering",
+      "sourceType": "github",
+      "skillPath": "skills/budget-negotiator/SKILL.md",
+      "computedHash": "f4b68da1e765cc85cf9931f0dfa868fc1a5714d9e1fb86d5519751678c9f28d2"
+    },
+    "capability-evolver": {
+      "source": "EvoMap/evolver",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "73237a5ec95e43b1b8bbaead056e91773ad37b9817bd2850457b3942141d91ff"
+    },
+    "design": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/design/SKILL.md",
+      "computedHash": "bb2e3ffee4b7b69e5a38ce08f6010ca79381d9f53b9dfadb33aee1ece6f1679a"
+    },
+    "design-system": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/design-system/SKILL.md",
+      "computedHash": "5a3dbae4a3c2ad9f96323d9bfae926b3c21bb1e3b066aa067906f577a2ff2545"
+    },
+    "find-skills": {
+      "source": "vercel-labs/skills",
+      "ref": "main",
+      "sourceType": "github",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "computedHash": "b146008599c31057cef1c145774cea5d5afb30e8f43fa802e47a4b461419aaaf"
+    },
+    "gstack": {
+      "source": "garrytan/gstack",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "98cb67c625ecde3bdf0065db3f0c3f31747bedf7276be4269300cb96f207f67c"
+    },
+    "install-loop": {
+      "source": "cobusgreyling/loop-engineering",
+      "sourceType": "github",
+      "skillPath": "skills/install-loop/SKILL.md",
+      "computedHash": "3a54ff0901aa030638501291a125c81e66c77df812622dc35439720b6e6e070f"
+    },
+    "loop-budget": {
+      "source": "cobusgreyling/loop-engineering",
+      "sourceType": "github",
+      "skillPath": "skills/loop-budget/SKILL.md",
+      "computedHash": "7f2c50b019391b9cf6eaafa8f2d450c8521abb0465bd88ab528a613a986a0b1d"
+    },
+    "loop-constraints": {
+      "source": "cobusgreyling/loop-engineering",
+      "sourceType": "github",
+      "skillPath": "skills/loop-constraints/SKILL.md",
+      "computedHash": "5f403f6f9dfbcfa05bd0475373b6d4546fd24ea69ca6cd9e64c908373dca9863"
+    },
+    "loop-triage": {
+      "source": "cobusgreyling/loop-engineering",
+      "sourceType": "github",
+      "skillPath": "skills/loop-triage/SKILL.md",
+      "computedHash": "377b060b6e2754c524aea668045eccc279a14d3a40bddd2a323641c8fd94eb39"
+    },
+    "loop-verifier": {
+      "source": "cobusgreyling/loop-engineering",
+      "sourceType": "github",
+      "skillPath": "skills/loop-verifier/SKILL.md",
+      "computedHash": "11d630f72be75a3969e8ba66ecc750f3c2b4c75fcd355f3071152bf3840f4652"
+    },
+    "mcp-builder": {
+      "source": "anthropics/skills",
+      "ref": "main",
+      "sourceType": "github",
+      "skillPath": "skills/mcp-builder/SKILL.md",
+      "computedHash": "6498a736a8dc5c645047c8a875b8ea7417e2ad97146f005200e50d20a9337ada"
+    },
+    "minimal-fix": {
+      "source": "cobusgreyling/loop-engineering",
+      "sourceType": "github",
+      "skillPath": "skills/minimal-fix/SKILL.md",
+      "computedHash": "8ba0f9676d359b599ae7e6767d39085d71a37f952d0dcf68923e4b559f0e72f4"
+    },
+    "playwright-cli": {
+      "source": "microsoft/playwright-cli",
+      "sourceType": "github",
+      "skillPath": "skills/playwright-cli/SKILL.md",
+      "computedHash": "438b922468b7bb2ab5ce4a0f318fc65db93337f0df03908a5476effbae9487e6"
+    },
+    "project-graveyard": {
+      "source": "Shubhamsaboo/awesome-llm-apps",
+      "ref": "main",
+      "sourceType": "github",
+      "skillPath": "agent_skills/project-graveyard/SKILL.md",
+      "computedHash": "9c4ec271cedf92e5a4d21f0000d2ba2f22ebb34ca5f6e69bfbf7b5cced58a51b"
+    },
+    "slides": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/slides/SKILL.md",
+      "computedHash": "a2b3559b58afc484548e1eb359e20495d11cf12b90da7c1fbba50efed9a70340"
+    },
+    "task-observer": {
+      "source": "rebelytics/one-skill-to-rule-them-all",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "3142799225f466573c279d1ec2c60fcf7a0b61aa8839f96f566941261baa72ca"
+    },
+    "ui-styling": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/ui-styling/SKILL.md",
+      "computedHash": "e10b225db04fdfd893fdda2b9ed893c315f9dee5693494743d57b02066e96a51"
+    },
+    "ui-ux-pro-max": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "computedHash": "6cb585d36a0d0418986bc8449bc0c8ff216344d692e08245d7f9e7414fee11a6"
+    }
+  }
+}

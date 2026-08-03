@@ -54,6 +54,8 @@ const procs = [
     hint: 'Directive 1.7 — scans SSD+HDD → text-only knowledge graph in the vault + SNN sensory overlay (set PC_SCAN_ROOTS to override)' },
   { name: 'vault-size',cmd: NODE, args: ['server/pc/vault-size.mjs', '--watch'], cwd: ROOT, optional: true,
     hint: 'Directive 2.7 — weekly/500-note vault audit vs the OneDrive 5GB tier; verbal alert past the 200MB soft limit or if a note embeds binary' },
+  { name: 'zero',      cmd: PY,   args: [...PY_PREFIX, '-u', 'server/agent-zero/jarvis_bridge.py'], cwd: ROOT, optional: true,
+    hint: 'JARVIS-ZERO (11th profile) — Agent Zero as the autonomous EXECUTOR behind the bus. Hermes plans, Zero executes, outcomes feed the brain reward loop. FAIL-CLOSED: set AGENT_ZERO_ENABLED=1 to arm' },
   { name: 'tv-mcp',    cmd: NODE, args: ['server/tradingview/mcp.mjs'], cwd: ROOT },
   { name: 'tv-quote',  cmd: NODE, args: ['server/tradingview/cdp-quote.mjs'], cwd: ROOT, optional: true,
     hint: 'live chart price relay — launch TradingView with tradingview-mcp-jackson/launch-tv-cdp.ps1 (CDP :9222)' },

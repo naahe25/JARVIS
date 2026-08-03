@@ -7,3 +7,20 @@ node_modules
 # big-brain memory-mapped neuron arrays (Directive 1.4, JARVIS_BRAIN_SCALE=*_MEMMAP):
 # large, machine-local, regenerated every boot — must never be committed.
 **/memmap/
+
+# Ignore the cache folder inside graphify-out
+graphify-out/cache/
+
+# Python bytecode (regenerated; was creating thousands of spurious diffs)
+__pycache__/
+*.pyc
+
+# Agent Zero runtime state (JARVIS-ZERO subsystem) — machine-local, not source
+server/agent-zero/memory/
+server/agent-zero/logs/
+server/agent-zero/tmp/
+server/agent-zero/work_dir/
+
+# skills CLI installs these per-project; reinstallable from Section F of the context file
+.agents/skills/
+
