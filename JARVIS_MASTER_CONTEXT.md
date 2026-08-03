@@ -296,6 +296,28 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-08-03 (session 12, cont.) — RULE 0 LIFECYCLE ENFORCEMENT: 2 finished tasks physically removed from Section C.**
+  Boss caught a direct violation of the Rule 0 task-lifecycle addendum: **[1.1] MongoDB Atlas** and
+  **[1.1] Obsidian Restricted-Mode click** were still listed in Section C as pending even though both were
+  finished and verified in earlier sessions. A finished task left in C reads as still-pending to the next
+  session and risks duplicate effort — exactly what the addendum forbids. Both were deleted from C and the
+  remaining 14 items renumbered sequentially (the list had also drifted to 1,4,5,6… leaving a numbering gap).
+  Verified-done evidence, now recorded here as required:
+  - **[1.1] MongoDB Atlas — DONE.** `MONGODB_URI` is set in `.env`; live connect confirmed
+    (`[db] MongoDB connected · jarvis`), TTL retention indexes created (`vibe_run_ttl` 180d,
+    `chromo_ttl` 365d), write/read round-trip passed, and the Change-Stream→bus bridge verified
+    end-to-end (Atlas insert → `jarvis.signal.confirmed` → `XAUUSD LONG`). Both the Node daemon and the
+    Python GLE connect. `initDb`/`watchSignals` are now actually called at daemon boot (that latent bug
+    was fixed in session 10).
+  - **[1.1] Obsidian Restricted-Mode — DONE.** Community plugins were enabled by the operator; the Local
+    REST API answered **HTTP 200** on `GET /vault/` returning real content (`Graph/`, `JARVIS/`), with the
+    rotated key accepted and the old key correctly rejected (401). ⚠ Live port is **:27123**, not the
+    `:27124` in `data.json` (`ports.insecure` is not honored by the running server) — `.env`
+    `OBSIDIAN_URL` is aligned to 27123.
+  - **[1.13] Self-update — PARTIALLY done, so it correctly REMAINS in Section C** (now task 7, reworded):
+    the flags are already armed (`SELF_UPDATE_ENABLED=1`, `SELF_UPDATE_AUTO_APPLY=1`), but the one
+    supervised live run + HUD commit approval has not happened yet. Arming ≠ proven.
+
 - **2026-08-03 (session 12) — ★ MULTI-ROUND STRATEGY PIPELINE + PROACTIVE ADVISOR + AGENT ZERO FUSION + PERMANENT %TEMP% FIX.**
   Five deliverables this session, all verified green (`node --check` ×4, `tsc --noEmit` EXIT 0):
 
@@ -1400,57 +1422,54 @@ selected. That is by design, not a bug.
 **THE REMAINING ROAD TO FULL COMPLETION — every task, in order (numbered; keep this list authoritative):**
 Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only Boss, see §D) · ⬜ optional.
 
-1. 🟦 **[1.1] MongoDB Atlas live** — create the free M0 cluster + set `MONGODB_URI` (runbook §D). The code
-   path (driver, TTL prune, change-stream, DataSourceBadge flip) is DONE; this only needs the connection
-   string for Performance/Signals to show *real* numbers instead of SIMULATION.
-2. 🟦 **[1.1] Obsidian Restricted-Mode click** — one human click in Obsidian → Community Plugins → trust,
-   so the Local REST API (:27124) answers. No headless bypass exists.
-3. 🟦 **[1.2] Install Vibe-Trading + verify one MCP tool call** — `pip install -U vibe-trading-ai`;
+1. 🟦 **[1.2] Install Vibe-Trading + verify one MCP tool call** — `pip install -U vibe-trading-ai`;
    `vibe-trading init`; `VIBE_ENABLED=1` (+ `VIBE_BIN` if off PATH); in Vibe's `.env` set
    `OPENAI_BASE_URL=http://localhost:3002/v1` (routes through the Hermes shim → GLM-5.2). Then confirm the
    real CLI surface and adjust the ONE seam `callVibeTool()` in `server/vibe/client.mjs` if
    `vibe-trading tool <name> --json -` isn't the actual invocation.
-4. 🟦 **[1.4] Deploy the Hermes 4-tier model stack** — `hermes deploy glm-5.2:cloud`; configure the
+2. 🟦 **[1.4] Deploy the Hermes 4-tier model stack** — `hermes deploy glm-5.2:cloud`; configure the
    opencode-zen (DeepSeek v4 Flash) + openai-codex (gpt-5.6-terra) providers in Hermes;
    `ollama pull ornith-1.0:9b` (offline tier). Router code already picks tiers by complexity.
-5. 🟦 **[1.4] Install nats-server + set runtime env** — start `nats-server`; set `TV_COMPUTER_USE=1` and
+3. 🟦 **[1.4] Install nats-server + set runtime env** — start `nats-server`; set `TV_COMPUTER_USE=1` and
    `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`. (memmap-scale parsing + HDD mapping code is DONE.)
-6. 🟦 **[1.5] Voice sample for Chatterbox cloning** — drop a 10-30s clean WAV at
+4. 🟦 **[1.5] Voice sample for Chatterbox cloning** — drop a 10-30s clean WAV at
    `servers/voice/voice_sample.wav` (path already wired) so the cloned JARVIS voice matches Boss's target.
-7. 🟦 **[1.8] Slack app + bot token** — create the app, add bot scopes (chat:write, channels:history,
+5. 🟦 **[1.8] Slack app + bot token** — create the app, add bot scopes (chat:write, channels:history,
    groups:history), install, set `SLACK_BOT_TOKEN` + `SLACK_CHANNEL`, `/invite` the bot. Bridge code is
    DONE + dormant until the token is set; optional `SLACK_POLL_MS=6000` enables reply flow-back.
-8. 🟩 **[1.10] Verify the desktop computer_use TradingView drawing path** — the entry/TP/SL line-drawing
+6. 🟩 **[1.10] Verify the desktop computer_use TradingView drawing path** — the entry/TP/SL line-drawing
    onto the real TradingView desktop app is coded but UNVERIFIED; needs `TV_COMPUTER_USE=1` + the desktop
    app open to confirm end-to-end. This is the last code-only item (verification, not new code).
-9. 🟦 **[1.13] Arm self-update + one supervised live run** — set `SELF_UPDATE_ENABLED=1`
-   (+ optionally `SELF_UPDATE_AUTO_APPLY=1`), then trigger one real self-update and APPROVE the commit in
-   the HUD to confirm the full plan→stage→apply→verify→operator-commit path (never auto-pushes).
-10. ⬜ **[opt] Broker trade CSV → real behavioral profile** — export real trade history so Vibe's
+7. 🟦 **[1.13] One supervised live self-update run** — the flags are ALREADY armed in `.env`
+   (`SELF_UPDATE_ENABLED=1`, `SELF_UPDATE_AUTO_APPLY=1` — Section B). What remains is the *proof*:
+   trigger one real self-update and APPROVE the commit in the HUD to confirm the full
+   plan→stage→apply→verify→operator-commit path end-to-end (it never auto-pushes). Needs the Hermes
+   model stack (task 2) live so GLM-5.2 can author the change.
+8. ⬜ **[opt] Broker trade CSV → real behavioral profile** — export real trade history so Vibe's
     trade-journal analyzer replaces the neutral default disposition/overtrading/anchoring scores.
-11. ⬜ **[opt] NotebookLM Q&A layer on the OneDrive vault** — verify Google's current API reality first
+9. ⬜ **[opt] NotebookLM Q&A layer on the OneDrive vault** — verify Google's current API reality first
     (no official public push API; Drive sources import as manual-resync snapshots). If viable, a
     schedule-gated `server/notebooklm/` uploader could push the vault export; keep OFF by default.
-12. 🟩 **[F.5] Wire the strategy pipeline into `runConsensus`** — `server/hermes/strategy-pipeline.mjs`
+10. 🟩 **[F.5] Wire the strategy pipeline into `runConsensus`** — `server/hermes/strategy-pipeline.mjs`
     is built + unit-verified, but `daemon.mjs` still uses its older single-pass backtest/validator gates
     (lines ~152-176). Replace them with `runStrategyPipeline({symbol, marketStructure, elitePool,
     alphaFactors, log, evolve})`, pass the real GLE elite pool (from `jarvis.gle.elite`) and the real
     Vibe alpha list, and hook `evolve` back into the GLE for round 4. Publish each elimination to
     Obsidian `JARVIS/Strategies` with its specific failing metric, and persist the winner + its full
     evidence trail to Mongo as the active strategy version. **Needs task 3 (Vibe) live to run end-to-end.**
-13. 🟩 **[F.6] Broaden advisor triggers + surface suggestions in the UI** — `advisor.mjs` currently fires
+11. 🟩 **[F.6] Broaden advisor triggers + surface suggestions in the UI** — `advisor.mjs` currently fires
     on trade outcome + halt. Add: new signal confirmed, consensus complete, brain cognitive-escalation,
     vault-size warning, self-update awaiting approval, GLE new elite, JARVIS-ZERO task complete. Then add
     a HUD/TRADING panel subscribing to `jarvis.advisor.suggestion` showing the ranked actions + follow-on
     effects with one-tap accept (accept = operator decision; the advisor still never self-executes).
-14. 🟩 **[F.2] Wire the mapped-but-unwired skill integrations** — several installed skills are documented
+12. 🟩 **[F.2] Wire the mapped-but-unwired skill integrations** — several installed skills are documented
     in §F but not yet called by JARVIS code: `codebase-memory-mcp` for code lookups, `agent-reach`/
     `firecrawl` for JARVIS-NEWS real web research, `ui-ux-pro-max` + 21st.dev MCP for UI generation,
     `capability-evolver` for self-improvement proposals. Wire each into the profile that should own it.
-15. 🟦 **[security] Rotate the 2 exposed API keys** — the Firecrawl (`fc-…`) and 21st.dev (`21st_sk_…`)
+13. 🟦 **[security] Rotate the 2 exposed API keys** — the Firecrawl (`fc-…`) and 21st.dev (`21st_sk_…`)
     keys were pasted in chat, so treat both as compromised: regenerate in each dashboard and update the
     `.env` credentials block (`.env` is git-ignored, so no history rewrite is needed).
-16. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
+14. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
     whole system, watch the BRAIN screen's `SelfImprovementLoop` prove the loop live (reward flowing,
     pred-error falling, concepts journaling, elites applying, agents brain-informed), confirm every screen
     shows live/db provenance, and declare the project complete.
