@@ -30,3 +30,4 @@ graphify-out/*.json
 graphify-out/*.html
 graphify-out/GRAPH_REPORT.md
 graphify-out/2026-*/
+graphify-out/cache/
