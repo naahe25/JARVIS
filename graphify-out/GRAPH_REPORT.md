@@ -1,16 +1,16 @@
 # Graph Report - JARVIS  (2026-08-03)
 
 ## Corpus Check
-- 3804 files · ~6,628,320 words
+- 3804 files · ~6,628,957 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 39472 nodes · 71767 edges · 2922 communities (2534 shown, 388 thin omitted)
+- 39473 nodes · 71768 edges · 2963 communities (2565 shown, 398 thin omitted)
 - Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 7708 edges (avg confidence: 0.61)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c9c55761`
+- Built from commit: `c1159eb3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2127,23 +2127,34 @@
 - proxyVertexE2E.test.js
 - Evolver
 - select.js
+- _resolve_color_mode
 - explore.js
 - skill2gepAudit.js
 - stakeBootstrap.js
+- get_safe_next_url
+- isInteractiveElement
 - utils.js
+- test_http_auth_csrf.py
 - cliContracts.test.js
 - gitOps.js
 - skill2recipes.js
 - _0x126ce4
+- search
+- backup.py
 - kiro.js
 - mutation.js
 - github.js
+- _10_update_check.py
 - checkChangelog.test.js
 - recallVerifyReport.test.js
 - cli.js
+- .create_backup
 - enrich.js
+- .test_patterns
+- Path
 - TaskMonitor
 - lifecycleForceUpdateTrigger.test.js
+- s
 - package.json
 - build_binaries.js
 - dispatch.js
@@ -2152,6 +2163,7 @@
 - usage.js
 - refresh_stars_badge.js
 - require
+- keywords
 - a2aProtocol.test.js
 - forceUpdateFailureCodes.test.js
 - forceUpdateKeepList.test.js
@@ -2161,7 +2173,11 @@
 - atpTaskPickup.js
 - hub.js
 - agentRunner.js
+- startBrowserScreenshotPreview
 - candidates.js
+- eventDeliveryDynamicIdentity.test.js
+- proxyGeminiUpstream.test.js
+- BM25
 - harness-governance-check.js
 - oauthLogin.js
 - portable.test.js
@@ -2171,34 +2187,60 @@
 - forceUpdateConcurrencyGuard.test.js
 - autoDistillConv.test.js
 - solidifyIntegration.test.js
+- skill-e2e-benchmark-providers.test.ts
 - YouTube (yt-dlp)
+- W
 - evolver-session-end.js
+- gep_append_event.js
 - signals.js
 - triggerShift.test.js
+- Path
+- Tools
 - skillPublisher.js
 - issue562InertGeneBan.test.js
+- ke
+- index.mjs
 - loopMode.test.js
 - heartbeatSignalsHandler.js
 - claimNudge.js
 - curriculum.js
+- BackupInspect
 - reflection.js
+- BackupPreviewGrouped
 - forceUpdateMidCopyWedge.test.js
+- BackupRestore
 - runtimePaths.test.js
+- BackupRestorePreview
 - opencode.js
 - _lockPaths.js
 - learningSignals.js
+- BackupTest
+- heartbeatResilienceRound6.test.js
 - sessionEndHook.test.js
 - skillDistiller.test.js
 - trajectoryMarkedSessionGate.test.js
+- main
+- .get_default_backup_metadata
 - dependencies
 - files
 - 社交媒体 & 社区
 - suggest_version.js
+- _extract_references
+- is_chat_override_allowed
+- time-travel-store.js
 - cliAutobuyPrompt.test.js
 - evolveHub.test.js
+- generate_design_brief
+- tokens.py
 - resetLocalSecret.test.js
 - skill2recipes.test.js
 - trajectoryExport.test.js
+- te
+- gt
+- skill-e2e-autoplan-chain.test.ts
+- hr
+- liteparse_worker.py
+- format_slash_command
 - narrativeMemory.js
 - openPRRegistry.js
 - curriculum.test.js
@@ -2301,7 +2343,6 @@
 - sync-dedup.test.js
 - a2a_ingest.js
 - forceUpdateLastUpdateReport.test.js
-- assetCallLog.js
 - scripts
 - assetStore.filelock.test.js
 
@@ -2324,10 +2365,10 @@
   .claude/skills/capability-evolver/src/gep/policyCheck.js → server/agent-zero/webui/vendor/ace-min/worker-coffee.js
 - `E()` --indirect_call--> `Qi()`  [INFERRED]
   .claude/skills/capability-evolver/src/webui/client/vendor/echarts.min.js → server/agent-zero/webui/vendor/alpine/alpine.min.js
-- `close()` --indirect_call--> `resolve()`  [INFERRED]
-  .claude/skills/capability-evolver/test/lifecycleProxyHealth.test.js → server/agent-zero/webui/js/transformers@3.0.2.js
-- `waitFor()` --indirect_call--> `resolve()`  [INFERRED]
-  .claude/skills/capability-evolver/test/proxyEventDeliveryBridge.test.js → server/agent-zero/webui/js/transformers@3.0.2.js
+- `fakeSpawn()` --indirect_call--> `code()`  [INFERRED]
+  .claude/skills/capability-evolver/test/autoDistillConv.test.js → server/agent-zero/webui/vendor/marked/marked.esm.js
+- `waitForChild()` --indirect_call--> `code()`  [INFERRED]
+  .claude/skills/capability-evolver/test/canonicalIdentityLock.test.js → server/agent-zero/webui/vendor/marked/marked.esm.js
 
 ## Import Cycles
 - 1-file cycle: `server/agent-zero/helpers/dotenv.py -> server/agent-zero/helpers/dotenv.py`
@@ -2340,7 +2381,7 @@
 - 3-file cycle: `brain/__init__.py -> brain/brain.py -> brain/neurons.py -> brain/__init__.py`
 - 3-file cycle: `brain/__init__.py -> brain/brain.py -> brain/synapses.py -> brain/__init__.py`
 
-## Communities (2922 total, 388 thin omitted)
+## Communities (2963 total, 398 thin omitted)
 
 ### Community 0 - "engine.ts"
 Cohesion: 0.14
@@ -2351,8 +2392,8 @@ Cohesion: 0.08
 Nodes (43): COLL, DB_NAME, dbConfigured(), ensureRetention(), getActiveSignal(), getDb(), getGenerations(), getRecentSignals() (+35 more)
 
 ### Community 2 - "evaluate"
-Cohesion: 0.12
-Nodes (21): App(), AppFrame(), advanceTrade(), annObj, CONCEPT_POOL, confirmSignal(), makeSignal(), nextConfirmIn (+13 more)
+Cohesion: 0.13
+Nodes (20): App(), AppFrame(), advanceTrade(), annObj, CONCEPT_POOL, confirmSignal(), makeSignal(), nextConfirmIn (+12 more)
 
 ### Community 3 - "J.A.R.V.I.S. — Complete Setup Manual (Zero to Running)"
 Cohesion: 0.15
@@ -2367,12 +2408,12 @@ Cohesion: 0.09
 Nodes (24): @react-three/fiber, PlexusCanvas(), ProfileNode(), rowX(), dotTexture(), PlexusProps, PlexusSphere(), OrbCanvas() (+16 more)
 
 ### Community 6 - "daemon.mjs"
-Cohesion: 0.23
-Nodes (13): GleGenerations(), dbGet(), dbReady(), probeDb(), fetchGenerations(), GleGeneration, hydrateFromDb(), toStoreSignal() (+5 more)
+Cohesion: 0.22
+Nodes (14): GleGenerations(), dbGet(), dbReady(), probeDb(), fetchGenerations(), GleGeneration, hydrateFromDb(), toStoreSignal() (+6 more)
 
 ### Community 7 - "scripts"
-Cohesion: 0.10
-Nodes (23): OutputPanel(), SelfUpdateApproval(), DirEntry, ListResult, pc, probePc(), ReadResult, SelfUpdateResult (+15 more)
+Cohesion: 0.11
+Nodes (21): DirEntry, ListResult, pc, probePc(), ReadResult, SelfUpdateResult, TerminalResult, VaultGroup (+13 more)
 
 ### Community 8 - "router.js"
 Cohesion: 0.07
@@ -2384,7 +2425,7 @@ Nodes (27): evaluate(), getState(), getVisibleRange(), manageIndicator(), scroll
 
 ### Community 10 - "compilerOptions"
 Cohesion: 0.01
-Nodes (236): Agents, ApiHandler, ApiFilesGet, ApiHandler, GetBanners, ApiHandler, API endpoint for Welcome Screen banners.     Add checks as extension scripts in, CacheReset (+228 more)
+Nodes (263): _agent_profile_labels(), ApiHandler, Request, SetAgentProfile, Agents, ApiHandler, ApiFilesGet, ApiHandler (+255 more)
 
 ### Community 11 - "useStore.ts"
 Cohesion: 0.07
@@ -2403,8 +2444,8 @@ Cohesion: 0.17
 Nodes (19): appendBehaviorProfile(), appendBrainConcept(), appendElite(), appendNote(), appendSignal(), appendTaskHistory(), _fmt(), _num() (+11 more)
 
 ### Community 15 - "getClient"
-Cohesion: 0.11
-Nodes (21): converseAgent(), ConverseArgs, ConverseResult, checkMic(), MicStatus, speechSupported(), startVoice(), VoiceHandlers (+13 more)
+Cohesion: 0.12
+Nodes (20): converseAgent(), ConverseArgs, ConverseResult, MicStatus, speechSupported(), startVoice(), VoiceHandlers, VoiceSession (+12 more)
 
 ### Community 16 - "connection.js"
 Cohesion: 0.16
@@ -2420,7 +2461,7 @@ Nodes (15): clamp_gene(), Any, random_genome(), Chromosome — one candidate gen
 
 ### Community 19 - "Decision Tree — Which Tool When"
 Cohesion: 0.03
-Nodes (78): RFC-3986, ALL_COMMANDS, allCmds, buildUnknownCommandError(), canonicalizeCommand(), COMMAND_ALIASES, COMMAND_DESCRIPTIONS, descKeys (+70 more)
+Nodes (72): RFC-3986, BrowserState, resetModifications(), ALL_COMMANDS, allCmds, buildUnknownCommandError(), canonicalizeCommand(), COMMAND_ALIASES (+64 more)
 
 ### Community 20 - "run.py"
 Cohesion: 0.09
@@ -2444,7 +2485,7 @@ Nodes (9): _apply_process_limits(), GLERunner, Runs the Genetic Learning Engine 
 
 ### Community 25 - "mcp.mjs"
 Cohesion: 0.01
-Nodes (206): LoopData, ExampleExtension, Extension, InitialMessage, Extension, Add an initial greeting message when first user message is processed.         Ca, LoadProfileSettings, Extension (+198 more)
+Nodes (243): ScanResult, Agent, LoopData, Any, BaseMessage, Enum, Message, MessageContent (+235 more)
 
 ### Community 26 - "cdp-quote.mjs"
 Cohesion: 0.11
@@ -2456,7 +2497,7 @@ Nodes (9): evaluate(), FitnessReport, _hash_seed(), Any, Fitness — the directi
 
 ### Community 28 - "self-update.mjs"
 Cohesion: 0.02
-Nodes (125): UserMessage, MessageAsync, Message, Message, ApiHandler, Request, ApiHandler, Output (+117 more)
+Nodes (115): UserMessage, MessageAsync, Message, Message, ApiHandler, Request, ApiHandler, Output (+107 more)
 
 ### Community 29 - "evaluateAsync"
 Cohesion: 0.23
@@ -2491,8 +2532,8 @@ Cohesion: 0.18
 Nodes (16): connect(), findChartTarget(), getBottomBar(), getChartApi(), getChartCollection(), getMainSeriesBars(), KNOWN_PATHS, verifyAndReturn() (+8 more)
 
 ### Community 37 - "scalper-run.js"
-Cohesion: 0.13
-Nodes (25): BrainDashboard(), ContextFabric(), ROWS, LiveSignal(), NextEntry(), pct(), VibeResearch(), COLS (+17 more)
+Cohesion: 0.12
+Nodes (28): BrainDashboard(), ContextFabric(), ROWS, LiveSignal(), NextEntry(), OutputPanel(), SelfUpdateApproval(), pct() (+20 more)
 
 ### Community 38 - "BiologicalBrain"
 Cohesion: 0.22
@@ -2508,7 +2549,7 @@ Nodes (10): loadConfig(), saveConfig(), SaveResult, Accordion(), BROKERS, inp, M
 
 ### Community 41 - "setup_obsidian.mjs"
 Cohesion: 0.02
-Nodes (91): Enum, re_search_session_id(), ExampleTool, ResponseTool, ApiResetChat, ApiHandler, Request, HandleInterventionException (+83 more)
+Nodes (70): ExampleTool, ResponseTool, ApiResetChat, ApiHandler, Request, ApiHandler, SchedulerTick, HandleCriticalException (+62 more)
 
 ### Community 42 - "index.js"
 Cohesion: 0.26
@@ -2519,8 +2560,8 @@ Cohesion: 0.24
 Nodes (7): ROOT, byId, PROFILES, offlineMode(), pickTier(), scoreComplexity(), TIERS
 
 ### Community 44 - "chatterbox_server.py"
-Cohesion: 0.02
-Nodes (153): AgentContext, datetime, Log, ApiLogGet, ApiHandler, Request, ApiMessage, ApiHandler (+145 more)
+Cohesion: 0.03
+Nodes (128): AgentContext, datetime, Exception, Log, Request, ApiHandler, Request, Stop (+120 more)
 
 ### Community 45 - "gen_profiles.mjs"
 Cohesion: 0.17
@@ -2540,7 +2581,7 @@ Nodes (9): boot(), c, children, log(), procs, [PY, ...PY_PREFIX], PY_RAW, ROOT (
 
 ### Community 49 - "DesktopSessionManager"
 Cohesion: 0.02
-Nodes (145): EmailMessage, IMAPClient, InlineKeyboardMarkup, Request, EditWorkDirFile, load_file(), ApiHandler, Output (+137 more)
+Nodes (169): EmailMessage, IMAPClient, InlineKeyboardMarkup, Request, delete_file(), DeleteWorkDirFile, ApiHandler, Output (+161 more)
 
 ### Community 50 - "config.mjs"
 Cohesion: 0.29
@@ -2559,8 +2600,8 @@ Cohesion: 0.20
 Nodes (9): Equity Curve Assessment, Key Metrics, Step 1: Gather Data, Step 2: Capture Visuals, Step 3: Analyze, Step 4: Generate Report, Step 5: Suggest Improvements, Strategy Performance Report (+1 more)
 
 ### Community 55 - "Multi-Symbol Scanner"
-Cohesion: 0.15
-Nodes (19): HexCard(), CommandBar(), SCREENS, Shell(), Sidebar(), StatusBar(), StatusBox(), BrainScreen() (+11 more)
+Cohesion: 0.16
+Nodes (18): HexCard(), CommandBar(), SCREENS, Shell(), Sidebar(), StatusBar(), StatusBox(), BrainScreen() (+10 more)
 
 ### Community 56 - "Strategy Performance Report"
 Cohesion: 0.33
@@ -2595,8 +2636,8 @@ Cohesion: 0.24
 Nodes (4): BrainRunner, payload_to_json(), NATS-down fallback for the same three inbound channels: the daemon's         fi, R-STDP hook: a closed trade injects reward into the motor pathways.
 
 ### Community 65 - "Population"
-Cohesion: 0.15
-Nodes (11): A. PROJECT OVERVIEW (brief summary + current state), B. COMPLETED STEPS CHANGELOG (exactly what has been done), C. NEXT IMMEDIATE STEPS (exact tasks next), D. OPERATOR (BOSS) RUNBOOK — blockers a session cannot do alone, E. KEY FILES MAP, F.0 — Already installed & verified in earlier sessions (do NOT reinstall unless on a fresh box), F.1 — Session-12 batch: ALL INSTALLED ✅ VERIFIED — exact commands that actually worked, F.1b — Verified final state (session 12) (+3 more)
+Cohesion: 0.14
+Nodes (12): A. PROJECT OVERVIEW (brief summary + current state), B. COMPLETED STEPS CHANGELOG (exactly what has been done), C. NEXT IMMEDIATE STEPS (exact tasks next), D. OPERATOR (BOSS) RUNBOOK — blockers a session cannot do alone, E. KEY FILES MAP, F.0 — Already installed & verified in earlier sessions (do NOT reinstall unless on a fresh box), F.1 — Session-12 batch: ALL INSTALLED ✅ VERIFIED — exact commands that actually worked, F.1b — ✅ %TEMP% FRAGILITY PERMANENTLY FIXED (session 13) — audited 0 fragile / 5 durable (+4 more)
 
 ### Community 66 - "Contributing"
 Cohesion: 0.29
@@ -2676,99 +2717,99 @@ Nodes (3): outPath, t, targets
 
 ### Community 87 - ".to_row"
 Cohesion: 0.02
-Nodes (113): Artifact, ASGIApp, Middleware, OptionT, ProvidersFO, AgentContextType, NotificationCreate, ApiHandler (+105 more)
+Nodes (133): Artifact, ASGIApp, Middleware, OptionT, ProvidersFO, AgentContextType, NotificationCreate, ApiHandler (+125 more)
 
 ### Community 88 - "tradingview"
 Cohesion: 0.06
-Nodes (72): assertRecommendationQuality(), browseBin, copyDirSync(), createEvalCollector(), createTestWorktree(), describeIfSelected(), describeWithWorktree(), dumpOutcomeDiagnostic() (+64 more)
+Nodes (67): assertRecommendationQuality(), browseBin, copyDirSync(), createEvalCollector(), describeIfSelected(), dumpOutcomeDiagnostic(), finalizeEvalCollector(), logCost() (+59 more)
 
 ### Community 89 - "initialize_agent"
 Cohesion: 0.03
-Nodes (100): AuditEntry, initAuditLog(), writeAuditEntry(), toUpstreamConfig(), redactProxyUrl(), redactUpstream(), buildPtyClearCookie(), buildPtySetCookie() (+92 more)
+Nodes (124): AuditEntry, initAuditLog(), writeAuditEntry(), MetaCommandOpts, Lease, LEASE_TTL_MS, leaseCount(), leases (+116 more)
 
 ### Community 92 - "react-dom"
 Cohesion: 0.02
-Nodes (160): ak(), ao(), AS(), au(), aV(), aw(), Ax(), be() (+152 more)
+Nodes (98): AS(), au(), Ax(), be(), BG(), bh(), bo(), bu() (+90 more)
 
 ### Community 93 - "@react-three/postprocessing"
-Cohesion: 0.02
-Nodes (14): Ae, B, De, et, Fe, ke, Ne, ni (+6 more)
+Cohesion: 0.10
+Nodes (3): Fe, Qe, remove()
 
 ### Community 100 - "artifact_editor.py"
-Cohesion: 0.03
-Nodes (71): LogItem, Request, MemoryDashboard, ApiHandler, Document, Request, Get the current memory subdirectory from the active context., Get available memory subdirectories. (+63 more)
+Cohesion: 0.02
+Nodes (104): ProgressUpdate, LogPlainResponses, Any, Extension, LiveResponse, Extension, _lazy_mark_dirty_all(), _lazy_mark_dirty_for_context() (+96 more)
 
 ### Community 101 - "LoopData"
 Cohesion: 0.03
-Nodes (117): qt, zt, g(), l(), A(), Ae(), B(), bi() (+109 more)
+Nodes (121): qt, zt, g(), l(), A(), Ae(), B(), bi() (+113 more)
 
 ### Community 102 - "PlexusSphere.tsx"
 Cohesion: 0.06
 Nodes (63): _claim_shutdown_request(), _claim_url_intents(), cleanup_stale_runtime_state(), _clear_shutdown_request(), _coerce_pid(), collect_desktop_status(), _desktop_exec(), _desktop_exec_arg() (+55 more)
 
 ### Community 103 - "PlexusScene.tsx"
-Cohesion: 0.02
-Nodes (76): description, Field, ApiTerminateChat, ApiHandler, Request, Poll, ApiHandler, Request (+68 more)
+Cohesion: 0.03
+Nodes (77): description, Field, ApiMessage, ApiHandler, Request, Poll, ApiHandler, Request (+69 more)
 
 ### Community 104 - "lib"
 Cohesion: 0.05
 Nodes (64): ConnectionNotFoundError, _HandlerExecution, Any, AsyncServer, ConnectionIdentity, Fan-out a request to all active connections and aggregate responses., Build an error response, optionally invoke the ack callback, and return., Return connection identities for a user; single-user default returns all. (+56 more)
 
 ### Community 105 - "include"
-Cohesion: 0.03
-Nodes (28): a(), bt(), convertHandlerReturnTypeToMapOfTensors(), cr(), d(), e(), Et(), ft() (+20 more)
+Cohesion: 0.04
+Nodes (19): a(), bt(), convertHandlerReturnTypeToMapOfTensors(), cr(), Et(), ft(), i(), kn() (+11 more)
 
 ### Community 106 - "cdp-quote.mjs"
-Cohesion: 0.16
-Nodes (17): makeBus(), match(), analyse(), CDP_PORT, ema(), EMA_FAST, EMA_SLOW, ensureClient() (+9 more)
+Cohesion: 0.15
+Nodes (18): makeBus(), match(), analyse(), CDP_PORT, ema(), EMA_FAST, EMA_SLOW, ensureClient() (+10 more)
 
 ### Community 107 - "PrintStyle"
 Cohesion: 0.03
-Nodes (87): _0x108a1b, _0x1497ff(), _0x14baba(), _0x1526d6(), _0x17ca6e(), _0x188d75(), _0x197584(), _0x19dd03 (+79 more)
+Nodes (90): _0x108a1b, _0x1497ff(), _0x14baba(), _0x1526d6(), _0x16b45c(), _0x17ca6e(), _0x188d75(), _0x197584() (+82 more)
 
 ### Community 108 - "test_browser_agent_regressions.py"
 Cohesion: 0.02
-Nodes (70): Output, Request, Output, Request, Output, Request, Output, Request (+62 more)
+Nodes (60): Output, Request, Output, Request, Output, Request, Output, Request (+52 more)
 
 ### Community 109 - "document_store.py"
-Cohesion: 0.02
-Nodes (41): ba, bs, ci, de, di, ds, ea, Ee() (+33 more)
+Cohesion: 0.03
+Nodes (34): ba, bs, ci, di, ds, ea, Ee(), eo (+26 more)
 
 ### Community 110 - ".warning"
-Cohesion: 0.05
-Nodes (87): BuildEnvOptions, buildSpawnEnv(), CappedRead, formatUsage(), handleList(), handleRm(), handleRun(), handleShow() (+79 more)
+Cohesion: 0.08
+Nodes (48): BuildEnvOptions, buildSpawnEnv(), CappedRead, formatUsage(), handleList(), handleRm(), handleRun(), handleShow() (+40 more)
 
 ### Community 111 - "commands.py"
 Cohesion: 0.03
-Nodes (89): CallbackQuery, BrowserPlaywrightCacheMigration, _log_cache_migration_result(), _migrate_cache_safely(), Any, Extension, Thread, _start_background_cache_migration() (+81 more)
+Nodes (86): CallbackQuery, BrowserPlaywrightCacheMigration, _log_cache_migration_result(), _migrate_cache_safely(), Any, Extension, Thread, _start_background_cache_migration() (+78 more)
 
 ### Community 112 - "ws_runtime.py"
 Cohesion: 0.07
 Nodes (103): _add_explicit_series(), _apply_chart_options(), _bool_value(), _cell_has_content(), _cell_indices(), _cell_ref(), _cell_value(), _chart_anchor() (+95 more)
 
 ### Community 113 - ".error"
-Cohesion: 0.03
-Nodes (52): BackupCreate, ApiHandler, Request, BackupGetDefaults, ApiHandler, Request, BackupInspect, ApiHandler (+44 more)
+Cohesion: 0.18
+Nodes (11): BackupService, Core backup and restore service for Agent Zero.      Features:     - JSON-based, Get current Agent Zero version, Resolve pattern path to absolute system path (now patterns are already absolute), Path, test_create_backup_uses_unlimited_pattern_scan(), test_default_backup_patterns_exclude_time_travel_history(), test_pattern_scan_can_run_without_file_limit() (+3 more)
 
 ### Community 114 - "Response"
-Cohesion: 0.04
-Nodes (29): Agent, AgentConfig, Any, BaseMessage, Exception, Message, MessageContent, ChatGet (+21 more)
+Cohesion: 0.05
+Nodes (78): Ad(), ag(), ak(), ao(), bf(), Cf(), cg(), Cm() (+70 more)
 
 ### Community 115 - "WsResult"
 Cohesion: 0.09
-Nodes (94): A(), an(), ar(), at(), b(), bn(), Br(), C() (+86 more)
+Nodes (90): A(), an(), ar(), at(), b(), bn(), Br(), C() (+82 more)
 
 ### Community 116 - "._call"
 Cohesion: 0.05
-Nodes (74): zn, S(), a(), an(), ar(), At(), bn(), C() (+66 more)
+Nodes (73): zn, S(), a(), an(), ar(), At(), bn(), C() (+65 more)
 
 ### Community 117 - "Extension"
 Cohesion: 0.06
-Nodes (84): AbstractEventLoop, Request, active_launcher_gateway_sid(), _active_launcher_gateway_sid_locked(), _active_launcher_gateways_locked(), all_host_browser_metadata(), _bounded_gateway_status(), _candidate_sids_for_context_locked() (+76 more)
+Nodes (75): AbstractEventLoop, Request, active_launcher_gateway_sid(), _active_launcher_gateway_sid_locked(), _active_launcher_gateways_locked(), all_host_browser_metadata(), _bounded_gateway_status(), _candidate_sids_for_context_locked() (+67 more)
 
 ### Community 118 - "Agent"
-Cohesion: 0.04
-Nodes (63): Disconnect, ApiHandler, Request, Disconnect WhatsApp account by stopping bridge and clearing session., ApiHandler, Request, QrCode, WhatsApp QR code pairing endpoint. (+55 more)
+Cohesion: 0.05
+Nodes (49): Request, Request, Request, ApiHandler, Request, TestConnection, _bridge_dependency_names(), _BridgeProcess (+41 more)
 
 ### Community 119 - "model_config.py"
 Cohesion: 0.07
@@ -2780,27 +2821,27 @@ Nodes (43): Arbitrary Values, Aspect Ratio, Background Colors, Border Color, Bor
 
 ### Community 121 - "worker-yaml.js"
 Cohesion: 0.03
-Nodes (45): context_id(), SimpleNamespace, test_browser_dom_helper_clicks_content_ref_inside_iframe(), test_browser_extension_manager_exposes_openable_manifest_ui(), test_browser_extension_manager_extracts_crx3_zip_payload(), test_browser_extension_manager_parses_web_store_urls(), test_browser_extension_manager_skips_same_version_reinstall(), test_browser_extension_storage_uses_plugin_user_path() (+37 more)
+Nodes (48): dict, BrowserPage, context_id(), SimpleNamespace, test_browser_dom_helper_clicks_content_ref_inside_iframe(), test_browser_extension_manager_exposes_openable_manifest_ui(), test_browser_extension_manager_extracts_crx3_zip_payload(), test_browser_extension_manager_parses_web_store_urls() (+40 more)
 
 ### Community 122 - "self_update_manager.py"
-Cohesion: 0.04
-Nodes (87): build_config_from_preset(), _clean_preset_for_file(), clean_presets_for_file(), config_to_preset(), _deep_merge_dict(), _ensure_default_preset(), _fallback_presets(), get_chat_providers() (+79 more)
+Cohesion: 0.05
+Nodes (81): build_config_from_preset(), _clean_preset_for_file(), clean_presets_for_file(), config_to_preset(), _deep_merge_dict(), _ensure_default_preset(), _fallback_presets(), get_chat_providers() (+73 more)
 
 ### Community 123 - "SecretsManager"
-Cohesion: 0.04
-Nodes (52): _agent_profile_labels(), ApiHandler, Request, SetAgentProfile, Extension, StateSync, Extension, StateSync (+44 more)
+Cohesion: 0.05
+Nodes (63): Extension, StateSync, Extension, StateSync, Extension, StateSync, command_names(), _describe_project() (+55 more)
 
 ### Community 124 - "persist_chat.py"
-Cohesion: 0.04
-Nodes (42): Server, ImageGet, ApiHandler, Request, Return appropriate icon for file type, Return fallback icon from public directory, Resolve a requested image path and keep it inside Agent Zero's base dir., _resolve_allowed_image_path() (+34 more)
+Cohesion: 0.10
+Nodes (20): Server, _env_float(), _env_int(), get_health_probe_host(), Event, _run_server_attempt(), run_uvicorn_with_retries(), _serve_uvicorn() (+12 more)
 
 ### Community 125 - "WsHandler"
-Cohesion: 0.05
-Nodes (41): Simple echo handler used for foundational testing., WsHello, _check_security(), RuntimeError, Base class for WebSocket handlers loaded from api/ directories.      Mirrors Api, Late-bind (or rebind) the manager and optionally the namespace., Handle an incoming event.          Return a dict to include in the acknowledgeme, Dispatch *event* to every connected sid's activated handlers and         aggrega (+33 more)
+Cohesion: 0.04
+Nodes (59): Simple echo handler used for foundational testing., WsHello, _check_security(), _default_port_for_scheme(), _error_response(), normalize_origin(), _parse_host_header(), Any (+51 more)
 
 ### Community 126 - "messages.js"
-Cohesion: 0.04
-Nodes (67): _collect_response_ids(), _convert_v080_chats(), _delete_provider_responses_for_chat(), _deserialize_agent_config(), _deserialize_agents(), _deserialize_context(), _deserialize_log(), export_json_chat() (+59 more)
+Cohesion: 0.05
+Nodes (57): _collect_response_ids(), _convert_v080_chats(), _delete_provider_responses_for_chat(), _deserialize_agent_config(), _deserialize_agents(), _deserialize_context(), _deserialize_log(), export_json_chat() (+49 more)
 
 ### Community 127 - "models.py"
 Cohesion: 0.06
@@ -2808,7 +2849,7 @@ Nodes (38): DirtyJson, parse(), Pop from the parsing stack and mark completed on
 
 ### Community 128 - "se"
 Cohesion: 0.01
-Nodes (181): regenerateAndValidate(), aa, additionalImplementations(), adjustPadAndReturnShape(), adjustPadsBasedOnAutoPad(), al, appendVariableUniforms(), as (+173 more)
+Nodes (160): regenerateAndValidate(), aa, additionalImplementations(), adjustPadAndReturnShape(), adjustPadsBasedOnAutoPad(), al, appendVariableUniforms(), as (+152 more)
 
 ### Community 129 - "Any"
 Cohesion: 0.08
@@ -2819,48 +2860,52 @@ Cohesion: 0.09
 Nodes (63): a(), an(), at(), B(), bn(), Bt(), cn(), ct() (+55 more)
 
 ### Community 131 - "WsManager"
-Cohesion: 0.05
-Nodes (15): b, c(), g(), h(), L(), o(), q, r() (+7 more)
+Cohesion: 0.10
+Nodes (5): g(), q, r(), t, xt()
 
 ### Community 132 - "Memory"
 Cohesion: 0.10
 Nodes (66): apply_stash(), AttemptLogger, build_default_backup_name(), checkout_target_release(), _clean_directory_entries(), _clean_gnupg_agent_entries(), clean_repo_worktree(), clean_transient_desktop_agent_state() (+58 more)
+
+### Community 133 - "extension.py"
+Cohesion: 0.04
+Nodes (5): BrowserManager, handleChromiumDisconnect(), resolveDisconnectCause(), shouldEnableChromiumSandbox(), RefEntry
 
 ### Community 134 - "test_tool_action_contracts.py"
 Cohesion: 0.06
 Nodes (70): adjustMarkdownRender(), adjustStepContent(), appendToMessageGroup(), bindMessageWindow(), captureMessageExpansionState(), captureMessageWindowAnchor(), convertFilePaths(), convertHTML() (+62 more)
 
 ### Community 135 - "Tool"
-Cohesion: 0.09
-Nodes (19): ABC, Any, create_connection(), MCPConnection, MCPConnectionHTTP, MCPConnectionSSE, MCPConnectionStdio, Lightweight connection handling for MCP servers. (+11 more)
+Cohesion: 0.06
+Nodes (38): ABC, Any, Any, Path, Anthropic, create_connection(), MCPConnection, MCPConnectionHTTP (+30 more)
 
 ### Community 136 - "docker_release_plan.py"
-Cohesion: 0.07
-Nodes (27): Any, Helper wrapper for standardized handler results.      Instances are converted to, WsResult, Any, WsConnector, get_context_log_entries(), get_context_log_entry_count(), log_entry_to_connector_event() (+19 more)
+Cohesion: 0.06
+Nodes (32): Any, Helper wrapper for standardized handler results.      Instances are converted to, WsResult, Any, WsConnector, get_context_log_entries(), get_context_log_entry_count(), log_entry_to_connector_event() (+24 more)
 
 ### Community 137 - "h"
-Cohesion: 0.03
-Nodes (19): Is(), addSymbol(), adjustPoolAttributes(), at, cn, constructor(), hn, ie (+11 more)
+Cohesion: 0.05
+Nodes (8): gi, hn, L(), mn(), q, r(), registerMLContext(), xi
 
 ### Community 138 - "p"
 Cohesion: 0.08
-Nodes (42): AsyncCallbackManagerForLLMRun, CallbackManagerForLLMRun, ChatGenerationChunk, Embeddings, ProviderModelType, LiteLLMTransport, RateLimiter, approximate_prompt_tokens() (+34 more)
+Nodes (37): AsyncCallbackManagerForLLMRun, CallbackManagerForLLMRun, ChatGenerationChunk, Embeddings, ProviderModelType, RateLimiter, approximate_tokens(), _adjust_call_args() (+29 more)
 
 ### Community 140 - "virtual_desktop.py"
 Cohesion: 0.07
 Nodes (57): _add_loaded_skill_name(), _FakeAgent, _FakeContext, _FakeExtension, _FakeLoadedSkillAgent, _FakeResponse, _FakeSkill, _FakeTool (+49 more)
 
 ### Community 141 - "_BrowserRuntimeCore"
-Cohesion: 0.04
-Nodes (23): ae(), ce, f, fromImage(), fromMLTensor(), g(), J(), ne (+15 more)
+Cohesion: 0.03
+Nodes (25): Is(), addSymbol(), ae(), ce, constructor(), f, fe(), fromGpuBuffer() (+17 more)
 
 ### Community 142 - "CodeExecution"
-Cohesion: 0.04
-Nodes (38): ai, an(), ar(), bn(), build(), dn(), fi, fn() (+30 more)
+Cohesion: 0.03
+Nodes (44): ai, an(), ar(), bn(), dn(), En(), er, fi (+36 more)
 
 ### Community 143 - "test_office_document_store.py"
-Cohesion: 0.04
-Nodes (16): data(), ensureValid(), er, fromGpuBuffer(), getData(), gpuBuffer(), mlTensor(), nr() (+8 more)
+Cohesion: 0.05
+Nodes (9): data(), ensureValid(), getData(), gpuBuffer(), mlTensor(), o(), or(), reshape() (+1 more)
 
 ### Community 144 - "o"
 Cohesion: 0.07
@@ -2871,24 +2916,24 @@ Cohesion: 0.11
 Nodes (61): build_default_backup_name(), durable_self_update_supports_latest(), _filter_selector_supported_tags(), _format_branch_head_version(), _format_latest_release_label(), _format_latest_selector_label(), get_available_branch_values(), get_available_branches() (+53 more)
 
 ### Community 146 - "ComputerUseRemote"
-Cohesion: 0.06
-Nodes (38): LogPlainResponses, Any, Extension, MaskHistoryContent, Extension, Recursively mask secrets in message content., LiveResponse, Extension (+30 more)
+Cohesion: 0.05
+Nodes (71): at(), aw(), ay(), B(), bi(), bp(), bv(), dg() (+63 more)
 
 ### Community 147 - "FetchedDocument"
-Cohesion: 0.06
-Nodes (29): FetchedDocument, Fetched document bytes plus metadata needed by parsers., Yield a filesystem path for parsers that cannot consume bytes., LiteParseParser, Fast parser powered by run-llama/liteparse when available., main(), Subprocess entry point for isolating LiteParse native runtime crashes., TextParser (+21 more)
+Cohesion: 0.07
+Nodes (24): FetchedDocument, Fetched document bytes plus metadata needed by parsers., Yield a filesystem path for parsers that cannot consume bytes., LiteParseParser, Fast parser powered by run-llama/liteparse when available., TextParser, CountingAsyncParser, _FakeVectorDB (+16 more)
 
 ### Community 148 - "config-store.js"
 Cohesion: 0.03
 Nodes (6): _isolate_office_cleanup_hook(), load_self_update_manager(), test_cleanup_hook_migrates_legacy_document_state_without_removing_source(), test_cleanup_hook_moves_retired_office_state_to_plugin_state(), test_cleanup_hook_prefers_existing_new_document_state_without_merge(), test_self_update_launch_invokes_office_cleanup()
 
 ### Community 149 - "litellm_transport.py"
-Cohesion: 0.05
-Nodes (21): CleanupBrowserRuntimeOnRemove, Extension, CleanupBrowserRuntimeOnReset, Extension, BrowserRuntime, _BrowserScreencast, close_all_runtimes(), close_all_runtimes_sync() (+13 more)
+Cohesion: 0.07
+Nodes (17): BrowserRuntime, _BrowserScreencast, close_all_runtimes(), close_all_runtimes_sync(), close_runtime(), close_runtime_sync(), get_runtime(), known_context_ids() (+9 more)
 
 ### Community 150 - "projects.py"
-Cohesion: 0.08
-Nodes (36): format_context(), format_result(), main(), Format a single search result for display, Format contextual recommendations for display., BM25, calculate_pattern_break(), detect_domain() (+28 more)
+Cohesion: 0.12
+Nodes (26): calculate_pattern_break(), detect_domain(), get_background_config(), get_color_for_emotion(), get_layout_for_goal(), get_typography_for_slide(), _load_csv(), _load_decision_csv() (+18 more)
 
 ### Community 151 - "q"
 Cohesion: 0.10
@@ -2896,7 +2941,7 @@ Nodes (57): ProjectExtendedData, activate_project(), _basic_data_to_edit_data(),
 
 ### Community 152 - "ws_manager.py"
 Cohesion: 0.05
-Nodes (55): afterResult, args, beforeResult, comparison, EVAL_DIR, args, displayed, EVAL_DIR (+47 more)
+Nodes (57): afterResult, args, beforeResult, comparison, EVAL_DIR, args, displayed, EVAL_DIR (+49 more)
 
 ### Community 153 - "i"
 Cohesion: 0.03
@@ -2907,96 +2952,96 @@ Cohesion: 0.07
 Nodes (28): Authentication and Authorization, DNS Rebinding Protection, Documentation Requirements, Error Handling, Error Handling, Input Validation, JSON Format (`response_format="json"`), Markdown Format (`response_format="markdown"`, typically default) (+20 more)
 
 ### Community 155 - "MarkdownSessionManager"
-Cohesion: 0.06
-Nodes (29): Any, Any, Extension, ReplaceLastToolOutput, alias_for_key(), EnvLine, get_project_secrets_manager(), Flush any remaining buffered text. If pending contains an unresolved partial (+21 more)
+Cohesion: 0.03
+Nodes (46): MaskErrorSecrets, Extension, MaskHistoryContent, Extension, Recursively mask secrets in message content., MaskReasoningStreamChunk, Extension, Any (+38 more)
 
 ### Community 156 - "keybinding-vim.js"
-Cohesion: 0.08
-Nodes (50): basename(), create_dir_safe(), delete_dir(), delete_file(), dirname(), evaluate_text_conditions(), exists(), find_existing_paths_by_pattern() (+42 more)
+Cohesion: 0.03
+Nodes (111): get_dotenv_file_path(), get_dotenv_value(), load_dotenv(), Any, save_dotenv_value(), _apply_sorting_and_limits(), _build_tree_items_flat(), _create_folder_unprocessed_comment() (+103 more)
 
 ### Community 157 - "ConnectorBrowserRuntime"
-Cohesion: 0.05
-Nodes (38): Models, _provider_id(), _provider_id_label(), ApiHandler, Request, write_private_json(), Extension, FakeRequest (+30 more)
+Cohesion: 0.06
+Nodes (31): Models, ApiHandler, write_private_json(), Extension, FakeRequest, Request, test_disconnect_api_keeps_codex_legacy_field(), test_disconnect_api_returns_provider_result_contract() (+23 more)
 
 ### Community 158 - "history.py"
-Cohesion: 0.06
-Nodes (26): BlockParallelRecursion, Extension, An exception type indicating errors that can be surfaced to the LLM for potentia, RepairableException, test_browser_url_normalization_matches_address_bar_hosts(), _FakeAgent, _FakeContext, _FakeDeferredTask (+18 more)
+Cohesion: 0.04
+Nodes (49): AgentConfig, HandleInterventionException, Extension, HandleRepairableException, Extension, BlockParallelRecursion, Extension, error_text() (+41 more)
 
 ### Community 159 - "test_a0_connector_prompt_gating.py"
-Cohesion: 0.10
-Nodes (54): command_names(), _describe_project(), extract_command_line(), _format_agent_entry(), _format_project_entry(), _get_toggle(), _handle_agent(), _handle_clear() (+46 more)
+Cohesion: 0.06
+Nodes (40): _poll_loop(), Any, Extension, WhatsApp poll loop — start bridge and poll for incoming messages., WhatsAppAutoPoll, AttachmentData, TypedDict, Read attachment files from execution runtime.  No agent/tool dependencies. (+32 more)
 
 ### Community 160 - "test_oauth_providers.py"
 Cohesion: 0.05
-Nodes (39): Developer-only WebSocket test harness handler., WsDevTest, _positive_int_env(), _default_port_for_scheme(), _error_response(), BufferedEvent, ConnectionInfo, get_shared_ws_manager() (+31 more)
+Nodes (27): Developer-only WebSocket test harness handler., WsDevTest, _positive_int_env(), BufferedEvent, ConnectionInfo, get_shared_ws_manager(), datetime, Validate an event name: must be lowercase_snake_case and not reserved. (+19 more)
 
 ### Community 161 - "worker-html.js"
-Cohesion: 0.06
-Nodes (50): annotate(), annotationViewport(), capture(), captureLive(), captureWithDomHelper(), cleanReadableMarkdown(), coerceSelectorList(), collectIntersectingAnnotationElements() (+42 more)
+Cohesion: 0.08
+Nodes (43): annotate(), annotationViewport(), capture(), captureLive(), captureWithDomHelper(), cleanReadableMarkdown(), coerceSelectorList(), collectMetaLines() (+35 more)
 
 ### Community 162 - "test_oauth_codex.py"
 Cohesion: 0.09
 Nodes (20): interactive_shell(), Release the POSIX PTY master exactly once.          The fd number is invalidated, Return whether the managed shell process has exited., Return the managed shell exit code when it is already available., Force-kill the running child process.          This is best-effort: if the proce, _spawn_posix_pty(), _spawn_winpty(), TTYSession (+12 more)
 
 ### Community 163 - "xl"
-Cohesion: 0.06
-Nodes (294): Hl(), Pl(), Vl(), on, vl, a(), aa(), af() (+286 more)
+Cohesion: 0.05
+Nodes (307): Hl(), Pl(), Vl(), vl, a(), aa(), af(), ai() (+299 more)
 
 ### Community 164 - "LogItem"
 Cohesion: 0.04
 Nodes (52): Agent Zero Container Deployment, Agent Zero Installation Guide, Appendix: Multi-Instance Setup, Authentication Setup, Backup Strategy, DirectAdmin Subdomain Setup, Disabling Authentication (Not Recommended), DNS Configuration (+44 more)
 
 ### Community 165 - "purify.es.mjs"
-Cohesion: 0.10
-Nodes (25): clear_pending_browser_op(), _agent_uses_local_chat_model(), _api_base_is_local(), _append_docker_browser_recovery(), ConnectionNotFoundError, ConnectorBrowserRuntime, _content_helper_payload(), _content_helper_required_apis() (+17 more)
+Cohesion: 0.07
+Nodes (35): clear_pending_browser_op(), host_browser_metadata_for_context(), host_browser_metadata_for_sid(), select_host_browser_candidate_sid(), select_host_browser_target_sid(), _agent_uses_local_chat_model(), _api_base_is_local(), _append_docker_browser_recovery() (+27 more)
 
 ### Community 166 - "skills.py"
-Cohesion: 0.08
-Nodes (8): B(), c, m(), run(), te, toImageData(), u(), wl
+Cohesion: 0.07
+Nodes (8): B(), c, d(), m(), run(), toImageData(), u(), wl
 
 ### Community 167 - "DirtyJson"
 Cohesion: 0.06
-Nodes (44): CDP_ALLOWLIST, CDP_ALLOWLIST_INDEX, CdpAllowEntry, CdpOutput, CdpScope, isCdpMethodAllowed(), lookupCdpMethod(), NOTE: Tracing.start can capture cross-tab data depending on categories. (+36 more)
+Nodes (43): CDP_ALLOWLIST, CDP_ALLOWLIST_INDEX, CdpAllowEntry, CdpOutput, CdpScope, isCdpMethodAllowed(), lookupCdpMethod(), NOTE: Tracing.start can capture cross-tab data depending on categories. (+35 more)
 
 ### Community 168 - "worker-xml.js"
 Cohesion: 0.11
 Nodes (24): _api_base(), _apply_tool_cache_control(), _content_to_text(), _default_prompt_cache_key(), _drop_internal_transport_kwargs(), _drop_legacy_transport_kwargs(), _drop_responses_only_kwargs(), _has_cache_control() (+16 more)
 
 ### Community 169 - "routes.py"
-Cohesion: 0.08
-Nodes (34): IncludeRemoteToolStubs, Any, Extension, _remove_prompt(), _computer_use_prompt_available(), Any, Return which connector remote tools should be advertised in prompts., _remote_exec_prompt_available() (+26 more)
+Cohesion: 0.06
+Nodes (55): _balanced_json_object(), build_responses_function_tools(), _dedupe_tools(), _description_from_prompt(), _include_local_tool_prompt(), _local_tool_prompts(), _mcp_tools(), _native_tool_name() (+47 more)
 
 ### Community 170 - "log.py"
-Cohesion: 0.08
-Nodes (41): get_current_request_next_url(), get_safe_next_url(), is_safe_next_url(), Return True when value is a safe same-origin redirect target., Return value if it is a safe next URL, otherwise return a safe fallback., Return the current request path/query as a safe relative redirect target., _AssetRoot, _build_asset_bundle() (+33 more)
+Cohesion: 0.26
+Nodes (13): _AssetRoot, _build_asset_bundle(), _bundle_signature(), _cache_key(), _content_type(), _decode_text(), _get_asset_roots(), get_ui_asset_bundle() (+5 more)
 
 ### Community 171 - "settings.py"
 Cohesion: 0.05
 Nodes (10): refresh_tokens(), resolve_agent_zero_user_agent(), _load_auth_in_process(), Path, test_codex_config_validates_response_defaults(), test_load_auth_holds_lock_until_rotated_token_is_persisted(), test_load_auth_serializes_refresh_across_processes(), test_load_auth_serializes_refresh_across_threads() (+2 more)
 
 ### Community 172 - "bootstrap.bundle.min.js"
-Cohesion: 0.10
-Nodes (49): ariaOptionMatchesValue(), collectLabelCandidates(), collectLabelControlElements(), collectNearbyTextEntries(), ensureReference(), escapeMarkdownText(), expandSlotNodes(), findAnnotationTarget() (+41 more)
+Cohesion: 0.11
+Nodes (33): checkedStateForElement(), collectLabelControlElements(), expandSlotNodes(), getAssociatedLabelFileInput(), getComputedStyleSafe(), getReadableChildNodes(), getReadableElementChildren(), getTagName() (+25 more)
 
 ### Community 173 - "test_parallel_tool.py"
 Cohesion: 0.04
 Nodes (42): Agent Profiles DOX, Child DOX Index, Local Contracts, Ownership, Purpose, Verification, Work Guidance, Child DOX Index (+34 more)
 
 ### Community 174 - "browser-tool-handler.js"
-Cohesion: 0.08
-Nodes (6): Bulk, History, _is_embedded_data(), _messages_from_record(), Record, Topic
+Cohesion: 0.11
+Nodes (3): Bulk, History, Topic
 
 ### Community 175 - "TimeTravelService"
-Cohesion: 0.07
-Nodes (19): DesignSystemGenerator, _palette_is_dark(), WCAG relative luminance of a #RRGGBB string, or None if unparseable., True when a colors.csv row's Background is a dark surface., Pick the highest-ranked palette matching the resolved mode.      Only the dark, Generates design system recommendations from aggregated searches., Load reasoning rules from CSV., Execute searches across multiple domains. (+11 more)
+Cohesion: 0.08
+Nodes (18): DesignSystemGenerator, _palette_is_dark(), WCAG relative luminance of a #RRGGBB string, or None if unparseable., True when a colors.csv row's Background is a dark surface., Pick the highest-ranked palette matching the resolved mode.      Only the dark, Generates design system recommendations from aggregated searches., Load reasoning rules from CSV., Find matching reasoning rule for a category. (+10 more)
 
 ### Community 176 - "surfaces.js"
-Cohesion: 0.10
-Nodes (14): _as_list(), ChatCompletionsStreamParser, ChatCompletionsTransport, _close_async_stream(), _close_sync_stream(), _first_choice(), _get_value(), _has_chunk_delta() (+6 more)
+Cohesion: 0.21
+Nodes (4): _as_list(), ChatCompletionsStreamParser, ChatCompletionsTransport, _first_choice()
 
 ### Community 177 - "vl"
-Cohesion: 0.08
-Nodes (22): ct, mt(), a(), b(), C(), d(), e(), g() (+14 more)
+Cohesion: 0.09
+Nodes (21): ct, a(), b(), C(), d(), e(), g(), gt() (+13 more)
 
 ### Community 178 - "connector_commands.py"
 Cohesion: 0.07
@@ -3008,7 +3053,7 @@ Nodes (47): a(), at(), b(), bt(), c(), ct(), d(), dt() (+39 more)
 
 ### Community 180 - "WsBrowser"
 Cohesion: 0.11
-Nodes (42): ModuleType, Any, _agent_metadata(), canonical_workspace_display_path(), _compact_git_error(), configured_workdir_display_path(), _extract_changed_path_hints(), _flush_debounced_snapshot() (+34 more)
+Nodes (36): Any, Any, Any, Any, _agent_metadata(), canonical_workspace_display_path(), _compact_git_error(), configured_workdir_display_path() (+28 more)
 
 ### Community 181 - "browser-page-content.js"
 Cohesion: 0.04
@@ -3016,7 +3061,7 @@ Nodes (47): Advanced: Automated Configuration via Environment Variables, Agent C
 
 ### Community 182 - "drawProcessStep"
 Cohesion: 0.06
-Nodes (45): addToSet(), ARIA_ATTR, arrayForEach, arrayLastIndexOf, arrayPop, arrayPush, arraySplice, ATTR_WHITESPACE (+37 more)
+Nodes (46): addToSet(), ARIA_ATTR, arrayForEach, arrayLastIndexOf, arrayPop, arrayPush, arraySplice, ATTR_WHITESPACE (+38 more)
 
 ### Community 183 - "jl"
 Cohesion: 0.15
@@ -3024,7 +3069,7 @@ Nodes (5): GitCommandError, Any, CompletedProcess, _snapshot_public(), TimeTrave
 
 ### Community 184 - "Fe"
 Cohesion: 0.05
-Nodes (48): metric(), assistantTurn(), base(), BASE_OPTS, freshSem(), rateLimitEvent(), resultRateLimit(), resultSuccess() (+40 more)
+Nodes (46): assistantTurn(), base(), BASE_OPTS, freshSem(), rateLimitEvent(), resultRateLimit(), resultSuccess(), StubConfig (+38 more)
 
 ### Community 185 - "test_responses_architecture.py"
 Cohesion: 0.05
@@ -3032,7 +3077,7 @@ Nodes (37): 1. Color Palette, 2. Typography, 3. Logo Usage, 4. Voice & Tone, 5. 
 
 ### Community 186 - "parallel_tools.py"
 Cohesion: 0.10
-Nodes (43): CatalogSkill, _coerce_list(), delete_skill(), discover_skill_md_files(), _emit_skill_scan_warning(), find_skill(), _format_skill_prompt(), format_slash_command() (+35 more)
+Nodes (45): CatalogSkill, _coerce_list(), delete_skill(), discover_skill_md_files(), _emit_skill_scan_warning(), _filter_hidden_skills(), find_skill(), _format_skill_prompt() (+37 more)
 
 ### Community 187 - "watchdog.py"
 Cohesion: 0.13
@@ -3043,24 +3088,24 @@ Cohesion: 0.11
 Nodes (35): adelete_stored_response_ids(), apply_chat_prompt_cache_markers(), _builtin_tool_types(), _cache_control_marker(), _coerce_bool(), _content_with_cache_control(), _copy_content_block(), delete_stored_response_ids() (+27 more)
 
 ### Community 189 - "WebSocketClient"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (40): closeSurfaceGroupModals(), configureModalDockButton(), configureModalSurfaceSwitcher(), configureSurfaceModal(), CORE_SURFACES, createModalSurfaceButton(), directChildByClass(), dock() (+32 more)
 
 ### Community 190 - "desktop_state.py"
-Cohesion: 0.12
-Nodes (36): At(), bt(), ce(), Ct(), D(), dt(), ft(), gt() (+28 more)
+Cohesion: 0.11
+Nodes (37): At(), bt(), ce(), Ct(), D(), dt(), ft(), getDataAttributes() (+29 more)
 
 ### Community 191 - "test_skills_runtime.py"
-Cohesion: 0.07
-Nodes (21): ProgressUpdate, McpServerGetDetail, Any, ApiHandler, Request, McpServerGetLog, Any, ApiHandler (+13 more)
+Cohesion: 0.02
+Nodes (79): AsyncClient, AsyncExitStack, Auth, CallToolResult, Initialize MCP server connection., ClientSession, MemoryObjectReceiveStream, MemoryObjectSendStream (+71 more)
 
 ### Community 192 - "worker-xquery.js"
-Cohesion: 0.04
-Nodes (115): A(), ac(), Ad(), Al(), Am(), ay(), ba(), BB() (+107 more)
+Cohesion: 0.05
+Nodes (87): A(), ac(), Al(), Am(), ba(), BB(), bC(), br() (+79 more)
 
 ### Community 193 - "ext-diff.js"
 Cohesion: 0.05
-Nodes (71): generateBrowseSetup(), generateCommandReference(), generateSnapshotFlags(), generateInvokeSkill(), generateConfidenceCalibration(), AI_SLOP_BLACKLIST, codexErrorHandling(), codexPreflight() (+63 more)
+Nodes (64): SNAPSHOT_FLAGS, generateBrowseSetup(), generateCommandReference(), generateSnapshotFlags(), generateInvokeSkill(), generateConfidenceCalibration(), AI_SLOP_BLACKLIST, codexErrorHandling() (+56 more)
 
 ### Community 194 - "et"
 Cohesion: 0.10
@@ -3071,12 +3116,12 @@ Cohesion: 0.10
 Nodes (25): PatternMatcher, add_watchdog(), clear_watchdogs(), _compile_matcher(), _compile_single_matcher(), _covering_roots(), _DispatchHandler, _is_same_or_nested() (+17 more)
 
 ### Community 196 - "document-response-file-cards.js"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (8): Any, WsBrowser, BrowserWebuiWsDisconnect, Any, Extension, BrowserWebuiWsEvents, Any, Extension
 
 ### Community 197 - "test_tunnel_remote_link.py"
-Cohesion: 0.12
-Nodes (36): get_provider(), codex_callback(), codex_chat_completions(), codex_health(), codex_models(), codex_responses(), _copy_upstream_response(), _escape_html() (+28 more)
+Cohesion: 0.10
+Nodes (40): get_provider(), codex_callback(), codex_chat_completions(), codex_health(), codex_models(), codex_responses(), _copy_upstream_response(), _escape_html() (+32 more)
 
 ### Community 198 - ".match"
 Cohesion: 0.09
@@ -3092,11 +3137,11 @@ Nodes (16): assertPlainObject(), compileEventPattern(), createCorrelationId(), g
 
 ### Community 201 - "telegram_client.py"
 Cohesion: 0.06
-Nodes (46): _0x1904eb(), _0x191139(), _0x1dd6c8, _0x1f1339(), _0x1f35d4, _0x1f786f(), _0x200e67, _0x2029() (+38 more)
+Nodes (41): _0x1904eb(), _0x191139(), _0x1dd6c8, _0x1f1339(), _0x1f35d4, _0x1f786f(), _0x200e67, _0x2029() (+33 more)
 
 ### Community 202 - "test_stream_tool_early_stop.py"
-Cohesion: 0.14
-Nodes (38): JobKind, JobState, await_parallel_jobs(), build_parallel_jobs_extras(), _cancel_job(), cancel_parallel_jobs(), cleanup_parallel_job(), _clone_config() (+30 more)
+Cohesion: 0.13
+Nodes (39): JobKind, JobState, await_parallel_jobs(), build_parallel_jobs_extras(), _cancel_job(), cancel_parallel_jobs(), cleanup_parallel_job(), _clone_config() (+31 more)
 
 ### Community 203 - "marked.esm.js"
 Cohesion: 0.16
@@ -3107,52 +3152,56 @@ Cohesion: 0.10
 Nodes (26): DummyAgent, DummyContext, _load_skills_helper_module(), Path, _register_helpers_stubs(), _scope_config(), test_activating_new_skill_fails_once_limit_is_full(), test_activating_new_skill_uses_scope_configured_limit() (+18 more)
 
 ### Community 205 - "normalizeText"
-Cohesion: 0.10
-Nodes (20): deserialize_history(), group_messages_abab(), group_outputs_abab(), _is_raw_message(), _json_dumps(), _json_loads(), _merge_outputs(), _merge_properties() (+12 more)
-
-### Community 206 - "XaiGrokOAuthProvider"
 Cohesion: 0.08
-Nodes (16): MCPClientRemote, MCPServerLocal, MCPServerRemote, Any, BaseModel, Get status of all servers, Get all tools from all servers, Get a prompt for all tools (+8 more)
+Nodes (23): deserialize_history(), group_messages_abab(), group_outputs_abab(), _is_embedded_data(), _is_raw_message(), _json_dumps(), _json_loads(), _merge_outputs() (+15 more)
 
 ### Community 207 - "r"
 Cohesion: 0.06
-Nodes (62): BROWSER_REGISTRY, BrowserInfo, BrowserMatch, BrowserPlatform, CdpCookie, cdpSameSite(), CHROME_PATHS_WIN, chromiumEpochToUnix() (+54 more)
+Nodes (63): BROWSER_REGISTRY, BrowserInfo, BrowserMatch, BrowserPlatform, CdpCookie, cdpSameSite(), CHROME_PATHS_WIN, chromiumEpochToUnix() (+55 more)
 
 ### Community 208 - "ql"
 Cohesion: 0.11
 Nodes (37): basename(), buildDocumentFileActionButtons(), buildDocumentFileCard(), canvasActionTitle(), createDocumentActionButton(), DESKTOP_FORMATS, documentFromLog(), documentIcon() (+29 more)
 
 ### Community 209 - "kl"
-Cohesion: 0.10
-Nodes (16): AsyncClient, Auth, node, tradingview, build_prompt(), Agent, CustomHTTPClientFactory, _determine_server_type() (+8 more)
+Cohesion: 0.08
+Nodes (26): { AuthError }, buildSizedOutboundBatch(), {
+  hubFetch,
+  hubUnreachableBackoffMs,
+  isHubUnreachableError,
+  readHubResponseJson,
+  readHubResponseText,
+  sanitizeHubResponseForLog,
+  throwIfHubUnreachableResponse,
+}, hubMessage(), { isProxyTraceUploadPayloadAllowed, resolveTraceMode }, numberField(), outboundBodyBytes(), outboundEndpoint() (+18 more)
 
 ### Community 210 - "t"
 Cohesion: 0.12
 Nodes (32): A(), b(), bt(), ct(), d(), dt(), e(), Et() (+24 more)
 
 ### Community 211 - "NotificationManager"
-Cohesion: 0.06
-Nodes (40): args, baseIdx, changedFiles, e2eSelection, jsonMode, llmSelection, ROOT, CODEX_AVAILABLE (+32 more)
+Cohesion: 0.05
+Nodes (49): args, baseIdx, changedFiles, e2eSelection, jsonMode, llmSelection, ROOT, CODEX_AVAILABLE (+41 more)
 
 ### Community 212 - "History"
-Cohesion: 0.07
-Nodes (17): at(), bt, ct(), dt, encode(), encodeAsBinary(), encodeAsString(), F() (+9 more)
+Cohesion: 0.12
+Nodes (13): at(), bt, ct(), dt, encode(), encodeAsBinary(), encodeAsString(), ft() (+5 more)
 
 ### Community 214 - "extension_manager.py"
-Cohesion: 0.08
+Cohesion: 0.09
 Nodes (18): Protocol, CallbackResult, LoginPollResult, LoginStartResult, OAuthProvider, OAuthProviderMetadata, provider_auth_path(), provider_data_dir() (+10 more)
 
 ### Community 215 - "test_plugin_command_discovery.py"
 Cohesion: 0.13
-Nodes (13): DocumentQueryHelper, DocumentQueryStore, _load_config(), _nonnegative_int(), _parser_semaphore(), _positive_int(), Agent, Any (+5 more)
+Nodes (14): DocumentQueryHelper, DocumentQueryStore, _load_config(), _nonnegative_int(), _parser_semaphore(), _positive_int(), Agent, Any (+6 more)
 
 ### Community 217 - "LoginPollResult"
-Cohesion: 0.15
-Nodes (37): a(), at(), C(), cn(), ct(), D(), dt(), e() (+29 more)
+Cohesion: 0.16
+Nodes (28): a(), at(), C(), ct(), dt(), et(), f(), fn() (+20 more)
 
 ### Community 218 - "skills_import.py"
-Cohesion: 0.10
-Nodes (32): ConflictPolicy, ApiHandler, Request, Preview importing an external skills pack (.zip) into usr/skills/<namespace>/..., SkillsImportPreview, ApiHandler, Request, Import an external skills pack (.zip) into usr/skills/<namespace>/...     Perfor (+24 more)
+Cohesion: 0.18
+Nodes (24): ConflictPolicy, build_import_plan(), _candidate_skill_roots(), _derive_namespace(), extract_skills_zip(), get_agent_profile_skills_folder(), get_project_agent_profile_skills_folder(), get_project_skills_folder() (+16 more)
 
 ### Community 219 - "browser-dom-helper.js"
 Cohesion: 0.17
@@ -3175,8 +3224,8 @@ Cohesion: 0.16
 Nodes (4): clear_pending_computer_use_op(), ComputerUseRemote, Any, Path
 
 ### Community 224 - "Any"
-Cohesion: 0.13
-Nodes (15): as_list(), function_call_output_item(), LLMResult, metadata_from_llm_result(), object_to_dict(), output_text(), parse_arguments(), Any (+7 more)
+Cohesion: 0.27
+Nodes (7): _close_async_stream(), _close_sync_stream(), _has_chunk_delta(), LiteLLMTransport, ChatChunk, TypedDict, Simplified response chunk for chat models.
 
 ### Community 225 - "download_work_dir_files.py"
 Cohesion: 0.07
@@ -3184,31 +3233,31 @@ Nodes (33): _clear_plugin_cache(), fake_plugin(), Path, The commands plugin itse
 
 ### Community 226 - "MCPConfig"
 Cohesion: 0.04
-Nodes (79): acquireServerLock(), buildRestartEnv(), cleanChromiumProfileLocks(), cleanupLegacyState(), config, ensureServer(), extractGlobalFlags(), extractTabId() (+71 more)
+Nodes (87): acquireServerLock(), buildRestartEnv(), cleanChromiumProfileLocks(), cleanupLegacyState(), config, ensureServer(), extractGlobalFlags(), extractTabId() (+79 more)
 
 ### Community 227 - "AgentConnection"
-Cohesion: 0.08
-Nodes (8): h, toDataURL(), Z(), a(), c(), f(), l(), s()
+Cohesion: 0.05
+Nodes (17): de, e(), h, In(), kt, logLevel(), me(), ot() (+9 more)
 
 ### Community 228 - "codex.py"
-Cohesion: 0.13
-Nodes (33): url, browserAllowsToolAutofocus(), browserContextIdFromResult(), browserIdFromResult(), browserResultFromRenderedStep(), browserSnapshotMeta(), buildBrowserCanvasPayload(), currentBrowserContextId() (+25 more)
+Cohesion: 0.16
+Nodes (26): browserAllowsToolAutofocus(), browserContextIdFromResult(), browserIdFromResult(), browserResultFromRenderedStep(), browserSnapshotMeta(), buildBrowserCanvasPayload(), currentBrowserContextId(), drawBrowserTool() (+18 more)
 
 ### Community 229 - "test_model_config_project_presets.py"
 Cohesion: 0.09
-Nodes (24): ProviderRegistryFactory, RoutesInstalledFactory, DiscoveryCardsExtension, Extension, Injects discovery cards into the banners list., Request, oauth_provider_is_connected(), OAuthAccountDummyKey (+16 more)
+Nodes (23): ProviderRegistryFactory, RoutesInstalledFactory, DiscoveryCardsExtension, Extension, Injects discovery cards into the banners list., oauth_provider_is_connected(), OAuthAccountDummyKey, Extension (+15 more)
 
 ### Community 230 - "MessageWindow"
 Cohesion: 0.09
-Nodes (23): AgentConnection, connect_to_agent(), is_client_available(), Any, Get the status and results of a task.          Args:             task_id: The ID, Wait for a task to complete and return the final result.          Args:, Helper class for connecting to and communicating with other Agent Zero instances, Close the HTTP client connection. (+15 more)
+Nodes (21): AgentConnection, connect_to_agent(), is_client_available(), Any, Get the status and results of a task.          Args:             task_id: The ID, Wait for a task to complete and return the final result.          Args:, Helper class for connecting to and communicating with other Agent Zero instances, Close the HTTP client connection. (+13 more)
 
 ### Community 231 - "Examples of 'Master Developer' Tasks"
 Cohesion: 0.10
 Nodes (26): Capabilities, _feature_available(), _feature_list(), _module_available(), Request, POST /api/plugins/_a0_connector/v1/capabilities., Return the connector discovery contract for current Agent Zero., LauncherGatewayStatus (+18 more)
 
 ### Community 232 - "README.md"
-Cohesion: 0.11
-Nodes (33): _append_text_value(), _base64url(), build_authorize_url(), build_client_metadata(), build_upstream_url(), client_metadata_from_body(), collect_completed_response(), _device_expires_at() (+25 more)
+Cohesion: 0.10
+Nodes (34): _append_text_value(), _base64url(), build_authorize_url(), build_client_metadata(), build_upstream_url(), client_metadata_from_body(), collect_completed_response(), _device_expires_at() (+26 more)
 
 ### Community 233 - "integration_commands.py"
 Cohesion: 0.05
@@ -3216,7 +3265,7 @@ Nodes (37): $type, $value, background, destructive, destructive-foreground, fore
 
 ### Community 234 - "plugins.py"
 Cohesion: 0.17
-Nodes (16): ProviderError, _account_label(), _auth_from_token_payload(), _client_config(), _codex_helper(), _gemini_api_config(), _gemini_headers(), GeminiApiOAuthProvider (+8 more)
+Nodes (15): _account_label(), _auth_from_token_payload(), _client_config(), _codex_helper(), _gemini_api_config(), _gemini_headers(), GeminiApiOAuthProvider, _is_local_origin() (+7 more)
 
 ### Community 235 - "setCheckedReference"
 Cohesion: 0.12
@@ -3232,15 +3281,15 @@ Nodes (8): classifyMessageRenderUnits(), compareRecords(), getMessageCacheKey(),
 
 ### Community 238 - "ProviderError"
 Cohesion: 0.09
-Nodes (26): createCoverageAuditFixture(), judgePassed(), callJudge(), judge(), judgePosture(), JudgeScore, outcomeJudge(), OutcomeJudgeResult (+18 more)
+Nodes (26): createCoverageAuditFixture(), callJudge(), judge(), judgePosture(), JudgeScore, outcomeJudge(), OutcomeJudgeResult, PostureMode (+18 more)
 
 ### Community 239 - "test_text_editor_context_patch.py"
 Cohesion: 0.06
 Nodes (32): API Platform Development, Automation Requirements for [Project/Stack]:, Build Specifications for [Application Type]:, Core Identity, Data Pipeline Engineering, Database Architecture, Delivery Discipline, Design Components (+24 more)
 
 ### Community 240 - "index.js"
-Cohesion: 0.23
-Nodes (33): activateElement(), boundingBoxFor(), buildActionEffectResult(), buildActionResult(), buildHelperBackedActionResult(), captureActionEffectSnapshot(), click(), computeStableSelector() (+25 more)
+Cohesion: 0.22
+Nodes (33): activateElement(), boundingBoxFor(), buildActionEffectResult(), buildActionResult(), buildHelperBackedActionResult(), click(), computeStableSelector(), createNamedError() (+25 more)
 
 ### Community 241 - "et"
 Cohesion: 0.06
@@ -3251,8 +3300,8 @@ Cohesion: 0.10
 Nodes (28): A0_DESKTOP_DISPLAY, A0_DESKTOP_MANIFEST, A0_DESKTOP_PROFILE, A0_DESKTOP_SESSION, active_window_class(), active_window_class_lower(), active_window_is_terminal(), close_blocking_dialogs() (+20 more)
 
 ### Community 243 - "plugins.md"
-Cohesion: 0.15
-Nodes (29): apply_context_patch_file(), Apply a context patch to an existing text file., exact_replace_to_patch_text(), Represent one exact text replacement as a context patch., _FakeAgent, _FakeResponse, _FakeTool, _load_text_editor_tool() (+21 more)
+Cohesion: 0.23
+Nodes (17): _FakeAgent, _FakeResponse, _FakeTool, _load_text_editor_tool(), MonkeyPatch, test_patch_state_line_count_changes_force_reread(), test_patch_state_line_preserving_edits_can_chain(), test_patch_state_marks_context_patches_stale() (+9 more)
 
 ### Community 244 - "test_a0_connector_launcher_gateway.py"
 Cohesion: 0.12
@@ -3260,15 +3309,15 @@ Nodes (27): addClassToElement(), adjustTextareaHeight(), afterMessagesUpdate(), 
 
 ### Community 245 - "imap_client.py"
 Cohesion: 0.03
-Nodes (72): buildEnvelope(), crypto, ensureEnvelope(), allowedCompatibleBaseUrls(), { backfillProxyTraceUploads }, buildAssetSearchQuery(), { buildGeminiHandler }, { buildMessagesHandler, canonicalizeForBedrock, supportsAdaptiveThinking } (+64 more)
+Nodes (55): allowedCompatibleBaseUrls(), { backfillProxyTraceUploads }, buildAssetSearchQuery(), { buildGeminiHandler }, { buildMessagesHandler, canonicalizeForBedrock, supportsAdaptiveThinking }, { buildModelsHandler }, { buildOllamaHandler }, { buildResponsesHandler, buildChatCompletionsHandler } (+47 more)
 
 ### Community 246 - "StartupMonitor"
 Cohesion: 0.06
 Nodes (31): Academic Research, Academic & Scientific Rigor, Analysis Focus Areas:, Analyze Compliance Requirements for [Industry/Region]:, Analyze Historical Impact and Future Implications for [Industry/Topic]:, Analyze Sources, Compliance Research, Core Identity (+23 more)
 
 ### Community 247 - "ModelSearch"
-Cohesion: 0.07
-Nodes (25): Request, _build_model(), get_compaction_stats(), Get statistics about the current chat for the confirmation modal.          Retur, Build the LLM model for compaction based on user selection.      If preset_name, ChatModelProvider, Extension, Extension (+17 more)
+Cohesion: 0.09
+Nodes (26): _build_model(), get_compaction_stats(), Get statistics about the current chat for the confirmation modal.          Retur, Build the LLM model for compaction based on user selection.      If preset_name, build_chat_model(), build_embedding_model(), build_model_config(), build_utility_model() (+18 more)
 
 ### Community 248 - "modals.js"
 Cohesion: 0.09
@@ -3279,12 +3328,12 @@ Cohesion: 0.11
 Nodes (18): ModelSearch, Any, ApiHandler, Request, Return the Ollama running-model endpoint for a resolved native URL., Get provider config, falling back to chat config for models_list., Extract models_list sub-config., _handler() (+10 more)
 
 ### Community 250 - "WsWebui"
-Cohesion: 0.18
-Nodes (19): _as_positive_int(), copilot_base_url_from_token(), _default_copilot_base_url_for_domain(), enable_known_models(), _expires_ms(), github_urls(), GitHubCopilotOAuthProvider, _is_allowed_copilot_api_host() (+11 more)
+Cohesion: 0.17
+Nodes (20): _as_int(), _as_positive_int(), copilot_base_url_from_token(), _default_copilot_base_url_for_domain(), enable_known_models(), _expires_ms(), github_urls(), GitHubCopilotOAuthProvider (+12 more)
 
 ### Community 251 - "extract_tools.py"
 Cohesion: 0.04
-Nodes (81): aggregateFromEvents(), clamp01(), fs, { getRepoRoot, getMemoryDir, getGepAssetsDir }, main(), { normalizePersonalityState, personalityKey, defaultPersonalityState }, pad(), path (+73 more)
+Nodes (75): LOCK_MAX_AGE_MS, assetCostIndex(), ensureDir(), fs, { getEvolutionDir }, getLogPath(), logAssetCall(), path (+67 more)
 
 ### Community 252 - "ActiveSkillEntry"
 Cohesion: 0.11
@@ -3295,28 +3344,28 @@ Cohesion: 0.06
 Nodes (28): Child DOX Index, Local Contracts, Orchestrator Plugin - AGENTS.md, Ownership, Purpose, Verification, Work Guidance, Child DOX Index (+20 more)
 
 ### Community 254 - "time_travel.py"
-Cohesion: 0.14
-Nodes (28): Request, configure_playwright_env(), ensure_playwright_binary(), find_playwright_binary(), get_playwright_binary(), get_playwright_cache_dir(), get_playwright_cache_dirs(), get_retired_playwright_cache_dirs() (+20 more)
+Cohesion: 0.15
+Nodes (25): Request, configure_playwright_env(), ensure_playwright_binary(), find_playwright_binary(), get_playwright_binary(), get_playwright_cache_dir(), get_playwright_cache_dirs(), get_retired_playwright_cache_dirs() (+17 more)
 
 ### Community 255 - "DocumentQueryStore"
 Cohesion: 0.15
 Nodes (29): activateModal(), backdrop, captureModalScrollSnapshot(), closeModal(), createModalElement(), dispatchModalEvent(), ensureModalOpen(), findModalIndexByPath() (+21 more)
 
 ### Community 256 - "StateMonitor"
-Cohesion: 0.09
-Nodes (19): En(), K, n(), c(), Dr(), e(), Ht(), kt() (+11 more)
+Cohesion: 0.05
+Nodes (11): adjustPoolAttributes(), at, cn, ie, K, le(), ln(), _n() (+3 more)
 
 ### Community 257 - "isElementNode"
-Cohesion: 0.14
-Nodes (23): a(), e(), f(), i(), l(), o(), p(), s() (+15 more)
+Cohesion: 0.07
+Nodes (82): a(), b(), c(), d(), e(), f(), g(), h() (+74 more)
 
 ### Community 258 - "hooks.py"
-Cohesion: 0.10
-Nodes (17): State synchronisation handler — the primary WebSocket endpoint for the UI., WsWebui, _reset_state_monitor_for_testing(), _create_manager(), _create_manager_with_socketio(), FakeSocketIOServer, test_state_push_gating_and_initial_snapshot_delivery(), test_state_request_invalid_payload_returns_invalid_request_error() (+9 more)
+Cohesion: 0.13
+Nodes (14): State synchronisation handler — the primary WebSocket endpoint for the UI., WsWebui, _reset_state_monitor_for_testing(), _create_manager(), _create_manager_with_socketio(), FakeSocketIOServer, test_state_push_gating_and_initial_snapshot_delivery(), test_state_request_invalid_payload_returns_invalid_request_error() (+6 more)
 
 ### Community 259 - "z"
-Cohesion: 0.15
-Nodes (29): browser_runtime_config(), build_browser_launch_config(), describe_browser_extensions(), get_browser_main_model_summary(), get_browser_model_preset_name(), get_browser_model_preset_options(), _model_config_summary(), _normalize_bool() (+21 more)
+Cohesion: 0.12
+Nodes (33): browser_runtime_config(), build_browser_launch_config(), describe_browser_extensions(), get_browser_main_model_summary(), get_browser_model_preset_name(), get_browser_model_preset_options(), _model_config_summary(), _normalize_bool() (+25 more)
 
 ### Community 260 - "UiServerRuntime"
 Cohesion: 0.06
@@ -3335,36 +3384,32 @@ Cohesion: 0.12
 Nodes (30): _build_template_context(), _extract_chat_history(), _get_context(), get_context_scope(), _normalize_flag_name(), _normalize_script_result(), parse_arguments(), _parse_long_flag() (+22 more)
 
 ### Community 264 - "ui_bundler.py"
-Cohesion: 0.13
-Nodes (17): BaseParser, ABC, Base parser with built-in thread offload and timeout., Abstract base for document parsers.      Every parser runs synchronously but is, Return True if this parser supports *mimetype*., HtmlParser, HTML parser using Markdownify transformer., ImageParser (+9 more)
-
-### Community 265 - "handler.py"
-Cohesion: 0.14
-Nodes (3): getDataAttributes(), z(), Z
+Cohesion: 0.12
+Nodes (19): BaseParser, ABC, Base parser with built-in thread offload and timeout., Abstract base for document parsers.      Every parser runs synchronously but is, Return True if this parser supports *mimetype*., HtmlParser, HTML parser using Markdownify transformer., ImageParser (+11 more)
 
 ### Community 266 - "test_oauth_xai_grok.py"
 Cohesion: 0.09
 Nodes (13): NotifyData, CloudflareTunnel, ServeoTunnelHelper, event_value(), normalize_provider(), Start a new tunnel or return the existing one's URL., Stop the running tunnel., Get the current tunnel URL if available. (+5 more)
 
 ### Community 267 - "auto-open-document-results.js"
-Cohesion: 0.12
-Nodes (24): DownloadFile, fetch_file(), make_disposition(), ApiHandler, Output, Request, Create a streaming response for file downloads that shows progress in browser., Resolve a requested download path and keep it within the runtime base dir. (+16 more)
+Cohesion: 0.15
+Nodes (20): collapse_nested_paths(), delete_files(), DeleteWorkDirFiles, ApiHandler, Output, Request, archive_root_name(), collapse_nested_paths() (+12 more)
 
 ### Community 268 - "MicrophoneInput"
 Cohesion: 0.14
-Nodes (29): buildCssSelector(), checkedStateForElement(), collectReferenceSummaryData(), createReferenceEntry(), cssEscape(), describeActiveElement(), getAssociatedLabelFileInput(), getClassSummary() (+21 more)
+Nodes (33): buildCssSelector(), captureActionEffectSnapshot(), collectElementStateMetadata(), collectIntersectingAnnotationElements(), collectLabelCandidates(), collectNearbyTextEntries(), collectReferenceSummaryData(), createReferenceEntry() (+25 more)
 
 ### Community 269 - "test_mcp_handler_multimodal.py"
 Cohesion: 0.16
 Nodes (28): _apt_update(), _cleanup_retired_web_runtime(), cleanup_stale_runtime_state(), _ensure_runtime_dependencies(), _install_runtime_packages(), _installed_collabora_packages(), _installed_packages(), _installed_retired_web_packages() (+20 more)
 
 ### Community 270 - "extensions.js"
-Cohesion: 0.13
-Nodes (23): test_desktop_session_sync_consumes_shutdown_marker(), FakeProcess, remote_link_modules(), test_cli_provider_installer_failures_return_actionable_error(), test_cli_tunnel_preflight_prefix_is_used_for_start_and_shutdown(), test_flaredantic_provider_helpers_emit_manager_notifications(), test_microsoft_dev_tunnel_emits_setup_progress_notifications(), test_microsoft_dev_tunnel_id_can_be_overridden() (+15 more)
+Cohesion: 0.10
+Nodes (28): test_desktop_session_sync_consumes_shutdown_marker(), FakeProcess, FakeConfig, FakeNotifier, FakeNotifyEvent, FakeTunnel, remote_link_modules(), test_cli_provider_installer_failures_return_actionable_error() (+20 more)
 
 ### Community 271 - "socket.io.min.js"
-Cohesion: 0.19
-Nodes (17): FileInfo, Request, call_extensions_async(), Request, file_info(), Return file metadata for mtime tracking and path resolution., Read a text file and return numbered lines with token budgeting.      Line numbe, read_file() (+9 more)
+Cohesion: 0.08
+Nodes (38): FileInfo, Request, call_extensions_async(), _coerce_override_model(), ModelSwitcher, _notify_embedding_if_changed(), _notify_model_override_changed(), Request (+30 more)
 
 ### Community 272 - "hooks.py"
 Cohesion: 0.30
@@ -3384,15 +3429,15 @@ Nodes (18): _agent_recorder(), _FakeCallToolResult, _FakeContent, mcp_handler_mo
 
 ### Community 276 - "HandledException"
 Cohesion: 0.03
-Nodes (95): ANTI_ABUSE_TELEMETRY_MODE, BLAST_RADIUS_HARD_CAP_FILES, BLAST_RADIUS_HARD_CAP_LINES, CANARY_TIMEOUT_MS, CAPSULE_CONTENT_MAX_CHARS, CLEANUP_MAX_AGE_MS, CLEANUP_MAX_FILES, CLEANUP_MIN_KEEP (+87 more)
+Nodes (93): ANTI_ABUSE_TELEMETRY_MODE, BLAST_RADIUS_HARD_CAP_FILES, BLAST_RADIUS_HARD_CAP_LINES, CANARY_TIMEOUT_MS, CAPSULE_CONTENT_MAX_CHARS, CLEANUP_MAX_AGE_MS, CLEANUP_MAX_FILES, CLEANUP_MIN_KEEP (+85 more)
 
 ### Community 277 - "git.py"
 Cohesion: 0.15
 Nodes (24): add(), cache, clear(), clear_all(), enabledAreas, escapeRegExpChar(), get(), globToRegExp() (+16 more)
 
 ### Community 278 - "_BrowserScreencast"
-Cohesion: 0.33
-Nodes (24): a(), b(), c(), d(), e(), f(), g(), h() (+16 more)
+Cohesion: 0.08
+Nodes (8): b, c(), F(), m(), o(), tt, v(), W
 
 ### Community 279 - "test_chat_compaction.py"
 Cohesion: 0.17
@@ -3411,12 +3456,12 @@ Cohesion: 0.22
 Nodes (25): _apply_status(), _clean_created_by(), _clean_elapsed_seconds(), _clean_objective(), _clean_token_budget(), create_goal(), delete_goal(), _elapsed_seconds() (+17 more)
 
 ### Community 283 - "editor-store.js"
-Cohesion: 0.34
-Nodes (23): a(), b(), c(), d(), e(), f(), g(), h() (+15 more)
+Cohesion: 0.08
+Nodes (36): startTokenAutoRefresh(), aV(), bn(), ce(), dd(), er(), Fn(), Gd() (+28 more)
 
 ### Community 284 - "Agent Zero Plugin Development"
 Cohesion: 0.15
-Nodes (26): buildPublishBundle(), checkBundle(), creditsFromPayload(), dryRunEnvelope(), extractCredits(), firstNumberField(), hubReason(), leakCheck() (+18 more)
+Nodes (27): buildPublishBundle(), checkBundle(), creditsFromPayload(), dryRunEnvelope(), extractCredits(), firstNumberField(), hubReason(), leakCheck() (+19 more)
 
 ### Community 285 - "time-utils.js"
 Cohesion: 0.11
@@ -3427,32 +3472,32 @@ Cohesion: 0.14
 Nodes (25): Repo, clone_repo(), extract_author_repo(), _format_git_timestamp(), _format_release_version(), get_git_info(), get_remote_commits_since_local(), get_remote_releases() (+17 more)
 
 ### Community 287 - "Docker DOX"
-Cohesion: 0.12
-Nodes (19): _compact_base64(), consume_image(), display_ref(), EphemeralImage, get_image(), is_ref(), _normalize_mime(), _prune_expired_locked() (+11 more)
+Cohesion: 0.24
+Nodes (11): _compact_base64(), consume_image(), display_ref(), EphemeralImage, get_image(), is_ref(), _normalize_mime(), _prune_expired_locked() (+3 more)
 
 ### Community 288 - "call_extensions_async"
-Cohesion: 0.10
-Nodes (17): _group_multiline_command(), run(), Regression tests for code execution shell lifecycle behavior.  Pagers (more/less, test_code_execution_returns_immediately_when_shell_exits(), test_exited_tty_process_is_a_recoverable_closed_session(), test_multiline_terminal_commands_are_one_current_shell_compound(), test_paramiko_import_error_does_not_retain_tool_loading_stack(), test_tty_close_kills_term_resistant_process() (+9 more)
+Cohesion: 0.13
+Nodes (14): run(), Regression tests for code execution shell lifecycle behavior.  Pagers (more/less, test_code_execution_returns_immediately_when_shell_exits(), test_exited_tty_process_is_a_recoverable_closed_session(), test_tty_close_kills_term_resistant_process(), test_tty_reports_strict_mode_shell_exit(), make_task(), Owner (+6 more)
 
 ### Community 289 - "file_tree.py"
 Cohesion: 0.20
-Nodes (8): _as_int(), _auth_from_token_payload(), Any, Path, safe_api_base_url(), _validate_token_payload(), _validate_xai_endpoint(), XaiGrokOAuthProvider
+Nodes (8): ProviderError, _auth_from_token_payload(), Any, Path, safe_api_base_url(), _validate_token_payload(), _validate_xai_endpoint(), XaiGrokOAuthProvider
 
 ### Community 290 - "get_checker"
 Cohesion: 0.07
-Nodes (30): Model, main(), generateMakePdfSetup(), generateModelOverlay(), OVERLAY_DIR, readOverlay(), generateAskUserFormat(), generateBrainSyncBlock() (+22 more)
+Nodes (27): generateMakePdfSetup(), generateModelOverlay(), OVERLAY_DIR, generateAskUserFormat(), generateBrainSyncBlock(), generateCompletenessSection(), generateCompletionStatus(), generatePlanModeInfo() (+19 more)
 
 ### Community 291 - ".execute"
 Cohesion: 0.04
 Nodes (128): countBy(), dedupeById(), eventMentions(), filterText(), getAssetOverview(), getLineage(), { getObserverPaths }, listAssetCalls() (+120 more)
 
 ### Community 292 - "test_code_execution_pager.py"
-Cohesion: 0.03
-Nodes (78): _proxyRequest(), { getProxyUrl, getProxyToken }, http, mailboxTransport, mailboxTransportList(), mailboxTransportReceive(), mailboxTransportSend(), _proxyAgent (+70 more)
+Cohesion: 0.06
+Nodes (50): _proxyRequest(), { getProxyUrl, getProxyToken }, http, mailboxTransport, mailboxTransportList(), mailboxTransportReceive(), mailboxTransportSend(), _proxyAgent (+42 more)
 
 ### Community 293 - "s"
-Cohesion: 0.04
-Nodes (51): rewriteModel(), blocksOf(), extractFeatures(), lastMessageOfRole(), tailUserText(), buildMessagesHandler(), canonicalizeForBedrock(), { createProxyTrace } (+43 more)
+Cohesion: 0.03
+Nodes (60): rewriteModel(), blocksOf(), extractFeatures(), lastMessageOfRole(), tailUserText(), buildMessagesHandler(), canonicalizeForBedrock(), { createProxyTrace } (+52 more)
 
 ### Community 294 - "Usage Guide"
 Cohesion: 0.10
@@ -3479,8 +3524,8 @@ Cohesion: 0.12
 Nodes (15): 1. Local STDIO Server, 2. Server-Sent Events (SSE), 3. HTTP (Streamable HTTP), Command-Line Options, Complete Example Workflow, Connection Errors, Evaluation File Format, Low Accuracy (+7 more)
 
 ### Community 300 - "Agent Zero Plugin Management"
-Cohesion: 0.14
-Nodes (10): _provider_id(), _provider_id_label(), ApiHandler, Request, StartLogin, _codex_config(), CodexOAuthProvider, _is_local_origin() (+2 more)
+Cohesion: 0.12
+Nodes (13): _provider_id(), _provider_id_label(), Request, _provider_id(), _provider_id_label(), ApiHandler, Request, StartLogin (+5 more)
 
 ### Community 301 - "o"
 Cohesion: 0.06
@@ -3500,7 +3545,7 @@ Nodes (21): formatDateTime(), formatOffset(), formatPartsAsIso(), getBrowserTime
 
 ### Community 306 - "test_http_auth_csrf.py"
 Cohesion: 0.14
-Nodes (11): CallToolResult, MCPClientBase, T, Split Agent Zero's server.tool MCP name while preserving dots in MCP tool names., Check if a tool is available, Call a tool with the given input data, Manages the lifecycle of an MCP session for a single operation.         Creates, Check if a tool is available (uses cached tools) (+3 more)
+Nodes (6): fingerprintNodeSecret(), _getEnvFingerprint(), getEnvNodeSecret(), LifecycleManager, parseNodeSecretVersion(), validNodeSecret()
 
 ### Community 307 - "TunnelManager"
 Cohesion: 0.08
@@ -3511,16 +3556,16 @@ Cohesion: 0.08
 Nodes (21): Child DOX Index, Local Contracts, Ownership, Purpose, Verification, WebUI Extensions DOX, Work Guidance, Child DOX Index (+13 more)
 
 ### Community 309 - "TextEditorRemote"
-Cohesion: 0.12
-Nodes (8): EventLoopThread, Initialize the event loop thread., main(), JARVIS ⇄ Agent Zero bridge — the 11th profile, JARVIS-ZERO.  Agent Zero is NOT a, Stream progress into the same OUTPUT panel the ten profiles use., Lazily build one persistent AgentContext (keeps memory across tasks)., Execute one task through Agent Zero, then feed the outcome to the brain., ZeroBridge
+Cohesion: 0.24
+Nodes (6): main(), JARVIS ⇄ Agent Zero bridge — the 11th profile, JARVIS-ZERO.  Agent Zero is NOT a, Stream progress into the same OUTPUT panel the ten profiles use., Lazily build one persistent AgentContext (keeps memory across tasks)., Execute one task through Agent Zero, then feed the outcome to the brain., ZeroBridge
 
 ### Community 310 - "test_commands_plugin.py"
-Cohesion: 0.07
-Nodes (34): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides() (+26 more)
+Cohesion: 0.08
+Nodes (29): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides() (+21 more)
 
 ### Community 311 - "DocumentQueryHelper"
-Cohesion: 0.21
-Nodes (22): _apply_sorting_and_limits(), _build_tree_items_flat(), _create_folder_unprocessed_comment(), _create_global_limit_comment(), _create_summary_comment(), _directory_has_visible_entries(), file_tree(), _format_line() (+14 more)
+Cohesion: 0.11
+Nodes (14): ConnectionProjection, Any, ConnectionIdentity, Per-sid dirty tracking with debounced snapshot push scheduling., StateMonitor, advance_state_request_after_snapshot(), Check A0_WS_DEBUG env var — lightweight, no heavy imports., Log *message* via :class:`PrintStyle` when ``A0_WS_DEBUG`` is active. (+6 more)
 
 ### Community 312 - "Any"
 Cohesion: 0.12
@@ -3536,7 +3581,7 @@ Nodes (21): Child DOX Index, Local Contracts, Orchestrator Skills - AGENTS.md, O
 
 ### Community 315 - "ti"
 Cohesion: 0.13
-Nodes (23): apply_exact_replace_file(), apply_patch(), ContextPatchFileResult, _count_content_lines(), ExactReplaceFileResult, FileInfo, is_binary(), patch_file() (+15 more)
+Nodes (22): apply_exact_replace_file(), apply_patch(), ContextPatchFileResult, _count_content_lines(), ExactReplaceFileResult, is_binary(), patch_file(), PatchResult (+14 more)
 
 ### Community 316 - "A2A Server Setup"
 Cohesion: 0.12
@@ -3567,12 +3612,12 @@ Cohesion: 0.15
 Nodes (22): PluginMetadata, check_plugin_conflict(), _download_thumbnail(), _find_plugin_root(), _get_plugin_name(), _get_user_plugins_dir(), install_from_git(), install_from_zip() (+14 more)
 
 ### Community 323 - "runtime.py"
-Cohesion: 0.15
-Nodes (22): create_skill(), find_skill(), get_skills_dirs(), list_skills(), main(), parse_skill_file(), print_skill_table(), Path (+14 more)
+Cohesion: 0.18
+Nodes (18): create_skill(), find_skill(), get_skills_dirs(), list_skills(), main(), parse_skill_file(), print_skill_table(), Path (+10 more)
 
 ### Community 324 - "tailscale_tunnel.py"
-Cohesion: 0.13
-Nodes (15): basename(), callDesktop(), callOffice(), currentContextId(), extensionOf(), isModalPathOpen(), isOfficeSocketData(), model (+7 more)
+Cohesion: 0.12
+Nodes (16): basename(), callDesktop(), callOffice(), currentContextId(), extensionOf(), isModalPathOpen(), isOfficeSocketData(), model (+8 more)
 
 ### Community 325 - "MemoryDashboard"
 Cohesion: 0.06
@@ -3599,7 +3644,7 @@ Cohesion: 0.09
 Nodes (22): Action Routing, Activation, Agent Zero Plugin Management, API authentication (required for all HTTP calls), Applying the update, Browse Plugin Hub, Checking for updates, Fallback: direct folder removal (+14 more)
 
 ### Community 331 - ".onError"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (3): Be(), je(), Ve()
 
 ### Community 332 - "package.json"
@@ -3611,16 +3656,16 @@ Cohesion: 0.09
 Nodes (22): 1. Start with Official Examples, 2. Organize Credentials, 3. Document in Project Instructions, Adding External APIs Without Code, Adding the API Key, Advanced: Custom API Wrappers, Best Practices, Communication & Notifications (+14 more)
 
 ### Community 334 - "test_file_tree_visualize.py"
-Cohesion: 0.14
-Nodes (17): fix_dev_path(), On dev environment, convert /a0/... paths to local absolute paths, call_development_function(), call_development_function_sync(), get_arg(), get_local_url(), get_platform(), _get_rfc_password() (+9 more)
+Cohesion: 0.16
+Nodes (15): call_development_function(), call_development_function_sync(), get_arg(), get_local_url(), get_platform(), _get_rfc_password(), _get_rfc_url(), get_terminal_executable() (+7 more)
 
 ### Community 335 - "media_artifacts.py"
-Cohesion: 0.24
-Nodes (22): _auth_claims(), chat_messages_to_response_body(), _clean_number(), _contains_chatgpt_auth(), _epoch_seconds(), fetch_usage(), _first_present(), _jwt_expiration_iso() (+14 more)
+Cohesion: 0.23
+Nodes (23): _auth_claims(), chat_messages_to_response_body(), _clean_number(), _contains_chatgpt_auth(), derive_account_id(), _epoch_seconds(), fetch_usage(), _first_present() (+15 more)
 
 ### Community 336 - "compilerOptions"
-Cohesion: 0.26
-Nodes (4): Any, ApiHandler, Request, SkillsCatalog
+Cohesion: 0.12
+Nodes (23): __bool__(), createKernel(), evalProgram(), evaluate(), evaluateArguments(), evaluateBinaryExpression(), evaluateBlock(), evaluateCallExpression() (+15 more)
 
 ### Community 337 - ".execute"
 Cohesion: 0.10
@@ -3628,15 +3673,15 @@ Nodes (19): app, args, buildLidMap(), CACHE_DIR, DEFAULT_DATA_ROOT, groupNameCac
 
 ### Community 338 - "runtime.py"
 Cohesion: 0.07
-Nodes (51): getHostConfig(), ALL_HOSTS, applyCatalogTrim(), applyHostRewrites(), buildContext(), buildTrimmedDescription(), buildWhenToInvokeSection(), CATALOG_MODE (+43 more)
+Nodes (52): getHostConfig(), ALL_HOSTS, applyCatalogTrim(), applyHostRewrites(), buildContext(), buildTrimmedDescription(), buildWhenToInvokeSection(), CATALOG_MODE (+44 more)
 
 ### Community 339 - "Memory Consolidation Analysis System"
-Cohesion: 0.36
-Nodes (22): Bt(), en(), Gt(), ht(), jt(), Kt(), nn(), on() (+14 more)
+Cohesion: 0.25
+Nodes (31): Bt(), cn(), D(), e(), en(), Gt(), ht(), i() (+23 more)
 
 ### Community 340 - "whats-new.js"
-Cohesion: 0.16
-Nodes (16): assertReviewReportAtBottom(), auqFingerprint(), ClaudePtyOptions, designStep0Boundary(), devexStep0Boundary(), isPlanReadyVisible(), optionsSignature(), parseNumberedOptions() (+8 more)
+Cohesion: 0.18
+Nodes (20): auqFingerprint(), classifyVisible(), ClaudePtyOptions, findFirstAuqRenderIndex(), isAutoDecidedVisible(), isNumberedOptionListVisible(), isPermissionDialogVisible(), isPlanReadyVisible() (+12 more)
 
 ### Community 341 - "Agent Zero Plugin Contribution"
 Cohesion: 0.20
@@ -3647,16 +3692,12 @@ Cohesion: 0.10
 Nodes (21): 1. Local Development Setup, 2. Remote Agent Collaboration, 3. Project-Specific Delegation, A2A Server Setup, A2A vs MCP, Advanced Configuration, Connection Refused, Connection URL Format (+13 more)
 
 ### Community 343 - "extract_work_dir_archive.py"
-Cohesion: 0.23
-Nodes (20): _balanced_json_object(), build_responses_function_tools(), _dedupe_tools(), _description_from_prompt(), _include_local_tool_prompt(), _local_tool_prompts(), _mcp_tools(), _native_tool_name() (+12 more)
+Cohesion: 0.15
+Nodes (24): _0x13e1d9(), _0x15c10e(), _0x189dd8(), _0x1a0072(), _0x1acd0c(), _0x1bd10c(), _0x215e39(), _0x2490d7() (+16 more)
 
 ### Community 344 - "format_error"
-Cohesion: 0.10
-Nodes (33): RFC-3986, DOM_CONTENT_COMMANDS, ARIA_INJECTION_PATTERNS, BLOCKLIST_DOMAINS, cleanupHiddenMarkers(), clearContentFilters(), ContentFilter, ContentFilterResult (+25 more)
-
-### Community 345 - "skills_cli.py"
-Cohesion: 0.22
-Nodes (3): Browser, get_runtime(), Any
+Cohesion: 0.04
+Nodes (65): RFC-3986, formatInspectorResult(), getModificationHistory(), resolveServerScript(), ARIA_INJECTION_PATTERNS, BLOCKLIST_DOMAINS, cleanupHiddenMarkers(), clearContentFilters() (+57 more)
 
 ### Community 346 - "VectorDB"
 Cohesion: 0.19
@@ -3664,19 +3705,19 @@ Nodes (16): a(), b(), c(), d(), e(), f(), i(), m() (+8 more)
 
 ### Community 347 - "getTagName"
 Cohesion: 0.12
-Nodes (26): only, PLAN_MD, AUQ_FORMAT_ELEMENTS, captureFirstAuq(), captureModeSelectionAuq(), captureSectionReads(), carvedSkill(), execGit() (+18 more)
+Nodes (25): only, PLAN_MD, AUQ_FORMAT_ELEMENTS, captureFirstAuq(), captureModeSelectionAuq(), captureSectionReads(), carvedSkill(), execGit() (+17 more)
 
 ### Community 348 - "isHiddenElement"
-Cohesion: 0.17
-Nodes (19): Any, Path, Anthropic, agent_loop(), evaluate_single_task(), extract_xml_content(), main(), parse_env_vars() (+11 more)
+Cohesion: 0.13
+Nodes (13): configure_process_environment(), UiServerRuntime, install_route_hooks(), is_installed(), Request, install_route_hooks(), is_installed(), create_flush_callback() (+5 more)
 
 ### Community 349 - "CodexOAuthProvider"
 Cohesion: 0.19
 Nodes (20): BinaryIO, _auth_file_lock(), _auth_lock_path(), disconnect_auth(), _has_meaningful_auth_data(), _known_codex_auth_paths(), _lock_file(), _path_key() (+12 more)
 
 ### Community 350 - "Any"
-Cohesion: 0.19
-Nodes (9): ClaudePtySession, invokeAndObserve(), isTrustDialogVisible(), launchClaudePty(), logPtySnapshot(), resolveClaudeBinary(), runPlanSkillFloorCheck(), stripAnsi() (+1 more)
+Cohesion: 0.24
+Nodes (6): ClaudePtySession, invokeAndObserve(), isTrustDialogVisible(), launchClaudePty(), resolveClaudeBinary(), stripAnsi()
 
 ### Community 351 - "test_office_canvas_setup.py"
 Cohesion: 0.12
@@ -3711,24 +3752,20 @@ Cohesion: 0.10
 Nodes (20): A0 CLI Connector: Extend Onto Your Host Machine, A Real Linux Desktop in the Canvas, Build With Us, Community and Support, Cowork on Documents, Deep Dives, Documentation, LibreOffice Integration (+12 more)
 
 ### Community 360 - "migrate_legacy_commands"
-Cohesion: 0.18
-Nodes (3): d(), p(), y()
+Cohesion: 0.16
+Nodes (4): d(), p(), x(), y()
 
 ### Community 361 - "InfectionChecker"
 Cohesion: 0.09
-Nodes (43): ApiKeyResolution, ApiKeySource, configPath(), describeApiKeySource(), matchingCwdEnvFile(), readEnvValue(), requireApiKey(), resolveApiKey() (+35 more)
+Nodes (32): main(), openBrowser(), parseArgs(), printUsage(), publishToDaemon(), resolveImagePaths(), COMMANDS, publishBoard() (+24 more)
 
 ### Community 362 - "TerminalAgentAdapter"
 Cohesion: 0.15
 Nodes (19): _0x104650(), _0x13dfaa(), _0x18aef9(), _0x19e739(), _0x1a104e(), _0x1a6efd(), _0x20fcda(), _0x2edd97() (+11 more)
 
 ### Community 363 - "Create an Agent Zero Agent Profile"
-Cohesion: 0.16
-Nodes (19): _0x116738(), _0x1f9448(), _0x244138(), _0x252fe8(), _0x28a8f1(), _0x2d5d91(), _0x2df1cb(), _0x2e273c() (+11 more)
-
-### Community 364 - "icons.js"
-Cohesion: 0.13
-Nodes (14): classifyVisible(), findFirstAuqRenderIndex(), isAutoDecidedVisible(), isNumberedOptionListVisible(), isPermissionDialogVisible(), isProseAUQVisible(), SANCTIONED_WRITE_SUBSTRINGS, PhaseHit (+6 more)
+Cohesion: 0.12
+Nodes (24): _0x116738(), _0x1f9448(), _0x244138(), _0x252fe8(), _0x28a8f1(), _0x2d5d91(), _0x2df1cb(), _0x2e273c() (+16 more)
 
 ### Community 365 - "send_file"
 Cohesion: 0.14
@@ -3751,8 +3788,8 @@ Cohesion: 0.11
 Nodes (14): Child DOX Index, Local Contracts, Ownership, Pin to Top Plugin DOX, Purpose, Verification, Work Guidance, Child DOX Index (+6 more)
 
 ### Community 370 - ".execute"
-Cohesion: 0.22
-Nodes (18): create_dir(), _apply_timestamps(), build_scenarios(), Config, ensure_ignore_file(), list_scenarios(), main(), materialize_structure() (+10 more)
+Cohesion: 0.18
+Nodes (20): ALLOWED_EXECUTABLES, assertNodeCommandSafe(), BLOCKED_NODE_FLAGS, buildSandboxEnv(), cleanupDir(), createSandboxDir(), crypto, fs (+12 more)
 
 ### Community 371 - "plugin-validator-store.js"
 Cohesion: 0.22
@@ -3764,7 +3801,7 @@ Nodes (18): 0. Similarity Score Awareness, 1. Temporal Intelligence, 2. Content 
 
 ### Community 373 - "Plugin Review Checklists"
 Cohesion: 0.18
-Nodes (10): _is_nested_git_worktree_dir(), is_snapshot_candidate(), Path, RuntimeError, Base error for user-visible Time Travel failures., Raised when an operation cannot safely mutate the workspace., TimeTravelConflictError, TimeTravelError (+2 more)
+Nodes (9): _is_nested_git_worktree_dir(), is_snapshot_candidate(), Path, RuntimeError, Base error for user-visible Time Travel failures., Raised when an operation cannot safely mutate the workspace., TimeTravelConflictError, TimeTravelError (+1 more)
 
 ### Community 374 - "FakeAgent"
 Cohesion: 0.23
@@ -3811,16 +3848,20 @@ Cohesion: 0.33
 Nodes (16): ImageCategory, artifact_dir(), category_for_source(), ChatImage, _guess_image_mime(), infer_source(), is_chat_scoped_path(), _is_data_image_url() (+8 more)
 
 ### Community 385 - "Install Your Favorite Agent"
-Cohesion: 0.21
-Nodes (14): ScanResult, _format_includes(), PromptInclude, Agent, Extension, _resolve_workdir(), _build_ignore_spec(), FileEntry (+6 more)
+Cohesion: 0.42
+Nodes (8): _build_ignore_spec(), FileEntry, _find_matching_files(), PathSpec, TypedDict, Scan workdir for promptinclude files. No agent/tool dependencies., scan_promptinclude_files(), ScanResult
 
 ### Community 386 - "model-config-store.js"
 Cohesion: 0.24
 Nodes (13): add(), CacheEntry, clear(), clear_all(), _create_entry(), get(), _get_matching_areas(), has() (+5 more)
 
+### Community 387 - "pptx_writer.py"
+Cohesion: 0.10
+Nodes (17): { WebUiServer }, assert, { buildRoutes }, { describe, it, before, after, beforeEach }, fs, http, { MailboxStore }, os (+9 more)
+
 ### Community 388 - "PluginInstall"
-Cohesion: 0.22
-Nodes (8): build_exec_config(), _parse_patterns(), _parse_timeouts(), Any, clear_pending_exec_op(), CodeExecutionRemote, Any, Send shell-backed frontend execution operations to the connected CLI machine.
+Cohesion: 0.19
+Nodes (9): build_exec_config(), _parse_patterns(), _parse_timeouts(), Any, clear_pending_exec_op(), CodeExecutionRemote, Any, code_execution_remote tool — run shell-backed frontend operations on the CLI mac (+1 more)
 
 ### Community 389 - "Path"
 Cohesion: 0.07
@@ -3850,10 +3891,6 @@ Nodes (17): _collect_lower_scope_matches(), _discover_builtin_commands(), _disco
 Cohesion: 0.14
 Nodes (5): ApiKeys, ApiHandler, Request, _DummyObserver, test_model_config_api_keys_can_be_cleared_via_backend()
 
-### Community 396 - "test_webui_extension_surfaces.py"
-Cohesion: 0.16
-Nodes (9): _public_doc(), Any, WsOffice, OfficeWebuiWsDisconnect, Any, Extension, OfficeWebuiWsEvents, Any (+1 more)
-
 ### Community 397 - "A0 CLI Connector"
 Cohesion: 0.18
 Nodes (7): ABC, Any, Path, Contract every terminal coding agent status adapter must implement., Plugin-owned private directory for this adapter (auth, state)., Return {connected: bool, mode: 'plugin'|'external'|'', auth_path: str}., TerminalAgentAdapter
@@ -3879,8 +3916,8 @@ Cohesion: 0.17
 Nodes (14): assertNotSymlink(), deepMerge(), detectPlatform(), detectPlatformFromEnv(), fs, loadAdapter(), mergeWithHooksUnion(), os (+6 more)
 
 ### Community 403 - "bridge_manager.py"
-Cohesion: 0.12
-Nodes (9): a2aProtocol, assert, fs, { LifecycleManager }, mockFetch(), os, path, test (+1 more)
+Cohesion: 0.14
+Nodes (13): BridgeHandle, buildUpstream(), parseConnectRequest(), startSocksBridge(), testUpstream(), UpstreamConfig, UpstreamTestOpts, writeReply() (+5 more)
 
 ### Community 404 - "test_file_browser_navigation.py"
 Cohesion: 0.04
@@ -3930,10 +3967,6 @@ Nodes (15): AgentContext Access, API Handler Pattern, Community Index: What CI C
 Cohesion: 0.19
 Nodes (6): FakeAgent, FakeLog, _no_sleep(), _set_retry_config(), test_error_retry_uses_configured_retry_limit(), test_zero_configured_retries_disables_retry()
 
-### Community 416 - "Agent"
-Cohesion: 0.17
-Nodes (6): _agent(), FakeLog, _run(), test_nonconsecutive_failure_starts_a_new_recovery_window(), test_stops_at_configured_failure_limit(), test_get_bridge_lock_recreates_lock_when_loop_marker_changes()
-
 ### Community 417 - "auto-modal.js"
 Cohesion: 0.12
 Nodes (14): Child DOX Index, Local Contracts, Ownership, Purpose, Verification, WebUI DOX, Work Guidance, Child DOX Index (+6 more)
@@ -3947,8 +3980,8 @@ Cohesion: 0.12
 Nodes (14): Child DOX Index, Local Contracts, Modal Components DOX, Ownership, Purpose, Verification, Work Guidance, Child DOX Index (+6 more)
 
 ### Community 420 - "MemorizeMemories"
-Cohesion: 0.10
-Nodes (45): installFakeAddon(), socks5NoAuthConnect(), daemonStatus(), defaultDaemonScript(), ensureDaemon(), EnsureDaemonOptions, EnsureDaemonResult, gracefulShutdownExistingDaemon() (+37 more)
+Cohesion: 0.16
+Nodes (29): daemonStatus(), defaultDaemonScript(), ensureDaemon(), EnsureDaemonOptions, EnsureDaemonResult, gracefulShutdownExistingDaemon(), killByPidWithIdentity(), log() (+21 more)
 
 ### Community 421 - "test_status_adapters.py"
 Cohesion: 0.12
@@ -3967,8 +4000,8 @@ Cohesion: 0.18
 Nodes (10): buildModelsHandler(), detectModelsProvider(), assert, { buildModelsHandler }, http, mockAnthropic(), mockOpenAI(), { ProxyHttpServer } (+2 more)
 
 ### Community 425 - "test_oauth_github_copilot.py"
-Cohesion: 0.19
-Nodes (8): FORCING_BATCHING_ENG, FORCING_FLOOR_CEO, FORCING_FLOOR_DESIGN, FORCING_FLOOR_DEVEX, FORCING_FLOOR_ENG, FORCING_SPLIT_OVERFLOW_CEO, ceoStep0Boundary(), engStep0Boundary()
+Cohesion: 0.21
+Nodes (7): FORCING_BATCHING_ENG, FORCING_FLOOR_CEO, FORCING_FLOOR_DESIGN, FORCING_FLOOR_DEVEX, FORCING_FLOOR_ENG, FORCING_SPLIT_OVERFLOW_CEO, ceoStep0Boundary()
 
 ### Community 426 - "_prepare_project_tree"
 Cohesion: 0.21
@@ -3991,12 +4024,12 @@ Cohesion: 0.13
 Nodes (14): Agent Zero Desktop, Aider, Claude Code, Cursor Agent, Gemini CLI, Goose, Hermes Agent, Install Your Favorite Agent (+6 more)
 
 ### Community 431 - "Ft"
-Cohesion: 0.07
-Nodes (28): BM25, detect_domain(), _domain_keywords(), _get_bm25(), _load_csv(), _load_product_keywords(), _normalize(), Apply synonym substitution before tokenizing. (+20 more)
+Cohesion: 0.10
+Nodes (21): BM25, _domain_keywords(), _get_bm25(), _load_csv(), _load_product_keywords(), _normalize(), Apply synonym substitution before tokenizing., BM25 ranking algorithm for text search (+13 more)
 
 ### Community 432 - "U"
-Cohesion: 0.06
-Nodes (87): _0x10c90b(), _0x1219ec(), _0x1245ed(), _0x12e4c1(), _0x13e1d9(), _0x15c10e(), _0x17bade(), _0x18914f() (+79 more)
+Cohesion: 0.08
+Nodes (64): _0x10c90b(), _0x1219ec(), _0x1245ed(), _0x12e4c1(), _0x17bade(), _0x18914f(), _0x193b2c(), _0x1b50e5() (+56 more)
 
 ### Community 433 - "Sharing and Safety Guide"
 Cohesion: 0.20
@@ -4019,8 +4052,8 @@ Cohesion: 0.19
 Nodes (7): Bot, FakeBotInstance, FakeContext, FakeMediaBot, FakeTempBot, test_telegram_client_native_media_helpers(), test_telegram_reply_routes_native_media_attachments()
 
 ### Community 438 - "Infection Check"
-Cohesion: 0.20
-Nodes (10): Path, run_git(), test_kernel_boundary_real_git_repo_and_git_dir_exclusion(), test_metadata_policy_tracks_safe_project_files_and_preserves_exclusions(), test_snapshot_force_adds_curated_paths_ignored_by_workspace_gitignore(), test_symlink_entries_are_snapshotted_and_deleted_without_following_targets(), test_usr_root_snapshot_skips_plugins_and_nested_git_projects(), test_workspace_identity_canonicalizes_symlink_aliases() (+2 more)
+Cohesion: 0.07
+Nodes (29): ModuleType, HistoryDiff, ApiHandler, Request, HistorySnapshot, ApiHandler, Request, HistoryTravel (+21 more)
 
 ### Community 439 - "codex_config"
 Cohesion: 0.15
@@ -4031,16 +4064,16 @@ Cohesion: 0.14
 Nodes (23): Bool, Character, ClassDeclSyntax, AccessorSpec, compactTypeName(), detectedBuildId(), GenAccessors, genericTypeParts() (+15 more)
 
 ### Community 443 - "test_fasta2a_client.py"
-Cohesion: 0.14
-Nodes (3): Ge(), He(), v()
+Cohesion: 0.12
+Nodes (3): B, q, ti
 
 ### Community 444 - "test_webui_startup_assets.py"
 Cohesion: 0.32
 Nodes (12): _classCallCheck(), define(), e(), i(), n(), o(), _possibleConstructorReturn(), r() (+4 more)
 
 ### Community 445 - ".tokens"
-Cohesion: 0.10
-Nodes (25): claude, codex, cursor, factory, gbrain, NOTE: GBRAIN_CONTEXT_LOAD and GBRAIN_SAVE_RESULTS are NOT suppressed here., hermes, ALL_HOST_CONFIGS (+17 more)
+Cohesion: 0.11
+Nodes (24): claude, codex, cursor, factory, gbrain, NOTE: GBRAIN_CONTEXT_LOAD and GBRAIN_SAVE_RESULTS are NOT suppressed here., hermes, ALL_HOST_CONFIGS (+16 more)
 
 ### Community 446 - "mode-jsoniq.js"
 Cohesion: 0.14
@@ -4056,12 +4089,8 @@ Nodes (9): assert, {
 }, { describe, it, beforeEach, afterEach }, { extractSignals }, fs, os, path, savedEnv (+1 more)
 
 ### Community 447 - "mode-xquery.js"
-Cohesion: 0.14
-Nodes (8): assert, { canCreateSymlinks }, fs, KEYCHAIN_PATH, os, path, PATHS_PATH, { test, describe, beforeEach, afterEach }
-
-### Community 448 - "qrcode.min.js"
-Cohesion: 0.20
-Nodes (5): dict, BrowserPage, Lock, test_browser_runtime_refuses_new_tabs_when_context_limit_is_reached(), _TestWsResult
+Cohesion: 0.13
+Nodes (9): assert, { canCreateSymlinks }, fs, installFakeAddon(), KEYCHAIN_PATH, os, path, PATHS_PATH (+1 more)
 
 ### Community 449 - "MCPClientBase"
 Cohesion: 0.13
@@ -4069,7 +4098,7 @@ Nodes (26): ActiveDecision, appendEvent(), compact(), CompactResult, computeActi
 
 ### Community 450 - "Agent Zero Notifications"
 Cohesion: 0.19
-Nodes (10): Pattern, _get_config(), make_dir(), _parse_patterns(), _parse_timeouts(), _resolve_ssh_addr(), _resolve_ssh_enabled(), _resolve_ssh_pass() (+2 more)
+Nodes (10): Pattern, _get_config(), _group_multiline_command(), make_dir(), _parse_patterns(), _parse_timeouts(), _resolve_ssh_addr(), _resolve_ssh_enabled() (+2 more)
 
 ### Community 451 - "tunnel_manager.py"
 Cohesion: 0.14
@@ -4088,8 +4117,8 @@ Cohesion: 0.23
 Nodes (14): _builtin_commands_dir(), delete_command(), get_command(), get_scope_directory(), _is_builtin_command_path(), _is_plugin_commands_dir(), _iter_precedence_scopes(), _plugin_name_for_commands_path() (+6 more)
 
 ### Community 455 - "DesktopSession"
-Cohesion: 0.26
-Nodes (14): complete_login(), derive_account_id(), EffectiveAuth, exchange_code_for_tokens(), load_auth(), obtain_api_key(), persist_exchanged_tokens(), poll_device_authorization() (+6 more)
+Cohesion: 0.28
+Nodes (13): complete_login(), EffectiveAuth, exchange_code_for_tokens(), load_auth(), obtain_api_key(), persist_exchanged_tokens(), poll_device_authorization(), _private_auth_path_error() (+5 more)
 
 ### Community 456 - "Examples"
 Cohesion: 0.25
@@ -4102,10 +4131,6 @@ Nodes (46): Brain Cache Background Refresh, Brain Calibration Write-Back (Phase 
 ### Community 458 - "libreoffice.py"
 Cohesion: 0.23
 Nodes (10): _b64(), _config(), _fake_codex_helper(), FakeRequest, _jwt(), PkcePair, test_ensure_fresh_auth_rejects_malicious_stored_token_endpoint(), test_manual_callback_exchanges_code_and_stores_tokens() (+2 more)
-
-### Community 459 - "Plugin Validation Review"
-Cohesion: 0.26
-Nodes (10): AsyncExitStack, MemoryObjectReceiveStream, MemoryObjectSendStream, _is_streaming_http_type(), Exception, Create stdio/write streams using the provided exit_stack., Connect to an MCP server, init client and save stdio/write streams, Connect to an MCP server, init client and save stdio/write streams (+2 more)
 
 ### Community 460 - "patch_state.py"
 Cohesion: 0.07
@@ -4120,16 +4145,16 @@ Cohesion: 0.04
 Nodes (45): Artifacts Sync (skill start), AskUserQuestion Format, Completeness Principle — Boil the Ocean, Completion Status Protocol, Confusion Protocol, Context Health (soft directive), Context Recovery, Continuous Checkpoint Mode (+37 more)
 
 ### Community 463 - "Plugin System Overview (for explain/explore queries)"
-Cohesion: 0.15
-Nodes (11): fakeSpawn(), assert, fs, os, path, { spawn }, { test }, waitForChild() (+3 more)
+Cohesion: 0.13
+Nodes (13): buildEnvelope(), crypto, ensureEnvelope(), assert, { buildEnvelope, ensureEnvelope, PROTOCOL_NAME, PROTOCOL_VERSION }, { describe, it, before, after }, fs, http (+5 more)
 
 ### Community 464 - "FakeFaiss"
 Cohesion: 0.15
 Nodes (9): assert, { describe, it, beforeEach, afterEach }, { EvoMapProxy }, fs, http, os, path, postJson() (+1 more)
 
 ### Community 465 - "test_oauth_static.py"
-Cohesion: 0.21
-Nodes (12): InterventionCallback, ProtocolHandler, _fetch_file(), _fetch_http(), fetch_public_resource(), _fix_file_path(), _parse_content_type(), Centralized document fetching for the document_query plugin. (+4 more)
+Cohesion: 0.23
+Nodes (11): InterventionCallback, ProtocolHandler, _fetch_file(), _fetch_http(), fetch_public_resource(), _fix_file_path(), _parse_content_type(), Centralized document fetching for the document_query plugin. (+3 more)
 
 ### Community 466 - "ext-emmet.js"
 Cohesion: 0.15
@@ -4188,8 +4213,8 @@ Cohesion: 0.04
 Nodes (45): Artifacts Sync (skill start), AskUserQuestion Format, Completeness Principle — Boil the Ocean, Completion Status Protocol, Confusion Protocol, Context Health (soft directive), Context Recovery, Continuous Checkpoint Mode (+37 more)
 
 ### Community 481 - "resolve"
-Cohesion: 0.05
-Nodes (36): assert, { execFileSync, spawn }, fs, http, os, path, { test }, waitForExit() (+28 more)
+Cohesion: 0.07
+Nodes (27): http, sleep(), { spawnSync, spawn }, briefToPrompt(), DesignBrief, parseBrief(), generateResponsiveVariants(), generateVariant() (+19 more)
 
 ### Community 482 - "compact.sys.md"
 Cohesion: 0.21
@@ -4212,8 +4237,8 @@ Cohesion: 0.14
 Nodes (24): Path, get_context(), is_allowed_exception(), is_allowed_rgba(), is_inside_block(), load_css_variables(), main(), print_result() (+16 more)
 
 ### Community 487 - "Tools"
-Cohesion: 0.11
-Nodes (22): BM25, detect_domain(), get_cip_brief(), _load_csv(), Load CSV and return list of dicts, Core search function using BM25, Auto-detect the most relevant domain from query, Main search function with auto-domain detection (+14 more)
+Cohesion: 0.09
+Nodes (25): BM25, detect_domain(), get_cip_brief(), _load_csv(), Load CSV and return list of dicts, Core search function using BM25, Auto-detect the most relevant domain from query, Main search function with auto-domain detection (+17 more)
 
 ### Community 488 - "runtime.py"
 Cohesion: 0.10
@@ -4244,8 +4269,8 @@ Cohesion: 0.17
 Nodes (12): Activate A Project, Common Problems, Create A Project, Git Projects, Keep Projects Tidy, Open Projects, Projects, Related (+4 more)
 
 ### Community 495 - "Plugins And Development Workflow"
-Cohesion: 0.35
-Nodes (7): _normalize_project_summary(), Projects, Any, Request, POST /api/plugins/_a0_connector/v1/projects., Thin connector proxy around the core `api.projects.Projects` surface., _string()
+Cohesion: 0.20
+Nodes (14): _buildProofPayload(), _emptyLedger(), fs, { getMemoryDir }, hubClient, _isEnabled(), _ledgerPath(), path (+6 more)
 
 ### Community 496 - "test_image_get_security.py"
 Cohesion: 0.30
@@ -4280,8 +4305,8 @@ Cohesion: 0.18
 Nodes (3): HTMLParser, ScriptParser, test_classic_startup_scripts_are_deferred()
 
 ### Community 504 - "api_files_get.py DOX"
-Cohesion: 0.35
-Nodes (10): a(), e(), f(), i(), l(), o(), p(), s() (+2 more)
+Cohesion: 0.15
+Nodes (16): bl(), Cl(), el(), Fl(), Gl(), jl(), Ll(), nl() (+8 more)
 
 ### Community 505 - "api_log_get.py DOX"
 Cohesion: 0.36
@@ -4319,8 +4344,8 @@ Cohesion: 0.27
 Nodes (4): MicrosoftTunnel, AgentZeroMicrosoftTunnel, default_microsoft_tunnel_id(), MicrosoftDevTunnel
 
 ### Community 513 - "backup_restore_preview.py DOX"
-Cohesion: 0.36
-Nodes (4): McpServerScan, Any, ApiHandler, Request
+Cohesion: 0.12
+Nodes (11): assert, crypto, fs, { LifecycleManager }, { MailboxStore }, os, path, test (+3 more)
 
 ### Community 514 - "backup_restore.py DOX"
 Cohesion: 0.15
@@ -4359,8 +4384,8 @@ Cohesion: 0.18
 Nodes (10): Before Writing the Report, Constraints, Output Format, Phase Details, Plugin Validation Review, Source Instructions, Target, Validation Phases (+2 more)
 
 ### Community 523 - "chat_reset.py DOX"
-Cohesion: 0.42
-Nodes (10): all_edits_in_place(), apply_patch_post_state(), check_patch_freshness(), coerce_file_metadata(), count_content_lines(), FileMetadata, mark_file_state_stale(), Any (+2 more)
+Cohesion: 0.14
+Nodes (8): generateLearningsLog(), generateLearningsSearch(), ALL_SKILLS, CLAUDE_GENERATED_SKILLS, CLAUDE_SKIPPED_SKILL_DIRS, readShipUnion(), readSkillUnion(), ROOT
 
 ### Community 524 - "ctx_window_get.py DOX"
 Cohesion: 0.31
@@ -4427,8 +4452,8 @@ Cohesion: 0.20
 Nodes (10): find_file_in_dirs(), Read binary file content.      Args:         relative_path: Path to the file rel, Find a file in the main directory or backup directories.      Args:         file, Implementation function to read a file in binary mode.     Returns base64 encode, Read file content and return as base64 string.      Args:         relative_path:, Implementation function to read a file and return its content as base64., _read_file_as_base64_impl(), read_file_base64() (+2 more)
 
 ### Community 543 - "message.py DOX"
-Cohesion: 0.27
-Nodes (6): _coerce_override_model(), ModelSwitcher, _notify_embedding_if_changed(), _notify_model_override_changed(), Request, POST /api/plugins/_a0_connector/v1/model_switcher.
+Cohesion: 0.33
+Nodes (7): _default_office_format(), _ensure_office_doc(), _ensure_office_format(), OfficeArtifact, Any, _truthy(), test_office_artifact_creates_ods_with_action_contract()
 
 ### Community 544 - "message_queue_add.py DOX"
 Cohesion: 0.20
@@ -4447,8 +4472,8 @@ Cohesion: 0.36
 Nodes (5): get_config(), normalize_config(), preload(), Any, synthesize_sentences()
 
 ### Community 549 - "notifications_history.py DOX"
-Cohesion: 0.20
-Nodes (8): EmbeddingModelProvider, Extension, build_embedding_model(), get_embedding_model_config(), get_embedding_model_config_object(), Get embedding model config from the effective preset., Build and return an embedding model wrapper., Get a ModelConfig object for embeddings (needed by memory plugin).
+Cohesion: 0.23
+Nodes (13): FLAGS_FILE(), _flagsDir(), _flagsFile(), fs, getAllFeatureFlags(), { getEvomapDir }, _loadFromDisk(), LOCAL_FLAGS_FILE (+5 more)
 
 ### Community 550 - "notifications_mark_read.py DOX"
 Cohesion: 0.38
@@ -4475,8 +4500,8 @@ Cohesion: 0.47
 Nodes (9): _patch_base_dir(), Path, _request_image(), test_image_get_blocks_image_paths_outside_base_dir(), test_image_get_blocks_symlink_escape_from_base_dir(), test_image_get_development_fallback_does_not_read_rejected_remote_path(), test_image_get_development_fallback_validates_remote_path(), test_image_get_hardens_svg_responses() (+1 more)
 
 ### Community 557 - "rename_work_dir_file.py DOX"
-Cohesion: 0.20
-Nodes (5): FakeConfig, FakeNotifier, FakeNotifyEvent, FakeTunnel, tunnel_manager_module()
+Cohesion: 0.26
+Nodes (12): __testInternals__, spawn1(), publishTestBoard(), DAEMON_SCRIPT, makeBoardHtml(), makeTmpDir(), req(), resetDaemon() (+4 more)
 
 ### Community 559 - "rfc.py DOX"
 Cohesion: 0.20
@@ -4491,16 +4516,16 @@ Cohesion: 0.33
 Nodes (7): callJsonApi(), fetchApi(), getCsrfToken(), _getExtensions(), _normalizeApiUrl(), redirect(), _shouldCallApiExtensions()
 
 ### Community 562 - "scheduler_task_run.py DOX"
-Cohesion: 0.36
-Nodes (8): buildSkillSummary(), extractDescription(), findFirstExisting(), fs, { getSkillsDir }, listSkills(), path, safeReaddir()
+Cohesion: 0.22
+Nodes (13): buildJudgePrompt(), judgeEntries(), ParsedScore, parseScores(), ADAPTERS, BenchmarkEntry, BenchmarkInput, BenchmarkReport (+5 more)
 
 ### Community 563 - "scheduler_task_update.py DOX"
 Cohesion: 0.22
 Nodes (6): assert, { describe, it, beforeEach, afterEach }, fs, os, path, { resolveProjectDir }
 
 ### Community 564 - "scheduler_tasks_list.py DOX"
-Cohesion: 0.39
-Nodes (8): PinKind, get_pins(), _normalize(), Return normalized persisted pins grouped by sidebar list., Toggle a pin and return its new state and timestamp., _require_item_id(), _require_kind(), toggle_pin()
+Cohesion: 0.12
+Nodes (15): PinKind, ApiHandler, Output, Request, Toggle one chat or task pin., TogglePin, get_pins(), _normalize() (+7 more)
 
 ### Community 565 - "scheduler_tick.py DOX"
 Cohesion: 0.22
@@ -4551,16 +4576,16 @@ Cohesion: 0.22
 Nodes (8): backup_preview_grouped.py DOX, Child DOX Index, Key Concepts, Ownership, Purpose, Runtime Contracts, Verification, Work Guidance
 
 ### Community 577 - "Subagents"
-Cohesion: 0.16
-Nodes (17): Generate complete design system recommendation.          variance/motion/densi, Bucket a 1-10 dial value into its tier config. Returns None if value is None., _resolve_dial(), _Agent, _History, _Message, test_always_mode_passes_recent_user_context(), test_chat_naming_endpoints_keep_default_auth_and_csrf_protection() (+9 more)
+Cohesion: 0.13
+Nodes (19): Generate complete design system recommendation.          variance/motion/densi, ChatName, ApiHandler, Output, Request, _Agent, _History, _Message (+11 more)
 
 ### Community 578 - "subagents.py DOX"
 Cohesion: 0.22
 Nodes (8): backup_restore_preview.py DOX, Child DOX Index, Key Concepts, Ownership, Purpose, Runtime Contracts, Verification, Work Guidance
 
 ### Community 579 - "tunnel.py"
-Cohesion: 0.03
-Nodes (61): acquireStateFileLock(), bestEffortChmod(), canApplyPartialNodeSecretTupleWrite(), ensurePrivateDir(), fs, isFullNodeSecretTupleUpdate(), isHubRotatedNodeSecretState(), isPlainState() (+53 more)
+Cohesion: 0.06
+Nodes (36): acquireStateFileLock(), bestEffortChmod(), canApplyPartialNodeSecretTupleWrite(), ensurePrivateDir(), fs, isFullNodeSecretTupleUpdate(), isHubRotatedNodeSecretState(), isPlainState() (+28 more)
 
 ### Community 580 - "tunnel_proxy.py DOX"
 Cohesion: 0.22
@@ -4907,8 +4932,8 @@ Cohesion: 0.22
 Nodes (8): Child DOX Index, document_query.py DOX, Key Concepts, Ownership, Purpose, Runtime Contracts, Verification, Work Guidance
 
 ### Community 666 - "skills_import.py DOX"
-Cohesion: 0.39
-Nodes (6): get_dotenv_file_path(), get_dotenv_value(), load_dotenv(), Any, save_dotenv_value(), test()
+Cohesion: 0.32
+Nodes (4): _get_value(), _object_to_dict(), Stateful parser for Responses streaming events., ResponsesEventParser
 
 ### Community 667 - "skills.py DOX"
 Cohesion: 0.22
@@ -5159,8 +5184,8 @@ Cohesion: 0.22
 Nodes (8): Child DOX Index, Key Concepts, Ownership, Purpose, Runtime Contracts, settings.py DOX, Verification, Work Guidance
 
 ### Community 729 - "W"
-Cohesion: 0.06
-Nodes (46): ClaudeCommand, parseOverrideArgs(), resolveClaudeBinary(), resolveClaudeCommand(), stripWrappingQuotes(), EMPTY_ENV, buildJudgePrompt(), judgeEntries() (+38 more)
+Cohesion: 0.16
+Nodes (9): GeminiAdapter, GptAdapter, AvailabilityCheck, Family, ProviderAdapter, RunError, RunOpts, RunResult (+1 more)
 
 ### Community 730 - "Agent 0 Profile DOX"
 Cohesion: 0.22
@@ -5459,8 +5484,8 @@ Cohesion: 0.25
 Nodes (8): Ask Agent Zero To Build It, Create A Small Plugin, Make The Example Yours, Related, Review It, Try It For Real, What You Are Making, Where The Files Go
 
 ### Community 806 - "DiscoveryCardsExtension"
-Cohesion: 0.08
-Nodes (66): main(), parseArgs(), { appendEventJsonl }, fs, isValidEvolutionEvent(), main(), parseInput(), readStdin() (+58 more)
+Cohesion: 0.09
+Nodes (59): main(), parseArgs(), _acquireLock(), appendCandidateJsonl(), appendCapsule(), appendEventJsonl(), appendExternalCandidateJsonl(), appendFailedCapsule() (+51 more)
 
 ### Community 807 - "Document Query Plugin DOX"
 Cohesion: 0.25
@@ -5823,12 +5848,12 @@ Cohesion: 0.25
 Nodes (7): Child DOX Index, Local Contracts, Ownership, Purpose, Skills Plugin DOX, Verification, Work Guidance
 
 ### Community 897 - "index.mjs"
-Cohesion: 0.06
-Nodes (54): appendSecureFile(), mkdirSecure(), __resetWarnedForTests(), restrictDirectoryPermissions(), restrictFilePermissions(), warnIcaclsFailure(), writeSecureFile(), appendToRingBuffer() (+46 more)
+Cohesion: 0.07
+Nodes (42): appendSecureFile(), mkdirSecure(), __resetWarnedForTests(), restrictDirectoryPermissions(), restrictFilePermissions(), warnIcaclsFailure(), writeSecureFile(), getDeviceSalt() (+34 more)
 
 ### Community 898 - "Agent Profiles DOX"
 Cohesion: 0.03
-Nodes (87): AttemptRecord, ATTEMPTS_LOG, buildTelemetrySpawnCommand(), checkCanaryInStructure(), checkHaikuAvailable(), checkTranscript(), ClassifierStatus, DEBERTA_DIR (+79 more)
+Nodes (86): AttemptRecord, ATTEMPTS_LOG, buildTelemetrySpawnCommand(), checkCanaryInStructure(), checkHaikuAvailable(), checkTranscript(), ClassifierStatus, DEBERTA_DIR (+78 more)
 
 ### Community 899 - "Default Agent Profile DOX"
 Cohesion: 0.25
@@ -5843,8 +5868,8 @@ Cohesion: 0.05
 Nodes (40): Absorbed refinements from codex consult (no further user decision needed), Adjacent TODOS surfaced (informational, not blocking), Architectural decisions locked in, Cathedral parity-eval suite (Phase 0 add-on, expanded to "11"), CHANGELOG numbers table (Persona A's magical moment + Persona B's evaluation evidence), Codex consult additions (second pass, post eng-review), Completion summary, Context (+32 more)
 
 ### Community 902 - "Hacker Agent Profile DOX"
-Cohesion: 0.29
-Nodes (7): parse_patch_request(), PatchRequest, Any, Validate the mutually-exclusive patch request shape., test_patch_request_accepts_exact_replace(), test_patch_request_rejects_edits_and_patch_text_together(), test_patch_request_rejects_empty_patch_text()
+Cohesion: 0.22
+Nodes (9): exact_replace_to_patch_text(), parse_patch_request(), PatchRequest, Any, Validate the mutually-exclusive patch request shape., Represent one exact text replacement as a context patch., test_patch_request_accepts_exact_replace(), test_patch_request_rejects_edits_and_patch_text_together() (+1 more)
 
 ### Community 903 - "Contributing to Agent Zero"
 Cohesion: 0.25
@@ -5875,12 +5900,12 @@ Cohesion: 0.12
 Nodes (26): $type, $value, $type, $value, $type, $value, 500, 600 (+18 more)
 
 ### Community 910 - "ToolsPrompt"
-Cohesion: 0.04
-Nodes (71): FLAGS_FILE(), _flagsDir(), _flagsFile(), fs, getAllFeatureFlags(), { getEvomapDir }, _loadFromDisk(), LOCAL_FLAGS_FILE (+63 more)
+Cohesion: 0.06
+Nodes (38): { buildReportPayload, submitReport }, buildValidatorHubHeaders(), DAEMON_FIRST_DELAY_MS, DAEMON_INTERVAL_MS, _daemonStats, _daemonTick(), _ensurePreflight(), { ensureValidatorStake } (+30 more)
 
 ### Community 911 - "MCPToolsPrompt"
-Cohesion: 0.05
-Nodes (56): _0x10687c(), _0x1108d3(), _0x11177c(), _0x116576(), _0x143dfa(), _0x14e956(), _0x15e086(), _0x19f0() (+48 more)
+Cohesion: 0.06
+Nodes (51): _0x10687c(), _0x1108d3(), _0x11177c(), _0x116576(), _0x143dfa(), _0x14e956(), _0x15e086(), _0x19f0() (+43 more)
 
 ### Community 912 - "s"
 Cohesion: 0.05
@@ -6139,8 +6164,8 @@ Cohesion: 0.29
 Nodes (7): Apache Reverse Proxy Configuration, Configuration for DirectAdmin Apache (AlmaLinux/CentOS), Configuration for Standard Apache (Debian/Ubuntu), Option A: Use httpd-includes.conf (Recommended), Option B: Standalone conf.d file, Required Apache Modules, Verify and Restart Apache
 
 ### Community 978 - "extract_work_dir_archive.py DOX"
-Cohesion: 0.33
-Nodes (7): deabsolute_path(), get_base_dir(), is_in_base_dir(), is_in_dir(), normalize_a0_path(), Convert absolute paths to relative paths based on the base directory., Convert absolute paths into /a0/... paths
+Cohesion: 0.14
+Nodes (6): assert, crypto, { describe, it }, fs, os, path
 
 ### Community 979 - "node_eval.js"
 Cohesion: 0.43
@@ -6163,20 +6188,20 @@ Cohesion: 0.29
 Nodes (7): Child DOX Index, Local Contracts, Ownership, Plugins DOX, Purpose, Verification, Work Guidance
 
 ### Community 984 - "Step 3: Prepare your IDE:"
-Cohesion: 0.33
-Nodes (7): collectElementStateMetadata(), detail(), detailLive(), detectSemanticTone(), parseCssColor(), readSerializedTagList(), rgbToHsl()
+Cohesion: 0.24
+Nodes (12): buildPtyClearCookie(), buildPtySetCookie(), extractPtyCookie(), mintPtySessionToken(), pruneExpired(), __resetPtySessions(), revokePtySessionToken(), Session (+4 more)
 
 ### Community 985 - "Agent Zero Container Deployment"
 Cohesion: 0.06
 Nodes (45): CAPSULE_DEFAULTS, createCapsule(), { SCHEMA_VERSION }, VALID_COST_TIERS, VALID_OUTCOME_STATUSES, VALID_SOURCE_TYPES, VALID_VISIBILITIES, createGene() (+37 more)
 
 ### Community 986 - "Agent Zero Installation Guide"
-Cohesion: 0.04
-Nodes (41): { assetsJs }, { bootstrapJs }, { commonJs }, getClientJs(), { githubJs }, { i18nJs }, { interactionsJs }, { overviewJs } (+33 more)
+Cohesion: 0.05
+Nodes (34): { assetsJs }, { bootstrapJs }, { commonJs }, getClientJs(), { githubJs }, { i18nJs }, { interactionsJs }, { overviewJs } (+26 more)
 
 ### Community 987 - ".test_patterns"
-Cohesion: 0.11
-Nodes (19): BM25, detect_domain(), _load_csv(), Load CSV and return list of dicts, Core search function using BM25, Auto-detect the most relevant domain from query, Main search function with auto-domain detection, Search across all domains and combine results (+11 more)
+Cohesion: 0.15
+Nodes (15): BM25, detect_domain(), _load_csv(), Load CSV and return list of dicts, Core search function using BM25, Auto-detect the most relevant domain from query, Main search function with auto-domain detection, Search across all domains and combine results (+7 more)
 
 ### Community 988 - "IncludeWorkdirExtras"
 Cohesion: 0.24
@@ -6191,8 +6216,8 @@ Cohesion: 0.29
 Nodes (6): Agent Zero Browser Extensions, Create New Extension, Install From Chrome Web Store, Operating Model, Review Checklist, Safety First
 
 ### Community 991 - "Record"
-Cohesion: 0.11
-Nodes (27): BRAIN_CACHE_ENTITIES, BrainCacheEntity, BrainTrustPolicy, getCacheFile(), getInvalidationTargets(), getMaxSubsetBytes(), getPreflightSkills(), getSkillBudget() (+19 more)
+Cohesion: 0.10
+Nodes (28): BRAIN_CACHE_ENTITIES, BrainCacheEntity, BrainTrustPolicy, getCacheFile(), getInvalidationTargets(), getMaxSubsetBytes(), getPreflightSkills(), getSkillBudget() (+20 more)
 
 ### Community 992 - "Topic"
 Cohesion: 0.08
@@ -6243,12 +6268,12 @@ Cohesion: 0.38
 Nodes (5): ManualCallback, _provider_id(), _provider_id_label(), ApiHandler, Request
 
 ### Community 1004 - "AGENTS.md"
-Cohesion: 0.38
-Nodes (5): PollDeviceLogin, _provider_id(), _provider_id_label(), ApiHandler, Request
+Cohesion: 0.18
+Nodes (10): PollDeviceLogin, _provider_id(), _provider_id_label(), ApiHandler, Request, _provider_id(), _provider_id_label(), ApiHandler (+2 more)
 
 ### Community 1005 - "Codex CLI"
-Cohesion: 0.38
-Nodes (5): _provider_id(), _provider_id_label(), ApiHandler, Request, StartDeviceLogin
+Cohesion: 0.20
+Nodes (8): formatJson(), estimateCostUsd(), ModelPricing, PRICING, WARNED, missingTools(), TOOL_COMPATIBILITY, ToolName
 
 ### Community 1006 - "Cursor CLI"
 Cohesion: 0.29
@@ -6275,8 +6300,8 @@ Cohesion: 0.29
 Nodes (6): Configuration Scope, Key Files, Main Behavior, Plugin Metadata, Prompt Include, What It Does
 
 ### Community 1012 - "time-travel-store.js"
-Cohesion: 0.10
-Nodes (13): index.js, memoryDashboardStore, store, model, store, clearMicrophoneTooltip(), MicButtonClasses, MicStatusLabels (+5 more)
+Cohesion: 0.29
+Nodes (6): clearMicrophoneTooltip(), MicButtonClasses, MicStatusLabels, model, Status, store
 
 ### Community 1013 - "whats-new-store.js"
 Cohesion: 0.29
@@ -6423,12 +6448,12 @@ Cohesion: 0.09
 Nodes (45): buildClaudeHooks(), buildClaudeMdSection(), fs, install(), { mergeJsonFile, copyHookScripts, appendSectionToFile, removeHookScripts, removeMarkedSection, assertSafeConfigDir, isEvolverHookCommand, buildSafeNodeHookCommand }, path, uninstall(), buildAgentsMdSection() (+37 more)
 
 ### Community 1051 - "Maintenance & Updates"
-Cohesion: 0.08
-Nodes (48): MAX_SILENCE_MS, boolEnv(), checkHealth(), checkProxyHealth(), clientSettingsExpectProxy(), codexConfigExpectsProxy(), commandIncludesPath(), commandUsesCurrentRepoRelativeIndex() (+40 more)
+Cohesion: 0.05
+Nodes (68): analyzeEvolution(), fs, LOG_FILE, OUT_FILE, path, REPO_ROOT, buildReviewPrompt(), { execFileSync } (+60 more)
 
 ### Community 1052 - "Docker Installation"
-Cohesion: 0.06
-Nodes (36): _0x14c846, _0x1518a1(), _0x1599(), _0x163840(), _0x1fd070, _0x29cd(), _0x320d27(), _0x3f3c74 (+28 more)
+Cohesion: 0.09
+Nodes (30): _0x14c846, _0x1518a1(), _0x1599(), _0x163840(), _0x1fd070, _0x29cd(), _0x320d27(), _0x3f3c74 (+22 more)
 
 ### Community 1053 - "Quick Reference"
 Cohesion: 0.06
@@ -6487,12 +6512,12 @@ Cohesion: 0.47
 Nodes (3): isVisibleCanvasPanel(), nextAnimationFrame(), waitForVisibleCanvasPanel()
 
 ### Community 1068 - "ChatName"
-Cohesion: 0.04
-Nodes (128): _, startTokenAutoRefresh(), aA(), ab(), An(), bn(), Bx(), c() (+120 more)
+Cohesion: 0.05
+Nodes (103): _, aA(), ab(), An(), c(), cb(), Cn(), ds() (+95 more)
 
 ### Community 1069 - "EmailAutoReply"
 Cohesion: 0.10
-Nodes (39): Board, boardExpiredHtml(), boardMutex, boards, BoardState, daemonLog, dlog(), escapeHtml() (+31 more)
+Nodes (40): Board, boardExpiredHtml(), boardMutex, boards, BoardState, daemonLog, dlog(), escapeHtml() (+32 more)
 
 ### Community 1070 - "SyncOpenEditorSessionsAfterWorkdirMutation"
 Cohesion: 0.47
@@ -6607,8 +6632,8 @@ Cohesion: 0.53
 Nodes (4): a(), c(), f(), l()
 
 ### Community 1104 - "Domain & DNS Setup"
-Cohesion: 0.05
-Nodes (32): DmHandler, normalizeCreatePayload(), normalizeDelegatePayload(), normalizeMessagePayload(), normalizeSubmitPayload(), SessionHandler, VALID_ROLES, fs (+24 more)
+Cohesion: 0.06
+Nodes (23): DmHandler, normalizeCreatePayload(), normalizeDelegatePayload(), normalizeMessagePayload(), normalizeSubmitPayload(), SessionHandler, VALID_ROLES, fs (+15 more)
 
 ### Community 1105 - "SSL/TLS Configuration"
 Cohesion: 0.10
@@ -6616,7 +6641,7 @@ Nodes (33): belongsToWorkspace(), _codexConfigExpectsProxy(), _codexConfigPath()
 
 ### Community 1106 - "Prerequisites"
 Cohesion: 0.07
-Nodes (47): a2a, appendJsonl(), assembleCapsule(), assetStore, audit, buildContentSummary(), buildEvolvedStrategy(), classifyProvenance() (+39 more)
+Nodes (44): a2a, appendJsonl(), assembleCapsule(), assetStore, audit, buildContentSummary(), buildEvolvedStrategy(), classifyProvenance() (+36 more)
 
 ### Community 1107 - "Environments, Activation Setup, and Handoff-Doc Mode"
 Cohesion: 0.29
@@ -6679,8 +6704,8 @@ Cohesion: 0.53
 Nodes (4): a(), c(), f(), l()
 
 ### Community 1122 - "DocumentQueryRuntime"
-Cohesion: 0.03
-Nodes (162): af(), ag(), at(), B(), bp(), Bs(), Bw(), CA() (+154 more)
+Cohesion: 0.05
+Nodes (69): af(), bk(), CA(), cs(), cv(), dv(), ea(), ee() (+61 more)
 
 ### Community 1123 - "register-editor.js"
 Cohesion: 0.40
@@ -6826,32 +6851,32 @@ Cohesion: 0.22
 Nodes (8): 1. Use Descriptive Filenames, 2. Record entire hero scripts., Basic Recording, Best Practices, Limitations, Overlay API Summary, Tracing vs Video, Video Recording
 
 ### Community 1159 - "agent.system.tools.md"
-Cohesion: 0.40
-Nodes (3): HistoryDiff, ApiHandler, Request
+Cohesion: 0.16
+Nodes (5): get_webui_extension_manifest(), Return every WebUI extension URL grouped by asset type and extension point., Serialize a UI asset bundle for its JSON endpoint., serialize_ui_asset_bundle(), UiRouteHandlers
 
 ### Community 1160 - "initialize.sh"
 Cohesion: 0.40
 Nodes (3): HistoryPreview, ApiHandler, Request
 
 ### Community 1161 - "run_searxng.sh"
-Cohesion: 0.40
-Nodes (3): HistorySnapshot, ApiHandler, Request
+Cohesion: 0.21
+Nodes (14): ariaOptionMatchesValue(), ensureReference(), findAriaOption(), findNativeSelectOption(), looksLikeBrowserHelperMarkupText(), looksLikeMinifiedScriptText(), looksLikeSerializedHtmlText(), normalizeText() (+6 more)
 
 ### Community 1162 - "install_playwright.sh"
-Cohesion: 0.40
-Nodes (3): HistoryTravel, ApiHandler, Request
+Cohesion: 0.15
+Nodes (7): assert, fs, INSTALL_ROOT_LOCAL_FILE, { LifecycleManager }, os, path, test
 
 ### Community 1163 - "Troubleshooting and FAQ"
-Cohesion: 0.40
-Nodes (3): Any, Extension, TimeTravelTextEditorPatchSnapshot
+Cohesion: 0.28
+Nodes (9): ClaudeCommand, parseOverrideArgs(), resolveClaudeBinary(), resolveClaudeCommand(), stripWrappingQuotes(), EMPTY_ENV, main(), readOverlay() (+1 more)
 
 ### Community 1164 - "Using Agent Zero on Your Mobile Device"
-Cohesion: 0.40
-Nodes (3): Any, Extension, TimeTravelTextEditorWriteSnapshot
+Cohesion: 0.21
+Nodes (10): DownloadFile, fetch_file(), make_disposition(), ApiHandler, Output, Request, Create a streaming response for file downloads that shows progress in browser., Resolve a requested download path and keep it within the runtime base dir. (+2 more)
 
 ### Community 1165 - "register-files.js"
-Cohesion: 0.40
-Nodes (3): Any, Extension, TimeTravelCodeExecutionSnapshot
+Cohesion: 0.24
+Nodes (7): Any, Translate patterns from backed up system to current system.          Replaces th, Inspect backup archive and return metadata, Preview which files would be restored based on patterns, Restore files from backup archive, Translate file path from backed up system to current system.          Replaces t, Find existing files that match patterns from user-edited metadata for clean oper
 
 ### Community 1166 - "login.py"
 Cohesion: 0.40
@@ -6902,8 +6927,8 @@ Cohesion: 0.50
 Nodes (3): DRIVER, ROOT, runMerge()
 
 ### Community 1185 - "Markdown Documents"
-Cohesion: 0.50
-Nodes (4): is_probably_binary_bytes(), is_probably_binary_file(), Binary detection.      - Fast path: NUL bytes => binary     - Otherwise: treat h, Binary detection by reading only the first ~sample_size bytes of a file.
+Cohesion: 0.18
+Nodes (8): assert, { describe, it, before, after }, fs, inboundRow(), inboundTextForLineBytes(), { MailboxStore, generateUUIDv7, DEFAULT_CHANNEL, SCHEMA_VERSION, PROXY_PROTOCOL_VERSION }, os, path
 
 ### Community 1186 - "Writer Documents"
 Cohesion: 0.50
@@ -6961,9 +6986,25 @@ Nodes (3): build_context(), format_open_file_line(), Any
 Cohesion: 0.50
 Nodes (3): Conversation history for context:, Provide search query for the following:, User message:
 
+### Community 1202 - "AGENTS.md"
+Cohesion: 0.17
+Nodes (8): { after, before, test }, assert, fs, http, os, path, REPO_ROOT, { spawn }
+
+### Community 1203 - "ApiHandler"
+Cohesion: 0.32
+Nodes (10): _ensure_backup(), ensure_self_update_manager_runtime_current(), _missing_required_markers(), Any, Extension, Path, _read_regular_text(), _replace_runtime_manager() (+2 more)
+
 ### Community 1205 - "test_webui_latex_rendering.py"
 Cohesion: 0.50
 Nodes (3): Communication, Response example, Response format (json fields names)
+
+### Community 1206 - "test_ws_client_api_surface.py"
+Cohesion: 0.32
+Nodes (10): d(), E(), f(), g(), k(), l(), m(), n() (+2 more)
+
+### Community 1207 - "update_reqs.py"
+Cohesion: 0.18
+Nodes (9): assert, close(), { describe, it, beforeEach, afterEach }, fs, lifecycle, os, path, { spawn } (+1 more)
 
 ### Community 1214 - "context-store.js"
 Cohesion: 0.83
@@ -6984,6 +7025,10 @@ Nodes (3): hasUsableContentWidth(), measureMessageCollapseOverflow(), pixels()
 ### Community 1227 - "chats-store.js"
 Cohesion: 0.10
 Nodes (41): _0x1070e6(), _0x128bbb(), _0x134e1e(), _0x14bc22, _0x1513ef(), _0x15de55(), _0x173c3d(), _0x1942e5() (+33 more)
+
+### Community 1262 - "configure_ssh.sh"
+Cohesion: 0.18
+Nodes (8): assert, { execFileSync, spawn }, fs, http, os, path, { test }, waitForExit()
 
 ### Community 1290 - "guids.py"
 Cohesion: 0.10
@@ -7014,8 +7059,8 @@ Cohesion: 0.12
 Nodes (9): Test adding components without shadcn config., Test adding components that are already installed., Test ShadcnInstaller class., Test adding all components in dry run mode., Create temporary project structure., Test successful addition of all components., Test listing installed components when none exist., Test checking for non-existent shadcn config. (+1 more)
 
 ### Community 1905 - "fix_dev_path"
-Cohesion: 0.04
-Nodes (45): AuthError, { AuthError }, { InboundSync, DEFAULT_POLL_INTERVAL_ACTIVE, DEFAULT_POLL_INTERVAL_IDLE }, { OutboundSync }, SyncEngine, { AuthError }, {
+Cohesion: 0.06
+Nodes (19): AuthError, { AuthError }, { InboundSync, DEFAULT_POLL_INTERVAL_ACTIVE, DEFAULT_POLL_INTERVAL_IDLE }, { OutboundSync }, SyncEngine, { AuthError }, {
   drainHubResponse,
   hubFetch,
   hubUnreachableBackoffMs,
@@ -7024,7 +7069,7 @@ Nodes (45): AuthError, { AuthError }, { InboundSync, DEFAULT_POLL_INTERVAL_ACTIV
   readHubResponseText,
   sanitizeHubResponseForLog,
   throwIfHubUnreachableResponse,
-}, InboundSync (+37 more)
+}, InboundSync (+11 more)
 
 ### Community 1910 - "Asset Organization Guide"
 Cohesion: 0.11
@@ -7036,7 +7081,7 @@ Nodes (6): 3.1 Find failing tests, 3.2 Debug one failure, 3.3 Apply the fix, 3.4
 
 ### Community 1912 - "is_chat_override_allowed"
 Cohesion: 0.06
-Nodes (66): assertNoLocalReuseIdConflict(), ASSET_FLAG_LIST, ASSET_FLAGS, assetsFromBody(), buildEnvelopeHeaders(), buildHubHeadersSafe(), buildNodeScopedHubHeadersSafe(), buildPublishMessage() (+58 more)
+Nodes (65): assertNoLocalReuseIdConflict(), ASSET_FLAG_LIST, ASSET_FLAGS, assetsFromBody(), buildEnvelopeHeaders(), buildHubHeadersSafe(), buildNodeScopedHubHeadersSafe(), buildPublishMessage() (+57 more)
 
 ### Community 1913 - "Primary Color Meanings"
 Cohesion: 0.11
@@ -7383,8 +7428,8 @@ Cohesion: 0.07
 Nodes (27): action, default_icon, background, service_worker, content_scripts, 128, 16, 48 (+19 more)
 
 ### Community 2009 - "ge"
-Cohesion: 0.05
-Nodes (29): analyzeEvolution(), fs, LOG_FILE, OUT_FILE, path, REPO_ROOT, status(), { after, before, test } (+21 more)
+Cohesion: 0.12
+Nodes (10): { after, before, test }, assert, fs, http, os, path, REPO_ROOT, SECRET_A (+2 more)
 
 ### Community 2010 - "Slides"
 Cohesion: 0.33
@@ -7403,8 +7448,8 @@ Cohesion: 0.08
 Nodes (21): resolvePopplerTool(), BROWSE_BIN, BUNDLE, FIXTURE, PDF_BIN, prerequisitesAvailable(), ROOT, BROWSE_BIN (+13 more)
 
 ### Community 2014 - "_read_attachments_via_rfc"
-Cohesion: 0.07
-Nodes (29): envPositiveInt(), determineIntensity(), { execSync, execFileSync }, fs, _getCachedIdleSeconds(), { getEvolutionDir }, _getLinuxIdleSeconds(), getScheduleRecommendation() (+21 more)
+Cohesion: 0.09
+Nodes (22): determineIntensity(), { execSync, execFileSync }, fs, _getCachedIdleSeconds(), { getEvolutionDir }, _getLinuxIdleSeconds(), getScheduleRecommendation(), getSystemIdleSeconds() (+14 more)
 
 ### Community 2018 - ".process"
 Cohesion: 0.07
@@ -7423,8 +7468,8 @@ Cohesion: 0.06
 Nodes (31): _0x18fa56(), _0x19a32c, _0x220230, _0x2b6d63(), _0x3f23f2, _0x4148b0, _0x41988f, _0x4fcb7f() (+23 more)
 
 ### Community 2025 - "attachment_reader.py"
-Cohesion: 0.04
-Nodes (39): AudioInfo, BackgroundImageInfo, extractMedia(), ImageInfo, MediaResult, VideoInfo, VideoSource, captureBuffer (+31 more)
+Cohesion: 0.06
+Nodes (27): AudioInfo, BackgroundImageInfo, extractMedia(), ImageInfo, MediaResult, VideoInfo, VideoSource, captureBuffer (+19 more)
 
 ### Community 2026 - "attachment_writer.py"
 Cohesion: 0.07
@@ -7447,8 +7492,8 @@ Cohesion: 0.07
 Nodes (26): 0A. Premise Challenge, 0B. Existing Code Leverage, 0C-bis. Implementation Alternatives (MANDATORY), 0C. Dream State Mapping, 0D. Mode-Specific Analysis, 0E. Temporal Interrogation, 0F. Mode Selection, CEO Plan Review (+18 more)
 
 ### Community 2062 - "claude-pty-runner.ts"
-Cohesion: 0.15
-Nodes (15): assertReportAtBottomIfPlanWritten(), ClassifyResult, extractPlanFilePath(), judgePtyState(), logPtyJudge(), planFileHasDecisionsSection(), PlanSkillCountObservation, PlanSkillFloorObservation (+7 more)
+Cohesion: 0.10
+Nodes (23): assertReportAtBottomIfPlanWritten(), assertReviewReportAtBottom(), ClassifyResult, designStep0Boundary(), devexStep0Boundary(), engStep0Boundary(), extractPlanFilePath(), judgePtyState() (+15 more)
 
 ### Community 2064 - "GStack Browser V0 — The AI-Native Development Browser"
 Cohesion: 0.08
@@ -7607,8 +7652,8 @@ Cohesion: 0.10
 Nodes (20): Artifacts Sync (skill start), Completeness Principle — Boil the Ocean, Completion Status Protocol, Confusion Protocol, Context Health (soft directive), Context Recovery, Continuous Checkpoint Mode, First-run guidance (one-time) (+12 more)
 
 ### Community 2107 - "hermetic-env.ts"
-Cohesion: 0.13
-Nodes (22): promoteConductorEnv(), PROMOTED_KEYS, promotedEnv(), GeminiResult, ParsedGeminiJSONL, parseGeminiJSONL(), runGeminiSkill(), FIXTURE_LINES (+14 more)
+Cohesion: 0.19
+Nodes (17): promoteConductorEnv(), PROMOTED_KEYS, promotedEnv(), ALLOW_EXACT, ALLOW_PREFIXES, buildHermeticEnv(), buildSeedConfig(), gcStaleHermeticDirs() (+9 more)
 
 ### Community 2108 - "SKILL.md"
 Cohesion: 0.10
@@ -7619,8 +7664,8 @@ Cohesion: 0.05
 Nodes (43): _0x126520(), _0x1b647d, _0x21526c, _0x21a4e5, _0x22a457, _0x28ecfd, _0x29df26, _0x2b577e (+35 more)
 
 ### Community 2110 - ".process"
-Cohesion: 0.06
-Nodes (44): getEvomapPath(), { acquireCanonicalIdentityLock }, { buildEnvelope }, CANONICAL_CREDENTIAL_SIBLINGS, _clearCanonicalCredentials(), _commitPreparedFile(), _credentialSnapshotHasData(), crypto (+36 more)
+Cohesion: 0.08
+Nodes (38): getEvomapPath(), { acquireCanonicalIdentityLock }, { buildEnvelope }, CANONICAL_CREDENTIAL_SIBLINGS, _clearCanonicalCredentials(), _commitPreparedFile(), _credentialSnapshotHasData(), crypto (+30 more)
 
 ### Community 2111 - "FixtureAppState"
 Cohesion: 0.10
@@ -7631,8 +7676,8 @@ Cohesion: 0.10
 Nodes (19): Artifacts Sync (skill start), Completeness Principle — Boil the Ocean, Completion Status Protocol, Confusion Protocol, Context Health (soft directive), Context Recovery, Continuous Checkpoint Mode, First-run guidance (one-time) (+11 more)
 
 ### Community 2114 - "generate.ts"
-Cohesion: 0.28
-Nodes (11): buildAccumulatedPrompt(), callFresh(), callWithThreading(), iterate(), IterateOptions, createSession(), createSessionId(), DesignSession (+3 more)
+Cohesion: 0.12
+Nodes (29): ApiKeyResolution, ApiKeySource, configPath(), describeApiKeySource(), matchingCwdEnvFile(), readEnvValue(), requireApiKey(), resolveApiKey() (+21 more)
 
 ### Community 2115 - "Plan Tuning v0 — Design Doc"
 Cohesion: 0.10
@@ -7792,7 +7837,7 @@ Nodes (15): 10. Testable Acceptance Criteria, 11. Testing Pyramid, 12. Root Caus
 
 ### Community 2158 - "args"
 Cohesion: 0.06
-Nodes (30): assert, childProcess, commandName(), countDegitCalls(), { describe, it, before, after, beforeEach }, forceUpdateModPath, fs, isChannel1DegitCall() (+22 more)
+Nodes (29): assert, childProcess, commandName(), countDegitCalls(), { describe, it, before, after, beforeEach }, forceUpdateModPath, fs, isChannel1DegitCall() (+21 more)
 
 ### Community 2160 - "graveyard.py"
 Cohesion: 0.23
@@ -7915,8 +7960,8 @@ Cohesion: 0.32
 Nodes (9): ANALYTICS_FILE, AnalyticsEvent, filterByPeriod(), formatReport(), main(), parseJSONL(), runScript(), SCRIPT (+1 more)
 
 ### Community 2195 - "eval-watch.ts"
-Cohesion: 0.25
-Nodes (7): formatDuration(), GSTACK_DEV_DIR, HEARTBEAT_PATH, HeartbeatData, PARTIAL_PATH, PartialData, renderDashboard()
+Cohesion: 0.23
+Nodes (8): formatDuration(), GSTACK_DEV_DIR, HEARTBEAT_PATH, HeartbeatData, PARTIAL_PATH, PartialData, renderDashboard(), sanitizeTestName()
 
 ### Community 2196 - "slop-diff.ts"
 Cohesion: 0.17
@@ -8107,8 +8152,8 @@ Cohesion: 0.22
 Nodes (9): 8a.5. Target Mockup (if DESIGN_READY), 8a. Locate source, 8b. Fix, 8c. Commit, 8d. Re-test, 8e.5. Regression Test (design-review variant), 8e. Classify, 8f. Self-Regulation (STOP AND EVALUATE) (+1 more)
 
 ### Community 2250 - "gallery.ts"
-Cohesion: 0.33
-Nodes (6): escapeHtml(), gallery(), GalleryOptions, generateEmptyGallery(), generateGalleryHtml(), SessionData
+Cohesion: 0.18
+Nodes (9): assert, { describe, it, before, after }, events(), fs, http, os, path, { ProxyHttpServer } (+1 more)
 
 ### Community 2251 - "Chrome Sidebar + Conductor: What We Need"
 Cohesion: 0.22
@@ -8160,7 +8205,7 @@ Nodes (9): Adaptive gating, Detect stack and scope, Dispatch specialists in para
 
 ### Community 2264 - "gstack-decision-bins.test.ts"
 Cohesion: 0.04
-Nodes (32): mockFetch(), assert, fs, INSTALL_ROOT_LOCAL_FILE, { LifecycleManager }, mockFetch(), os, path (+24 more)
+Nodes (34): mockFetch(), a2aProtocol, assert, fs, { LifecycleManager }, mockFetch(), os, path (+26 more)
 
 ### Community 2265 - "gstack-gbrain-source-wireup.test.ts"
 Cohesion: 0.22
@@ -8255,8 +8300,8 @@ Cohesion: 0.25
 Nodes (7): 1. Attack the Happy Path, 2. Find the Silent Failures, 3. Exploit Trust Assumptions, 4. Break the Edge Cases, 5. Find What the Other Specialists Missed, Approach, Red Team Review
 
 ### Community 2290 - "sections.ts"
-Cohesion: 0.19
-Nodes (11): findSection(), loadManifest(), ROOT, SECTION(), SECTION_INDEX(), SectionEntry, SectionManifest, ResolverEntry (+3 more)
+Cohesion: 0.14
+Nodes (16): generateFindingsMerge(), generateRedTeam(), generateReviewArmy(), generateSpecialistDispatch(), generateSpecialistSelection(), findSection(), loadManifest(), ROOT (+8 more)
 
 ### Community 2291 - "auq-format-always-loaded.test.ts"
 Cohesion: 0.25
@@ -8391,24 +8436,28 @@ Cohesion: 0.13
 Nodes (29): _0x149412(), _0x171c66(), _0x1b640a(), _0x1c44c9(), _0x1d24ec(), _0x1ddf5f(), _0x2123e7(), _0x215413() (+21 more)
 
 ### Community 2335 - "BackupPreviewGrouped"
-Cohesion: 0.03
-Nodes (86): handleOrder(), main(), { merchantAgent }, SEED_SERVICES, _buildProofPayload(), _emptyLedger(), fs, { getMemoryDir } (+78 more)
+Cohesion: 0.04
+Nodes (72): handleOrder(), main(), { merchantAgent }, SEED_SERVICES, checkOrder(), confirmDelivery(), dispute(), ensureInitialized() (+64 more)
 
 ### Community 2336 - "BackupRestore"
-Cohesion: 0.13
-Nodes (25): abandonedLockSnapshot(), acquireCanonicalIdentityLock(), crypto, currentAbandonedSnapshotMatches(), discoverOwner(), fs, heldLocks, ownerIsProvablyDead() (+17 more)
+Cohesion: 0.09
+Nodes (32): abandonedLockSnapshot(), acquireCanonicalIdentityLock(), crypto, currentAbandonedSnapshotMatches(), discoverOwner(), fs, heldLocks, ownerIsProvablyDead() (+24 more)
 
 ### Community 2337 - "BackupRestorePreview"
 Cohesion: 0.12
 Nodes (24): isHostClientError(), { HOST_PROVIDER_ERR_RE }, analyzeRecentHistory(), _curlAuthConfig(), _curlHeaderConfigValue(), _curlHubIpFamilyArgs(), _curlHubIpFamilyAttempts(), _extractKeywordScore() (+16 more)
 
 ### Community 2338 - "BackupTest"
-Cohesion: 0.20
-Nodes (8): assert, { describe, it, before, after }, fs, loadSpawnReplacementProcess(), path, spawnReplacementProcess, vm, withPlatform()
+Cohesion: 0.11
+Nodes (12): restoreGlobals(), restorePlatform(), setPlatform(), assert, { describe, it, before, after }, fs, loadSpawnReplacementProcess(), path (+4 more)
 
 ### Community 2340 - ".process"
 Cohesion: 0.06
 Nodes (34): A2A 外部アセット取り込み, 🧬 Evolver, Evolver ができること・できないこと, EvoMap Hub への接続, EvoMap -- 進化ネットワーク, FAQ, Gene 検証コマンドの安全性, GEP プロトコル (監査可能な進化) (+26 more)
+
+### Community 2343 - "gstack-update-check.test.ts"
+Cohesion: 0.15
+Nodes (5): run(), SCRIPT, readStdoutUntil(), ROOT, SERVER_SCRIPT
 
 ### Community 2344 - "server-sanitize-surrogates.test.ts"
 Cohesion: 0.33
@@ -9159,8 +9208,8 @@ Cohesion: 0.50
 Nodes (3): PRE_FIXTURE, PRE_SCREENSHOT, ROOT
 
 ### Community 2584 - "pr-title-sync-workflow-safety.test.ts"
-Cohesion: 0.06
-Nodes (52): indent(), runBlockLines(), WORKFLOW, blockquote(), blockTokens(), br(), checkbox(), cleanUrl() (+44 more)
+Cohesion: 0.05
+Nodes (55): waitForChild(), arg(), indent(), runBlockLines(), WORKFLOW, blockquote(), blockTokens(), br() (+47 more)
 
 ### Community 2588 - "skill-ceo-section-ordering.test.ts"
 Cohesion: 0.50
@@ -9256,7 +9305,7 @@ Nodes (25): detectEnvValueLeaks(), ENV_SCAN_SKIP_KEYS, fullLeakCheck(), _isAllow
 
 ### Community 2730 - "clientSettings.js"
 Cohesion: 0.18
-Nodes (26): backupExistingFile(), fs, getClaudeSettingsFile(), getEnvClaudeSettingsFile(), getHomeDir(), hasManagedProxyMarker(), isDisabled(), isLoopbackProxyUrl() (+18 more)
+Nodes (27): backupExistingFile(), fs, getClaudeSettingsFile(), getEnvClaudeSettingsFile(), getHomeDir(), hasManagedProxyMarker(), isDisabled(), isLoopbackProxyUrl() (+19 more)
 
 ### Community 2731 - "proxyEventDeliveryBridge.test.js"
 Cohesion: 0.08
@@ -9267,8 +9316,8 @@ Cohesion: 0.11
 Nodes (31): { buildPublish, buildHello, getTransport }, { computeAssetId, SCHEMA_VERSION }, { exportEligibleCapsules, exportEligibleGenes, isAllowedA2AAsset }, { loadGenes, loadCapsules, readAllEvents }, main(), main(), parseSignalsFromEnv(), readStdin() (+23 more)
 
 ### Community 2734 - "_0x5e33f8"
-Cohesion: 0.08
-Nodes (48): _0x1028d3(), _0x1188e0(), _0x12674a(), _0x12ffb2(), _0x1406b0(), _0x1d9528(), _0x1e1162(), _0x1e1d36() (+40 more)
+Cohesion: 0.11
+Nodes (37): _0x1028d3(), _0x1188e0(), _0x12674a(), _0x12ffb2(), _0x1406b0(), _0x1d9528(), _0x1e1162(), _0x1e1d36() (+29 more)
 
 ### Community 2735 - "questionGenerator.js"
 Cohesion: 0.12
@@ -9276,7 +9325,7 @@ Nodes (24): buildExplorationCandidate(), buildStandardCandidates(), buildUrgentC
 
 ### Community 2736 - "proxyVertexE2E.test.js"
 Cohesion: 0.06
-Nodes (47): asUpstreamError(), buildGeminiHandler(), copyGeminiResponseHeaders(), { createProxyTrace }, GEMINI_RESPONSE_HEADER_ALLOWLIST, hasGeminiUpstreamCredential(), parseModelAction(), responseToBody() (+39 more)
+Nodes (46): asUpstreamError(), buildGeminiHandler(), copyGeminiResponseHeaders(), { createProxyTrace }, GEMINI_RESPONSE_HEADER_ALLOWLIST, hasGeminiUpstreamCredential(), parseModelAction(), responseToBody() (+38 more)
 
 ### Community 2740 - "Evolver"
 Cohesion: 0.08
@@ -9285,6 +9334,10 @@ Nodes (26): Architecture: Proxy Mailbox, Asset Management, Claim a task, Complet
 ### Community 2741 - "select.js"
 Cohesion: 0.09
 Nodes (21): _0x1a6e58, _0x2153(), _0x296f63, _0x2d9a7c(), _0x3b42f6(), _0x467d(), _0x5bd871(), _0xa72f53 (+13 more)
+
+### Community 2742 - "_resolve_color_mode"
+Cohesion: 0.24
+Nodes (7): _query_wants_dark(), True when a styles.csv row describes itself as dark-first., True when the query explicitly asks for a dark theme., Resolve the mode the rest of the output has to agree with., _resolve_color_mode(), _style_is_dark_primary(), TestModeResolution
 
 ### Community 2743 - "explore.js"
 Cohesion: 0.13
@@ -9298,9 +9351,21 @@ Nodes (21): alnumCount(), buildPrivateVocab(), contentTokens(), escapeRe(), find
 Cohesion: 0.12
 Nodes (23): BACKOFF_STEPS_FUNDS_MS, BACKOFF_STEPS_TRANSIENT_MS, { buildHubHeaders, buildNodeScopedHubHeaders, getHubUrl, getNodeId }, buildStakeHubHeaders(), classifyFailure(), crypto, ensureValidatorStake(), fs (+15 more)
 
+### Community 2746 - "get_safe_next_url"
+Cohesion: 0.22
+Nodes (10): get_current_request_next_url(), get_safe_next_url(), is_safe_next_url(), Return True when value is a safe same-origin redirect target., Return value if it is a safe next URL, otherwise return a safe fallback., Return the current request path/query as a safe relative redirect target., test_is_safe_next_url_rejects_backslash_open_redirects(), test_safe_next_url_accepts_plugin_page_path() (+2 more)
+
+### Community 2747 - "isInteractiveElement"
+Cohesion: 0.20
+Nodes (11): getAttributeNamesSafe(), getReferenceKind(), hasHelperManagedNodeReference(), hasInteractiveEventHandler(), hasInteractiveEventHandlerAttribute(), hasInteractiveEventHandlerProperty(), isGlobalOrDelegatedEventBinding(), isInteractiveElement() (+3 more)
+
 ### Community 2748 - "utils.js"
 Cohesion: 0.10
 Nodes (18): _0x105705, _0x112c86(), _0x16dbab(), _0x2cc347, _0x31caca, _0x41224d(), _0x4c7918(), _0x513aad (+10 more)
+
+### Community 2749 - "test_http_auth_csrf.py"
+Cohesion: 0.40
+Nodes (10): _make_app(), Flask, _set_csrf_cookie(), _set_session(), test_auth_redirect_includes_original_path_and_query(), test_http_auth_enforced_when_configured(), test_http_csrf_accepts_valid_cookie(), test_http_csrf_accepts_valid_header_without_cookie() (+2 more)
 
 ### Community 2750 - "cliContracts.test.js"
 Cohesion: 0.13
@@ -9311,12 +9376,20 @@ Cohesion: 0.12
 Nodes (20): captureDiffSnapshot(), CRITICAL_PROTECTED_FILES, CRITICAL_PROTECTED_PREFIXES, { execSync }, fs, { getRepoRoot }, gitListChangedFiles(), gitListUntrackedFiles() (+12 more)
 
 ### Community 2752 - "skill2recipes.js"
-Cohesion: 0.11
-Nodes (27): fs, main(), parseArgs(), path, skill2recipes, usage(), a2a, appendJsonl() (+19 more)
+Cohesion: 0.07
+Nodes (38): fs, main(), parseArgs(), path, skill2recipes, usage(), detectForgery(), a2a (+30 more)
 
 ### Community 2753 - "_0x126ce4"
 Cohesion: 0.14
 Nodes (24): _0x10e8fa(), _0x126ce4(), _0x187eb3(), _0x19db3d(), _0x1d1765(), _0x1f334c(), _0x1fc48e(), _0x247d93() (+16 more)
+
+### Community 2754 - "search"
+Cohesion: 0.27
+Nodes (5): Main search function with auto-domain detection, search(), Execute searches across multiple domains., Known query -> expected top-domain sanity checks (not exact-row pinning,     si, TestSearchDomains
+
+### Community 2755 - "backup.py"
+Cohesion: 0.20
+Nodes (5): BackupCreate, ApiHandler, Request, Save all contexts to the chats folder, save_tmp_chats()
 
 ### Community 2756 - "kiro.js"
 Cohesion: 0.18
@@ -9327,8 +9400,12 @@ Cohesion: 0.14
 Nodes (19): _0x163b37(), _0x1e8a67(), _0x1e98e5(), _0x1ecc67(), _0x20ccb6(), _0x27f85d, _0x286a(), _0x2a5547() (+11 more)
 
 ### Community 2758 - "github.js"
-Cohesion: 0.16
-Nodes (22): envInt(), _cacheGet(), _cacheSet(), { envInt }, _fetchViaApi(), _fetchViaGh(), _getGithubToken(), getOpenPrs() (+14 more)
+Cohesion: 0.09
+Nodes (33): envInt(), fs, getDefaultMount(), getDiskUsage(), os, path, runHealthCheck(), _cacheGet() (+25 more)
+
+### Community 2759 - "_10_update_check.py"
+Cohesion: 0.38
+Nodes (7): _load_notification_state(), _now(), _parse_timestamp(), datetime, Extension, _remember_notification(), UpdateCheck
 
 ### Community 2760 - "checkChangelog.test.js"
 Cohesion: 0.13
@@ -9355,9 +9432,21 @@ Nodes (11): {
   ATP_EXECUTION_MODES,
 } (+3 more)
 
+### Community 2763 - ".create_backup"
+Cohesion: 0.20
+Nodes (5): Collect system information for metadata, Collect environment information for metadata, Get backup author/system identifier, Count unique directories in file list, Create backup archive and return path to created file
+
 ### Community 2764 - "enrich.js"
 Cohesion: 0.10
 Nodes (18): _0x1130(), _0x193f7a, _0x2421e2(), _0x28dedc, _0x3ca8(), _0x4d8418, _0x5e65e5, _0xb4031a (+10 more)
+
+### Community 2765 - ".test_patterns"
+Cohesion: 0.20
+Nodes (5): Convert pattern arrays back to patterns string for pathspec processing, Extract explicit (non-wildcard) patterns that should always be included, Check if a file/directory is explicitly included in patterns, Test backup patterns and return list of matched files.          Pass max_files=N, Convert absolute path back to pattern path (now patterns are already absolute)
+
+### Community 2766 - "Path"
+Cohesion: 0.33
+Nodes (10): apply_context_patch_file(), Apply a context patch to an existing text file., Path, test_context_patch_chains_after_line_shift(), test_context_patch_inserts_after_anchor(), test_context_patch_rejects_ambiguous_unanchored_context(), test_context_patch_rejects_unsupported_file_operations(), test_context_patch_replaces_matching_context() (+2 more)
 
 ### Community 2767 - "TaskMonitor"
 Cohesion: 0.11
@@ -9367,9 +9456,13 @@ Nodes (8): TaskMonitor, assert, { describe, it, before, after }, fs, { MailboxSt
 Cohesion: 0.09
 Nodes (15): a2aProtocol, assert, captureLogger(), executeForceUpdateCalls, executeForceUpdateReturns, exitCalls, forceUpdatePath, fs (+7 more)
 
+### Community 2769 - "s"
+Cohesion: 0.29
+Nodes (3): h(), L(), s
+
 ### Community 2770 - "package.json"
-Cohesion: 0.06
-Nodes (31): automation, author, bin, evolver, description, devDependencies, javascript-obfuscator, engines (+23 more)
+Cohesion: 0.10
+Nodes (20): author, bin, evolver, description, devDependencies, javascript-obfuscator, engines, node (+12 more)
 
 ### Community 2771 - "build_binaries.js"
 Cohesion: 0.10
@@ -9393,11 +9486,15 @@ Nodes (18): _0x1ed6b7, _0x206e22, _0x25a175, _0x290c53(), _0x2aa30b, _0x2ea6(), 
 
 ### Community 2776 - "refresh_stars_badge.js"
 Cohesion: 0.16
-Nodes (16): { execSync }, fetchStarsViaApi(), fetchStarsViaGh(), fs, https, main(), parseArgs(), path (+8 more)
+Nodes (17): { execSync }, fetchStarsViaApi(), fetchStarsViaGh(), fs, https, main(), metric(), parseArgs() (+9 more)
 
 ### Community 2777 - "require"
 Cohesion: 0.18
 Nodes (19): _0xca74d2(), _0x11cb61(), _0x1444(), _0x15e065, _0x1920ef(), _0x21b36d(), _0x23bac3(), _0x297142() (+11 more)
+
+### Community 2778 - "keywords"
+Cohesion: 0.22
+Nodes (9): automation, keywords, agent, ai, evolution, evomap, gep, meta-learning (+1 more)
 
 ### Community 2779 - "a2aProtocol.test.js"
 Cohesion: 0.12
@@ -9416,16 +9513,16 @@ Cohesion: 0.16
 Nodes (18): _0x17df55, _0x2721f0, _0x2c2aae, _0x33d0(), _0x364830(), _0x39f2e6(), _0x3a7e8e(), _0x4e3350() (+10 more)
 
 ### Community 2783 - "_l"
-Cohesion: 0.16
-Nodes (26): ap(), bm(), cp(), dp(), Dy(), ep(), fp(), hp() (+18 more)
+Cohesion: 0.11
+Nodes (34): ap(), bm(), cp(), dp(), Dy(), eb(), ep(), ES() (+26 more)
 
 ### Community 2784 - "proxyCliOptions.test.js"
 Cohesion: 0.16
 Nodes (16): applyProxyCliPathOptions(), expandHomePath(), parseProxyCliPathOptions(), path, prepareProxyCliEnvironment(), PROXY_PATH_FLAGS, { afterEach, describe, it }, assert (+8 more)
 
 ### Community 2785 - "atpTaskPickup.js"
-Cohesion: 0.09
-Nodes (31): _answerFilePath(), _buildSpawnTask(), _clipQuestion(), _emptyLedger(), forget(), fs, { getMemoryDir }, hubClient (+23 more)
+Cohesion: 0.05
+Nodes (57): aggregateFromEvents(), clamp01(), fs, { getRepoRoot, getMemoryDir, getGepAssetsDir }, main(), { normalizePersonalityState, personalityKey, defaultPersonalityState }, pad(), path (+49 more)
 
 ### Community 2786 - "hub.js"
 Cohesion: 0.17
@@ -9435,17 +9532,33 @@ Nodes (17): _0x204686(), _0x205799, _0x272059, _0x2728c8(), _0x2f573e(), _0x3450
 Cohesion: 0.17
 Nodes (15): makeFailure(), mapAgentResult(), num(), parseAgentJson(), resolveAgentCommand(), resolveExtraArgs(), resolveTimeout(), runAgentTask() (+7 more)
 
+### Community 2788 - "startBrowserScreenshotPreview"
+Cohesion: 0.25
+Nodes (9): repository, type, url, firstOk(), makeViewerToken(), releaseLiveScreenshotFrame(), rememberLiveScreenshotFrame(), snapshotToObjectUrl() (+1 more)
+
 ### Community 2789 - "candidates.js"
 Cohesion: 0.16
 Nodes (16): _0x16e13d(), _0x1e8bfc(), _0x35f10a(), _0x36dbfe(), _0x3bbc0e(), _0x3d6991(), _0x429838, _0x44cd() (+8 more)
+
+### Community 2790 - "eventDeliveryDynamicIdentity.test.js"
+Cohesion: 0.22
+Nodes (6): assert, fs, http, os, path, { test }
+
+### Community 2791 - "proxyGeminiUpstream.test.js"
+Cohesion: 0.22
+Nodes (4): assert, { describe, it, before, after, beforeEach }, { EvoMapProxy }, http
+
+### Community 2792 - "BM25"
+Cohesion: 0.28
+Nodes (5): BM25, BM25 ranking algorithm for text search, Lowercase, split, remove punctuation, filter short words, Build BM25 index from documents, Score all documents against query
 
 ### Community 2793 - "harness-governance-check.js"
 Cohesion: 0.22
 Nodes (15): changedFilesTouchGovernanceSurface(), fs, isSubstantiveValue(), lineValue(), main(), parseArgs(), readBody(), readChangedFiles() (+7 more)
 
 ### Community 2794 - "oauthLogin.js"
-Cohesion: 0.21
-Nodes (16): clearOAuthToken(), deviceLogin(), { enforceHubScheme, hubFetch }, fs, { getEvomapDir }, loadOAuthToken(), loadValidAccessToken(), path (+8 more)
+Cohesion: 0.11
+Nodes (30): CLAIM_NUDGE_COOLDOWN_MS, _ensureDir(), fs, { getEvomapDir }, _loadState(), _markPrinted(), maybePrintClaimNudge(), _memory (+22 more)
 
 ### Community 2795 - "portable.test.js"
 Cohesion: 0.14
@@ -9469,11 +9582,15 @@ Nodes (14): cu(), du(), fu(), pu(), assert, childProcess, { describe, it, before
 
 ### Community 2800 - "autoDistillConv.test.js"
 Cohesion: 0.12
-Nodes (8): assert, { describe, it, beforeEach, afterEach }, ENV, fs, GOOD_GENE, os, path, { spawn }
+Nodes (9): assert, { describe, it, beforeEach, afterEach }, ENV, fakeSpawn(), fs, GOOD_GENE, os, path (+1 more)
 
 ### Community 2801 - "solidifyIntegration.test.js"
 Cohesion: 0.12
 Nodes (13): assert, { describe, it, before, after, beforeEach }, ENV_KEYS, { execSync }, fs, { getRepoRoot }, os, path (+5 more)
+
+### Community 2802 - "skill-e2e-benchmark-providers.test.ts"
+Cohesion: 0.28
+Nodes (5): runBenchmark(), ClaudeAdapter, claude, gemini, gpt
 
 ### Community 2803 - "YouTube (yt-dlp)"
 Cohesion: 0.12
@@ -9483,6 +9600,10 @@ Nodes (16): B站 / Bilibili（bili-cli 为主，OpenCLI 补字幕）, YouTube (y
 Cohesion: 0.11
 Nodes (32): appendEvolutionLog(), detectSignals(), { findEvolverRoot, findMemoryGraph, resolveProjectDir, resolveWorkspaceId }, fs, getGitDiffStats(), gitExecutable(), isCursorHost(), loadHubFetch() (+24 more)
 
+### Community 2806 - "gep_append_event.js"
+Cohesion: 0.39
+Nodes (7): { appendEventJsonl }, fs, isValidEvolutionEvent(), main(), parseInput(), readStdin(), readTextIfExists()
+
 ### Community 2807 - "signals.js"
 Cohesion: 0.15
 Nodes (14): _0x248ce9, _0x3d3259(), _0x3e61(), _0x3f396a, _0x440f(), _0x55f6a3(), _0x5d7fa2(), {extractSignals:_0x5f0373} (+6 more)
@@ -9490,6 +9611,10 @@ Nodes (14): _0x248ce9, _0x3d3259(), _0x3e61(), _0x3f396a, _0x440f(), _0x55f6a3()
 ### Community 2808 - "triggerShift.test.js"
 Cohesion: 0.20
 Nodes (13): evaluateTriggerShift(), labelReward(), mean(), normLabel(), predict(), smallTriggerShiftSuite(), TRIGGER_SHIFT_AXES, assert (+5 more)
+
+### Community 2810 - "Tools"
+Cohesion: 0.25
+Nodes (8): Contract, Core Tool DOX, Locations, Progress And Interventions, Prompt Contract, Source Anchors, Tools, Verification
 
 ### Community 2811 - "skillPublisher.js"
 Cohesion: 0.22
@@ -9499,33 +9624,53 @@ Nodes (13): buildSkillStoreHeaders(), deriveFallbackName(), extractStepVerb(), g
 Cohesion: 0.12
 Nodes (10): assert, cfg, { describe, it, beforeEach, afterEach }, fs, GENE, mg, os, path (+2 more)
 
+### Community 2814 - "index.mjs"
+Cohesion: 0.32
+Nodes (6): broadcast(), clients, frame(), RFC-6455, server, synthesize()
+
 ### Community 2815 - "loopMode.test.js"
 Cohesion: 0.09
 Nodes (18): CycleTimeoutError, assert, { describe, it }, fs, indexPath, path, source, assert (+10 more)
 
 ### Community 2816 - "heartbeatSignalsHandler.js"
-Cohesion: 0.22
-Nodes (13): _buildProofPayload(), _collectDeliverable(), _emptyLedger(), fs, { getMemoryDir }, handleHeartbeatSignals(), hubClient, _isEnabled() (+5 more)
+Cohesion: 0.43
+Nodes (5): GeminiStreamParse, parseGeminiStreamJson(), resultFromGeminiStream(), CURRENT_CLI_FIXTURE, LEGACY_FIXTURE
 
 ### Community 2817 - "claimNudge.js"
-Cohesion: 0.22
-Nodes (14): CLAIM_NUDGE_COOLDOWN_MS, _ensureDir(), fs, { getEvomapDir }, _loadState(), _markPrinted(), maybePrintClaimNudge(), _memory (+6 more)
+Cohesion: 0.29
+Nodes (3): BackupGetDefaults, ApiHandler, Request
 
 ### Community 2818 - "curriculum.js"
 Cohesion: 0.24
 Nodes (14): _0x1dd8ba(), _0x1fa901, _0x2335eb, _0x266a03(), _0x2ef9a9(), _0x39803c(), _0x3af693(), _0x4a995c() (+6 more)
 
+### Community 2819 - "BackupInspect"
+Cohesion: 0.29
+Nodes (3): BackupInspect, ApiHandler, Request
+
 ### Community 2820 - "reflection.js"
 Cohesion: 0.16
 Nodes (11): _0x12d752, _0x16ebb4(), _0x1b6767(), _0x231e79(), _0x29c8c3, _0x36ac5e, _0x5175(), _0x5202() (+3 more)
+
+### Community 2821 - "BackupPreviewGrouped"
+Cohesion: 0.29
+Nodes (3): BackupPreviewGrouped, ApiHandler, Request
 
 ### Community 2822 - "forceUpdateMidCopyWedge.test.js"
 Cohesion: 0.14
 Nodes (11): assert, childProcess, { describe, it, before, after, beforeEach }, forceUpdateModPath, fs, makeSuccessfulDegit(), makeSuccessfulDegitWithIndex(), origPlatform (+3 more)
 
+### Community 2823 - "BackupRestore"
+Cohesion: 0.29
+Nodes (3): BackupRestore, ApiHandler, Request
+
 ### Community 2824 - "runtimePaths.test.js"
 Cohesion: 0.15
 Nodes (11): assert, { describe, it }, fs, os, path, NOTE: this only exercises the EVOLVER_ROOT escape hatch — NOT the, restorePlatform(), runtimePaths (+3 more)
+
+### Community 2825 - "BackupRestorePreview"
+Cohesion: 0.29
+Nodes (3): BackupRestorePreview, ApiHandler, Request
 
 ### Community 2826 - "opencode.js"
 Cohesion: 0.24
@@ -9538,6 +9683,14 @@ Nodes (9): fs, os, path, assert, { describe, it, beforeEach, after }, fs, lockPa
 ### Community 2828 - "learningSignals.js"
 Cohesion: 0.21
 Nodes (12): _0x15fd1a(), _0x180dc2(), _0x25c61d, _0x261d2c(), _0x277258(), _0x31d4(), _0x3504(), _0x3c944c (+4 more)
+
+### Community 2829 - "BackupTest"
+Cohesion: 0.29
+Nodes (3): BackupTest, ApiHandler, Request
+
+### Community 2830 - "heartbeatResilienceRound6.test.js"
+Cohesion: 0.40
+Nodes (5): a2a, assert, { describe, it, after, beforeEach, afterEach }, nextTick(), settle()
 
 ### Community 2831 - "sessionEndHook.test.js"
 Cohesion: 0.14
@@ -9568,13 +9721,21 @@ Nodes (6): assert, {
 Cohesion: 0.14
 Nodes (10): assert, { collectRuntimeSessionInputs }, { describe, it }, fs, { hashTraceValue }, os, path, repoRoot (+2 more)
 
+### Community 2834 - "main"
+Cohesion: 0.47
+Nodes (5): format_context(), format_result(), main(), Format a single search result for display, Format contextual recommendations for display.
+
+### Community 2835 - ".get_default_backup_metadata"
+Cohesion: 0.33
+Nodes (3): Get default backup patterns and metadata, Get default backup patterns with resolved absolute paths.          Only includes, Parse patterns string into include and exclude pattern arrays
+
 ### Community 2836 - "dependencies"
 Cohesion: 0.15
 Nodes (13): dotenv, @aws-sdk/client-bedrock-runtime, dependencies, @aws-sdk/client-bedrock-runtime, dotenv, eventsource, @evomap/atp-sdk, @evomap/gep-sdk (+5 more)
 
 ### Community 2837 - "files"
-Cohesion: 0.15
-Nodes (13): src/, files, assets/, cli-options.js, conformance/, CONTRIBUTING.md, LICENSE, README.ja-JP.md (+5 more)
+Cohesion: 0.10
+Nodes (18): src/, files, assets/, cli-options.js, conformance/, CONTRIBUTING.md, index.js, LICENSE (+10 more)
 
 ### Community 2838 - "社交媒体 & 社区"
 Cohesion: 0.15
@@ -9584,6 +9745,14 @@ Nodes (13): B站 / Bilibili, Facebook（OpenCLI，必须登录态）, Instagram�
 Cohesion: 0.26
 Nodes (12): bumpSemver(), ensureDir(), { execSync }, fs, getBaseReleaseCommit(), getCommitSubjectsSince(), git(), inferBumpFromSubjects() (+4 more)
 
+### Community 2840 - "_extract_references"
+Cohesion: 0.53
+Nodes (6): _extract_css_references(), _extract_js_references(), _extract_references(), _normalize_url(), _resolve_component_reference(), _resolve_reference()
+
+### Community 2841 - "is_chat_override_allowed"
+Cohesion: 0.33
+Nodes (6): get_preset_by_name(), is_chat_override_allowed(), Find a preset by name. Defaults to global presets for legacy callers., Resolve the active per-chat override config dict.     Supports both raw override, The unified preset switcher is always enabled., _resolve_override()
+
 ### Community 2843 - "cliAutobuyPrompt.test.js"
 Cohesion: 0.15
 Nodes (7): assert, { describe, it, beforeEach, afterEach }, envKeys, fs, os, path, savedEnv
@@ -9592,13 +9761,17 @@ Nodes (7): assert, { describe, it, beforeEach, afterEach }, envKeys, fs, os, pat
 Cohesion: 0.15
 Nodes (7): assert, { describe, it, before }, fs, mockMods, os, path, REDIRECT_ENV_KEYS
 
+### Community 2845 - "generate_design_brief"
+Cohesion: 0.40
+Nodes (4): format_output(), generate_design_brief(), Format results for Claude consumption (token-optimized), Generate a comprehensive logo design brief based on query
+
+### Community 2846 - "tokens.py"
+Cohesion: 0.60
+Nodes (4): approximate_prompt_tokens(), count_tokens(), sanitize_embedded_image_data_urls(), trim_to_tokens()
+
 ### Community 2847 - "resetLocalSecret.test.js"
 Cohesion: 0.15
 Nodes (8): assert, fs, INDEX_JS, os, path, REPO_ROOT, { spawnSync }, test
-
-### Community 2848 - "skill2recipes.test.js"
-Cohesion: 0.15
-Nodes (8): assert, { describe, it, beforeEach, afterEach }, ENV_KEYS, fs, os, path, saved, skill2recipes
 
 ### Community 2849 - "trajectoryExport.test.js"
 Cohesion: 0.18
@@ -9609,6 +9782,14 @@ Nodes (12): assert, {
   readTraceRowsDetailed,
   writeTrajectories,
 }, crypto, { describe, it }, encryptRowWithHubKey(), encryptRowWithKey(), encryptRowWithNodeSecret(), fs (+4 more)
+
+### Community 2852 - "skill-e2e-autoplan-chain.test.ts"
+Cohesion: 0.50
+Nodes (3): PhaseHit, ROOT, UI_FIXTURE
+
+### Community 2853 - "hr"
+Cohesion: 0.67
+Nodes (4): dr(), hr(), pr(), sr()
 
 ### Community 2858 - "narrativeMemory.js"
 Cohesion: 0.21
@@ -9982,8 +10163,8 @@ Cohesion: 0.67
 Nodes (3): GitHub (gh CLI), 开发工具, 选择指南
 
 ### Community 3051 - "_0x47aad0"
-Cohesion: 0.13
-Nodes (28): _0x10bc04(), _0x13631a(), _0x147c3f(), _0x16b45c(), _0x16c86b(), _0x16c917(), _0x1ab385(), _0x1dcf4d() (+20 more)
+Cohesion: 0.10
+Nodes (35): _0x10bc04(), _0x13631a(), _0x147c3f(), _0x16c86b(), _0x16c917(), _0x1ab385(), _0x1dcf4d(), _0x23ee8d() (+27 more)
 
 ### Community 3052 - "sidepanel-terminal.js"
 Cohesion: 0.20
@@ -9994,16 +10175,12 @@ Cohesion: 0.08
 Nodes (22): assert, { describe, it, beforeEach, afterEach }, ENV, fs, os, path, reloadAll(), writeLastAction() (+14 more)
 
 ### Community 3194 - "activity.ts"
-Cohesion: 0.03
-Nodes (78): activityBuffer, ActivityEntry, ActivitySubscriber, emitActivity(), filterArgs(), getActivityAfter(), getActivityHistory(), getSubscriberCount() (+70 more)
+Cohesion: 0.05
+Nodes (43): activityBuffer, ActivityEntry, ActivitySubscriber, emitActivity(), filterArgs(), getActivityAfter(), getActivityHistory(), getSubscriberCount() (+35 more)
 
 ### Community 3276 - "skill-e2e-ios.test.ts"
 Cohesion: 0.18
 Nodes (9): assert, { describe, it, beforeEach, afterEach }, idleScheduler, recordingExec(), recordingExecFile(), createdWorkDirs, respond(), startStubStateServer() (+1 more)
-
-### Community 4212 - "browser-manager-unit.test.ts"
-Cohesion: 0.13
-Nodes (5): restoreGlobals(), restorePlatform(), setPlatform(), setPlatform(), MicrophoneInput
 
 ### Community 5009 - "sync-dedup.test.js"
 Cohesion: 0.14
@@ -10017,10 +10194,6 @@ Nodes (7): _0x1d2edd, _0x25a3fb, _0x2950b7(), _0x38aaed(), _0x3a97(), _0x3ea201,
 Cohesion: 0.17
 Nodes (9): a2aProtocol, assert, { describe, it, before, after, beforeEach }, executeForceUpdateCalls, forceUpdatePath, fs, os, path (+1 more)
 
-### Community 5097 - "assetCallLog.js"
-Cohesion: 0.29
-Nodes (10): assetCostIndex(), ensureDir(), fs, { getEvolutionDir }, getLogPath(), logAssetCall(), path, readCallLog() (+2 more)
-
 ### Community 5162 - "scripts"
 Cohesion: 0.22
 Nodes (9): scripts, a2a:export, a2a:ingest, a2a:promote, review, run, solidify, start (+1 more)
@@ -10030,9 +10203,9 @@ Cohesion: 0.29
 Nodes (6): assert, fs, os, path, test, { withFileLock }
 
 ## Knowledge Gaps
-- **13036 isolated node(s):** `fs`, `path`, `fs`, `path`, `fs` (+13031 more)
+- **13037 isolated node(s):** `fs`, `path`, `fs`, `path`, `fs` (+13032 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **388 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **398 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -10041,7 +10214,7 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.125) - this node is a cross-community bridge._
 - **Why does `_parser_semaphore()` connect `test_plugin_command_discovery.py` to `Fe`?**
   _High betweenness centrality (0.125) - this node is a cross-community bridge._
-- **Why does `resolve()` connect `resolve` to `se`, `Any`, `MCPConfig`, `test_code_execution_pager.py`, `extension.py`, `activity.ts`, `proxyEventDeliveryBridge.test.js`, `skill-e2e-ios-device.test.ts`, `FakeFaiss`, `index.js`, `Adding External APIs Without Code`, `Fe`, `Agent Zero Installation Guide`, `Next Steps`, `BackupPreviewGrouped`?**
+- **Why does `resolve()` connect `resolve` to `se`, `Any`, `MCPConfig`, `test_code_execution_pager.py`, `extension.py`, `tailscale_tunnel.py`, `proxyEventDeliveryBridge.test.js`, `skill-e2e-ios-device.test.ts`, `configure_ssh.sh`, `FakeFaiss`, `index.js`, `compilerOptions`, `Adding External APIs Without Code`, `update_reqs.py`, `Fe`, `Agent Zero Installation Guide`, `Next Steps`, `BackupPreviewGrouped`?**
   _High betweenness centrality (0.106) - this node is a cross-community bridge._
 - **Are the 11 inferred relationships involving `p` (e.g. with `cr()` and `d()`) actually correct?**
   _`p` has 11 INFERRED edges - model-reasoned connections that need verification._

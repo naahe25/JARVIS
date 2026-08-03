@@ -381728,7 +381728,7 @@
       "label": "F.1b \u2014 Verified final state (session 12)",
       "file_type": "document",
       "source_file": "JARVIS_MASTER_CONTEXT.md",
-      "source_location": "L1620",
+      "source_location": "L1627",
       "_origin": "ast",
       "id": "jarvis_master_context_f_1b_verified_final_state_session_12",
       "community": 65,
@@ -381736,15 +381736,15 @@
       "norm_label": "f.1b \u2014 verified final state (session 12)"
     },
     {
-      "label": "F.2 \u2014 Integration plan: fuse the new components into ONE unified JARVIS (session 12 \u2192 ongoing)",
+      "label": "F.2 \u2014 Unified JARVIS: how the new components are fused (Agent Zero DONE \u2705, rest mapped)",
       "file_type": "document",
       "source_file": "JARVIS_MASTER_CONTEXT.md",
-      "source_location": "L1636",
+      "source_location": "L1658",
       "_origin": "ast",
-      "id": "jarvis_master_context_f_2_integration_plan_fuse_the_new_components_into_one_unified_jarvis_session_12_ongoing",
+      "id": "jarvis_master_context_f_2_unified_jarvis_how_the_new_components_are_fused_agent_zero_done_rest_mapped",
       "community": 65,
       "community_name": "Population",
-      "norm_label": "f.2 \u2014 integration plan: fuse the new components into one unified jarvis (session 12 \u2192 ongoing)"
+      "norm_label": "f.2 \u2014 unified jarvis: how the new components are fused (agent zero done \u2705, rest mapped)"
     },
     {
       "label": "README.md",
@@ -724935,9 +724935,9 @@
       "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast",
-      "confidence_score": 1.0,
       "source": "claude_skills_ui_ux_pro_max_scripts_search",
-      "target": "claude_skills_ui_ux_pro_max_scripts_design_system"
+      "target": "claude_skills_ui_ux_pro_max_scripts_design_system",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports_from",
@@ -724947,9 +724947,9 @@
       "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast",
-      "confidence_score": 1.0,
       "source": "claude_skills_ui_ux_pro_max_scripts_tests_test_core",
-      "target": "claude_skills_ui_ux_pro_max_scripts_design_system"
+      "target": "claude_skills_ui_ux_pro_max_scripts_design_system",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports_from",
@@ -724959,9 +724959,9 @@
       "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast",
-      "confidence_score": 1.0,
       "source": "claude_skills_ui_ux_pro_max_scripts_tests_test_design_system_mode",
-      "target": "claude_skills_ui_ux_pro_max_scripts_design_system"
+      "target": "claude_skills_ui_ux_pro_max_scripts_design_system",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -1211374,7 +1211374,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "JARVIS_MASTER_CONTEXT.md",
-      "source_location": "L1620",
+      "source_location": "L1627",
       "weight": 1.0,
       "_origin": "ast",
       "source": "jarvis_master_context_f_skill_repository_section_master_setup_guide_rebuild_the_whole_environment_from_scratch",
@@ -1211385,11 +1211385,11 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "JARVIS_MASTER_CONTEXT.md",
-      "source_location": "L1636",
+      "source_location": "L1658",
       "weight": 1.0,
       "_origin": "ast",
       "source": "jarvis_master_context_f_skill_repository_section_master_setup_guide_rebuild_the_whole_environment_from_scratch",
-      "target": "jarvis_master_context_f_2_integration_plan_fuse_the_new_components_into_one_unified_jarvis_session_12_ongoing",
+      "target": "jarvis_master_context_f_2_unified_jarvis_how_the_new_components_are_fused_agent_zero_done_rest_mapped",
       "confidence_score": 1.0
     },
     {
@@ -1260168,5 +1260168,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "c9c55761976a4df39684a8bae13c179162af1439"
+  "built_at_commit": "e9dfff24f58e585f747d58001f52c7fcf3116702"
 }

@@ -1624,20 +1624,45 @@ context a session/operator may want when picking one up):**
     **Integration is REAL, not a vendored copy** — see F.2 for the bridge, service registration, and the
     brain-reward wiring. Env-gated: `AGENT_ZERO_ENABLED=1` (OFF by default; it has autonomous shell access).
 
-### F.1b — Verified final state (session 12)
+### F.1b — ✅ %TEMP% FRAGILITY PERMANENTLY FIXED (session 13) — audited 0 fragile / 5 durable
 
-> ⚠ **CRITICAL FRAGILITY FOUND (session 12 audit) — READ BEFORE TRUSTING THIS ENVIRONMENT.**
-> `ecc`, `superpowers-dev`, and `impeccable` are currently registered from **Windows TEMP directories**
-> (`C:\Users\<YOU>\AppData\Local\Temp\{ecc,sp,imp}`), not from GitHub. Windows wipes `%TEMP%`, so those
-> three plugins **will break on reboot/cleanup** and cannot be restored by copying this machine.
-> **On a NEW PC (and to repair this one), always install them from GitHub instead:**
+> **The problem (found session 12):** `ecc`, `superpowers-dev`, `impeccable` were registered from
+> **Windows TEMP** (`%LOCALAPPDATA%\Temp\{ecc,sp,imp}`). Windows wipes `%TEMP%`, so those three plugins
+> would silently vanish on reboot/disk-cleanup and could not be restored by copying the machine.
+>
+> **✅ FIXED PERMANENTLY (session 13).** Audited — every marketplace is now durable:
+>
+> | marketplace | source | durable? |
+> |---|---|---|
+> | ponytail | `github: DietrichGebert/ponytail` | ✅ |
+> | thedotmack | `github: thedotmack/claude-mem` | ✅ |
+> | superpowers-dev | `github: obra/superpowers` | ✅ |
+> | impeccable | `github: pbakaus/impeccable` | ✅ |
+> | ecc | `directory: ~/.claude/marketplaces/ecc` | ✅ permanent dir, NOT %TEMP% |
+>
+> **Repair recipe — run this if any plugin ever disappears again:**
 > ```bash
-> claude plugin marketplace add affaan-m/ECC        && claude plugin install ecc@ecc
+> # 1. drop any %TEMP%-based registration
+> for m in ecc superpowers-dev impeccable; do claude plugin marketplace remove "$m"; done
+> # 2. the two that install straight from GitHub
 > claude plugin marketplace add obra/superpowers    && claude plugin install superpowers@superpowers-dev
 > claude plugin marketplace add pbakaus/impeccable  && claude plugin install impeccable@impeccable
+> # 3. ECC quirk: `claude plugin marketplace add affaan-m/ECC` FAILS ("correct access rights /
+> #    repository exists") even though `git ls-remote` + `git clone` of that SAME url SUCCEED — the CLI's
+> #    internal clone chokes on this very large repo. Workaround: clone into a PERMANENT dir yourself:
+> git clone --depth 1 https://github.com/affaan-m/ECC.git "$USERPROFILE/.claude/marketplaces/ecc"
+> claude plugin marketplace add "$USERPROFILE\.claude\marketplaces\ecc" && claude plugin install ecc@ecc
 > ```
-> Verify with `claude plugin marketplace list` — the Source column must read `GitHub (…)`, **never**
-> `Directory (…Temp…)`. (These are large repos; a marketplace add can take several minutes.)
+>
+> **Never-again verification (run after ANY plugin change):**
+> ```bash
+> claude plugin marketplace list   # Source must be GitHub(…) or a NON-Temp Directory(…)
+> node -e "const fs=require('fs'),os=require('os'),p=require('path');const c=JSON.parse(fs.readFileSync(p.join(os.homedir(),'.claude/settings.json'),'utf8'));let bad=0;for(const[k,v]of Object.entries(c.extraKnownMarketplaces||{}))if(JSON.stringify(v.source).toLowerCase().includes('temp')){bad++;console.log('FRAGILE:',k)};console.log(bad?bad+' FRAGILE':'0 fragile - all durable')"
+> ```
+> **STANDING RULE: never register a marketplace from `%TEMP%`, Downloads, or any OS-cleanable path.
+> Use GitHub, or `~/.claude/marketplaces/<name>/`.**
+
+### F.1c — Verified final state
 
 - **`.agents/skills/` (23 dirs):** agent-browser, agent-reach, banner-design, brand, budget-negotiator,
   capability-evolver, design, design-system, find-skills, gstack, install-loop, loop-budget,
