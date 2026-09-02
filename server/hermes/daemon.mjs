@@ -13,9 +13,10 @@ import { PROFILES, byId } from './profiles.mjs'
 import { runHermes, hermesProfileFor, hermesSend } from './hermesCli.mjs'
 import { reportIntegrations } from '../integrations.mjs'
 import { callVibeTool, vibeEnabled } from '../vibe/client.mjs'
+import { runStrategyPipeline } from './strategy-pipeline.mjs'
 import { saveConfig, loadConfig } from '../config.mjs'
 import { recallDigest, remember, hydrateFromVault, stats as memStats } from '../memory/store.mjs'
-import { appendElite, appendBrainConcept } from '../obsidian/client.mjs'
+import { appendElite, appendBrainConcept, appendNote, VAULT } from '../obsidian/client.mjs'
 import { advise } from './advisor.mjs'
 import {
   recordSignal, recordOutcome, dbConfigured, mongoReady, initDb, watchSignals,
@@ -66,6 +67,12 @@ if (process.env.DEBUG_BUS) {
   bus.publish = (subj, obj) => { console.log(`[bus] ${subj}`, JSON.stringify(obj).slice(0, 140)); return _pub(subj, obj) }
 }
 const state = { open: 0, dayPnl: 0, halted: false, lastSignal: null }
+// Live inputs for the F.5 strategy pipeline (round 1 needs REAL sources).
+// Populated by the jarvis.gle.elite subscriber and the vibe factor_analysis call;
+// both stay empty until those are live, and roundOneGenerate then yields no
+// candidates rather than inventing any (real-data law).
+let latestElites = []
+let latestAlphaFactors = []
 let stratVer = 0 // incrementing strategy build number for the TRADING panel
 const rnd = (a, b) => a + Math.random() * (b - a)
 
@@ -116,6 +123,7 @@ async function runConsensus(symbol = SYMBOLS[Math.floor(Math.random() * SYMBOLS.
     callVibeTool('factor_analysis', { symbol }).then((r) => {
       if (r.ok && r.result?.factors) {
         const names = (r.result.factors || []).map((f) => f.name || f).slice(0, 12)
+        latestAlphaFactors = names.map((nm) => ({ name: nm }))   // F.5 round-1 input
         out('agent', `JARVIS-MARKET · vibe factors · ${names.slice(0, 5).join(', ')}`)
         bus.publish('jarvis.vibe.state', { activeFactors: names, enabled: true, installed: true })
       }
@@ -149,12 +157,36 @@ async function runConsensus(symbol = SYMBOLS[Math.floor(Math.random() * SYMBOLS.
   // surrogate loop (dormant-safe) until `pip install vibe-trading-ai` + VIBE_ENABLED=1.
   let accuracy = 0
   if (vibeEnabled()) {
-    status('JARVIS-BACKTEST', `vibe.backtest · Forex · ${symbol} · 300+ trades`)
-    const bt = await callVibeTool('backtest', { engine: 'Forex', symbol, min_trades: 300, rr })
-    if (!bt.ok) return out('agent', `JARVIS-BACKTEST · vibe error · ${bt.error?.slice(0, 90)}`)
-    accuracy = Number(bt.result?.win_rate ?? bt.result?.accuracy ?? 0)
-    out('agent', `JARVIS-BACKTEST · vibe 15-metric report · acc ${accuracy}% · PF ${bt.result?.profit_factor ?? '—'}`)
-    if (accuracy < MIN_ACC) return out('agent', `JARVIS-BACKTEST · ${accuracy}% < ${MIN_ACC}% — failure report → STRATEGY`)
+    // ── Directive F.5 — MULTI-ROUND SHORTLISTING PIPELINE (replaces the old
+    // single-pass gate). Rounds 1-5 with >=3 refinement loops, REAL data only:
+    // a candidate is HALTED with an explicit "missing real data" report rather
+    // than ever being scored on a fabricated number. See strategy-pipeline.mjs.
+    status('JARVIS-STRATEGY', 'F.5 pipeline · 5 rounds · >=3 refinement loops · REAL data only')
+    const pipeline = await runStrategyPipeline({
+      symbol,
+      marketStructure: market,
+      elitePool: latestElites,
+      alphaFactors: latestAlphaFactors,
+      log: (m) => out('agent', `PIPELINE · ${m}`),
+    })
+    if (!pipeline.selected) {
+      // Honest failure: report WHY, never substitute a simulated winner.
+      return out('agent', `PIPELINE · no strategy selected · ${pipeline.reason || 'all candidates eliminated'}`)
+    }
+    const win = pipeline.selected
+    accuracy = Number(win.metrics.win_rate.toFixed(1))
+    out('agent', `PIPELINE · FINAL ${win.id} · fitness ${win.fitness.toFixed(3)} · ` +
+      `real win-rate ${accuracy}% over ${win.metrics.trades} trades · ${win.loops} refinement loops`)
+    // Full real evidence trail -> Obsidian JARVIS/Strategies (operator review).
+    appendNote(VAULT.strategies,
+      `- ${new Date().toISOString()} — **${win.id}** selected · fitness ${win.fitness.toFixed(3)} · ` +
+      `win-rate ${accuracy}% · PF ${win.metrics.profit_factor} · maxDD ${win.metrics.max_drawdown} · ` +
+      `${win.metrics.trades} real trades · ${win.loops} loops · consensus OK
+` +
+      (pipeline.eliminated?.length
+        ? pipeline.eliminated.slice(0, 8).map((e) => `    - eliminated ${e.candidate}: ${e.reason}
+`).join('')
+        : '')).catch(() => {})
   } else {
     let tries = 0
     while (accuracy < MIN_ACC && tries < 5) {
@@ -169,9 +201,11 @@ async function runConsensus(symbol = SYMBOLS[Math.floor(Math.random() * SYMBOLS.
   // ── JARVIS-VALIDATOR → Vibe-Trading validation suite (Directive 2.4.5) ──
   // Monte-Carlo permutation + Bootstrap Sharpe CI + Walk-Forward, all three together.
   if (vibeEnabled()) {
-    status('JARVIS-VALIDATOR', 'vibe · Monte-Carlo · Bootstrap Sharpe · Walk-Forward')
-    const val = await callVibeTool('backtest', { symbol, validate: ['monte_carlo', 'bootstrap_sharpe', 'walk_forward'] })
-    if (val.ok && val.result?.verdict === 'reject') return out('agent', 'JARVIS-VALIDATOR · negative verdict — failed validation suite')
+    // Round 3 of the F.5 pipeline ALREADY required Monte-Carlo + Bootstrap-Sharpe
+    // + Walk-Forward to pass simultaneously on withheld out-of-sample data, and
+    // round 5 required three-profile consensus. Re-running here would double-charge
+    // the engine for a verdict we already hold, so we report the passed gates.
+    status('JARVIS-VALIDATOR', 'validated in pipeline round 3 · MC + Bootstrap-Sharpe + Walk-Forward')
   } else {
     status('JARVIS-VALIDATOR', 'holdout 20% · Monte-Carlo · overfit check (surrogate)')
     if (Math.random() < 0.08) return out('agent', 'JARVIS-VALIDATOR · negative verdict — sequence-dependent')
@@ -219,6 +253,7 @@ async function runConsensus(symbol = SYMBOLS[Math.floor(Math.random() * SYMBOLS.
   // GAP 5c: a completed 8-agent consensus is successful agent work — feed a small
   // reward into the brain now; the larger ±1 lands when the trade closes (R-STDP).
   bus.publish('jarvis.brain.reward', { reward: 0.3, source: 'consensus_confirmed' })
+  adviseNow('signal confirmed')
   recordSignal(signal).catch(() => {})   // persist to MongoDB Atlas (no-op if unconfigured)
   bus.publish('jarvis.tv.draw', { entry, tp, sl, dir })
   say(`Boss, signal confirmed. ${dir} ${symbol}. Confidence ${confidence} percent.`)
@@ -249,6 +284,7 @@ function monitor(signal) {
     if (state.dayPnl <= -Number(process.env.DAILY_HALT_PCT || 5)) {
       state.halted = true
       bus.publish('jarvis.risk.halt', { reason: 'daily 5% drawdown' })
+      adviseNow('daily drawdown halt')
       say('Boss, daily loss limit reached. Trading is halted for the session.')
     }
     // Directive F.6 — never just report the outcome: synthesise everything into
@@ -301,6 +337,12 @@ bus.subscribe('jarvis.core.command', (m) => {
   else if (c.includes('resume')) { state.halted = false; state.dayPnl = 0; say('Boss, systems resumed.') }
 })
 bus.subscribe('jarvis.news.flag', (m) => out('agent', `JARVIS-NEWS · red flag · ${m.title || 'high-impact event'}`))
+// Directive F.6 — the advisor fires on EVERY notable event, not just trades, so
+// JARVIS always closes with a concrete next move + its follow-on effects.
+bus.subscribe('jarvis.news.flag', () => adviseNow('high-impact news flagged'))
+bus.subscribe('jarvis.vault.size', (m) => { if (m?.warn) adviseNow('vault size / text-only warning') })
+bus.subscribe('jarvis.zero.result', (m) => adviseNow(`JARVIS-ZERO task ${m?.ok ? 'completed' : 'failed'}`))
+bus.subscribe('jarvis.pc.selfupdate.result', (m) => { if (m?.awaitingCommit) adviseNow('self-update awaiting your approval') })
 
 // ── Directive 2.3 v3 — the brain closed self-improvement loop, daemon side ───
 // GAP 5a: cache the brain's live state so every agent task is informed by what
@@ -328,6 +370,7 @@ bus.subscribe('jarvis.cognitive.query', async (m) => {
   if (r.ok && r.content) {
     bus.publish('jarvis.cognitive.answer', { step: m?.step, answer: r.content })
     out('brain', `cognitive answer → injected as sensation`)
+    adviseNow('brain escalated an unrecognised pattern')
   }
 })
 
@@ -344,6 +387,9 @@ bus.subscribe('jarvis.brain.concept', (m) => {
 // the knowledge-graph node). Dormant-safe: appendElite no-ops if Obsidian is down.
 bus.subscribe('jarvis.gle.elite', (m) => {
   out('agent', `JARVIS-GLE · new elite · gen ${m?.generation ?? '—'} · fitness ${Number(m?.fitness ?? 0).toFixed(3)}`)
+  // feed the F.5 pipeline's round-1 elite pool (keep the most recent 20)
+  if (m?.genome) latestElites = [{ generation: m.generation, genome: m.genome }, ...latestElites].slice(0, 20)
+  adviseNow('genetic engine produced a new elite strategy')
   appendElite(m).catch(() => {})
 })
 
