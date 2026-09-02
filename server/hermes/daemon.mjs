@@ -14,6 +14,7 @@ import { runHermes, hermesProfileFor, hermesSend } from './hermesCli.mjs'
 import { reportIntegrations } from '../integrations.mjs'
 import { callVibeTool, vibeEnabled } from '../vibe/client.mjs'
 import { runStrategyPipeline } from './strategy-pipeline.mjs'
+import { marketEvents, researchEnabled } from '../data/research.mjs'
 import { saveConfig, loadConfig } from '../config.mjs'
 import { recallDigest, remember, hydrateFromVault, stats as memStats } from '../memory/store.mjs'
 import { appendElite, appendBrainConcept, appendNote, VAULT } from '../obsidian/client.mjs'
@@ -433,13 +434,38 @@ function freshStructure(sym) {
 // context every NEWS_PULL_MS when enabled. Dormant-safe (no-op until VIBE_ENABLED).
 const NEWS_MS = Number(process.env.NEWS_PULL_MS || 15 * 60 * 1000) // 15 min (directive)
 async function pullNewsContext() {
-  if (!vibeEnabled()) return
-  const sym = SYMBOLS[0]
-  const r = await callVibeTool('web_search', { query: `${sym} high impact news today`, recency: '1d' })
-  if (r.ok && r.result) {
-    const items = r.result.results || r.result.items || []
-    out('agent', `JARVIS-NEWS · vibe · ${items.length} items on ${sym}`)
-    bus.publish('jarvis.news.context', { symbol: sym, count: items.length, at: Date.now() })
+  const sym = focusedSymbol || SYMBOLS[0]
+
+  // (1) REAL web research via Firecrawl (F.2) — full page content, not snippets.
+  // This is the primary source: it works independently of Vibe and returns actual
+  // articles, so JARVIS-NEWS reports real events instead of an empty placeholder.
+  if (researchEnabled()) {
+    const ev = await marketEvents(sym)
+    if (ev.ok) {
+      out('agent', `JARVIS-NEWS · firecrawl · ${ev.count} articles · ${ev.highImpact} HIGH-IMPACT on ${sym}`)
+      for (const f of ev.flagged.slice(0, 2)) out('agent', `JARVIS-NEWS · flag · ${f.title.slice(0, 90)}`)
+      bus.publish('jarvis.news.context', {
+        symbol: sym, count: ev.count, highImpact: ev.highImpact,
+        headlines: ev.results.slice(0, 5).map((r) => ({ title: r.title, url: r.url })),
+        at: Date.now(), source: 'firecrawl',
+      })
+      // Directive 2.4.8 — a high-impact event is a real signal-blocking condition,
+      // and the advisor must surface the next move rather than just stating it.
+      if (ev.highImpact > 0) {
+        bus.publish('jarvis.news.flag', { title: ev.flagged[0].title, symbol: sym, count: ev.highImpact })
+      }
+    } else {
+      out('agent', `JARVIS-NEWS · firecrawl unavailable · ${String(ev.reason).slice(0, 100)}`)
+    }
+  }
+
+  // (2) Vibe's free fundamentals/news tools add depth when the engine is live.
+  if (vibeEnabled()) {
+    const r = await callVibeTool('web_search', { query: `${sym} high impact news today`, recency: '1d' })
+    if (r.ok && r.result) {
+      const items = r.result.results || r.result.items || []
+      out('agent', `JARVIS-NEWS · vibe · ${items.length} items on ${sym}`)
+    }
   }
 }
 if (NEWS_MS > 0) setInterval(() => { pullNewsContext().catch(() => {}) }, NEWS_MS)

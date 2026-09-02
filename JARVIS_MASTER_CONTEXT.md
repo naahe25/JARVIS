@@ -349,6 +349,25 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-09-03 (session 14, cont.) — JARVIS-NEWS now does REAL web research (F.2, task 8 partial).**
+  `server/data/research.mjs` — Firecrawl-backed research for JARVIS-NEWS (Directive 2.4.8):
+  `search()` (real results WITH page content, not snippets), `scrape()` (article → markdown),
+  `marketEvents(symbol)` (targeted query + high-impact heuristic: FOMC/CPI/NFP/rate-decision/etc).
+  Wired into `pullNewsContext()` as the PRIMARY source — it works independently of Vibe, so NEWS
+  reports real events instead of an empty placeholder; Vibe's tools now add depth on top. A detected
+  high-impact event publishes `jarvis.news.flag`, which the F.6 advisor already listens to, so the
+  operator gets a next-move suggestion rather than a bare headline.
+  **VERIFIED LIVE against the real API:** 6 articles for XAUUSD, **5 correctly flagged high-impact**
+  ("Gold came under pressure after hawkish Fed remarks", "XAU/USD loses strength ahead of the Fed
+  decision"). Dormant-safe: no key → `{ok:false, reason}`, never a fabricated headline.
+  - **Debugging note worth keeping:** the first live run failed with an opaque `fetch failed`. Root
+    cause was my own `AbortController` firing mid-body-stream (masked as a network error) plus genuine
+    `UND_ERR_CONNECT_TIMEOUT` contention from a concurrent 4.7GB model download. Removed the premature
+    abort and surfaced `e.cause.code` so future failures name themselves honestly.
+  - ⚠ **`ornith-1.0:9b` does NOT exist in the Ollama registry** (`pull model manifest: file does not
+    exist`) — confirming the caveat recorded in MODEL-STACK AMENDMENT v2. Pulling the verified real
+    **`qwen2.5:7b-instruct`** (~4.7GB Q4) as the OFFLINE tier instead; it fits the ~5.5-7GB budget.
+
 - **2026-09-03 (session 14) — ★ MAJOR UNBLOCK: nats-server + Vibe-Trading LIVE, F.5 pipeline wired, advisor broadened, LSE client built.**
   Operator: "you have full access to my PC complete this project for me today." Autonomous execution
   of every non-credential task. All verified green (`node --check` ×5, `tsc --noEmit` EXIT 0).
