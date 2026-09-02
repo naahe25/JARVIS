@@ -1878,7 +1878,7 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
       (zero RAM cost). ⚠ Free hosted tiers are rate-limited; `OFFLINE_MODE=1` pins everything local.
 - [ ] Install `nats-server`; set `TV_COMPUTER_USE=1` and `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`.
 - [ ] Drop a 10–30s clean voice sample into `servers/voice/` for Chatterbox cloning.
-- [ ] **Slack (1.8):** the desktop Slack app alone is not enough — create a Slack *app + bot token*.
+- [x] **Slack (1.8):** the desktop Slack app alone is not enough — create a Slack *app + bot token*.
       api.slack.com/apps → Create New App → add Bot Token Scopes `chat:write`, `channels:history`,
       `groups:history` → Install to Workspace → copy the `xoxb-…` token → in `.env` set
       `SLACK_BOT_TOKEN=xoxb-…` and `SLACK_CHANNEL=<channel id>` → invite the bot into that channel

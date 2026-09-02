@@ -1,1892 +1,1041 @@
 {
-  "ts": "2026-09-02T20:25:36Z",
+  "ts": "2026-09-02T20:53:18Z",
   "symbol": "OANDA:XAUUSD",
-  "headline": "XAUUSD MTF: MN=RANGE \u2192 W=BEAR \u2192 D=BEAR \u2192 H4=BEAR \u2192 H1=BEAR \u2192 M15=BULL \u2192 M5=RANGE; HTF bias = SHORT, last = 53071.3.",
-  "htf_bias": "SHORT",
-  "ltf_bias": "LONG",
-  "confluence": {
-    "BULL": 1,
-    "BEAR": 4,
-    "RANGE": 2,
-    "bull_pct": 0.14,
-    "bear_pct": 0.57,
-    "range_pct": 0.29
+  "headline": "OANDA:XAUUSD MTF: MN=BULL \u00b7 W=RANGE \u00b7 D=RANGE \u00b7 H4=BEAR \u00b7 H1=RANGE \u00b7 M15=BULL \u00b7 M5=BULL; HTF bias = **BULL**, last = **4435.5**.",
+  "htf_bias": "BULL",
+  "ltf_bias": "BULL",
+  "confluence": "ALIGNED",
+  "bias_for_strategy": "BULL",
+  "last_price": 4435.5,
+  "execution_levels_m5": {
+    "resistance": [
+      4435.56
+    ],
+    "support": [
+      4426.68,
+      4413.36
+    ],
+    "BSL": 4444.4,
+    "SSL": 4423.1
   },
   "per_tf": {
     "MN": {
-      "trend": "RANGE",
-      "last": 5.26,
-      "range": {
-        "high": 5.29,
-        "low": 5.2
-      },
-      "bos_up": [],
+      "trend": "BULL",
+      "last": 4435.5,
+      "range": [
+        1615.1,
+        5586.2
+      ],
+      "bos_up": [
+        {
+          "at": 256,
+          "level": 3485.6
+        },
+        {
+          "at": 257,
+          "level": 3865.5
+        },
+        {
+          "at": 260,
+          "level": 4556.3
+        }
+      ],
       "bos_dn": [],
       "fvg_bull": [
         {
-          "i": 159,
-          "low": 5.268,
-          "high": 5.27
+          "i": 258,
+          "low": 3865.5,
+          "high": 3927.4
         },
         {
-          "i": 174,
-          "low": 5.251,
-          "high": 5.257
+          "i": 260,
+          "low": 4228.7,
+          "high": 4314.4
         },
         {
-          "i": 180,
-          "low": 5.277,
-          "high": 5.281
+          "i": 266,
+          "low": 4199.7,
+          "high": 4329.1
         }
       ],
       "fvg_bear": [
         {
-          "i": 171,
-          "high": 5.266,
-          "low": 5.251
+          "i": 222,
+          "high": 1893.5,
+          "low": 1875.6
         },
         {
-          "i": 190,
-          "high": 5.286,
-          "low": 5.283
+          "i": 223,
+          "high": 1872.9,
+          "low": 1806.1
         },
         {
-          "i": 191,
-          "high": 5.28,
-          "low": 5.272
+          "i": 264,
+          "high": 4363.5,
+          "low": 4199.7
         }
       ],
       "ob_bull": [
         {
-          "i": 186,
-          "high": 5.29,
-          "low": 5.277
+          "i": 248,
+          "high": 2756.0,
+          "low": 2554.2
         },
         {
-          "i": 192,
-          "high": 5.269,
-          "low": 5.253
+          "i": 254,
+          "high": 3441.0,
+          "low": 3263.9
         }
       ],
       "ob_bear": [
         {
-          "i": 188,
-          "high": 5.295,
-          "low": 5.286
+          "i": 228,
+          "high": 1826.3,
+          "low": 1764.3
         },
         {
-          "i": 194,
-          "high": 5.275,
-          "low": 5.264
+          "i": 247,
+          "high": 2789.0,
+          "low": 2602.5
         }
       ],
       "liquidity": [
         {
-          "type": "EQH",
-          "price": 5.25
-        },
-        {
-          "type": "EQH",
-          "price": 5.26
-        },
-        {
-          "type": "EQH",
-          "price": 5.26
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.25
-        },
-        {
-          "type": "EQH",
-          "price": 5.19
-        },
-        {
-          "type": "EQH",
-          "price": 5.19
-        },
-        {
-          "type": "EQH",
-          "price": 5.18
-        },
-        {
-          "type": "EQH",
-          "price": 5.2
-        },
-        {
-          "type": "EQH",
-          "price": 5.2
-        },
-        {
-          "type": "EQH",
-          "price": 5.21
-        },
-        {
-          "type": "EQH",
-          "price": 5.21
-        },
-        {
-          "type": "EQH",
-          "price": 5.21
-        },
-        {
-          "type": "EQH",
-          "price": 5.22
-        },
-        {
-          "type": "EQH",
-          "price": 5.21
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
+          "type": "EQL",
+          "price": 1774.8
         },
         {
           "type": "EQL",
-          "price": 5.16
+          "price": 1774.9
         },
         {
           "type": "EQL",
-          "price": 5.16
+          "price": 1801.0
         },
         {
           "type": "EQL",
-          "price": 5.17
+          "price": 1808.1
         },
         {
           "type": "EQL",
-          "price": 5.2
+          "price": 1846.0
         },
         {
           "type": "EQL",
-          "price": 5.2
+          "price": 1871.6
         },
         {
           "type": "EQL",
-          "price": 5.21
+          "price": 1892.5
         },
         {
           "type": "EQL",
-          "price": 5.27
+          "price": 1931.0
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 3962.5
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4329.1
         },
         {
           "type": "BSL",
-          "price": 5.29
+          "price": 5586.2
         },
         {
           "type": "SSL",
-          "price": 5.24
+          "price": 1975.0
         }
       ],
-      "hvn": null,
-      "lvn": null
+      "hvn": 1241.545,
+      "lvn": 2509.148
     },
     "W": {
-      "trend": "BEAR",
-      "last": 5.26,
-      "range": {
-        "high": 5.29,
-        "low": 5.24
-      },
-      "bos_up": [],
-      "bos_dn": [],
-      "fvg_bull": [
+      "trend": "RANGE",
+      "last": 4435.3,
+      "range": [
+        3263.9,
+        5586.2
+      ],
+      "bos_up": [
         {
-          "i": 170,
-          "low": 5.255,
-          "high": 5.26
+          "at": 486,
+          "level": 4361.4
         },
         {
-          "i": 177,
-          "low": 5.262,
-          "high": 5.264
+          "at": 489,
+          "level": 4556.3
         },
         {
-          "i": 183,
-          "low": 5.272,
-          "high": 5.273
+          "at": 490,
+          "level": 4635.0
         }
       ],
-      "fvg_bear": [
-        {
-          "i": 197,
-          "high": 5.267,
-          "low": 5.264
-        },
-        {
-          "i": 198,
-          "high": 5.263,
-          "low": 5.262
-        },
-        {
-          "i": 199,
-          "high": 5.26,
-          "low": 5.259
-        }
-      ],
-      "ob_bull": [
-        {
-          "i": 192,
-          "high": 5.27,
-          "low": 5.264
-        },
-        {
-          "i": 192,
-          "high": 5.27,
-          "low": 5.264
-        }
-      ],
-      "ob_bear": [
-        {
-          "i": 183,
-          "high": 5.275,
-          "low": 5.273
-        },
-        {
-          "i": 186,
-          "high": 5.27,
-          "low": 5.264
-        }
-      ],
-      "liquidity": [
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.26
-        },
-        {
-          "type": "EQH",
-          "price": 5.26
-        },
-        {
-          "type": "EQH",
-          "price": 5.26
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.25
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.25
-        },
-        {
-          "type": "EQL",
-          "price": 5.25
-        },
-        {
-          "type": "EQL",
-          "price": 5.25
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.24
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "BSL",
-          "price": 5.27
-        },
-        {
-          "type": "SSL",
-          "price": 5.26
-        }
-      ],
-      "hvn": null,
-      "lvn": null
-    },
-    "D": {
-      "trend": "BEAR",
-      "last": 5.26,
-      "range": {
-        "high": 5.28,
-        "low": 5.26
-      },
-      "bos_up": [],
       "bos_dn": [
         {
-          "at": 196,
-          "level": 5.267
+          "at": 102,
+          "level": 1205.1
+        },
+        {
+          "at": 315,
+          "level": 1679.8
+        },
+        {
+          "at": 316,
+          "level": 1651.7
         }
       ],
       "fvg_bull": [
         {
-          "i": 176,
-          "low": 5.267,
-          "high": 5.268
+          "i": 501,
+          "low": 4551.9,
+          "high": 4605.0
         },
         {
-          "i": 180,
-          "low": 5.266,
-          "high": 5.269
+          "i": 519,
+          "low": 4118.5,
+          "high": 4315.0
         },
         {
-          "i": 181,
-          "low": 5.267,
-          "high": 5.269
+          "i": 521,
+          "low": 4445.0,
+          "high": 4451.8
         }
       ],
       "fvg_bear": [
         {
-          "i": 193,
-          "high": 5.263,
-          "low": 5.261
+          "i": 499,
+          "high": 5009.5,
+          "low": 4551.9
         },
         {
-          "i": 194,
-          "high": 5.261,
-          "low": 5.26
+          "i": 510,
+          "high": 4363.5,
+          "low": 4344.5
         },
         {
-          "i": 196,
-          "high": 5.26,
-          "low": 5.258
+          "i": 523,
+          "high": 4451.8,
+          "low": 4444.4
         }
       ],
       "ob_bull": [
         {
-          "i": 185,
-          "high": 5.269,
-          "low": 5.267
+          "i": 517,
+          "high": 4118.5,
+          "low": 4017.9
         },
         {
-          "i": 191,
-          "high": 5.264,
-          "low": 5.263
+          "i": 522,
+          "high": 4466.9,
+          "low": 4329.1
         }
       ],
       "ob_bear": [
         {
-          "i": 183,
-          "high": 5.269,
-          "low": 5.267
+          "i": 513,
+          "high": 4174.6,
+          "low": 3962.5
         },
         {
-          "i": 192,
-          "high": 5.264,
-          "low": 5.261
+          "i": 520,
+          "high": 4624.1,
+          "low": 4327.6
         }
       ],
       "liquidity": [
         {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.25
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.26
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
+          "type": "EQL",
+          "price": 4019.4
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4026.5
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4047.0
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4053.0
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4167.0
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4315.0
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4319.1
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4327.6
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4329.1
         },
         {
           "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.29
-        },
-        {
-          "type": "EQL",
-          "price": 5.24
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.25
-        },
-        {
-          "type": "EQL",
-          "price": 5.25
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
+          "price": 4363.5
         },
         {
           "type": "BSL",
-          "price": 5.27
+          "price": 5586.2
         },
         {
           "type": "SSL",
-          "price": 5.26
+          "price": 4175.5
         }
       ],
-      "hvn": null,
-      "lvn": null
+      "hvn": 1285.835,
+      "lvn": 3526.92
+    },
+    "D": {
+      "trend": "RANGE",
+      "last": 4435.5,
+      "range": [
+        3962.5,
+        4670.9
+      ],
+      "bos_up": [
+        {
+          "at": 1107,
+          "level": 5301.6
+        },
+        {
+          "at": 1248,
+          "level": 4591.8
+        },
+        {
+          "at": 1249,
+          "level": 4624.1
+        }
+      ],
+      "bos_dn": [
+        {
+          "at": 523,
+          "level": 1826.7
+        },
+        {
+          "at": 1199,
+          "level": 4100.0
+        },
+        {
+          "at": 1207,
+          "level": 4031.0
+        }
+      ],
+      "fvg_bull": [
+        {
+          "i": 1248,
+          "low": 4524.1,
+          "high": 4560.0
+        },
+        {
+          "i": 1249,
+          "low": 4530.0,
+          "high": 4635.1
+        },
+        {
+          "i": 1250,
+          "low": 4624.1,
+          "high": 4626.2
+        }
+      ],
+      "fvg_bear": [
+        {
+          "i": 1252,
+          "high": 4626.2,
+          "low": 4609.7
+        },
+        {
+          "i": 1254,
+          "high": 4609.7,
+          "low": 4466.9
+        },
+        {
+          "i": 1255,
+          "high": 4451.8,
+          "low": 4402.0
+        }
+      ],
+      "ob_bull": [
+        {
+          "i": 1245,
+          "high": 4434.1,
+          "low": 4330.7
+        },
+        {
+          "i": 1255,
+          "high": 4402.0,
+          "low": 4329.1
+        }
+      ],
+      "ob_bear": [
+        {
+          "i": 1244,
+          "high": 4428.5,
+          "low": 4386.5
+        },
+        {
+          "i": 1254,
+          "high": 4466.9,
+          "low": 4410.9
+        }
+      ],
+      "liquidity": [
+        {
+          "type": "EQL",
+          "price": 4327.6
+        },
+        {
+          "type": "EQL",
+          "price": 4329.1
+        },
+        {
+          "type": "EQL",
+          "price": 4329.2
+        },
+        {
+          "type": "EQL",
+          "price": 4330.7
+        },
+        {
+          "type": "EQL",
+          "price": 4363.5
+        },
+        {
+          "type": "EQL",
+          "price": 4365.1
+        },
+        {
+          "type": "EQL",
+          "price": 4375.5
+        },
+        {
+          "type": "EQL",
+          "price": 4406.3
+        },
+        {
+          "type": "EQL",
+          "price": 4410.9
+        },
+        {
+          "type": "EQL",
+          "price": 4427.2
+        },
+        {
+          "type": "BSL",
+          "price": 5117.0
+        },
+        {
+          "type": "SSL",
+          "price": 4608.0
+        }
+      ],
+      "hvn": 1947.989,
+      "lvn": 3525.051
     },
     "H4": {
       "trend": "BEAR",
-      "last": 5.26,
-      "range": {
-        "high": 5.28,
-        "low": 5.26
-      },
-      "bos_up": [],
+      "last": 4435.5,
+      "range": [
+        4329.2,
+        4755.0
+      ],
+      "bos_up": [
+        {
+          "at": 3388,
+          "level": 4661.7
+        },
+        {
+          "at": 3390,
+          "level": 4690.4
+        },
+        {
+          "at": 3395,
+          "level": 4738.5
+        }
+      ],
       "bos_dn": [
         {
-          "at": 196,
-          "level": 5.267
+          "at": 3098,
+          "level": 4123.5
+        },
+        {
+          "at": 3149,
+          "level": 4046.2
+        },
+        {
+          "at": 3430,
+          "level": 4369.7
         }
       ],
       "fvg_bull": [
         {
-          "i": 176,
-          "low": 5.267,
-          "high": 5.268
+          "i": 3386,
+          "low": 4600.3,
+          "high": 4615.4
         },
         {
-          "i": 180,
-          "low": 5.266,
-          "high": 5.269
+          "i": 3391,
+          "low": 4683.1,
+          "high": 4685.5
         },
         {
-          "i": 181,
-          "low": 5.267,
-          "high": 5.269
+          "i": 3434,
+          "low": 4378.4,
+          "high": 4411.1
         }
       ],
       "fvg_bear": [
         {
-          "i": 193,
-          "high": 5.263,
-          "low": 5.261
+          "i": 3418,
+          "high": 4574.8,
+          "low": 4529.9
         },
         {
-          "i": 194,
-          "high": 5.261,
-          "low": 5.26
+          "i": 3427,
+          "high": 4471.9,
+          "low": 4435.7
         },
         {
-          "i": 196,
-          "high": 5.26,
-          "low": 5.258
+          "i": 3430,
+          "high": 4389.0,
+          "low": 4382.0
         }
       ],
       "ob_bull": [
         {
-          "i": 185,
-          "high": 5.269,
-          "low": 5.267
+          "i": 3430,
+          "high": 4382.0,
+          "low": 4333.9
         },
         {
-          "i": 191,
-          "high": 5.264,
-          "low": 5.263
+          "i": 3432,
+          "high": 4378.4,
+          "low": 4349.1
         }
       ],
       "ob_bear": [
         {
-          "i": 183,
-          "high": 5.269,
-          "low": 5.267
+          "i": 3414,
+          "high": 4667.4,
+          "low": 4623.0
         },
         {
-          "i": 192,
-          "high": 5.264,
-          "low": 5.261
+          "i": 3427,
+          "high": 4435.7,
+          "low": 4374.1
         }
       ],
       "liquidity": [
         {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.29
-        },
-        {
-          "type": "EQH",
-          "price": 5.25
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.26
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.28
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
-        },
-        {
-          "type": "EQH",
-          "price": 5.27
+          "type": "EQL",
+          "price": 4418.3
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4419.7
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4420.3
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4421.4
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4422.3
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4426.9
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4427.1
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4427.5
         },
         {
           "type": "EQL",
-          "price": 5.28
+          "price": 4428.2
         },
         {
           "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.28
-        },
-        {
-          "type": "EQL",
-          "price": 5.29
-        },
-        {
-          "type": "EQL",
-          "price": 5.24
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.25
-        },
-        {
-          "type": "EQL",
-          "price": 5.25
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.26
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
-        },
-        {
-          "type": "EQL",
-          "price": 5.27
+          "price": 4433.4
         },
         {
           "type": "BSL",
-          "price": 5.27
+          "price": 4755.0
         },
         {
           "type": "SSL",
-          "price": 5.26
+          "price": 4615.4
         }
       ],
-      "hvn": null,
-      "lvn": null
+      "hvn": 2337.376,
+      "lvn": 5543.924
     },
     "H1": {
-      "trend": "BEAR",
-      "last": 53071.3,
-      "range": {
-        "high": 53825.38,
-        "low": 52696.27
-      },
-      "bos_up": [],
-      "bos_dn": [],
+      "trend": "RANGE",
+      "last": 4435.5,
+      "range": [
+        4329.2,
+        4514.9
+      ],
+      "bos_up": [
+        {
+          "at": 13553,
+          "level": 4673.0
+        },
+        {
+          "at": 13562,
+          "level": 4698.6
+        },
+        {
+          "at": 13583,
+          "level": 4740.6
+        }
+      ],
+      "bos_dn": [
+        {
+          "at": 13717,
+          "level": 4374.1
+        },
+        {
+          "at": 13721,
+          "level": 4367.7
+        },
+        {
+          "at": 13722,
+          "level": 4360.7
+        }
+      ],
       "fvg_bull": [
         {
-          "i": 157,
-          "low": 53541.3636,
-          "high": 53561.3456
+          "i": 13733,
+          "low": 4359.8,
+          "high": 4374.4
         },
         {
-          "i": 193,
-          "low": 52809.2904,
-          "high": 52835.283
+          "i": 13735,
+          "low": 4391.4,
+          "high": 4421.4
         },
         {
-          "i": 194,
-          "low": 52779.2674,
-          "high": 53060.2955
+          "i": 13741,
+          "low": 4426.3,
+          "high": 4430.6
         }
       ],
       "fvg_bear": [
         {
-          "i": 189,
-          "high": 52958.2853,
-          "low": 52825.292
+          "i": 13715,
+          "high": 4403.4,
+          "low": 4400.3
         },
         {
-          "i": 190,
-          "high": 52821.2916,
-          "low": 52810.2705
+          "i": 13716,
+          "high": 4395.4,
+          "low": 4392.7
         },
         {
-          "i": 196,
-          "high": 53060.2955,
-          "low": 53033.3128
+          "i": 13717,
+          "high": 4389.0,
+          "low": 4385.2
         }
       ],
       "ob_bull": [
         {
-          "i": 182,
-          "high": 53250.3345,
-          "low": 53181.3076
+          "i": 13737,
+          "high": 4421.7,
+          "low": 4411.1
         },
         {
-          "i": 189,
-          "high": 52825.292,
-          "low": 52715.271
+          "i": 13739,
+          "high": 4426.3,
+          "low": 4415.9
         }
       ],
       "ob_bear": [
         {
-          "i": 190,
-          "high": 52810.2705,
-          "low": 52750.2645
+          "i": 13728,
+          "high": 4377.8,
+          "low": 4365.8
         },
         {
-          "i": 193,
-          "high": 53174.3169,
-          "low": 52835.283
+          "i": 13734,
+          "high": 4433.5,
+          "low": 4377.5
         }
       ],
       "liquidity": [
         {
-          "type": "EQH",
-          "price": 54091.91
-        },
-        {
-          "type": "EQH",
-          "price": 54014.4
-        },
-        {
-          "type": "EQH",
-          "price": 53858.39
-        },
-        {
-          "type": "EQH",
-          "price": 53662.87
-        },
-        {
-          "type": "EQH",
-          "price": 53679.37
-        },
-        {
-          "type": "EQH",
-          "price": 53257.83
+          "type": "EQL",
+          "price": 4411.1
         },
         {
           "type": "EQL",
-          "price": 53885.89
+          "price": 4411.2
         },
         {
           "type": "EQL",
-          "price": 53863.89
+          "price": 4411.4
         },
         {
           "type": "EQL",
-          "price": 53652.86
+          "price": 4413.0
         },
         {
           "type": "EQL",
-          "price": 53294.33
+          "price": 4415.9
         },
         {
           "type": "EQL",
-          "price": 53355.83
+          "price": 4417.9
         },
         {
           "type": "EQL",
-          "price": 53387.84
+          "price": 4418.3
         },
         {
           "type": "EQL",
-          "price": 53367.84
+          "price": 4420.5
         },
         {
           "type": "EQL",
-          "price": 53499.35
+          "price": 4421.4
+        },
+        {
+          "type": "EQL",
+          "price": 4430.6
         },
         {
           "type": "BSL",
-          "price": 53825.38
+          "price": 4697.7
         },
         {
           "type": "SSL",
-          "price": 52696.27
+          "price": 4640.2
         }
       ],
-      "hvn": null,
-      "lvn": null
+      "hvn": 2335.065,
+      "lvn": 5476.239
     },
     "M15": {
       "trend": "BULL",
-      "last": 53071.3,
-      "range": {
-        "high": 53282.34,
-        "low": 52696.27
-      },
-      "bos_up": [],
-      "bos_dn": [],
+      "last": 4435.5,
+      "range": [
+        4349.1,
+        4444.4
+      ],
+      "bos_up": [
+        {
+          "at": 4571,
+          "level": 4405.8
+        },
+        {
+          "at": 4572,
+          "level": 4427.0
+        },
+        {
+          "at": 4573,
+          "level": 4433.5
+        }
+      ],
+      "bos_dn": [
+        {
+          "at": 4477,
+          "level": 4400.4
+        },
+        {
+          "at": 4503,
+          "level": 4374.1
+        },
+        {
+          "at": 4524,
+          "level": 4350.1
+        }
+      ],
       "fvg_bull": [
         {
-          "i": 192,
-          "low": 52997.2892,
-          "high": 52998.2893
+          "i": 4595,
+          "low": 4427.0,
+          "high": 4427.6
         },
         {
-          "i": 197,
-          "low": 53026.3121,
-          "high": 53048.2943
+          "i": 4596,
+          "low": 4429.7,
+          "high": 4431.4
         },
         {
-          "i": 198,
-          "low": 53064.2959,
-          "high": 53068.2963
+          "i": 4600,
+          "low": 4434.6,
+          "high": 4435.5
         }
       ],
       "fvg_bear": [
         {
-          "i": 169,
-          "high": 52757.2852,
-          "low": 52753.2848
+          "i": 4531,
+          "high": 4343.9,
+          "low": 4340.7
         },
         {
-          "i": 181,
-          "high": 53177.3072,
-          "low": 53106.3201
+          "i": 4577,
+          "high": 4428.4,
+          "low": 4427.8
         },
         {
-          "i": 186,
-          "high": 53017.2912,
-          "low": 53008.3103
+          "i": 4578,
+          "high": 4421.4,
+          "low": 4420.0
         }
       ],
       "ob_bull": [
         {
-          "i": 185,
-          "high": 53054.2949,
-          "low": 52963.2858
+          "i": 4568,
+          "high": 4386.0,
+          "low": 4377.3
         },
         {
-          "i": 192,
-          "high": 53049.3144,
-          "low": 52998.2893
+          "i": 4579,
+          "high": 4422.2,
+          "low": 4412.8
         }
       ],
       "ob_bear": [
         {
-          "i": 188,
-          "high": 53033.3128,
-          "low": 52984.2879
+          "i": 4578,
+          "high": 4420.0,
+          "low": 4412.5
         },
         {
-          "i": 191,
-          "high": 53031.3126,
-          "low": 52993.2888
+          "i": 4588,
+          "high": 4427.4,
+          "low": 4422.0
         }
       ],
       "liquidity": [
         {
-          "type": "EQH",
-          "price": 53444.35
-        },
-        {
-          "type": "EQH",
-          "price": 53532.84
-        },
-        {
-          "type": "EQH",
-          "price": 53541.34
-        },
-        {
-          "type": "EQH",
-          "price": 53498.36
-        },
-        {
-          "type": "EQH",
-          "price": 53700.86
-        },
-        {
-          "type": "EQH",
-          "price": 53717.87
-        },
-        {
-          "type": "EQH",
-          "price": 53786.38
-        },
-        {
-          "type": "EQH",
-          "price": 53584.85
-        },
-        {
-          "type": "EQH",
-          "price": 53269.34
-        },
-        {
-          "type": "EQH",
-          "price": 53276.34
-        },
-        {
-          "type": "EQH",
-          "price": 53281.84
-        },
-        {
-          "type": "EQH",
-          "price": 52806.28
-        },
-        {
-          "type": "EQH",
-          "price": 52809.78
-        },
-        {
-          "type": "EQH",
-          "price": 53053.8
+          "type": "EQL",
+          "price": 4421.4
         },
         {
           "type": "EQL",
-          "price": 53400.34
+          "price": 4422.0
         },
         {
           "type": "EQL",
-          "price": 53415.84
+          "price": 4424.8
         },
         {
           "type": "EQL",
-          "price": 53456.34
+          "price": 4426.4
         },
         {
           "type": "EQL",
-          "price": 53503.34
+          "price": 4427.6
         },
         {
           "type": "EQL",
-          "price": 53508.85
+          "price": 4428.4
         },
         {
           "type": "EQL",
-          "price": 53463.85
+          "price": 4430.6
         },
         {
           "type": "EQL",
-          "price": 53430.84
+          "price": 4431.4
         },
         {
           "type": "EQL",
-          "price": 53400.84
+          "price": 4431.7
         },
         {
           "type": "EQL",
-          "price": 53408.84
-        },
-        {
-          "type": "EQL",
-          "price": 53551.35
-        },
-        {
-          "type": "EQL",
-          "price": 53508.35
-        },
-        {
-          "type": "EQL",
-          "price": 53511.35
-        },
-        {
-          "type": "EQL",
-          "price": 53506.35
-        },
-        {
-          "type": "EQL",
-          "price": 53503.35
-        },
-        {
-          "type": "EQL",
-          "price": 53155.31
-        },
-        {
-          "type": "EQL",
-          "price": 53185.82
-        },
-        {
-          "type": "EQL",
-          "price": 53186.82
-        },
-        {
-          "type": "EQL",
-          "price": 52705.77
-        },
-        {
-          "type": "EQL",
-          "price": 52704.77
-        },
-        {
-          "type": "EQL",
-          "price": 52956.29
-        },
-        {
-          "type": "EQL",
-          "price": 52963.8
+          "price": 4432.5
         },
         {
           "type": "BSL",
-          "price": 53233.32
+          "price": 4444.4
         },
         {
           "type": "SSL",
-          "price": 52949.28
+          "price": 4411.3
         }
       ],
-      "hvn": null,
-      "lvn": null
+      "hvn": 4078.247,
+      "lvn": 4272.513
     },
     "M5": {
-      "trend": "RANGE",
-      "last": 53071.3,
-      "range": {
-        "high": 53192.33,
-        "low": 52949.28
-      },
-      "bos_up": [],
-      "bos_dn": [],
+      "trend": "BULL",
+      "last": 4435.5,
+      "range": [
+        4411.1,
+        4438.2
+      ],
+      "bos_up": [
+        {
+          "at": 13694,
+          "level": 4433.8
+        },
+        {
+          "at": 13761,
+          "level": 4433.9
+        },
+        {
+          "at": 13764,
+          "level": 4436.4
+        }
+      ],
+      "bos_dn": [
+        {
+          "at": 13537,
+          "level": 4360.7
+        },
+        {
+          "at": 13547,
+          "level": 4350.1
+        },
+        {
+          "at": 13567,
+          "level": 4333.9
+        }
+      ],
       "fvg_bull": [
         {
-          "i": 187,
-          "low": 52998.3093,
-          "high": 53004.3099
+          "i": 13759,
+          "low": 4427.4,
+          "high": 4427.6
         },
         {
-          "i": 190,
-          "low": 53020.3115,
-          "high": 53043.2938
+          "i": 13762,
+          "low": 4430.6,
+          "high": 4431.4
         },
         {
-          "i": 191,
-          "low": 53047.3142,
-          "high": 53053.3148
+          "i": 13774,
+          "low": 4434.7,
+          "high": 4435.5
         }
       ],
       "fvg_bear": [
         {
-          "i": 168,
-          "high": 53002.2897,
-          "low": 52988.2883
+          "i": 13733,
+          "high": 4414.2,
+          "low": 4414.1
         },
         {
-          "i": 181,
-          "high": 53022.2917,
-          "low": 53020.2915
+          "i": 13750,
+          "high": 4421.9,
+          "low": 4421.5
         },
         {
-          "i": 184,
-          "high": 53001.3096,
-          "low": 52991.3086
+          "i": 13768,
+          "high": 4434.1,
+          "low": 4433.0
         }
       ],
       "ob_bull": [
         {
-          "i": 177,
-          "high": 53044.3139,
-          "low": 53016.3111
+          "i": 13736,
+          "high": 4416.1,
+          "low": 4413.2
         },
         {
-          "i": 195,
-          "high": 53089.3184,
-          "low": 53073.3168
+          "i": 13743,
+          "high": 4420.6,
+          "low": 4416.3
         }
       ],
       "ob_bear": [
         {
-          "i": 166,
-          "high": 53019.3114,
-          "low": 53002.2897
+          "i": 13724,
+          "high": 4415.7,
+          "low": 4413.0
         },
         {
-          "i": 179,
-          "high": 53074.2969,
-          "low": 53022.2917
+          "i": 13744,
+          "high": 4426.2,
+          "low": 4415.9
         }
       ],
       "liquidity": [
         {
-          "type": "EQH",
-          "price": 53248.83
-        },
-        {
-          "type": "EQH",
-          "price": 53258.84
-        },
-        {
-          "type": "EQH",
-          "price": 53274.84
-        },
-        {
-          "type": "EQH",
-          "price": 53262.33
-        },
-        {
-          "type": "EQH",
-          "price": 53261.83
-        },
-        {
-          "type": "EQH",
-          "price": 53179.32
-        },
-        {
-          "type": "EQH",
-          "price": 53003.29
-        },
-        {
-          "type": "EQH",
-          "price": 53002.8
-        },
-        {
-          "type": "EQH",
-          "price": 52794.79
-        },
-        {
-          "type": "EQH",
-          "price": 52806.28
-        },
-        {
-          "type": "EQH",
-          "price": 52809.78
-        },
-        {
-          "type": "EQH",
-          "price": 53036.3
-        },
-        {
-          "type": "EQH",
-          "price": 53020.81
-        },
-        {
-          "type": "EQH",
-          "price": 53041.31
-        },
-        {
-          "type": "EQH",
-          "price": 53061.81
-        },
-        {
-          "type": "EQH",
-          "price": 53087.3
-        },
-        {
-          "type": "EQH",
-          "price": 53099.81
+          "type": "EQL",
+          "price": 4432.0
         },
         {
           "type": "EQL",
-          "price": 53195.81
+          "price": 4432.1
         },
         {
           "type": "EQL",
-          "price": 53200.32
+          "price": 4432.4
         },
         {
           "type": "EQL",
-          "price": 53186.82
+          "price": 4432.5
         },
         {
           "type": "EQL",
-          "price": 53192.81
+          "price": 4432.7
         },
         {
           "type": "EQL",
-          "price": 52839.28
+          "price": 4433.5
         },
         {
           "type": "EQL",
-          "price": 52961.3
+          "price": 4433.6
         },
         {
           "type": "EQL",
-          "price": 52959.3
+          "price": 4434.1
         },
         {
           "type": "EQL",
-          "price": 52746.27
+          "price": 4434.2
         },
         {
           "type": "EQL",
-          "price": 52742.27
-        },
-        {
-          "type": "EQL",
-          "price": 52728.77
-        },
-        {
-          "type": "EQL",
-          "price": 52732.77
-        },
-        {
-          "type": "EQL",
-          "price": 52723.27
-        },
-        {
-          "type": "EQL",
-          "price": 52704.77
-        },
-        {
-          "type": "EQL",
-          "price": 52980.79
-        },
-        {
-          "type": "EQL",
-          "price": 52972.79
-        },
-        {
-          "type": "EQL",
-          "price": 52983.29
-        },
-        {
-          "type": "EQL",
-          "price": 52966.79
-        },
-        {
-          "type": "EQL",
-          "price": 52963.8
+          "price": 4435.2
         },
         {
           "type": "BSL",
-          "price": 53100.3
+          "price": 4444.4
         },
         {
           "type": "SSL",
-          "price": 52949.28
+          "price": 4423.1
         }
       ],
-      "hvn": null,
-      "lvn": null
+      "hvn": 4077.573,
+      "lvn": 4273.04
     }
-  },
-  "operational": {
-    "nearest_support": 52984.29,
-    "nearest_resistance": 53074.3,
-    "structure_sl_above": 53074.3,
-    "structure_sl_below": 52984.29,
-    "rr1_5_target": 53066.8,
-    "ltf_trend": "BULL",
-    "htf_trend": "BEAR"
   },
   "constraints": {
     "risk_per_trade": "\u22642%",
-    "rr_min": "1.5",
-    "max_open": "3",
+    "rr_min": 1.5,
+    "max_open": 3,
     "daily_loss_cap": "5%"
   },
-  "obsidian": "C:\\Users\\NAAHE\\OneDrive\\JARVIS-Vault\\JARVIS\\MarketAnalysis.md",
-  "drawings_applied": 47
+  "obsidian_note": "C:/Users/NAAHE/OneDrive/JARVIS-Vault\\JARVIS\\MarketAnalysis.md",
+  "draw_commands_file": "C:\\Users\\NAAHE\\Desktop\\JARVIS\\data\\xauusd_draw_commands.json",
+  "source": "cached _xau_mtf_raw.json (bar_time=2026-09-02T20:41:52Z)"
 }
