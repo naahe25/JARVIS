@@ -1,0 +1,79 @@
+{
+  "5": {
+    "symbol": "OANDA:XAUUSD",
+    "close": 4385.31,
+    "open": 4385.06,
+    "high": 4385.855,
+    "low": 4384.56,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0,
+    "nTables": 0
+  },
+  "15": {
+    "symbol": "OANDA:GBPJPY",
+    "close": 214.075,
+    "open": 213.998,
+    "high": 214.088,
+    "low": 213.996,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0,
+    "nTables": 0
+  },
+  "60": {
+    "symbol": "OANDA:GBPJPY",
+    "close": 214.08,
+    "open": 214.15,
+    "high": 214.177,
+    "low": 213.962,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0,
+    "nTables": 0
+  },
+  "240": {
+    "symbol": "OANDA:GBPJPY",
+    "close": 214.077,
+    "open": 214.358,
+    "high": 214.422,
+    "low": 213.962,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0,
+    "nTables": 0
+  },
+  "1M": {
+    "symbol": "OANDA:GBPJPY",
+    "close": 214.08,
+    "open": 214.358,
+    "high": 214.422,
+    "low": 213.962,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0,
+    "nTables": 0
+  },
+  "1W": {
+    "symbol": "OANDA:GBPJPY",
+    "close": 214.086,
+    "open": 214.027,
+    "high": 214.088,
+    "low": 214.024,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0,
+    "nTables": 0
+  },
+  "1D": {
+    "symbol": "OANDA:GBPJPY",
+    "close": 214.077,
+    "open": 216.462,
+    "high": 216.594,
+    "low": 213.709,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0,
+    "nTables": 0
+  }
+}

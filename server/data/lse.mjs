@@ -67,6 +67,23 @@ function parse(r, what) {
   }
 }
 
+// LSE uses slashed FX/metal pairs ("XAU/USD"), while JARVIS + TradingView use the
+// compact form ("XAUUSD"). Without this map every lookup 404s with
+// "'XAUUSD' has no candle data" - verified against their live catalog, session 14.
+const SYMBOL_MAP = {
+  XAUUSD: 'XAU/USD', XAGUSD: 'XAG/USD', EURUSD: 'EUR/USD', GBPUSD: 'GBP/USD',
+  USDJPY: 'USD/JPY', GBPJPY: 'GBP/JPY', AUDUSD: 'AUD/USD', USDCAD: 'USD/CAD',
+  USDCHF: 'USD/CHF', NZDUSD: 'NZD/USD', BTCUSD: 'BTC/USD', ETHUSD: 'ETH/USD',
+}
+/** Translate a JARVIS symbol into LSE's catalog form (pass through if unknown). */
+export function lseSymbol(sym) {
+  const s = String(sym || '').toUpperCase().trim()
+  if (SYMBOL_MAP[s]) return SYMBOL_MAP[s]
+  // generic 6-letter FX/metal pair -> slashed form
+  if (/^[A-Z]{6}$/.test(s)) return `${s.slice(0, 3)}/${s.slice(3)}`
+  return sym
+}
+
 const guard = (what) => ({
   ok: false,
   reason: KEY
@@ -81,11 +98,15 @@ const guard = (what) => ({
  */
 export async function history(symbol, { timeframe = '1h', start, end, limit = 5000 } = {}) {
   if (!ENABLED) return guard('price history')
+  symbol = lseSymbol(symbol)
   const code = `
 import json, os
 from lse import LSE
 c = LSE(api_key=os.environ["LSE_API_KEY"])
-rows = c.history(${JSON.stringify(symbol)}, timeframe=${JSON.stringify(timeframe)},
+# candles() is the paged OHLCV reader (takes limit, returns a list). history() is
+# the BULK export path and does NOT accept limit - verified against the installed
+# client signature, session 14.
+rows = c.candles(${JSON.stringify(symbol)}, timeframe=${JSON.stringify(timeframe)},
                  ${start ? `start=${JSON.stringify(start)},` : ''}
                  ${end ? `end=${JSON.stringify(end)},` : ''} limit=${Number(limit)})
 bars = []

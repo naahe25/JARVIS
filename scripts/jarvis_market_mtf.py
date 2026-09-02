@@ -217,52 +217,55 @@ def draw_levels_on_chart(tv, tf_data, current_price):
     except Exception as e:
         print(f"  draw_clear failed: {e}")
 
+    def _hline(price, color, text):
+        # draw_shape uses 'shape' (not 'type') and 'overrides' as a JSON string.
+        return tv.call("draw_shape", {
+            "shape": "horizontal_line",
+            "point": {"time": 0, "price": price},
+            "overrides": json.dumps({
+                "linecolor": color,
+                "linewidth": 1,
+                "linestyle": 2,           # 0=solid, 1=dotted, 2=dashed, 3=large dashed
+                "showLabel": True,
+                "textColor": color,
+            }),
+            "text": text,
+        })
+
     # Resistance (red) above price
     for r in tf_data.get("resistance", [])[:3]:
-        res = tv.call("draw_shape", {
-            "type": "horizontal_line",
-            "point": {"time": 0, "price": r},
-            "options": {"color": "#ef4444", "width": 1, "style": "dashed", "text": f"R {r}"},
-        })
+        res = _hline(r, "#ef4444", f"R {r}")
         if isinstance(res, dict) and res.get("success"):
             drawn.append(("R", r))
 
     # Support (green) below price
     for s in tf_data.get("support", [])[:3]:
-        res = tv.call("draw_shape", {
-            "type": "horizontal_line",
-            "point": {"time": 0, "price": s},
-            "options": {"color": "#22c55e", "width": 1, "style": "dashed", "text": f"S {s}"},
-        })
+        res = _hline(s, "#22c55e", f"S {s}")
         if isinstance(res, dict) and res.get("success"):
             drawn.append(("S", s))
 
     # Liquidity pools (purple)
     for p in tf_data.get("liquidity", [])[:8]:
-        color = "#a855f7"
-        text = f"{p['type']} {p['price']}"
-        res = tv.call("draw_shape", {
-            "type": "horizontal_line",
-            "point": {"time": 0, "price": p["price"]},
-            "options": {"color": color, "width": 1, "style": "dotted", "text": text},
-        })
+        res = _hline(p["price"], "#a855f7", f"{p['type']} {p['price']}")
         if isinstance(res, dict) and res.get("success"):
             drawn.append((p["type"], p["price"]))
 
-    # BOS levels (blue ↑, orange ↓)
+    # BOS levels (blue ↑, orange ↓) — thicker, solid
     for b in tf_data.get("bos_up", []):
         res = tv.call("draw_shape", {
-            "type": "horizontal_line",
+            "shape": "horizontal_line",
             "point": {"time": 0, "price": b["level"]},
-            "options": {"color": "#3b82f6", "width": 2, "style": "solid", "text": f"BOS↑ {b['level']}"},
+            "overrides": json.dumps({"linecolor": "#3b82f6", "linewidth": 2, "linestyle": 0, "showLabel": True, "textColor": "#3b82f6"}),
+            "text": f"BOS↑ {b['level']}",
         })
         if isinstance(res, dict) and res.get("success"):
             drawn.append(("BOS↑", b["level"]))
     for b in tf_data.get("bos_dn", []):
         res = tv.call("draw_shape", {
-            "type": "horizontal_line",
+            "shape": "horizontal_line",
             "point": {"time": 0, "price": b["level"]},
-            "options": {"color": "#f97316", "width": 2, "style": "solid", "text": f"BOS↓ {b['level']}"},
+            "overrides": json.dumps({"linecolor": "#f97316", "linewidth": 2, "linestyle": 0, "showLabel": True, "textColor": "#f97316"}),
+            "text": f"BOS↓ {b['level']}",
         })
         if isinstance(res, dict) and res.get("success"):
             drawn.append(("BOS↓", b["level"]))

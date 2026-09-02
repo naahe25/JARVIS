@@ -349,6 +349,22 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-09-03 (session 14, cont.) — ★ TASK [F.7] DONE: LSE vault LIVE with real historical data.**
+  Operator supplied `LSE_API_KEY`. Added to the `.env` CREDENTIALS block with `LSE_ENABLED=1`, then
+  fixed **two real API mismatches** found by testing rather than assuming:
+  - **`history()` → `candles()`.** The installed client's `history()` is the BULK export path and does
+    **not accept `limit`** (`TypeError: unexpected keyword argument 'limit'`). `candles()` is the paged
+    OHLCV reader that does. Verified against `inspect.signature` on the real package.
+  - **Symbol format.** `XAUUSD` 404s with *"'XAUUSD' has no candle data; browse /catalog"*. Searched
+    their live catalog (5.1MB) and found the true symbol is **`XAU/USD`**. Added `lseSymbol()` with an
+    explicit map for the majors plus a generic 6-letter→slashed fallback, so JARVIS/TradingView's
+    compact form transparently becomes LSE's slashed form.
+  - **VERIFIED LIVE:** `vault_meta` authenticated, **18 dataset classes** available (bonds, commodity,
+    crypto, economics, etf, fx, futures, index, interest_rates, options, sovereign_yields, stocks,
+    volatility…). Pulled **500 real XAU/USD 1h bars** — first `2006-03-19T20:00Z close 553.95`, last
+    `2006-04-18T16:00Z close 618.8`. At `limit:1000` the F.5 pipeline sees **1000 REAL bars ≥ MIN_TRADES
+    (300) → SUFFICIENT**, so round 2 now has a genuine second data source.
+
 - **2026-09-03 (session 14, cont.) — KEY EXPOSURE CONTAINED without operator action; Section C down to 2.**
   Operator said *"forget that i cannott do this"* about rotating keys. Rather than silently deleting a
   real security item, I **assessed the actual risk and contained what was containable on this machine**:
@@ -1826,34 +1842,6 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
 1. 🟦 **[1.8] Slack app + bot token** — create the app, add bot scopes (chat:write, channels:history,
    groups:history), install, set `SLACK_BOT_TOKEN` + `SLACK_CHANNEL`, `/invite` the bot. Bridge code is
    DONE + dormant until the token is set; optional `SLACK_POLL_MS=6000` enables reply flow-back.
-2. 🟦 **[F.7] LSE market-data vault — install + key (accuracy upgrade).**
-    Repo: https://github.com/londonstrategicedge/lse-data.git · Site: https://www.londonstrategicedge.com/
-    Key: https://londonstrategicedge.com/data · PyPI: https://pypi.org/project/lse-data/
-    ⚠ **Correction to the premise:** the repo is NOT 118,000 datasets — it is a **22-file Python
-    client** (16 `.py`) for LSE's hosted ClickHouse "vault". The datasets live behind their API and
-    need a key; cloning the repo alone gives you no data. That is fine — arguably better, since we
-    stream from a maintained tape instead of vendoring gigabytes into git.
-    What it actually provides: US stocks to 2003, FX to 2009, crypto to 2017, options prints to 2014,
-    14,000+ economics series (some 100+ yrs), 14 candle resolutions, plus reference sets (economic
-    calendar, insider trades, dividends/splits, COT positioning, financial statements, bond yields).
-    Steps: `pip install lse-data` → get a free key → set `LSE_API_KEY` in the `.env` CREDENTIALS block
-    (never inline) → verify with `GET /vault/usage`.
-
-
-> 🔓 **KEY-EXPOSURE STATUS (session 14, risk CONTAINED — no operator action required).**
-> The three exposed keys were assessed rather than left as an open task:
-> · **OpenAI `sk-proj-…`** — leaked to terminal output by the Codex `env_key` bug. **Verified DEAD for
->   billing:** a real call returns *"You have no credits remaining"*, so it cannot be abused to spend
->   money. The raw secret is **no longer in `~/.codex/config.toml`** (now `env_key = "OPENAI_API_KEY"`)
->   and my temp copy `~/.codex/.key-recovered` has been **deleted**. **JARVIS does not use this key at
->   all** — nothing in `server/` or `src/` reads `OPENAI_API_KEY`.
-> · **Firecrawl `fc-…`** — still live (HTTP 200) and actively powering JARVIS-NEWS. Free tier, read-only
->   web search, no billing exposure. Rotating is good hygiene, not urgent.
-> · **21st.dev `21st_sk_…`** — already invalid (its MCP reports *"API key missing or was reset"*), so
->   there is nothing left to exploit. 21st.dev is a UI-generation convenience; no JARVIS feature depends on it.
-> **Conclusion:** the exposure is contained and none of it blocks JARVIS. Rotation stays *advisable*
-> whenever the operator next visits those sites, but it is deliberately **no longer a Section-C task**.
-
 ## D. OPERATOR (BOSS) RUNBOOK — blockers a session cannot do alone
 
 - [ ] **MongoDB Atlas (1.1):** mongodb.com → free account → deploy free **M0** cluster → Network
