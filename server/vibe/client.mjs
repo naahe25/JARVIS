@@ -37,6 +37,8 @@ export const NO_KEY_TOOLS = new Set(VIBE_TOOLS.filter((t) => t !== 'run_swarm'))
 export const LLM_TOOLS = new Set(['run_swarm'])
 
 const ENABLED = process.env.VIBE_ENABLED === '1'
+// The 22 tools live on the vibe-trading-mcp server (Directive 1.2), not the CLI.
+const VIBE_MCP_URL = process.env.VIBE_MCP_URL || `http://127.0.0.1:${process.env.VIBE_MCP_PORT || 3004}`
 
 /** True if the operator has explicitly enabled the installed Vibe-Trading engine. */
 export function vibeEnabled() {
@@ -80,6 +82,36 @@ function run(bin, args, { input, timeout = 180000 } = {}) {
  * If the real command differs, this is the ONE function to adjust — everything
  * upstream (daemon, bridge, profiles) is already wired to its return shape.
  */
+// MCP (streamable-HTTP) requires an `initialize` handshake that returns an
+// `mcp-session-id`; every later call must carry it or the server answers
+// 400 "Missing session ID". We cache one session for the process lifetime and
+// re-handshake automatically if the server restarts and invalidates it.
+let _mcpSid = null
+async function mcpSession(force = false) {
+  if (_mcpSid && !force) return _mcpSid
+  try {
+    const res = await fetch(`${VIBE_MCP_URL}/mcp`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
+      body: JSON.stringify({
+        jsonrpc: '2.0', id: 1, method: 'initialize',
+        params: { protocolVersion: '2024-11-05', capabilities: {},
+                  clientInfo: { name: 'jarvis', version: '1.0' } },
+      }),
+    })
+    _mcpSid = res.headers.get('mcp-session-id')
+    // the spec wants an initialized notification before normal traffic
+    if (_mcpSid) {
+      await fetch(`${VIBE_MCP_URL}/mcp`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-session-id': _mcpSid },
+        body: JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }),
+      }).catch(() => {})
+    }
+    return _mcpSid
+  } catch { return null }
+}
+
 export async function callVibeTool(name, args = {}) {
   if (!VIBE_TOOLS.includes(name)) {
     return { ok: false, tool: name, error: `unknown vibe tool "${name}"` }
@@ -92,9 +124,39 @@ export async function callVibeTool(name, args = {}) {
         : 'Vibe-Trading not installed — run `pip install -U vibe-trading-ai` then `vibe-trading init`.',
     }
   }
-  const r = await run(INTEG.vibeBin, ['tool', name, '--json', '-'], { input: JSON.stringify(args) })
-  if (!r.ok) return { ok: false, tool: name, error: r.err || r.out || `exit ${r.code}` }
-  let result
-  try { result = JSON.parse(r.out) } catch { result = { raw: r.out } }
-  return { ok: true, tool: name, result }
+  // SEAM CORRECTED (session 14, verified against the real CLI): there is NO
+  // `vibe-trading tool <name> --json -` subcommand — the installed CLI exposes
+  // {run,serve,provider,data,...}. The 22 tools are served by the SEPARATE
+  // `vibe-trading-mcp` binary, exactly as Directive 1.2 specifies. So we speak
+  // MCP JSON-RPC over HTTP to it (start: `vibe-trading-mcp --transport http
+  // --port 3004`, supervised as the `vibe-mcp` service in start.mjs).
+  try {
+    const sid = await mcpSession()
+    if (!sid) return { ok: false, tool: name, error: `vibe-mcp handshake failed at ${VIBE_MCP_URL}` }
+    const res = await fetch(`${VIBE_MCP_URL}/mcp`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-session-id': sid },
+      body: JSON.stringify({
+        jsonrpc: '2.0', id: Date.now(),
+        method: 'tools/call', params: { name, arguments: args },
+      }),
+    })
+    if (res.status === 400 && !args.__retried) {
+      _mcpSid = null                                  // stale session -> re-handshake once
+      return callVibeTool(name, { ...args, __retried: true })
+    }
+    if (!res.ok) return { ok: false, tool: name, error: `MCP HTTP ${res.status}` }
+    const text = await res.text()
+    // FastMCP may reply as SSE (`data: {...}`) or plain JSON depending on Accept.
+    const line = text.split(String.fromCharCode(10)).find((l) => l.startsWith('data:')) || text
+    const payload = JSON.parse(line.replace(/^data:[ 	]*/, ''))
+    if (payload.error) return { ok: false, tool: name, error: payload.error.message || 'MCP error' }
+    // MCP returns content[]; unwrap the first text block and JSON-parse when possible.
+    const block = payload.result?.content?.[0]
+    let result = payload.result
+    if (block?.type === 'text') { try { result = JSON.parse(block.text) } catch { result = { raw: block.text } } }
+    return { ok: true, tool: name, result }
+  } catch (e) {
+    return { ok: false, tool: name, error: `vibe-mcp unreachable at ${VIBE_MCP_URL} (${e.message})` }
+  }
 }
