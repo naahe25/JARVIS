@@ -190,7 +190,8 @@ J.A.R.V.I.S. anticipates needs, executes autonomously, and holds the operator's 
 > the assistant's knowledge — they may postdate its cutoff or be Hermes-provider-specific. The four
 > NEWLY recommended models are confirmed genuine open-weight releases under the licences stated.
 
-> ## ⚡ MODEL-STACK AMENDMENT (2026-07-13) — SUPERSEDES the 3-tier spec in the verbatim directive
+> ## ⚠️ [SUPERSEDED by MODEL-STACK AMENDMENT v2 above — GLM-5.2 removed, now 5 tiers. Kept for history.]
+> ## ⚡ MODEL-STACK AMENDMENT v1 (2026-07-13) — SUPERSEDES the 3-tier spec in the verbatim directive
 > The operator amended the model lineup. Wherever Sections 0–4 (esp. **1.4, 2.3.6, 3.4**) say
 > "GLM-5.2 / Hermes3 8B / Gemma2 2B", the **current truth is this 4-tier stack, all routed through
 > Hermes Agent**:
@@ -272,8 +273,9 @@ Laskar (addressed as "Boss"), on a Ryzen 5 5600G / 16GB RAM / no-GPU machine. As
 it fuses **five** layers into one closed loop: (1) a 115,680-neuron `np.memmap` biological spiking
 brain + Neuro-Symbolic Graph Interface, (2) a Genetic Learning Engine seeded from Vibe-Trading's
 452-alpha library, (3) the **Vibe-Trading Research & Validation Engine** (installed as an MCP
-server — backtest/validation/factor/journal backbone), (4) the Hermes **4-tier LLM stack** (PRIMARY
-GLM-5.2 cloud / SECONDARY DeepSeek v4 Flash via opencode-zen / TERTIARY gpt-5.6-terra via openai-codex
+server — backtest/validation/factor/journal backbone), (4) the Hermes **5-tier ZERO-COST open-weight
+LLM stack** (CODE Qwen2.5-Coder-32B / PRIMARY DeepSeek-R1 / SECONDARY gpt-oss-120b via opencode-zen /
+TERTIARY gpt-5.6-terra via openai-codex
 / OFFLINE Ornith 1.0 (9B) local — see the MODEL-STACK AMENDMENT above), and (5) the Hermes 10-profile orchestration system on
 NATS. Cloud DB = **MongoDB Atlas M0**. UI = cinematic React-Three-Fiber "Holographic Plexus"
 control room. Vibe-Trading is **research-and-backtest-only by default**; its broker layer is
@@ -1514,9 +1516,16 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
    `OPENAI_BASE_URL=http://localhost:3002/v1` (routes through the Hermes shim → GLM-5.2). Then confirm the
    real CLI surface and adjust the ONE seam `callVibeTool()` in `server/vibe/client.mjs` if
    `vibe-trading tool <name> --json -` isn't the actual invocation.
-2. 🟦 **[1.4] Deploy the Hermes 4-tier model stack** — `hermes deploy glm-5.2:cloud`; configure the
-   opencode-zen (DeepSeek v4 Flash) + openai-codex (gpt-5.6-terra) providers in Hermes;
-   `ollama pull ornith-1.0:9b` (offline tier). Router code already picks tiers by complexity.
+2. 🟦 **[1.4] Deploy the Hermes 5-tier ZERO-COST model stack** (MODEL-STACK AMENDMENT v2) — expose
+   these in your Hermes Agent, all 100% free open-weight; **GLM-5.2 is REMOVED** (paid/restrictive):
+   - tier 5 CODE      `qwen2.5-coder-32b`  (Apache-2.0) — PineScript v5 + self-update codegen
+   - tier 4 PRIMARY   `deepseek-r1`        (MIT)        — heavy reasoning
+   - tier 3 SECONDARY `gpt-oss-120b`       (Apache-2.0) — structured/tool calls (provider opencode-zen)
+   - tier 2 TERTIARY  `gpt-5.6-terra`      (provider openai-codex) — **frozen, unchanged**
+   - tier 1 OFFLINE   `ollama pull ornith-1.0:9b` — **frozen, unchanged** (only 9B Q4 fits the free RAM)
+   Router/profiles/env/HUD are ALREADY updated (Section B) — `pickTier()` routes codegen by intent and
+   heavy/structured/light by complexity. What remains is operator-side: make Hermes serve those exact
+   model IDs. ⚠ Free hosted tiers are rate-limited; `OFFLINE_MODE=1` is the hedge.
 3. 🟦 **[1.4] Install nats-server + set runtime env** — start `nats-server`; set `TV_COMPUTER_USE=1` and
    `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`. (memmap-scale parsing + HDD mapping code is DONE.)
 4. 🟦 **[1.5] Voice sample for Chatterbox cloning** — drop a 10-30s clean WAV at
@@ -1627,12 +1636,19 @@ context a session/operator may want when picking one up):**
 - [ ] **Vibe-Trading (1.2):** `pip install -U vibe-trading-ai` → `vibe-trading init` → point the
       generated `.env` LLM provider block at the Hermes OpenAI-compatible endpoint (session helps).
       Leave broker connectors installed but OFF (SETTINGS toggle defaults OFF).
-- [ ] **Hermes models (1.4, AMENDED 4-tier stack):** `hermes deploy glm-5.2:cloud` (PRIMARY);
-      configure **opencode-zen** provider → `deepseek-v4-flash` (SECONDARY) and **openai-codex**
-      provider → `gpt-5.6-terra` (TERTIARY) inside Hermes; `ollama pull ornith-1.0:9b` for the OFFLINE
-      tier (fully local, no internet). Set `.env`: `MODEL_PRIMARY/SECONDARY/TERTIARY/OFFLINE` +
-      `PROVIDER_SECONDARY/TERTIARY` + `OFFLINE_MODE=0`. ✔ 16GB RAM: Ornith 1.0 (9B) Q4 (~5.5-6GB) fits
-      comfortably alongside the brain + GLE and is capable enough to run every profile solo offline.
+- [ ] **Hermes models (1.4 — MODEL-STACK AMENDMENT v2, ZERO-COST 5-tier stack):** expose these model
+      IDs in your Hermes Agent. **Every cloud tier is 100% free open-weight; GLM-5.2 is REMOVED**
+      (paid/restrictive), and Llama/Gemma are excluded (community licences restrict commercial use):
+        · tier 5 CODE      `qwen2.5-coder-32b` (Apache-2.0) — PineScript v5 + self-update codegen
+        · tier 4 PRIMARY   `deepseek-r1`       (MIT)        — heavy reasoning
+        · tier 3 SECONDARY `gpt-oss-120b`      (Apache-2.0) — structured/tool calls, provider opencode-zen
+        · tier 2 TERTIARY  `gpt-5.6-terra`     — provider openai-codex, **frozen/unchanged**
+        · tier 1 OFFLINE   `ollama pull ornith-1.0:9b` — **frozen/unchanged**, fully local
+      `.env` is ALREADY written with `MODEL_CODE/PRIMARY/SECONDARY/TERTIARY/OFFLINE` +
+      `PROVIDER_CODE/PRIMARY/SECONDARY/TERTIARY` + `OFFLINE_MODE=0` (Section B) — nothing to edit there.
+      ✔ 16GB RAM: after Windows + Vega UMA + runtime + SNN + GLE only ~5.5-7GB remains for weights,
+      which is exactly one 9B Q4 (~5.5-6GB) — hence Ornith stays OFFLINE and the heavy tiers are hosted
+      (zero RAM cost). ⚠ Free hosted tiers are rate-limited; `OFFLINE_MODE=1` pins everything local.
 - [ ] Install `nats-server`; set `TV_COMPUTER_USE=1` and `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`.
 - [ ] Drop a 10–30s clean voice sample into `servers/voice/` for Chatterbox cloning.
 - [ ] **Slack (1.8):** the desktop Slack app alone is not enough — create a Slack *app + bot token*.
