@@ -36,14 +36,14 @@ import 'dotenv/config'
 // Back-compat: read the old MODEL_GLM/HERMES/GEMMA names as fallbacks so existing
 // .env files keep working while the new MODEL_PRIMARY/SECONDARY/… names take over.
 export const TIERS = {
-  5: { name: 'code',      label: 'Qwen2.5-Coder-32B', provider: process.env.PROVIDER_CODE || 'hermes-cloud',
-       model: process.env.MODEL_CODE      || 'qwen2.5-coder-32b' },
-  4: { name: 'primary',   label: 'DeepSeek-R1',       provider: process.env.PROVIDER_PRIMARY || 'hermes-cloud',
-       model: process.env.MODEL_PRIMARY   || process.env.MODEL_GLM    || 'deepseek-r1' },
-  3: { name: 'secondary', label: 'gpt-oss-120b',      provider: process.env.PROVIDER_SECONDARY || 'opencode-zen',
-       model: process.env.MODEL_SECONDARY || process.env.MODEL_HERMES || 'gpt-oss-120b' },
-  2: { name: 'tertiary',  label: 'gpt-5.6-terra',     provider: process.env.PROVIDER_TERTIARY  || 'openai-codex',
-       model: process.env.MODEL_TERTIARY  || process.env.MODEL_GEMMA  || 'gpt-5.6-terra' },
+  5: { name: 'code',      label: 'North Mini Code (free)', provider: process.env.PROVIDER_CODE || 'hermes-cloud',
+       model: process.env.MODEL_CODE      || 'cohere/north-mini-code:free' },
+  4: { name: 'primary',   label: 'Nemotron-3 Ultra 550B (free)',       provider: process.env.PROVIDER_PRIMARY || 'hermes-cloud',
+       model: process.env.MODEL_PRIMARY   || process.env.MODEL_GLM    || 'nvidia/nemotron-3-ultra-550b-a55b:free' },
+  3: { name: 'secondary', label: 'Nemotron-3 Super 120B (free)',      provider: process.env.PROVIDER_SECONDARY || 'opencode-zen',
+       model: process.env.MODEL_SECONDARY || process.env.MODEL_HERMES || 'nvidia/nemotron-3-super-120b-a12b:free' },
+  2: { name: 'tertiary',  label: 'MiniMax M3 (free)',     provider: process.env.PROVIDER_TERTIARY  || 'openai-codex',
+       model: process.env.MODEL_TERTIARY  || process.env.MODEL_GEMMA  || 'minimax/minimax-m3:free' },
   1: { name: 'offline',   label: 'Qwen2.5 7B (offline)',   provider: 'ollama-local', offline: true,
        model: process.env.MODEL_OFFLINE   || 'qwen2.5:7b-instruct' },
 }

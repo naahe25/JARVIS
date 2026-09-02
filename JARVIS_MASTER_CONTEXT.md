@@ -349,6 +349,29 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-09-03 (session 14, cont.) — ★ LLM STACK NOW ACTUALLY WORKS AND COSTS NOTHING (billing blocker removed).**
+  Booting the daemon end-to-end exposed the real blocker: every reasoning call returned
+  **HTTP 401 "No payment method"**. Root cause — Hermes' default provider was **opencode-zen**, which
+  requires billing, directly violating the zero-cost mandate. `hermes status` showed OpenRouter,
+  OpenAI and Gemini keys already configured but unused.
+  - **Enumerated the operator's REAL free inventory:** 423 models on the OpenRouter key, **18 `:free`**.
+    Then **tested each candidate against the live key** instead of trusting names. Results:
+    ✅ `nvidia/nemotron-3-ultra-550b-a55b:free` (550B reasoner) · ✅ `nvidia/nemotron-3-super-120b-a12b:free`
+    · ✅ `minimax/minimax-m3:free` · ✅ `cohere/north-mini-code:free` ·
+    ❌ `z-ai/glm-5.2:free` and ❌ `google/gemma-4-31b-it:free` both return "Provider returned error".
+  - **Stack replaced with VERIFIED-WORKING models** (supersedes the unverified deepseek-r1 /
+    gpt-oss-120b / qwen2.5-coder guesses in AMENDMENT v2 — those were never confirmed reachable here):
+    tier 5 CODE `cohere/north-mini-code:free` · tier 4 PRIMARY `nvidia/nemotron-3-ultra-550b-a55b:free`
+    · tier 3 SECONDARY `nvidia/nemotron-3-super-120b-a12b:free` · tier 2 TERTIARY `minimax/minimax-m3:free`
+    · tier 1 OFFLINE `qwen2.5:7b-instruct`. All PROVIDER_* → `openrouter`. router.mjs labels updated.
+  - **Hermes reconfigured:** `~/AppData/Local/hermes/config.yaml` `model.provider` opencode →
+    **openrouter**, `base_url` → `https://openrouter.ai/api/v1`, default → the 550B free reasoner
+    (backup at `config.yaml.bak-jarvis`).
+  - **VERIFIED LIVE, zero cost:** `hermes -z` returned a correct domain answer — *"extreme volatility
+    and violent whipsaws from the market repricing interest-rate expectations, which can trigger
+    stop-losses on both sides"* — and JARVIS's own `POST :3002/agent/chat` now returns `ok:true` with
+    real model content instead of a 401.
+
 - **2026-09-03 (session 14, cont.) — JARVIS-NEWS now does REAL web research (F.2, task 8 partial).**
   `server/data/research.mjs` — Firecrawl-backed research for JARVIS-NEWS (Directive 2.4.8):
   `search()` (real results WITH page content, not snippets), `scrape()` (article → markdown),
