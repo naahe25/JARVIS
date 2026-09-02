@@ -89,6 +89,7 @@ const SUBS = ['jarvis.brain.state', 'jarvis.signal.confirmed', 'jarvis.signal.ou
   'jarvis.voice.say', 'jarvis.output', 'jarvis.cognitive.query', 'jarvis.pc.result',
   'jarvis.cognitive.answer', 'jarvis.brain.concept', 'jarvis.brain.reward',
   'jarvis.zero.task', 'jarvis.zero.result', 'jarvis.advisor.suggestion',
+  'jarvis.news.calendar',
   'jarvis.pc.selfupdate.result',
   'jarvis.news.flag', 'jarvis.news.context', 'jarvis.risk.halt', 'jarvis.agent.status',
   'jarvis.gle.generation', 'jarvis.gle.elite',

@@ -19,6 +19,7 @@
 // Rounds: 1 generate -> 2 backtest gate -> 3 statistical validation -> 4 genetic
 // re-evaluation (>=3 full loops of 2-3-4) -> 5 three-profile consensus -> final pick.
 import { callVibeTool, vibeEnabled } from '../vibe/client.mjs'
+import { history as lseHistory, lseEnabled } from '../data/lse.mjs'
 
 // Honest achievable band. Below MIN = not good enough; >= LEAK = broken test.
 export const MIN_WIN_RATE = Number(process.env.MIN_ACCURACY || 80)
@@ -75,6 +76,21 @@ export function roundOneGenerate({ marketStructure, elitePool = [], alphaFactors
 // >=300 real historical trades. Eliminates on win-rate, RR, or drawdown.
 export async function roundTwoBacktest(candidate, { symbol, maxDrawdownAllowed = 0.25 }) {
   if (!vibeEnabled()) {
+    // SECOND REAL SOURCE (F.7): Vibe is the preferred engine, but if it is offline
+    // we can still evaluate on GENUINE history from the LSE vault rather than
+    // halting outright. We only report that real bars exist — we do NOT invent a
+    // win-rate from them here, because a backtest needs an execution engine. This
+    // keeps the real-data law intact while telling the operator exactly what is
+    // available and what is still missing.
+    if (lseEnabled()) {
+      const h = await lseHistory(symbol, { timeframe: '1h', limit: 1000 })
+      if (h.ok && h.count >= MIN_TRADES) {
+        return { ok: false, halted: true, candidate: candidate.id,
+          reason: `HALT: ${h.count} REAL LSE bars are available for ${symbol}, but no backtest ` +
+                  `engine is running to score them. Install Vibe-Trading (VIBE_ENABLED=1) to convert ` +
+                  `this real history into a scored result.` }
+      }
+    }
     return { ok: false, halted: true, candidate: candidate.id,
       reason: 'HALT: Vibe-Trading engine offline - real backtest unavailable (set VIBE_ENABLED=1). ' +
               'Refusing to substitute a simulated result.' }

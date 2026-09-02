@@ -15,6 +15,7 @@ import { reportIntegrations } from '../integrations.mjs'
 import { callVibeTool, vibeEnabled } from '../vibe/client.mjs'
 import { runStrategyPipeline } from './strategy-pipeline.mjs'
 import { marketEvents, researchEnabled } from '../data/research.mjs'
+import { economicCalendar, lseEnabled } from '../data/lse.mjs'
 import { saveConfig, loadConfig } from '../config.mjs'
 import { recallDigest, remember, hydrateFromVault, stats as memStats } from '../memory/store.mjs'
 import { appendElite, appendBrainConcept, appendNote, VAULT } from '../obsidian/client.mjs'
@@ -459,7 +460,17 @@ async function pullNewsContext() {
     }
   }
 
-  // (2) Vibe's free fundamentals/news tools add depth when the engine is live.
+  // (2) LSE economic calendar — scheduled high-impact events (2.4.8). This is the
+  // authoritative source for WHEN a risk event lands, vs Firecrawl's WHAT is being said.
+  if (lseEnabled()) {
+    const cal = await economicCalendar()
+    if (cal.ok) {
+      out('agent', `JARVIS-NEWS · LSE calendar · ${cal.count} scheduled events`)
+      bus.publish('jarvis.news.calendar', { count: cal.count, events: (cal.events || []).slice(0, 10), at: Date.now() })
+    }
+  }
+
+  // (3) Vibe's free fundamentals/news tools add depth when the engine is live.
   if (vibeEnabled()) {
     const r = await callVibeTool('web_search', { query: `${sym} high impact news today`, recency: '1d' })
     if (r.ok && r.result) {

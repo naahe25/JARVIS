@@ -349,6 +349,22 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-09-03 (session 14, cont.) — LSE wired into the pipeline + NEWS calendar; Section C cleaned to 10 tasks.**
+  - **`server/data/lse.mjs` is now CONNECTED, not just built.** In `strategy-pipeline.mjs` round 2,
+    when Vibe is offline the pipeline now checks the LSE vault for REAL bars. Deliberate design choice:
+    it reports *"N REAL LSE bars are available for SYMBOL, but no backtest engine is running to score
+    them"* rather than computing a win-rate itself — a backtest needs an execution engine, and
+    inventing one from raw bars would breach the real-data law. The operator learns exactly what exists
+    and what is still missing.
+  - **JARVIS-NEWS now has THREE real sources** layered by role: Firecrawl (what is being *said* —
+    live articles), the **LSE economic calendar** (when a risk event actually *lands*, new
+    `jarvis.news.calendar` subject registered in `bus.mjs`), and Vibe's fundamentals for depth.
+  - **Section C corrected to 10 tasks** — removed "[1.4] Deploy the Hermes 5-tier stack" (done + verified
+    live this session). Task 8 upgraded to **"Rotate 3 exposed API keys — DO THIS FIRST"** now that the
+    Codex config bug exposed an OpenAI `sk-proj-…` key alongside the Firecrawl and 21st.dev keys.
+  - **Verification gate GREEN:** `tsc --noEmit` EXIT 0 · GLE 11/11 (gen0 +5.234 → gen39 +6.451) ·
+    `node --check` on all 5 touched server modules.
+
 - **2026-09-03 (session 14, cont.) — `gpt-5.6-luna` INVESTIGATED PROPERLY + a real SECURITY BUG found and fixed.**
   Operator pushed back that luna is "served through OpenAI Codex", not opencode-zen. Correct challenge —
   I had only tested one provider. Re-investigated on the Codex/OpenAI path:
@@ -1658,42 +1674,37 @@ selected. That is by design, not a bug.
 **THE REMAINING ROAD TO FULL COMPLETION — every task, in order (numbered; keep this list authoritative):**
 Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only Boss, see §D) · ⬜ optional.
 
-1. 🟦 **[1.4] Deploy the Hermes 5-tier ZERO-COST model stack** (MODEL-STACK AMENDMENT v2) — expose
-   these in your Hermes Agent, all 100% free open-weight; **GLM-5.2 is REMOVED** (paid/restrictive):
-   - tier 5 CODE      `qwen2.5-coder-32b`  (Apache-2.0) — PineScript v5 + self-update codegen
-   - tier 4 PRIMARY   `deepseek-r1`        (MIT)        — heavy reasoning
-   - tier 3 SECONDARY `gpt-oss-120b`       (Apache-2.0) — structured/tool calls (provider opencode-zen)
-   - tier 2 TERTIARY  `gpt-5.6-terra`      (provider openai-codex) — **frozen, unchanged**
-   - tier 1 OFFLINE   `ollama pull ornith-1.0:9b` — **frozen, unchanged** (only 9B Q4 fits the free RAM)
-   Router/profiles/env/HUD are ALREADY updated (Section B) — `pickTier()` routes codegen by intent and
-   heavy/structured/light by complexity. What remains is operator-side: make Hermes serve those exact
-   model IDs. ⚠ Free hosted tiers are rate-limited; `OFFLINE_MODE=1` is the hedge.
-2. 🟦 **[1.5] Voice sample for Chatterbox cloning** — drop a 10-30s clean WAV at
+1. 🟦 **[1.5] Voice sample for Chatterbox cloning** — drop a 10-30s clean WAV at
    `servers/voice/voice_sample.wav` (path already wired) so the cloned JARVIS voice matches Boss's target.
-3. 🟦 **[1.8] Slack app + bot token** — create the app, add bot scopes (chat:write, channels:history,
+2. 🟦 **[1.8] Slack app + bot token** — create the app, add bot scopes (chat:write, channels:history,
    groups:history), install, set `SLACK_BOT_TOKEN` + `SLACK_CHANNEL`, `/invite` the bot. Bridge code is
    DONE + dormant until the token is set; optional `SLACK_POLL_MS=6000` enables reply flow-back.
-4. 🟩 **[1.10] Verify the desktop computer_use TradingView drawing path** — the entry/TP/SL line-drawing
+3. 🟩 **[1.10] Verify the desktop computer_use TradingView drawing path** — the entry/TP/SL line-drawing
    onto the real TradingView desktop app is coded but UNVERIFIED; needs `TV_COMPUTER_USE=1` + the desktop
    app open to confirm end-to-end. This is the last code-only item (verification, not new code).
-5. 🟦 **[1.13] One supervised live self-update run** — the flags are ALREADY armed in `.env`
+4. 🟦 **[1.13] One supervised live self-update run** — the flags are ALREADY armed in `.env`
    (`SELF_UPDATE_ENABLED=1`, `SELF_UPDATE_AUTO_APPLY=1` — Section B). What remains is the *proof*:
    trigger one real self-update and APPROVE the commit in the HUD to confirm the full
    plan→stage→apply→verify→operator-commit path end-to-end (it never auto-pushes). Needs the Hermes
    model stack (task 2) live so GLM-5.2 can author the change.
-6. ⬜ **[opt] Broker trade CSV → real behavioral profile** — export real trade history so Vibe's
+5. ⬜ **[opt] Broker trade CSV → real behavioral profile** — export real trade history so Vibe's
     trade-journal analyzer replaces the neutral default disposition/overtrading/anchoring scores.
-7. ⬜ **[opt] NotebookLM Q&A layer on the OneDrive vault** — verify Google's current API reality first
+6. ⬜ **[opt] NotebookLM Q&A layer on the OneDrive vault** — verify Google's current API reality first
     (no official public push API; Drive sources import as manual-resync snapshots). If viable, a
     schedule-gated `server/notebooklm/` uploader could push the vault export; keep OFF by default.
-8. 🟩 **[F.2] Wire the mapped-but-unwired skill integrations** — several installed skills are documented
+7. 🟩 **[F.2] Wire the mapped-but-unwired skill integrations** — several installed skills are documented
     in §F but not yet called by JARVIS code: `codebase-memory-mcp` for code lookups, `agent-reach`/
     `firecrawl` for JARVIS-NEWS real web research, `ui-ux-pro-max` + 21st.dev MCP for UI generation,
     `capability-evolver` for self-improvement proposals. Wire each into the profile that should own it.
-9. 🟦 **[security] Rotate the 2 exposed API keys** — the Firecrawl (`fc-…`) and 21st.dev (`21st_sk_…`)
-    keys were pasted in chat, so treat both as compromised: regenerate in each dashboard and update the
-    `.env` credentials block (`.env` is git-ignored, so no history rewrite is needed).
-10. 🟦 **[F.7] LSE market-data vault — install + key (accuracy upgrade).**
+8. 🟦 **[security] Rotate 3 exposed API keys — DO THIS FIRST.**
+    (a) **OpenAI `sk-proj-…`** — printed in full to terminal output by the Codex config bug
+        (fixed session 14, but the key is compromised). Rotate at platform.openai.com → API keys,
+        then set `OPENAI_API_KEY` in the environment.
+    (b) **Firecrawl `fc-…`** and (c) **21st.dev `21st_sk_…`** — both pasted in chat earlier.
+    Rotate all three, update the `.env` CREDENTIALS block, and note the 21st.dev MCP is already
+    failing with "API key missing or was reset" so it needs the new key regardless.
+
+9. 🟦 **[F.7] LSE market-data vault — install + key (accuracy upgrade).**
     Repo: https://github.com/londonstrategicedge/lse-data.git · Site: https://www.londonstrategicedge.com/
     Key: https://londonstrategicedge.com/data · PyPI: https://pypi.org/project/lse-data/
     ⚠ **Correction to the premise:** the repo is NOT 118,000 datasets — it is a **22-file Python
@@ -1706,7 +1717,7 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
     Steps: `pip install lse-data` → get a free key → set `LSE_API_KEY` in the `.env` CREDENTIALS block
     (never inline) → verify with `GET /vault/usage`.
 
-11. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
+10. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
     whole system, watch the BRAIN screen's `SelfImprovementLoop` prove the loop live (reward flowing,
     pred-error falling, concepts journaling, elites applying, agents brain-informed), confirm every screen
     shows live/db provenance, and declare the project complete.
