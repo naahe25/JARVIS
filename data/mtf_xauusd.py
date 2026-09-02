@@ -282,10 +282,11 @@ def one_line_summary(report):
     for tf in ("MN","W","D","H4","H1","M15","M5"):
         r = report["timeframes"].get(tf, {})
         if "error" in r: parts.append(f"{tf}=ERR"); continue
-        b = r["trend"]["bias"][0]  # B / R / B
+        b = r["trend"]["bias"]  # BULLISH / BEARISH / RANGING
+        code = "▲" if b == "BULLISH" else ("▼" if b == "BEARISH" else "▬")
         bos = r["bos"]
         bos_t = ("↑BOS" if bos["bullish_bos"] else ("↓BOS" if bos["bearish_bos"] else "—"))
-        parts.append(f"{tf}:{b}/{bos_t}")
+        parts.append(f"{tf}:{code}/{bos_t}")
     last = report["timeframes"]["D"]["last_close"] if "D" in report["timeframes"] else "?"
     return f"XAUUSD @ ${last} | " + " | ".join(parts)
 

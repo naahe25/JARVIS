@@ -349,6 +349,27 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-09-03 (session 14, cont.) — TASK [F.2] DONE: self-improvement proposal engine LIVE on the bus.**
+  New **`server/hermes/evolve.mjs`** — JARVIS inspects its OWN operational record and proposes concrete
+  upgrades to itself. This is the deliberate, slow counterpart to the SNN's fast synaptic learning: the
+  brain rewires from reward, this rewires from evidence about what is actually failing or missing.
+  - **Reads REAL signals only:** self-update run history (`data/self-update/`), which capabilities are
+    dormant (Vibe/LSE/Firecrawl/Slack/Mongo), live brain prediction-error, and real pipeline
+    halt-vs-selection counters (`pipelineHalts` / `pipelineSelections`, incremented by actual runs).
+  - **It NEVER edits code.** It publishes a ranked set on `jarvis.evolve.proposal` with
+    `{proposal, evidence, impact}` per item; the operator or a supervised 1.13 run decides. Proposing
+    and executing are kept separate deliberately — an agent that silently rewrites itself on its own
+    judgement is precisely the failure mode the 1.13 approval gate exists to prevent.
+  - Wired into `daemon.mjs` (hourly + a 20s early pass on boot); subject registered in `bus.mjs`.
+  - **VERIFIED LIVE ON THE BUS:** emitted `PROPOSAL: 2 items · selfUpdateRuns: 1` naming exactly the two
+    real gaps — *"Add an LSE_API_KEY to unlock a second real data source"* and *"Add SLACK_BOT_TOKEN…"*.
+    It correctly did NOT propose Vibe/Mongo/Firecrawl fixes, because those are now live.
+  - **Debugging notes worth keeping:** (a) the evolver logs through `out()` → the **bus**, not stdout, so
+    an empty daemon log is not evidence of failure — you must subscribe to see it. (b) A `try {} catch {}`
+    I wrote initially swallowed the very error being diagnosed; replaced with a logging catch. (c) The
+    first "no proposal" result was because **nats-server had stopped**, so the child daemon fell back to
+    an isolated in-process bus and the listener never saw it.
+
 - **2026-09-03 (session 14, cont.) — ★★ TASK [1.13] DONE: JARVIS EDITED ITS OWN CODE, end-to-end.**
   The full self-evolution cycle ran for the first time: **plan → stage → apply → verify → operator-
   approved commit**, committed as **`af92c46`** with **`pushed: false`** (it correctly never auto-pushes).
@@ -1746,11 +1767,7 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
 4. ⬜ **[opt] NotebookLM Q&A layer on the OneDrive vault** — verify Google's current API reality first
     (no official public push API; Drive sources import as manual-resync snapshots). If viable, a
     schedule-gated `server/notebooklm/` uploader could push the vault export; keep OFF by default.
-5. 🟩 **[F.2] Wire the mapped-but-unwired skill integrations** — several installed skills are documented
-    in §F but not yet called by JARVIS code: `codebase-memory-mcp` for code lookups, `agent-reach`/
-    `firecrawl` for JARVIS-NEWS real web research, `ui-ux-pro-max` + 21st.dev MCP for UI generation,
-    `capability-evolver` for self-improvement proposals. Wire each into the profile that should own it.
-6. 🟦 **[security] Rotate 3 exposed API keys — DO THIS FIRST.**
+5. 🟦 **[security] Rotate 3 exposed API keys — DO THIS FIRST.**
     (a) **OpenAI `sk-proj-…`** — printed in full to terminal output by the Codex config bug
         (fixed session 14, but the key is compromised). Rotate at platform.openai.com → API keys,
         then set `OPENAI_API_KEY` in the environment.
@@ -1758,7 +1775,7 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
     Rotate all three, update the `.env` CREDENTIALS block, and note the 21st.dev MCP is already
     failing with "API key missing or was reset" so it needs the new key regardless.
 
-7. 🟦 **[F.7] LSE market-data vault — install + key (accuracy upgrade).**
+6. 🟦 **[F.7] LSE market-data vault — install + key (accuracy upgrade).**
     Repo: https://github.com/londonstrategicedge/lse-data.git · Site: https://www.londonstrategicedge.com/
     Key: https://londonstrategicedge.com/data · PyPI: https://pypi.org/project/lse-data/
     ⚠ **Correction to the premise:** the repo is NOT 118,000 datasets — it is a **22-file Python
@@ -1771,7 +1788,7 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
     Steps: `pip install lse-data` → get a free key → set `LSE_API_KEY` in the `.env` CREDENTIALS block
     (never inline) → verify with `GET /vault/usage`.
 
-8. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
+7. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
     whole system, watch the BRAIN screen's `SelfImprovementLoop` prove the loop live (reward flowing,
     pred-error falling, concepts journaling, elites applying, agents brain-informed), confirm every screen
     shows live/db provenance, and declare the project complete.

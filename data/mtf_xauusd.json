@@ -1,25 +1,25 @@
 {
   "symbol": "XAUUSD",
   "source": "yfinance GC=F",
-  "generated_utc": "2026-09-02T19:38:31.781041+00:00",
+  "generated_utc": "2026-09-02T19:49:08.645599+00:00",
   "timeframes": {
     "MN": {
       "tf": "MN",
-      "last_close": 4428.2,
+      "last_close": 4429.6,
       "last_bar_time": "2026-09-01 00:00:00",
       "trend": {
         "bias": "BULLISH",
-        "ema20": 3783.86,
-        "ema50": 2986.02,
-        "ema20_slope_5": 230.83,
-        "ema50_slope_10": 599.94
+        "ema20": 3783.99,
+        "ema50": 2986.08,
+        "ema20_slope_5": 230.96,
+        "ema50_slope_10": 600.0
       },
       "bos": {
         "bullish_bos": false,
         "bearish_bos": false,
         "last_swing_high": 5586.2,
         "last_swing_low": 3962.5,
-        "close": 4428.2
+        "close": 4429.6
       },
       "swing_highs": [
         {
@@ -221,21 +221,21 @@
     },
     "W": {
       "tf": "W",
-      "last_close": 4428.2,
+      "last_close": 4429.6,
       "last_bar_time": "2026-08-31 00:00:00",
       "trend": {
         "bias": "BULLISH",
-        "ema20": 4374.84,
-        "ema50": 4254.01,
-        "ema20_slope_5": 50.45,
-        "ema50_slope_10": 17.51
+        "ema20": 4374.97,
+        "ema50": 4254.07,
+        "ema20_slope_5": 50.58,
+        "ema50_slope_10": 17.56
       },
       "bos": {
         "bullish_bos": false,
         "bearish_bos": false,
         "last_swing_high": 4765.2,
         "last_swing_low": 3962.5,
-        "close": 4428.2
+        "close": 4429.6
       },
       "swing_highs": [
         {
@@ -477,21 +477,21 @@
     },
     "D": {
       "tf": "D",
-      "last_close": 4428.2,
+      "last_close": 4429.6,
       "last_bar_time": "2026-09-02 00:00:00",
       "trend": {
         "bias": "RANGING",
-        "ema20": 4424.55,
-        "ema50": 4343.82,
-        "ema20_slope_5": -2.93,
-        "ema50_slope_10": 77.7
+        "ema20": 4424.68,
+        "ema50": 4343.87,
+        "ema20_slope_5": -2.79,
+        "ema50_slope_10": 77.76
       },
       "bos": {
         "bullish_bos": false,
         "bearish_bos": false,
         "last_swing_high": 4625.5,
         "last_swing_low": 4327.6,
-        "close": 4428.2
+        "close": 4429.6
       },
       "swing_highs": [
         {
@@ -737,21 +737,21 @@
     },
     "H4": {
       "tf": "H4",
-      "last_close": 4428.2,
+      "last_close": 4429.6,
       "last_bar_time": "2026-09-02 12:00:00-04:00",
       "trend": {
         "bias": "BEARISH",
-        "ema20": 4455.62,
-        "ema50": 4517.79,
-        "ema20_slope_5": -26.37,
-        "ema50_slope_10": -54.05
+        "ema20": 4455.75,
+        "ema50": 4517.84,
+        "ema20_slope_5": -26.24,
+        "ema50_slope_10": -54.0
       },
       "bos": {
         "bullish_bos": false,
         "bearish_bos": false,
         "last_swing_high": 4688.0,
         "last_swing_low": 4329.2,
-        "close": 4428.2
+        "close": 4429.6
       },
       "swing_highs": [
         {
@@ -1001,21 +1001,21 @@
     },
     "H1": {
       "tf": "H1",
-      "last_close": 4428.2,
+      "last_close": 4429.8,
       "last_bar_time": "2026-09-02 15:00:00-04:00",
       "trend": {
         "bias": "RANGING",
-        "ema20": 4400.41,
-        "ema50": 4424.36,
-        "ema20_slope_5": 10.73,
-        "ema50_slope_10": -4.14
+        "ema20": 4400.57,
+        "ema50": 4424.43,
+        "ema20_slope_5": 10.88,
+        "ema50_slope_10": -4.08
       },
       "bos": {
         "bullish_bos": false,
         "bearish_bos": false,
         "last_swing_high": 4444.4,
         "last_swing_low": 4349.1,
-        "close": 4428.2
+        "close": 4429.8
       },
       "swing_highs": [
         {
@@ -1265,21 +1265,21 @@
     },
     "M15": {
       "tf": "M15",
-      "last_close": 4428.3,
-      "last_bar_time": "2026-09-02 15:15:00-04:00",
+      "last_close": 4429.8,
+      "last_bar_time": "2026-09-02 15:30:00-04:00",
       "trend": {
         "bias": "BULLISH",
-        "ema20": 4417.02,
-        "ema50": 4402.42,
-        "ema20_slope_5": 3.36,
-        "ema50_slope_10": 8.39
+        "ema20": 4418.17,
+        "ema50": 4403.46,
+        "ema20_slope_5": 3.95,
+        "ema50_slope_10": 8.55
       },
       "bos": {
         "bullish_bos": true,
         "bearish_bos": false,
         "last_swing_high": 4427.4,
         "last_swing_low": 4411.1,
-        "close": 4428.3
+        "close": 4429.8
       },
       "swing_highs": [
         {
@@ -1387,9 +1387,9 @@
           "time": "2026-09-02 09:30:00-04:00"
         },
         {
-          "bottom": 4422.5,
-          "top": 4424.7998046875,
-          "time": "2026-09-02 15:15:00-04:00"
+          "bottom": 4427.0,
+          "top": 4427.60009765625,
+          "time": "2026-09-02 15:30:00-04:00"
         }
       ],
       "fvg_bearish": [
@@ -1520,30 +1520,30 @@
         ]
       },
       "volume_profile": {
-        "poc": 4408.4,
-        "vah": 4442.96,
-        "val": 4373.84
+        "poc": 4373.84,
+        "vah": 4411.28,
+        "val": 4330.64
       },
       "range_high_60": 4444.4,
       "range_low_60": 4349.1
     },
     "M5": {
       "tf": "M5",
-      "last_close": 4428.5,
-      "last_bar_time": "2026-09-02 15:25:00-04:00",
+      "last_close": 4429.8,
+      "last_bar_time": "2026-09-02 15:35:00-04:00",
       "trend": {
         "bias": "BULLISH",
-        "ema20": 4422.61,
-        "ema50": 4418.46,
-        "ema20_slope_5": 2.1,
-        "ema50_slope_10": 2.44
+        "ema20": 4423.88,
+        "ema50": 4419.32,
+        "ema20_slope_5": 2.41,
+        "ema50_slope_10": 2.93
       },
       "bos": {
         "bullish_bos": true,
         "bearish_bos": false,
         "last_swing_high": 4426.3,
         "last_swing_low": 4418.3,
-        "close": 4428.5
+        "close": 4429.8
       },
       "swing_highs": [
         {
@@ -1631,11 +1631,6 @@
       ],
       "fvg_bullish": [
         {
-          "bottom": 4395.2001953125,
-          "top": 4403.7998046875,
-          "time": "2026-09-02 09:30:00-04:00"
-        },
-        {
           "bottom": 4415.5,
           "top": 4415.89990234375,
           "time": "2026-09-02 09:45:00-04:00"
@@ -1654,6 +1649,11 @@
           "bottom": 4421.7001953125,
           "top": 4423.0,
           "time": "2026-09-02 15:10:00-04:00"
+        },
+        {
+          "bottom": 4427.39990234375,
+          "top": 4427.60009765625,
+          "time": "2026-09-02 15:30:00-04:00"
         }
       ],
       "fvg_bearish": [
@@ -1788,7 +1788,7 @@
         "vah": 4436.06,
         "val": 4383.65
       },
-      "range_high_60": 4435.0,
+      "range_high_60": 4433.9,
       "range_low_60": 4411.1
     }
   }

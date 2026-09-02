@@ -16,6 +16,7 @@ import { callVibeTool, vibeEnabled } from '../vibe/client.mjs'
 import { runStrategyPipeline } from './strategy-pipeline.mjs'
 import { marketEvents, researchEnabled } from '../data/research.mjs'
 import { economicCalendar, lseEnabled } from '../data/lse.mjs'
+import { evolveNow } from './evolve.mjs'
 import { saveConfig, loadConfig } from '../config.mjs'
 import { recallDigest, remember, hydrateFromVault, stats as memStats } from '../memory/store.mjs'
 import { appendElite, appendBrainConcept, appendNote, VAULT } from '../obsidian/client.mjs'
@@ -171,6 +172,7 @@ async function runConsensus(symbol = SYMBOLS[Math.floor(Math.random() * SYMBOLS.
       alphaFactors: latestAlphaFactors,
       log: (m) => out('agent', `PIPELINE · ${m}`),
     })
+    pipeline.selected ? pipelineSelections++ : pipelineHalts++
     if (!pipeline.selected) {
       // Honest failure: report WHY, never substitute a simulated winner.
       return out('agent', `PIPELINE · no strategy selected · ${pipeline.reason || 'all candidates eliminated'}`)
@@ -434,6 +436,19 @@ function freshStructure(sym) {
 // Forex Factory stays the high-impact calendar; Vibe adds fundamentals/news/SEC
 // context every NEWS_PULL_MS when enabled. Dormant-safe (no-op until VIBE_ENABLED).
 const NEWS_MS = Number(process.env.NEWS_PULL_MS || 15 * 60 * 1000) // 15 min (directive)
+// Directive F.2 - self-improvement proposals. JARVIS inspects its OWN record and
+// proposes upgrades; it never applies them itself (1.13 approval gate owns that).
+const EVOLVE_MS = Number(process.env.EVOLVE_EVERY_MS || 60 * 60 * 1000) // hourly
+function evolveTick() {
+  evolveNow({
+    vibeEnabled: vibeEnabled(), lseEnabled: lseEnabled(), researchEnabled: researchEnabled(),
+    mongoReady: mongoReady(), slackReady: Boolean((process.env.SLACK_BOT_TOKEN || '').trim()),
+    brain: brainState, pipelineHalts, pipelineSelections,
+  }, { bus, out })
+}
+// counters the evolver reasons over (real outcomes, not estimates)
+let pipelineHalts = 0
+let pipelineSelections = 0
 async function pullNewsContext() {
   const sym = focusedSymbol || SYMBOLS[0]
 
@@ -480,6 +495,9 @@ async function pullNewsContext() {
   }
 }
 if (NEWS_MS > 0) setInterval(() => { pullNewsContext().catch(() => {}) }, NEWS_MS)
+// F.2 - hourly self-improvement proposals + one early pass so boot shows them.
+if (EVOLVE_MS > 0) setInterval(() => { try { evolveTick() } catch (e) { console.error('[evolve]', e.message) } }, EVOLVE_MS)
+setTimeout(() => { try { evolveTick() } catch (e) { console.error('[evolve]', e.message) } }, 20_000)
 
 // periodic autonomous analysis (JARVIS anticipates, like it does for Tony Stark).
 // Favours the focused symbol most of the time (XAUUSD by default) so the primary
