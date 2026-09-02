@@ -16,6 +16,7 @@ const KEY = (process.env.FIRECRAWL_API_KEY || '').trim()
 const BASE = process.env.FIRECRAWL_URL || 'https://api.firecrawl.dev/v2'
 const TIMEOUT_MS = Number(process.env.FIRECRAWL_TIMEOUT_MS || 45000)
 
+/** Returns true when a Firecrawl API key is configured. */
 export function researchEnabled() { return Boolean(KEY) }
 
 const dormant = (what) => ({
