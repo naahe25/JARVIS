@@ -1,0 +1,11 @@
+{
+  "task": "Add a one-line JSDoc comment above the researchEnabled function in server/data/research.mjs saying it returns true when a Firecrawl API key is configured. Change nothing else.",
+  "summary": "Added one-line JSDoc above researchEnabled explaining it returns true when FIRECRAWL_API_KEY is configured.",
+  "files": [
+    "server/data/research.mjs"
+  ],
+  "applied": true,
+  "verified": true,
+  "committed": true,
+  "commit": "af92c46"
+}

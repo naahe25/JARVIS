@@ -62,7 +62,10 @@ async function planChange(task, contextFiles = []) {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
-      model: INTEG.hermesModel || 'glm-5.2',
+      // Zero-cost mandate: default to the verified-free PRIMARY tier, not the
+      // paywalled glm-5.2 (which made every self-update die with HTTP 401 at the
+      // plan step). MODEL_PRIMARY keeps this in sync with router.mjs.
+      model: INTEG.hermesModel || process.env.MODEL_PRIMARY || 'minimax/minimax-m3:free',
       messages: [{ role: 'system', content: sys }, { role: 'user', content: user }],
     }),
   })

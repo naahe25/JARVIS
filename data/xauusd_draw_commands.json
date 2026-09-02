@@ -88,6 +88,90 @@
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
+      "price": 2624.45,
+      "options": {
+        "text": "H4 S/R (8x) $2624.45",
+        "color": "#67e8f9",
+        "linestyle": "dashed",
+        "linewidth": 1
+      }
+    }
+  },
+  {
+    "id": "xau_008",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 2350.48,
+      "options": {
+        "text": "H4 S/R (8x) $2350.48",
+        "color": "#67e8f9",
+        "linestyle": "dashed",
+        "linewidth": 1
+      }
+    }
+  },
+  {
+    "id": "xau_009",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 3367.21,
+      "options": {
+        "text": "H4 S/R (7x) $3367.21",
+        "color": "#67e8f9",
+        "linestyle": "dashed",
+        "linewidth": 1
+      }
+    }
+  },
+  {
+    "id": "xau_010",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 2678.71,
+      "options": {
+        "text": "H4 S/R (7x) $2678.71",
+        "color": "#67e8f9",
+        "linestyle": "dashed",
+        "linewidth": 1
+      }
+    }
+  },
+  {
+    "id": "xau_011",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 3362.97,
+      "options": {
+        "text": "H4 S/R (6x) $3362.97",
+        "color": "#67e8f9",
+        "linestyle": "dashed",
+        "linewidth": 1
+      }
+    }
+  },
+  {
+    "id": "xau_012",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 3356.58,
+      "options": {
+        "text": "H4 S/R (6x) $3356.58",
+        "color": "#67e8f9",
+        "linestyle": "dashed",
+        "linewidth": 1
+      }
+    }
+  },
+  {
+    "id": "xau_013",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
       "price": 4187.3,
       "options": {
         "text": "H1 R (14x) $4187.3",
@@ -98,7 +182,7 @@
     }
   },
   {
-    "id": "xau_008",
+    "id": "xau_014",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -112,7 +196,7 @@
     }
   },
   {
-    "id": "xau_009",
+    "id": "xau_015",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -126,7 +210,7 @@
     }
   },
   {
-    "id": "xau_010",
+    "id": "xau_016",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -140,7 +224,7 @@
     }
   },
   {
-    "id": "xau_011",
+    "id": "xau_017",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -154,7 +238,7 @@
     }
   },
   {
-    "id": "xau_012",
+    "id": "xau_018",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -168,7 +252,7 @@
     }
   },
   {
-    "id": "xau_013",
+    "id": "xau_019",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -182,7 +266,7 @@
     }
   },
   {
-    "id": "xau_014",
+    "id": "xau_020",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -196,7 +280,7 @@
     }
   },
   {
-    "id": "xau_015",
+    "id": "xau_021",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -210,7 +294,7 @@
     }
   },
   {
-    "id": "xau_016",
+    "id": "xau_022",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -224,7 +308,7 @@
     }
   },
   {
-    "id": "xau_017",
+    "id": "xau_023",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -238,7 +322,7 @@
     }
   },
   {
-    "id": "xau_018",
+    "id": "xau_024",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -252,7 +336,7 @@
     }
   },
   {
-    "id": "xau_019",
+    "id": "xau_025",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -266,7 +350,7 @@
     }
   },
   {
-    "id": "xau_020",
+    "id": "xau_026",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -280,7 +364,7 @@
     }
   },
   {
-    "id": "xau_021",
+    "id": "xau_027",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -294,7 +378,7 @@
     }
   },
   {
-    "id": "xau_022",
+    "id": "xau_028",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -308,7 +392,203 @@
     }
   },
   {
-    "id": "xau_023",
+    "id": "xau_029",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 4583.9,
+      "options": {
+        "text": "EQH H4 $4583.9",
+        "color": "#ef4444",
+        "linestyle": "dotted",
+        "linewidth": 2
+      }
+    }
+  },
+  {
+    "id": "xau_030",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 4734.7,
+      "options": {
+        "text": "EQH H4 $4734.7",
+        "color": "#ef4444",
+        "linestyle": "dotted",
+        "linewidth": 2
+      }
+    }
+  },
+  {
+    "id": "xau_031",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 4825.95,
+      "options": {
+        "text": "EQH H4 $4825.95",
+        "color": "#ef4444",
+        "linestyle": "dotted",
+        "linewidth": 2
+      }
+    }
+  },
+  {
+    "id": "xau_032",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 5069.05,
+      "options": {
+        "text": "EQH H4 $5069.05",
+        "color": "#ef4444",
+        "linestyle": "dotted",
+        "linewidth": 2
+      }
+    }
+  },
+  {
+    "id": "xau_033",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 5218.25,
+      "options": {
+        "text": "EQH H4 $5218.25",
+        "color": "#ef4444",
+        "linestyle": "dotted",
+        "linewidth": 2
+      }
+    }
+  },
+  {
+    "id": "xau_034",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 4510.05,
+      "options": {
+        "text": "EQL H4 $4510.05",
+        "color": "#22c55e",
+        "linestyle": "dotted",
+        "linewidth": 2
+      }
+    }
+  },
+  {
+    "id": "xau_035",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 4670.5,
+      "options": {
+        "text": "EQL H4 $4670.5",
+        "color": "#22c55e",
+        "linestyle": "dotted",
+        "linewidth": 2
+      }
+    }
+  },
+  {
+    "id": "xau_036",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 4752.35,
+      "options": {
+        "text": "EQL H4 $4752.35",
+        "color": "#22c55e",
+        "linestyle": "dotted",
+        "linewidth": 2
+      }
+    }
+  },
+  {
+    "id": "xau_037",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 5021.25,
+      "options": {
+        "text": "EQL H4 $5021.25",
+        "color": "#22c55e",
+        "linestyle": "dotted",
+        "linewidth": 2
+      }
+    }
+  },
+  {
+    "id": "xau_038",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 5058.55,
+      "options": {
+        "text": "EQL H4 $5058.55",
+        "color": "#22c55e",
+        "linestyle": "dotted",
+        "linewidth": 2
+      }
+    }
+  },
+  {
+    "id": "xau_039",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 4494.7001953125,
+      "options": {
+        "text": "PDH $4494.7001953125",
+        "color": "#f97316",
+        "linestyle": "solid",
+        "linewidth": 1
+      }
+    }
+  },
+  {
+    "id": "xau_040",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 4329.2001953125,
+      "options": {
+        "text": "PDL $4329.2001953125",
+        "color": "#f97316",
+        "linestyle": "solid",
+        "linewidth": 1
+      }
+    }
+  },
+  {
+    "id": "xau_041",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 4755.0,
+      "options": {
+        "text": "PWH $4755.0",
+        "color": "#a78bfa",
+        "linestyle": "solid",
+        "linewidth": 1
+      }
+    }
+  },
+  {
+    "id": "xau_042",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "horizontal_line",
+      "price": 4445.60009765625,
+      "options": {
+        "text": "PWL $4445.60009765625",
+        "color": "#a78bfa",
+        "linestyle": "solid",
+        "linewidth": 1
+      }
+    }
+  },
+  {
+    "id": "xau_043",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -328,7 +608,7 @@
     }
   },
   {
-    "id": "xau_024",
+    "id": "xau_044",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -348,7 +628,7 @@
     }
   },
   {
-    "id": "xau_025",
+    "id": "xau_045",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -368,7 +648,7 @@
     }
   },
   {
-    "id": "xau_026",
+    "id": "xau_046",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -388,7 +668,87 @@
     }
   },
   {
-    "id": "xau_027",
+    "id": "xau_047",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "rectangle",
+      "point": {
+        "time": "2026-08-21 04:00:00-04:00",
+        "price": 4600.2998046875
+      },
+      "point2": {
+        "price": 4615.7998046875
+      },
+      "options": {
+        "text": "Bull FVG H4",
+        "color": "#0e749055",
+        "borderColor": "#0e7490",
+        "fill": true
+      }
+    }
+  },
+  {
+    "id": "xau_048",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "rectangle",
+      "point": {
+        "time": "2026-09-02 12:00:00-04:00",
+        "price": 4380.2001953125
+      },
+      "point2": {
+        "price": 4411.10009765625
+      },
+      "options": {
+        "text": "Bull FVG H4",
+        "color": "#0e749055",
+        "borderColor": "#0e7490",
+        "fill": true
+      }
+    }
+  },
+  {
+    "id": "xau_049",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "rectangle",
+      "point": {
+        "time": "2026-08-28 16:00:00-04:00",
+        "price": 4529.89990234375
+      },
+      "point2": {
+        "price": 4574.7998046875
+      },
+      "options": {
+        "text": "Bear FVG H4",
+        "color": "#7f1d1d55",
+        "borderColor": "#dc2626",
+        "fill": true
+      }
+    }
+  },
+  {
+    "id": "xau_050",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "rectangle",
+      "point": {
+        "time": "2026-09-01 04:00:00-04:00",
+        "price": 4468.60009765625
+      },
+      "point2": {
+        "price": 4477.10009765625
+      },
+      "options": {
+        "text": "Bear FVG H4",
+        "color": "#7f1d1d55",
+        "borderColor": "#dc2626",
+        "fill": true
+      }
+    }
+  },
+  {
+    "id": "xau_051",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -408,7 +768,7 @@
     }
   },
   {
-    "id": "xau_028",
+    "id": "xau_052",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -428,7 +788,7 @@
     }
   },
   {
-    "id": "xau_029",
+    "id": "xau_053",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -448,7 +808,7 @@
     }
   },
   {
-    "id": "xau_030",
+    "id": "xau_054",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -468,7 +828,7 @@
     }
   },
   {
-    "id": "xau_031",
+    "id": "xau_055",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -488,7 +848,7 @@
     }
   },
   {
-    "id": "xau_032",
+    "id": "xau_056",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -508,7 +868,7 @@
     }
   },
   {
-    "id": "xau_033",
+    "id": "xau_057",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -528,7 +888,7 @@
     }
   },
   {
-    "id": "xau_034",
+    "id": "xau_058",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -548,7 +908,87 @@
     }
   },
   {
-    "id": "xau_035",
+    "id": "xau_059",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "rectangle",
+      "point": {
+        "time": "2026-08-20 16:00:00-04:00",
+        "price": 4571.0
+      },
+      "point2": {
+        "price": 4589.0
+      },
+      "options": {
+        "text": "Demand OB H4",
+        "color": "#14532d66",
+        "borderColor": "#22c55e",
+        "fill": true
+      }
+    }
+  },
+  {
+    "id": "xau_060",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "rectangle",
+      "point": {
+        "time": "2026-09-01 20:00:00-04:00",
+        "price": 4329.2001953125
+      },
+      "point2": {
+        "price": 4380.89990234375
+      },
+      "options": {
+        "text": "Demand OB H4",
+        "color": "#14532d66",
+        "borderColor": "#22c55e",
+        "fill": true
+      }
+    }
+  },
+  {
+    "id": "xau_061",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "rectangle",
+      "point": {
+        "time": "2026-08-18 04:00:00-04:00",
+        "price": 4442.39990234375
+      },
+      "point2": {
+        "price": 4456.2001953125
+      },
+      "options": {
+        "text": "Supply OB H4",
+        "color": "#7f1d1d66",
+        "borderColor": "#ef4444",
+        "fill": true
+      }
+    }
+  },
+  {
+    "id": "xau_062",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "rectangle",
+      "point": {
+        "time": "2026-08-28 00:00:00-04:00",
+        "price": 4623.0
+      },
+      "point2": {
+        "price": 4667.39990234375
+      },
+      "options": {
+        "text": "Supply OB H4",
+        "color": "#7f1d1d66",
+        "borderColor": "#ef4444",
+        "fill": true
+      }
+    }
+  },
+  {
+    "id": "xau_063",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -568,7 +1008,7 @@
     }
   },
   {
-    "id": "xau_036",
+    "id": "xau_064",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -588,7 +1028,7 @@
     }
   },
   {
-    "id": "xau_037",
+    "id": "xau_065",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -608,7 +1048,7 @@
     }
   },
   {
-    "id": "xau_038",
+    "id": "xau_066",
     "tool": "draw_shape",
     "args": {
       "shape": "rectangle",
@@ -628,7 +1068,7 @@
     }
   },
   {
-    "id": "xau_039",
+    "id": "xau_067",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -642,7 +1082,7 @@
     }
   },
   {
-    "id": "xau_040",
+    "id": "xau_068",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -656,7 +1096,7 @@
     }
   },
   {
-    "id": "xau_041",
+    "id": "xau_069",
     "tool": "draw_shape",
     "args": {
       "shape": "horizontal_line",
@@ -670,7 +1110,7 @@
     }
   },
   {
-    "id": "xau_042",
+    "id": "xau_070",
     "tool": "draw_shape",
     "args": {
       "shape": "text",
@@ -685,7 +1125,7 @@
     }
   },
   {
-    "id": "xau_043",
+    "id": "xau_071",
     "tool": "draw_shape",
     "args": {
       "shape": "text",
@@ -700,7 +1140,7 @@
     }
   },
   {
-    "id": "xau_044",
+    "id": "xau_072",
     "tool": "draw_shape",
     "args": {
       "shape": "text",
@@ -715,7 +1155,7 @@
     }
   },
   {
-    "id": "xau_045",
+    "id": "xau_073",
     "tool": "draw_shape",
     "args": {
       "shape": "text",
@@ -730,7 +1170,7 @@
     }
   },
   {
-    "id": "xau_046",
+    "id": "xau_074",
     "tool": "draw_shape",
     "args": {
       "shape": "text",
@@ -745,7 +1185,7 @@
     }
   },
   {
-    "id": "xau_047",
+    "id": "xau_075",
     "tool": "draw_shape",
     "args": {
       "shape": "text",
@@ -760,7 +1200,7 @@
     }
   },
   {
-    "id": "xau_048",
+    "id": "xau_076",
     "tool": "draw_shape",
     "args": {
       "shape": "text",
@@ -775,7 +1215,7 @@
     }
   },
   {
-    "id": "xau_049",
+    "id": "xau_077",
     "tool": "draw_shape",
     "args": {
       "shape": "text",
@@ -790,7 +1230,7 @@
     }
   },
   {
-    "id": "xau_050",
+    "id": "xau_078",
     "tool": "draw_shape",
     "args": {
       "shape": "text",
@@ -805,7 +1245,7 @@
     }
   },
   {
-    "id": "xau_051",
+    "id": "xau_079",
     "tool": "draw_shape",
     "args": {
       "shape": "text",
@@ -820,7 +1260,7 @@
     }
   },
   {
-    "id": "xau_052",
+    "id": "xau_080",
     "tool": "draw_shape",
     "args": {
       "shape": "text",
@@ -835,7 +1275,7 @@
     }
   },
   {
-    "id": "xau_053",
+    "id": "xau_081",
     "tool": "draw_shape",
     "args": {
       "shape": "text",
@@ -845,6 +1285,186 @@
       },
       "options": {
         "text": "SL D $4327.6",
+        "color": "#22c55e"
+      }
+    }
+  },
+  {
+    "id": "xau_082",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "text",
+      "point": {
+        "time": "2026-08-17 20:00:00-04:00",
+        "price": 4493.1
+      },
+      "options": {
+        "text": "SH H4 $4493.1",
+        "color": "#ef4444"
+      }
+    }
+  },
+  {
+    "id": "xau_083",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "text",
+      "point": {
+        "time": "2026-08-19 16:00:00-04:00",
+        "price": 4583.8
+      },
+      "options": {
+        "text": "SH H4 $4583.8",
+        "color": "#ef4444"
+      }
+    }
+  },
+  {
+    "id": "xau_084",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "text",
+      "point": {
+        "time": "2026-08-24 20:00:00-04:00",
+        "price": 4755.0
+      },
+      "options": {
+        "text": "SH H4 $4755.0",
+        "color": "#ef4444"
+      }
+    }
+  },
+  {
+    "id": "xau_085",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "text",
+      "point": {
+        "time": "2026-08-25 16:00:00-04:00",
+        "price": 4730.9
+      },
+      "options": {
+        "text": "SH H4 $4730.9",
+        "color": "#ef4444"
+      }
+    }
+  },
+  {
+    "id": "xau_086",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "text",
+      "point": {
+        "time": "2026-08-26 20:00:00-04:00",
+        "price": 4697.7
+      },
+      "options": {
+        "text": "SH H4 $4697.7",
+        "color": "#ef4444"
+      }
+    }
+  },
+  {
+    "id": "xau_087",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "text",
+      "point": {
+        "time": "2026-08-28 08:00:00-04:00",
+        "price": 4688.0
+      },
+      "options": {
+        "text": "SH H4 $4688.0",
+        "color": "#ef4444"
+      }
+    }
+  },
+  {
+    "id": "xau_088",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "text",
+      "point": {
+        "time": "2026-08-23 20:00:00-04:00",
+        "price": 4651.8
+      },
+      "options": {
+        "text": "SL H4 $4651.8",
+        "color": "#22c55e"
+      }
+    }
+  },
+  {
+    "id": "xau_089",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "text",
+      "point": {
+        "time": "2026-08-25 08:00:00-04:00",
+        "price": 4659.5
+      },
+      "options": {
+        "text": "SL H4 $4659.5",
+        "color": "#22c55e"
+      }
+    }
+  },
+  {
+    "id": "xau_090",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "text",
+      "point": {
+        "time": "2026-08-26 08:00:00-04:00",
+        "price": 4638.2
+      },
+      "options": {
+        "text": "SL H4 $4638.2",
+        "color": "#22c55e"
+      }
+    }
+  },
+  {
+    "id": "xau_091",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "text",
+      "point": {
+        "time": "2026-08-27 08:00:00-04:00",
+        "price": 4616.0
+      },
+      "options": {
+        "text": "SL H4 $4616.0",
+        "color": "#22c55e"
+      }
+    }
+  },
+  {
+    "id": "xau_092",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "text",
+      "point": {
+        "time": "2026-08-30 20:00:00-04:00",
+        "price": 4445.6
+      },
+      "options": {
+        "text": "SL H4 $4445.6",
+        "color": "#22c55e"
+      }
+    }
+  },
+  {
+    "id": "xau_093",
+    "tool": "draw_shape",
+    "args": {
+      "shape": "text",
+      "point": {
+        "time": "2026-09-01 20:00:00-04:00",
+        "price": 4329.2
+      },
+      "options": {
+        "text": "SL H4 $4329.2",
         "color": "#22c55e"
       }
     }

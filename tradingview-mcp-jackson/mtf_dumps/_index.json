@@ -1,0 +1,79 @@
+{
+  "5": {
+    "close": 4385.02,
+    "high": 4385.27,
+    "low": 4383.43,
+    "open": 4384.01,
+    "changePct": "81.29%",
+    "avgVol": 2086637,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0
+  },
+  "15": {
+    "close": 4385.27,
+    "high": 4461.43,
+    "low": 4282.46,
+    "open": 4447.8,
+    "changePct": "196.6%",
+    "avgVol": 3848194,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0
+  },
+  "60": {
+    "close": 4384.89,
+    "high": 4385.11,
+    "low": 4371.72,
+    "open": 4374.29,
+    "changePct": "-4.74%",
+    "avgVol": 25360,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0
+  },
+  "240": {
+    "close": 4385.04,
+    "high": 4385.11,
+    "low": 4369.21,
+    "open": 4376.99,
+    "changePct": "3.23%",
+    "avgVol": 93476,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0
+  },
+  "1M": {
+    "close": 4384.45,
+    "high": 4461.43,
+    "low": 4282.46,
+    "open": 4447.8,
+    "changePct": "196.55%",
+    "avgVol": 3848192,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0
+  },
+  "1W": {
+    "close": 4384.82,
+    "high": 4472.13,
+    "low": 4282.46,
+    "open": 4434.43,
+    "changePct": "81.27%",
+    "avgVol": 2086635,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0
+  },
+  "1D": {
+    "close": 4385,
+    "high": 4397.49,
+    "low": 4282.46,
+    "open": 4330.75,
+    "changePct": "-12.4%",
+    "avgVol": 562350,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0
+  }
+}

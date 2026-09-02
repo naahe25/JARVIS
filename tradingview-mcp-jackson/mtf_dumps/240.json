@@ -1,0 +1,124 @@
+{
+  "tf": "240",
+  "state": {
+    "success": true,
+    "symbol": "BLACKBULL:XAUUSD",
+    "resolution": "240",
+    "chartType": 1,
+    "studies": [
+      {
+        "id": "iSIrua",
+        "name": "Moving Average Exponential"
+      },
+      {
+        "id": "y3sbGK",
+        "name": "Moving Average Exponential"
+      }
+    ]
+  },
+  "quote": {
+    "success": true,
+    "symbol": "BLACKBULL:XAUUSD",
+    "time": 1788372000,
+    "open": 4376.99,
+    "high": 4385.11,
+    "low": 4369.21,
+    "close": 4385.04,
+    "last": 4385.04,
+    "volume": 38818,
+    "description": "Gold vs US-Dollar",
+    "exchange": "BlackBull Markets",
+    "type": "commodity"
+  },
+  "ohlcv": {
+    "success": true,
+    "bar_count": 120,
+    "period": {
+      "from": 1785967200,
+      "to": 1788372000
+    },
+    "open": 4247.98,
+    "close": 4385.04,
+    "high": 4696.84,
+    "low": 4223.32,
+    "range": 473.52,
+    "change": 137.06,
+    "change_pct": "3.23%",
+    "avg_volume": 93476,
+    "last_5_bars": [
+      {
+        "time": 1788314400,
+        "open": 4290.62,
+        "high": 4326.45,
+        "low": 4282.46,
+        "close": 4319.9,
+        "volume": 96686
+      },
+      {
+        "time": 1788328800,
+        "open": 4319.8,
+        "high": 4331.63,
+        "low": 4304.69,
+        "close": 4308.59,
+        "volume": 110994
+      },
+      {
+        "time": 1788343200,
+        "open": 4308.58,
+        "high": 4385.52,
+        "low": 4301.74,
+        "close": 4385.43,
+        "volume": 117003
+      },
+      {
+        "time": 1788357600,
+        "open": 4385.33,
+        "high": 4397.49,
+        "low": 4364.47,
+        "close": 4376.95,
+        "volume": 115611
+      },
+      {
+        "time": 1788372000,
+        "open": 4376.99,
+        "high": 4385.11,
+        "low": 4369.21,
+        "close": 4385.04,
+        "volume": 38818
+      }
+    ]
+  },
+  "values": {
+    "success": true,
+    "study_count": 2,
+    "studies": [
+      {
+        "name": "Moving Average Exponential",
+        "values": {
+          "EMA": "4,364.59"
+        }
+      },
+      {
+        "name": "Moving Average Exponential",
+        "values": {
+          "EMA": "4,442.69"
+        }
+      }
+    ]
+  },
+  "lines": {
+    "success": true,
+    "study_count": 0,
+    "studies": []
+  },
+  "labels": {
+    "success": true,
+    "study_count": 0,
+    "studies": []
+  },
+  "boxes": {
+    "success": true,
+    "study_count": 0,
+    "studies": []
+  }
+}
