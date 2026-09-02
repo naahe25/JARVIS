@@ -5,10 +5,24 @@
 // provider auth/routing lives in the operator's Hermes Agent config — JARVIS only
 // NAMES the models; Hermes reaches the providers.
 //
-//   Tier 4 PRIMARY   GLM-5.2            cloud (Hermes gateway)   — heavy reasoning
-//   Tier 3 SECONDARY DeepSeek v4 Flash  provider: opencode-zen   — structured/tool (free)
+//   Tier 5 CODE      Qwen2.5-Coder-32B  Apache-2.0, hosted free  — PineScript v5 + self-update
+//   Tier 4 PRIMARY   DeepSeek-R1        MIT, hosted free         — heavy reasoning
+//   Tier 3 SECONDARY gpt-oss-120b       Apache-2.0, hosted free  — structured/tool calls
 //   Tier 2 TERTIARY  gpt-5.6-terra      provider: openai-codex   — fast/light cloud
 //   Tier 1 OFFLINE   Ornith 1.0 (9B)    local Ollama (no net)    — full offline fallback
+//
+// ZERO-COST MANDATE (operator directive, session 13): every cloud tier must be a
+// 100% free open-weight model with a permissive licence. GLM-5.2 was REMOVED for
+// this reason (paid/restrictive). DeepSeek-R1 is MIT; gpt-oss-120b and
+// Qwen2.5-Coder-32B are Apache-2.0. Llama/Gemma are deliberately excluded — their
+// community licences carry commercial restrictions and fail the mandate.
+//
+// WHY HOSTED, NOT LOCAL, FOR THE HEAVY TIERS: after Windows (~3.5GB), the Vega 7
+// UMA reserve, the JARVIS runtime, the 115.6K-neuron SNN and the GLE, only ~5.5-7GB
+// of the 16GB remains for weights. That is exactly one 9B Q4 build — which is why
+// OFFLINE stays Ornith 1.0 9B. A 14B Q4 (~9GB) or gpt-oss-20b (MoE, ~12GB resident)
+// would force the brain + GLE to be stopped, so heavy reasoning runs on free hosted
+// endpoints at zero RAM cost instead.
 //
 // Higher tier number = more capable/heavier. Offline (1) is a fully-capable local
 // 9B model selected when there is no internet (OFFLINE_MODE=1), so JARVIS keeps
@@ -19,10 +33,12 @@ import 'dotenv/config'
 // Back-compat: read the old MODEL_GLM/HERMES/GEMMA names as fallbacks so existing
 // .env files keep working while the new MODEL_PRIMARY/SECONDARY/… names take over.
 export const TIERS = {
-  4: { name: 'primary',   label: 'GLM-5.2',           provider: 'hermes-cloud',
-       model: process.env.MODEL_PRIMARY   || process.env.MODEL_GLM    || 'glm-5.2:cloud' },
-  3: { name: 'secondary', label: 'DeepSeek v4 Flash', provider: process.env.PROVIDER_SECONDARY || 'opencode-zen',
-       model: process.env.MODEL_SECONDARY || process.env.MODEL_HERMES || 'deepseek-v4-flash' },
+  5: { name: 'code',      label: 'Qwen2.5-Coder-32B', provider: process.env.PROVIDER_CODE || 'hermes-cloud',
+       model: process.env.MODEL_CODE      || 'qwen2.5-coder-32b' },
+  4: { name: 'primary',   label: 'DeepSeek-R1',       provider: process.env.PROVIDER_PRIMARY || 'hermes-cloud',
+       model: process.env.MODEL_PRIMARY   || process.env.MODEL_GLM    || 'deepseek-r1' },
+  3: { name: 'secondary', label: 'gpt-oss-120b',      provider: process.env.PROVIDER_SECONDARY || 'opencode-zen',
+       model: process.env.MODEL_SECONDARY || process.env.MODEL_HERMES || 'gpt-oss-120b' },
   2: { name: 'tertiary',  label: 'gpt-5.6-terra',     provider: process.env.PROVIDER_TERTIARY  || 'openai-codex',
        model: process.env.MODEL_TERTIARY  || process.env.MODEL_GEMMA  || 'gpt-5.6-terra' },
   1: { name: 'offline',   label: 'Ornith 1.0 (9B)',   provider: 'ollama-local', offline: true,
@@ -47,11 +63,22 @@ export function scoreComplexity(task) {
   return Math.max(0, Math.min(1, s))
 }
 
+// Code-generation tasks are a DISTINCT workload from strategy reasoning: PineScript
+// v5 (Directive 2.4.6) and the 1.13 self-update path are DSL/codegen problems where
+// a dedicated coder materially outperforms a generalist reasoner. Detected by intent
+// rather than by complexity score, since a short "write a pine script" is low-score
+// but still belongs on the code tier.
+export function isCodeTask(task) {
+  return /pinescript|pine script|pine v5|write .*code|refactor|self-update|patch|diff|typescript|javascript|python|function|compile/i
+    .test(task || '')
+}
+
 // Complexity → tier. Offline mode pins everything to the local model.
 export function pickTier(task) {
   if (offlineMode()) return 1
+  if (isCodeTask(task)) return 5   // codegen → Qwen2.5-Coder-32B (code)
   const s = scoreComplexity(task)
-  if (s >= 0.6) return 4   // heavy → GLM-5.2 (primary)
-  if (s >= 0.35) return 3  // structured/tool → DeepSeek v4 Flash (secondary)
+  if (s >= 0.6) return 4   // heavy → DeepSeek-R1 (primary)
+  if (s >= 0.35) return 3  // structured/tool → gpt-oss-120b (secondary)
   return 2                 // fast/light → gpt-5.6-terra (tertiary)
 }

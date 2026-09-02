@@ -149,6 +149,47 @@ J.A.R.V.I.S. anticipates needs, executes autonomously, and holds the operator's 
 
 # MANAGEMENT SECTIONS (required by Directive Section 0 — the only sections a session edits)
 
+> ## ⚡ MODEL-STACK AMENDMENT v2 (2026-09-03) — ZERO-COST OPEN-WEIGHT MANDATE (SUPERSEDES v1 below)
+> Operator directive: **every cloud tier must be a 100% free open-weight model with a permissive
+> licence.** GLM-5.2 is DISQUALIFIED (paid/restrictive). Llama and Gemma are also excluded — their
+> community licences carry commercial restrictions and fail the mandate. Two tiers are FROZEN by
+> operator constraint: **TERTIARY `gpt-5.6-terra`** and **OFFLINE `Ornith 1.0 9B`** — do not alter.
+>
+> **The 5-tier stack (`server/hermes/router.mjs`):**
+>
+> | Tier | Role | Model | Licence | Arch |
+> |---|---|---|---|---|
+> | 5 | **CODE** (new) | `qwen2.5-coder-32b` | Apache-2.0 | 32B dense |
+> | 4 | PRIMARY | `deepseek-r1` | **MIT** | 671B MoE / 37B active |
+> | 3 | SECONDARY | `gpt-oss-120b` | Apache-2.0 | 117B MoE / 5.1B active |
+> | 2 | TERTIARY | `gpt-5.6-terra` | — | *frozen* |
+> | 1 | OFFLINE | `ornith-1.0:9b` | — | *frozen*, local |
+>
+> **Why hosted, not local, for the heavy tiers — the RAM arithmetic.** Of 16GB: Windows ~3.5GB +
+> Vega 7 UMA reserve 0.5-2GB + JARVIS runtime ~3GB + SNN @115.6K_MEMMAP ~1.5GB + GLE ~0.75GB leaves
+> **~5.5-7GB for weights**. That is exactly one 9B Q4 build (~5.5-6GB) — which is precisely why
+> Ornith 1.0 9B is already optimal for OFFLINE and stays. A 14B Q4 (~9GB) or `gpt-oss-20b` (MoE,
+> ~12GB resident — all experts load regardless of 3.6B active) would force the brain and GLE to be
+> stopped. Weights also live on the 500GB HDD, so an oversized model means mmap seek-thrashing, not
+> graceful degradation. Heavy reasoning therefore runs on **free hosted endpoints at zero RAM cost**.
+>
+> **Why a 5th CODE tier.** The LLM layer does NOT compute the quant work — Vibe-Trading produces the
+> Monte-Carlo / Bootstrap-Sharpe / Walk-Forward numbers and `strategy-pipeline.mjs` enforces the gates.
+> The LLM orchestrates, interprets and **generates code**. PineScript v5 (2.4.6) and the 1.13
+> self-update path are DSL/codegen workloads distinct from strategy reasoning, so `pickTier()` routes
+> them by INTENT (`isCodeTask()`), not by complexity score — a short "write a pine script" is
+> low-score but still belongs on the coder. Profiles **JARVIS-PINESCRIPT** and **JARVIS-PC** now use
+> `primaryTier: 5`. This is also why finance-specific models (FinGPT/FinMA class) were rejected: small,
+> dated, and weaker at the orchestration that actually matters here.
+>
+> **Operator caveats.** (a) Free hosted tiers are rate-limited and can change without notice — the
+> OFFLINE tier is the hedge (`OFFLINE_MODE=1` pins everything local); treating a 429 as an automatic
+> offline fallback in `router.mjs` is a sensible follow-up. (b) JARVIS only NAMES models; your Hermes
+> Agent must expose `deepseek-r1`, `gpt-oss-120b` and `qwen2.5-coder-32b` under those IDs.
+> (c) `gpt-5.6-terra`, `Ornith 1.0`, `GLM-5.2` and `DeepSeek v4 Flash` could not be verified against
+> the assistant's knowledge — they may postdate its cutoff or be Hermes-provider-specific. The four
+> NEWLY recommended models are confirmed genuine open-weight releases under the licences stated.
+
 > ## ⚡ MODEL-STACK AMENDMENT (2026-07-13) — SUPERSEDES the 3-tier spec in the verbatim directive
 > The operator amended the model lineup. Wherever Sections 0–4 (esp. **1.4, 2.3.6, 3.4**) say
 > "GLM-5.2 / Hermes3 8B / Gemma2 2B", the **current truth is this 4-tier stack, all routed through
@@ -295,6 +336,32 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 **+ Vibe-Trading MCP server (register inside Hermes runtime — port TBD at install, Task 1.2).**
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
+
+- **2026-09-03 (session 13, cont.) — ZERO-COST 5-TIER MODEL STACK APPLIED (MODEL-STACK AMENDMENT v2).**
+  Operator required the most powerful **100% free open-weight** models for trading, keeping OFFLINE
+  (Ornith 1.0 9B) and TERTIARY (gpt-5.6-terra) frozen, and excluding anything paid or restrictively
+  licensed. **GLM-5.2 removed** on that basis; Llama/Gemma excluded (community licences carry
+  commercial restrictions). Applied end-to-end:
+  - **`server/hermes/router.mjs`** — `TIERS` gains **tier 5 CODE** (`qwen2.5-coder-32b`, Apache-2.0);
+    tier 4 PRIMARY → **`deepseek-r1`** (MIT, 671B MoE/37B active); tier 3 SECONDARY → **`gpt-oss-120b`**
+    (Apache-2.0, 117B MoE/5.1B active). New **`isCodeTask()`** export routes codegen by INTENT rather
+    than complexity score (a short "write a pine script" is low-score but belongs on the coder);
+    `pickTier()` checks it before the score ladder, after the offline pin. Header documents the RAM
+    arithmetic (~5.5-7GB free of 16GB after Windows + Vega UMA + runtime + SNN + GLE = exactly one 9B
+    Q4) explaining why heavy tiers are hosted, not local.
+  - **`server/hermes/profiles.mjs`** — **JARVIS-PINESCRIPT** (PineScript v5, 2.4.6) and **JARVIS-PC**
+    (self-update codegen, 1.13) moved to `primaryTier: 5`, fallbacks 4 and 3.
+  - **`.env` + `.env.example`** — explicit 5-tier block with licence/arch comments; stale 4-tier
+    header corrected. Legacy `MODEL_GLM/HERMES/GEMMA` kept blank as fallbacks.
+  - **`src/components/panels/ContextFabric.tsx`** — HUD pills now DEEPSEEK-R1 / GPT-OSS-120B /
+    QWEN2.5-CODER-32B / GPT-5.6-TERRA / ORNITH 1.0 9B·OFFLINE.
+  - **Verified:** all 5 tiers resolve from the real `.env`; routing tested — codegen→5, heavy→4,
+    tool/JSON→3, light→2, and `OFFLINE_MODE=1` correctly pins everything to 1. `node --check` on
+    router + profiles, `tsc --noEmit` EXIT 0.
+  - ⚠ **Honest caveat recorded in the amendment:** `gpt-5.6-terra`, `Ornith 1.0`, `GLM-5.2` and
+    `DeepSeek v4 Flash` could NOT be verified against the assistant's knowledge (may postdate cutoff or
+    be Hermes-provider-specific). The four newly recommended models ARE confirmed genuine open-weight
+    releases under the licences stated. Hermes must expose them under those exact IDs.
 
 - **2026-09-03 (session 13) — LSE market-data vault ANALYSED + queued as a second REAL data source (Directive F.7).**
   Boss supplied https://github.com/londonstrategicedge/lse-data.git (site https://www.londonstrategicedge.com/)

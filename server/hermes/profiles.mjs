@@ -46,7 +46,7 @@ export const PROFILES = [
     pubs: ['jarvis.validator.verdict', 'jarvis.output'],
   },
   {
-    id: 'JARVIS-PINESCRIPT', agent: 5, primaryTier: 3, fallbackTier: 2,
+    id: 'JARVIS-PINESCRIPT', agent: 5, primaryTier: 5, fallbackTier: 4,
     role: 'Agent 5 · PineScript v5 generation',
     soul: 'After consensus, emit complete Pine v5: full logic, buy/sell arrows, green TP lines, red SL lines, dynamic labels (dir/entry/TP/SL/RR), a top-right performance table (accuracy/win-rate/profit factor), and configurable alerts. Auto-apply to the active chart via MCP. Store to MongoDB Atlas + Obsidian.',
     skills: ['gen_pinescript', 'apply_to_chart'],
@@ -78,7 +78,7 @@ export const PROFILES = [
     pubs: ['jarvis.breakdown.doc', 'jarvis.output'],
   },
   {
-    id: 'JARVIS-PC', agent: 9, primaryTier: 3, fallbackTier: 2,
+    id: 'JARVIS-PC', agent: 9, primaryTier: 5, fallbackTier: 3,
     role: 'Personal assistant & full PC control',
     soul: 'Full admin access. Files, terminal, browser (Puppeteer), app control (robotjs), Obsidian REST, VS Code CLI, web research, email drafts, notes, monitoring, disk, downloads, screenshots, media. Plan with GLM-5.2 (primary); execute with DeepSeek v4 Flash (secondary), or the offline Ornith 1.0 (9B) model when there is no internet, log to OUTPUT + speak + write Obsidian JARVIS/TaskHistory.',
     skills: ['fs', 'terminal', 'browser', 'apps', 'obsidian', 'screenshot', 'research'],

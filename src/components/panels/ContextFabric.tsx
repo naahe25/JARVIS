@@ -4,7 +4,7 @@ import { C, F } from '../../theme'
 
 // Directive 3.4 — the exact CONTEXT FABRIC pill list (v2, Vibe-Trading fusion).
 const ROWS: { label: string; active?: boolean }[][] = [
-  [{ label: 'GLM-5.2', active: true }, { label: 'DEEPSEEK V4 FLASH', active: true }, { label: 'GPT-5.6-TERRA' }, { label: 'ORNITH 1.0 9B · OFFLINE' }],
+  [{ label: 'DEEPSEEK-R1', active: true }, { label: 'GPT-OSS-120B', active: true }, { label: 'QWEN2.5-CODER-32B', active: true }, { label: 'GPT-5.6-TERRA' }, { label: 'ORNITH 1.0 9B · OFFLINE' }],
   [{ label: 'TRADINGVIEW MCP', active: true }, { label: 'VIBE-TRADING MCP' }],
   [{ label: 'OBSIDIAN VAULT', active: true }, { label: 'GRAPHIFYY' }, { label: 'MONGODB ATLAS' }],
   [{ label: 'FOREX FACTORY', active: true }, { label: 'CHATTERBOX VOICE', active: true }, { label: 'WHISPER STT' }],
