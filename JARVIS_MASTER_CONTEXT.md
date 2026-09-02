@@ -349,6 +349,18 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-09-03 (session 14, cont.) — OFFLINE tier INSTALLED and verified; all 5 tiers now real.**
+  `ollama pull qwen2.5:7b-instruct` complete — **4.7GB on disk, model responding**. JARVIS can now run
+  with **zero internet** (`OFFLINE_MODE=1` pins every tier to it).
+  - **Verified with the same XAUUSD/FOMC prompt** used for the cloud tiers. Offline answer:
+    *"RSI above 50, FVG support, bias bullish. Enter long, SL below 4105, TP at 4130. Trade."*
+    Coherent and correctly structured.
+  - ⚠ **Honest quality-gap note, recorded deliberately:** the 7B offline model said **"Trade"**, while
+    the cloud PRIMARY (`minimax-m3:free`) said **"Skip — don't trade pre-FOMC"** after catching that the
+    EMAs were flat. The offline model missed both the flat-EMA nuance and the event risk. This is the
+    expected capability gap and exactly why OFFLINE is tier 1 (last-resort fallback), not a peer of the
+    cloud tiers. Operators should treat offline output as directionally useful but not risk-disciplined.
+
 - **2026-09-03 (session 14, cont.) — ★★ FULL-SYSTEM INTEGRATION RUN PASSED — JARVIS IS OPERATIONAL.**
   First time every subsystem ran together and answered a real trading question.
   - **All 6 services LISTENING simultaneously:** NATS :4222 · bus WS :8787 · Hermes daemon :3002 ·
