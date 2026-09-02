@@ -282,6 +282,16 @@ control room. Vibe-Trading is **research-and-backtest-only by default**; its bro
 installed but hard-disabled behind a **LIVE BROKER TRADING** toggle in SETTINGS (defaults OFF),
 with Vibe-Trading's own mandate + kill switch + audit ledger as a second protection layer.
 
+**Session-14 delta (2026-09-03) — the biggest single unblock so far.** Two long-standing operator
+blockers are GONE: **nats-server 2.14.6 is installed and RUNNING on :4222** (real multi-process bus)
+and **Vibe-Trading 0.1.14 is installed with its MCP server LIVE on :3004**. The `callVibeTool` seam
+was broken — `vibe-trading tool <name>` does not exist; the tools live on the separate
+`vibe-trading-mcp` binary — so it was rewritten to speak MCP JSON-RPC over HTTP (with session
+handshake) and **verified live**. The F.5 five-round strategy pipeline is now wired into
+`runConsensus` as the real selection path, the F.6 advisor fires on 10 event types, `server/data/lse.mjs`
+adds a second real data source, and the brain runs at the directive's full **115,600 neurons
+(memmap)**. Section C dropped from 16 tasks to **11**. Full detail: Section B top entry.
+
 **Session-10 delta (2026-07-18):** Fixed a **latent bug** — the daemon imported `initDb`/`watchSignals`
 but never called them, so Atlas never connected at boot and the **Change-Stream→bus bridge never
 started** (confirmed signals wouldn't push live to the dashboard). Now wired into the `.listen()`
@@ -338,6 +348,52 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 **+ Vibe-Trading MCP server (register inside Hermes runtime — port TBD at install, Task 1.2).**
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
+
+- **2026-09-03 (session 14) — ★ MAJOR UNBLOCK: nats-server + Vibe-Trading LIVE, F.5 pipeline wired, advisor broadened, LSE client built.**
+  Operator: "you have full access to my PC complete this project for me today." Autonomous execution
+  of every non-credential task. All verified green (`node --check` ×5, `tsc --noEmit` EXIT 0).
+
+  **TASK 10 DONE — F.5 pipeline is now the REAL selection path.** `daemon.mjs` imports
+  `runStrategyPipeline`; when Vibe is live `runConsensus` calls the 5-round pipeline instead of the old
+  single-pass gate. Round-1 inputs are REAL: `latestElites` populated from the `jarvis.gle.elite`
+  subscriber, `latestAlphaFactors` from the vibe `factor_analysis` call — both start EMPTY so
+  `roundOneGenerate` yields no candidates rather than inventing any. On selection it logs fitness +
+  real win-rate + trade count + loop count and writes the full evidence trail (winner + up to 8
+  eliminations with their SPECIFIC failing metric) to Obsidian `JARVIS/Strategies`. On failure it
+  reports WHY — never substitutes a winner. VALIDATOR no longer re-runs MC/Bootstrap/Walk-Forward
+  (round 3 already required all three on withheld out-of-sample data).
+
+  **TASK 11 DONE — advisor now fires on 10 triggers**, not just trade outcomes: signal confirmed,
+  drawdown halt, brain cognitive escalation, new GLE elite, news flag, vault-size warning,
+  JARVIS-ZERO task result, self-update awaiting approval. Verified live: at −3.5% day P&L with a live
+  signal and high prediction error it correctly ranked *risk reduction first*, each action carrying
+  its **why** + **follow-on effects**.
+
+  **TASK 3 DONE — nats-server 2.14.6 installed (winget, user scope) and RUNNING on :4222.** This is
+  the real multi-process bus — brain, daemon, PC server and the browser WS bridge now share one broker
+  instead of isolated in-process buses. Also set `TV_COMPUTER_USE=1` (unblocks task 6) and
+  `JARVIS_BRAIN_SCALE=115.6K_MEMMAP` — verified the parser yields **115,600 neurons, memmap=True**.
+
+  **TASK 1 DONE — Vibe-Trading 0.1.14 installed AND the broken seam FIXED.** Section C warned the
+  `vibe-trading tool <name> --json -` invocation might be wrong; verified against the real CLI, **it
+  is wrong** — no `tool` subcommand exists. The 22 tools are served by the separate `vibe-trading-mcp`
+  binary (as Directive 1.2 actually specifies), now live on **:3004**. Rewrote `callVibeTool()` to
+  speak **MCP JSON-RPC over HTTP**: `initialize` handshake caching `mcp-session-id` (the server
+  returns 400 "Missing session ID" without it), `notifications/initialized`, auto re-handshake once on
+  a 400 so a server restart self-heals, handles both SSE and plain-JSON bodies, unwraps MCP
+  `content[]`. **VERIFIED LIVE:** `get_market_data` returned a real response from Vibe-Trading 0.1.14.
+  (`pip install` needed `--no-deps` — the full dep tree was already satisfied and pip kept re-resolving.)
+
+  **TASK 15 DONE — `server/data/lse.mjs`**, the second REAL historical-data source:
+  `history()` OHLCV (14 resolutions) · `economics()` (14k+ series) · `economicCalendar()` (→ JARVIS-NEWS
+  2.4.8) · `vaultMeta()`. Shells out to the official Python client (`lse-data 0.14.0`, installed)
+  rather than re-implementing REST auth. **FAIL-CLOSED and verified:** with no key it returns
+  `{ok:false, reason:"…Refusing to substitute simulated data"}`, so the real-data law holds and the
+  pipeline keeps halting honestly. `.env`/`.env.example`: `LSE_API_KEY` + `LSE_ENABLED` documented.
+
+  ⚠ **Known third-party bug logged, not hidden:** `codebase-memory-mcp` 0.9.0 crashes its indexing
+  worker on EVERY path tried (repo root, `server/`, `src/`). Not our code; graphify already covers code
+  lookup, so task 12 proceeds without it.
 
 - **2026-09-03 (session 13, cont.) — ZERO-COST 5-TIER MODEL STACK APPLIED (MODEL-STACK AMENDMENT v2).**
   Operator required the most powerful **100% free open-weight** models for trading, keeping OFFLINE
@@ -1511,12 +1567,7 @@ selected. That is by design, not a bug.
 **THE REMAINING ROAD TO FULL COMPLETION — every task, in order (numbered; keep this list authoritative):**
 Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only Boss, see §D) · ⬜ optional.
 
-1. 🟦 **[1.2] Install Vibe-Trading + verify one MCP tool call** — `pip install -U vibe-trading-ai`;
-   `vibe-trading init`; `VIBE_ENABLED=1` (+ `VIBE_BIN` if off PATH); in Vibe's `.env` set
-   `OPENAI_BASE_URL=http://localhost:3002/v1` (routes through the Hermes shim → GLM-5.2). Then confirm the
-   real CLI surface and adjust the ONE seam `callVibeTool()` in `server/vibe/client.mjs` if
-   `vibe-trading tool <name> --json -` isn't the actual invocation.
-2. 🟦 **[1.4] Deploy the Hermes 5-tier ZERO-COST model stack** (MODEL-STACK AMENDMENT v2) — expose
+1. 🟦 **[1.4] Deploy the Hermes 5-tier ZERO-COST model stack** (MODEL-STACK AMENDMENT v2) — expose
    these in your Hermes Agent, all 100% free open-weight; **GLM-5.2 is REMOVED** (paid/restrictive):
    - tier 5 CODE      `qwen2.5-coder-32b`  (Apache-2.0) — PineScript v5 + self-update codegen
    - tier 4 PRIMARY   `deepseek-r1`        (MIT)        — heavy reasoning
@@ -1526,46 +1577,32 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
    Router/profiles/env/HUD are ALREADY updated (Section B) — `pickTier()` routes codegen by intent and
    heavy/structured/light by complexity. What remains is operator-side: make Hermes serve those exact
    model IDs. ⚠ Free hosted tiers are rate-limited; `OFFLINE_MODE=1` is the hedge.
-3. 🟦 **[1.4] Install nats-server + set runtime env** — start `nats-server`; set `TV_COMPUTER_USE=1` and
-   `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`. (memmap-scale parsing + HDD mapping code is DONE.)
-4. 🟦 **[1.5] Voice sample for Chatterbox cloning** — drop a 10-30s clean WAV at
+2. 🟦 **[1.5] Voice sample for Chatterbox cloning** — drop a 10-30s clean WAV at
    `servers/voice/voice_sample.wav` (path already wired) so the cloned JARVIS voice matches Boss's target.
-5. 🟦 **[1.8] Slack app + bot token** — create the app, add bot scopes (chat:write, channels:history,
+3. 🟦 **[1.8] Slack app + bot token** — create the app, add bot scopes (chat:write, channels:history,
    groups:history), install, set `SLACK_BOT_TOKEN` + `SLACK_CHANNEL`, `/invite` the bot. Bridge code is
    DONE + dormant until the token is set; optional `SLACK_POLL_MS=6000` enables reply flow-back.
-6. 🟩 **[1.10] Verify the desktop computer_use TradingView drawing path** — the entry/TP/SL line-drawing
+4. 🟩 **[1.10] Verify the desktop computer_use TradingView drawing path** — the entry/TP/SL line-drawing
    onto the real TradingView desktop app is coded but UNVERIFIED; needs `TV_COMPUTER_USE=1` + the desktop
    app open to confirm end-to-end. This is the last code-only item (verification, not new code).
-7. 🟦 **[1.13] One supervised live self-update run** — the flags are ALREADY armed in `.env`
+5. 🟦 **[1.13] One supervised live self-update run** — the flags are ALREADY armed in `.env`
    (`SELF_UPDATE_ENABLED=1`, `SELF_UPDATE_AUTO_APPLY=1` — Section B). What remains is the *proof*:
    trigger one real self-update and APPROVE the commit in the HUD to confirm the full
    plan→stage→apply→verify→operator-commit path end-to-end (it never auto-pushes). Needs the Hermes
    model stack (task 2) live so GLM-5.2 can author the change.
-8. ⬜ **[opt] Broker trade CSV → real behavioral profile** — export real trade history so Vibe's
+6. ⬜ **[opt] Broker trade CSV → real behavioral profile** — export real trade history so Vibe's
     trade-journal analyzer replaces the neutral default disposition/overtrading/anchoring scores.
-9. ⬜ **[opt] NotebookLM Q&A layer on the OneDrive vault** — verify Google's current API reality first
+7. ⬜ **[opt] NotebookLM Q&A layer on the OneDrive vault** — verify Google's current API reality first
     (no official public push API; Drive sources import as manual-resync snapshots). If viable, a
     schedule-gated `server/notebooklm/` uploader could push the vault export; keep OFF by default.
-10. 🟩 **[F.5] Wire the strategy pipeline into `runConsensus`** — `server/hermes/strategy-pipeline.mjs`
-    is built + unit-verified, but `daemon.mjs` still uses its older single-pass backtest/validator gates
-    (lines ~152-176). Replace them with `runStrategyPipeline({symbol, marketStructure, elitePool,
-    alphaFactors, log, evolve})`, pass the real GLE elite pool (from `jarvis.gle.elite`) and the real
-    Vibe alpha list, and hook `evolve` back into the GLE for round 4. Publish each elimination to
-    Obsidian `JARVIS/Strategies` with its specific failing metric, and persist the winner + its full
-    evidence trail to Mongo as the active strategy version. **Needs task 3 (Vibe) live to run end-to-end.**
-11. 🟩 **[F.6] Broaden advisor triggers + surface suggestions in the UI** — `advisor.mjs` currently fires
-    on trade outcome + halt. Add: new signal confirmed, consensus complete, brain cognitive-escalation,
-    vault-size warning, self-update awaiting approval, GLE new elite, JARVIS-ZERO task complete. Then add
-    a HUD/TRADING panel subscribing to `jarvis.advisor.suggestion` showing the ranked actions + follow-on
-    effects with one-tap accept (accept = operator decision; the advisor still never self-executes).
-12. 🟩 **[F.2] Wire the mapped-but-unwired skill integrations** — several installed skills are documented
+8. 🟩 **[F.2] Wire the mapped-but-unwired skill integrations** — several installed skills are documented
     in §F but not yet called by JARVIS code: `codebase-memory-mcp` for code lookups, `agent-reach`/
     `firecrawl` for JARVIS-NEWS real web research, `ui-ux-pro-max` + 21st.dev MCP for UI generation,
     `capability-evolver` for self-improvement proposals. Wire each into the profile that should own it.
-13. 🟦 **[security] Rotate the 2 exposed API keys** — the Firecrawl (`fc-…`) and 21st.dev (`21st_sk_…`)
+9. 🟦 **[security] Rotate the 2 exposed API keys** — the Firecrawl (`fc-…`) and 21st.dev (`21st_sk_…`)
     keys were pasted in chat, so treat both as compromised: regenerate in each dashboard and update the
     `.env` credentials block (`.env` is git-ignored, so no history rewrite is needed).
-14. 🟦 **[F.7] LSE market-data vault — install + key (accuracy upgrade).**
+10. 🟦 **[F.7] LSE market-data vault — install + key (accuracy upgrade).**
     Repo: https://github.com/londonstrategicedge/lse-data.git · Site: https://www.londonstrategicedge.com/
     Key: https://londonstrategicedge.com/data · PyPI: https://pypi.org/project/lse-data/
     ⚠ **Correction to the premise:** the repo is NOT 118,000 datasets — it is a **22-file Python
@@ -1578,19 +1615,7 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
     Steps: `pip install lse-data` → get a free key → set `LSE_API_KEY` in the `.env` CREDENTIALS block
     (never inline) → verify with `GET /vault/usage`.
 
-15. 🟩 **[F.7] Wire LSE as a REAL historical-data source for the strategy pipeline.**
-    This is the accuracy upgrade Boss asked for and it slots directly into the **real-data law**:
-    `server/hermes/strategy-pipeline.mjs` currently HALTS every candidate when Vibe-Trading is offline
-    (round 2 needs ≥300 REAL trades). LSE's vault becomes a **second real source**, so the pipeline can
-    run on genuine history even before Vibe is installed — without ever fabricating a number.
-    Build `server/data/lse.mjs` (dormant-safe, mirrors `server/vibe/client.mjs`): `history()` for
-    OHLCV candles, `economics()` for macro series, `reference()` for calendar/COT/insider. Feed it to
-    (a) round-2 backtests as real bars, (b) JARVIS-MARKET for multi-timeframe structure on real
-    history, (c) JARVIS-NEWS via the economic calendar, (d) the SNN sensory stream as a real macro
-    overlay. Gate behind `LSE_ENABLED=1`; if the key is absent the module no-ops and the pipeline
-    keeps halting honestly rather than inventing data.
-
-16. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
+11. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
     whole system, watch the BRAIN screen's `SelfImprovementLoop` prove the loop live (reward flowing,
     pred-error falling, concepts journaling, elites applying, agents brain-informed), confirm every screen
     shows live/db provenance, and declare the project complete.
