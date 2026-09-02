@@ -1,0 +1,79 @@
+{
+  "5": {
+    "symbol": "OANDA:XAUUSD",
+    "close": 4385.34,
+    "open": 4386.19,
+    "high": 4386.405,
+    "low": 4384.055,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0,
+    "nTables": 0
+  },
+  "15": {
+    "symbol": "OANDA:XAUUSD",
+    "close": 4385.02,
+    "open": 4386.19,
+    "high": 4386.405,
+    "low": 4384.055,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0,
+    "nTables": 0
+  },
+  "60": {
+    "symbol": "OANDA:XAUUSD",
+    "close": 4384.915,
+    "open": 4386.19,
+    "high": 4386.405,
+    "low": 4384.055,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0,
+    "nTables": 0
+  },
+  "240": {
+    "symbol": "OANDA:XAUUSD",
+    "close": 4384.85,
+    "open": 4368.405,
+    "high": 4391.67,
+    "low": 4364.735,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0,
+    "nTables": 0
+  },
+  "1M": {
+    "symbol": "OANDA:XAUUSD",
+    "close": 4385.34,
+    "open": 4454.255,
+    "high": 4461.7,
+    "low": 4282.625,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0,
+    "nTables": 0
+  },
+  "1W": {
+    "symbol": "OANDA:XAUUSD",
+    "close": 4385.21,
+    "open": 4445.72,
+    "high": 4472.165,
+    "low": 4282.625,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0,
+    "nTables": 0
+  },
+  "1D": {
+    "symbol": "OANDA:XAUUSD",
+    "close": 4384.99,
+    "open": 4445.72,
+    "high": 4472.165,
+    "low": 4282.625,
+    "nLines": 0,
+    "nLabels": 0,
+    "nBoxes": 0,
+    "nTables": 0
+  }
+}

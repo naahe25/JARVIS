@@ -1,465 +1,93 @@
-FAIL xau_001 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:D S\"... is not valid JSON"
-}
-
-FAIL xau_002 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:D S\"... is not valid JSON"
-}
-
-FAIL xau_003 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:D R\"... is not valid JSON"
-}
-
-FAIL xau_004 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:D S\"... is not valid JSON"
-}
-
-FAIL xau_005 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:D S\"... is not valid JSON"
-}
-
-FAIL xau_006 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:D R\"... is not valid JSON"
-}
-
-FAIL xau_007 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:H4 \"... is not valid JSON"
-}
-
-FAIL xau_008 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:H4 \"... is not valid JSON"
-}
-
-FAIL xau_009 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:H4 \"... is not valid JSON"
-}
-
-FAIL xau_010 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:H4 \"... is not valid JSON"
-}
-
-FAIL xau_011 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:H4 \"... is not valid JSON"
-}
-
-FAIL xau_012 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:H4 \"... is not valid JSON"
-}
-
-FAIL xau_013 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:H1 \"... is not valid JSON"
-}
-
-FAIL xau_014 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:H1 \"... is not valid JSON"
-}
-
-FAIL xau_015 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:H1 \"... is not valid JSON"
-}
-
-FAIL xau_016 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:H1 \"... is not valid JSON"
-}
-
-FAIL xau_017 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:H1 \"... is not valid JSON"
-}
-
-FAIL xau_018 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:H1 \"... is not valid JSON"
-}
-
-FAIL xau_019 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQH\"... is not valid JSON"
-}
-
-FAIL xau_020 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQL\"... is not valid JSON"
-}
-
-FAIL xau_021 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQL\"... is not valid JSON"
-}
-
-FAIL xau_022 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQL\"... is not valid JSON"
-}
-
-FAIL xau_023 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQL\"... is not valid JSON"
-}
-
-FAIL xau_024 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQL\"... is not valid JSON"
-}
-
-FAIL xau_025 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:PDH\"... is not valid JSON"
-}
-
-FAIL xau_026 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:PDL\"... is not valid JSON"
-}
-
-FAIL xau_027 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:PWH\"... is not valid JSON"
-}
-
-FAIL xau_028 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:PWL\"... is not valid JSON"
-}
-
-FAIL xau_029 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQH\"... is not valid JSON"
-}
-
-FAIL xau_030 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQH\"... is not valid JSON"
-}
-
-FAIL xau_031 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQH\"... is not valid JSON"
-}
-
-FAIL xau_032 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQH\"... is not valid JSON"
-}
-
-FAIL xau_033 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQH\"... is not valid JSON"
-}
-
-FAIL xau_034 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQL\"... is not valid JSON"
-}
-
-FAIL xau_035 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQL\"... is not valid JSON"
-}
-
-FAIL xau_036 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQL\"... is not valid JSON"
-}
-
-FAIL xau_037 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQL\"... is not valid JSON"
-}
-
-FAIL xau_038 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:EQL\"... is not valid JSON"
-}
-
-FAIL xau_039 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:PDH\"... is not valid JSON"
-}
-
-FAIL xau_040 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:PDL\"... is not valid JSON"
-}
-
-FAIL xau_041 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:PWH\"... is not valid JSON"
-}
-
-FAIL xau_042 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:PWL\"... is not valid JSON"
-}
-
-FAIL xau_043 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Bul\"... is not valid JSON"
-}
-
-FAIL xau_044 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Bul\"... is not valid JSON"
-}
-
-FAIL xau_045 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Bea\"... is not valid JSON"
-}
-
-FAIL xau_046 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Bea\"... is not valid JSON"
-}
-
-FAIL xau_047 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Bul\"... is not valid JSON"
-}
-
-FAIL xau_048 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Bul\"... is not valid JSON"
-}
-
-FAIL xau_049 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Bea\"... is not valid JSON"
-}
-
-FAIL xau_050 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Bea\"... is not valid JSON"
-}
-
-FAIL xau_051 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Bul\"... is not valid JSON"
-}
-
-FAIL xau_052 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Bul\"... is not valid JSON"
-}
-
-FAIL xau_053 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Bea\"... is not valid JSON"
-}
-
-FAIL xau_054 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Bea\"... is not valid JSON"
-}
-
-FAIL xau_055 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Dem\"... is not valid JSON"
-}
-
-FAIL xau_056 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Dem\"... is not valid JSON"
-}
-
-FAIL xau_057 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Sup\"... is not valid JSON"
-}
-
-FAIL xau_058 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Sup\"... is not valid JSON"
-}
-
-FAIL xau_059 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Dem\"... is not valid JSON"
-}
-
-FAIL xau_060 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Dem\"... is not valid JSON"
-}
-
-FAIL xau_061 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Sup\"... is not valid JSON"
-}
-
-FAIL xau_062 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Sup\"... is not valid JSON"
-}
-
-FAIL xau_063 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Dem\"... is not valid JSON"
-}
-
-FAIL xau_064 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Dem\"... is not valid JSON"
-}
-
-FAIL xau_065 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Sup\"... is not valid JSON"
-}
-
-FAIL xau_066 rectangle: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:Sup\"... is not valid JSON"
-}
-
-FAIL xau_067 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:D P\"... is not valid JSON"
-}
-
-FAIL xau_068 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:D V\"... is not valid JSON"
-}
-
-FAIL xau_069 horizontal_line: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:D V\"... is not valid JSON"
-}
-
-FAIL xau_070 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SH \"... is not valid JSON"
-}
-
-FAIL xau_071 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SH \"... is not valid JSON"
-}
-
-FAIL xau_072 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SH \"... is not valid JSON"
-}
-
-FAIL xau_073 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SH \"... is not valid JSON"
-}
-
-FAIL xau_074 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SH \"... is not valid JSON"
-}
-
-FAIL xau_075 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SH \"... is not valid JSON"
-}
-
-FAIL xau_076 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SL \"... is not valid JSON"
-}
-
-FAIL xau_077 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SL \"... is not valid JSON"
-}
-
-FAIL xau_078 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SL \"... is not valid JSON"
-}
-
-FAIL xau_079 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SL \"... is not valid JSON"
-}
-
-FAIL xau_080 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SL \"... is not valid JSON"
-}
-
-FAIL xau_081 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SL \"... is not valid JSON"
-}
-
-FAIL xau_082 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SH \"... is not valid JSON"
-}
-
-FAIL xau_083 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SH \"... is not valid JSON"
-}
-
-FAIL xau_084 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SH \"... is not valid JSON"
-}
-
-FAIL xau_085 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SH \"... is not valid JSON"
-}
-
-FAIL xau_086 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SH \"... is not valid JSON"
-}
-
-FAIL xau_087 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SH \"... is not valid JSON"
-}
-
-FAIL xau_088 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SL \"... is not valid JSON"
-}
-
-FAIL xau_089 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SL \"... is not valid JSON"
-}
-
-FAIL xau_090 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SL \"... is not valid JSON"
-}
-
-FAIL xau_091 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SL \"... is not valid JSON"
-}
-
-FAIL xau_092 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SL \"... is not valid JSON"
-}
-
-FAIL xau_093 text: {
-  "success": false,
-  "error": "Unexpected token ''', \"'{text:SL \"... is not valid JSON"
-}
-
+OK   xau_001 horizontal_line
+OK   xau_002 horizontal_line
+OK   xau_003 horizontal_line
+OK   xau_004 horizontal_line
+OK   xau_005 horizontal_line
+OK   xau_006 horizontal_line
+OK   xau_007 horizontal_line
+OK   xau_008 horizontal_line
+OK   xau_009 horizontal_line
+OK   xau_010 horizontal_line
+OK   xau_011 horizontal_line
+OK   xau_012 horizontal_line
+OK   xau_013 horizontal_line
+OK   xau_014 horizontal_line
+OK   xau_015 horizontal_line
+OK   xau_016 horizontal_line
+OK   xau_017 horizontal_line
+OK   xau_018 horizontal_line
+OK   xau_019 horizontal_line
+OK   xau_020 horizontal_line
+OK   xau_021 horizontal_line
+OK   xau_022 horizontal_line
+OK   xau_023 horizontal_line
+OK   xau_024 horizontal_line
+OK   xau_025 horizontal_line
+OK   xau_026 horizontal_line
+OK   xau_027 horizontal_line
+OK   xau_028 horizontal_line
+OK   xau_029 horizontal_line
+OK   xau_030 horizontal_line
+OK   xau_031 horizontal_line
+OK   xau_032 horizontal_line
+OK   xau_033 horizontal_line
+OK   xau_034 horizontal_line
+OK   xau_035 horizontal_line
+OK   xau_036 horizontal_line
+OK   xau_037 horizontal_line
+OK   xau_038 horizontal_line
+OK   xau_039 horizontal_line
+OK   xau_040 horizontal_line
+OK   xau_041 horizontal_line
+OK   xau_042 horizontal_line
+OK   xau_043 rectangle
+OK   xau_044 rectangle
+OK   xau_045 rectangle
+OK   xau_046 rectangle
+OK   xau_047 rectangle
+OK   xau_048 rectangle
+OK   xau_049 rectangle
+OK   xau_050 rectangle
+OK   xau_051 rectangle
+OK   xau_052 rectangle
+OK   xau_053 rectangle
+OK   xau_054 rectangle
+OK   xau_055 rectangle
+OK   xau_056 rectangle
+OK   xau_057 rectangle
+OK   xau_058 rectangle
+OK   xau_059 rectangle
+OK   xau_060 rectangle
+OK   xau_061 rectangle
+OK   xau_062 rectangle
+OK   xau_063 rectangle
+OK   xau_064 rectangle
+OK   xau_065 rectangle
+OK   xau_066 rectangle
+OK   xau_067 horizontal_line
+OK   xau_068 horizontal_line
+OK   xau_069 horizontal_line
+OK   xau_070 text
+OK   xau_071 text
+OK   xau_072 text
+OK   xau_073 text
+OK   xau_074 text
+OK   xau_075 text
+OK   xau_076 text
+OK   xau_077 text
+OK   xau_078 text
+OK   xau_079 text
+OK   xau_080 text
+OK   xau_081 text
+OK   xau_082 text
+OK   xau_083 text
+OK   xau_084 text
+OK   xau_085 text
+OK   xau_086 text
+OK   xau_087 text
+OK   xau_088 text
+OK   xau_089 text
+OK   xau_090 text
+OK   xau_091 text
+OK   xau_092 text
+OK   xau_093 text
