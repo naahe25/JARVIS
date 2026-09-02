@@ -28,7 +28,7 @@ after any "✅ Checkpoint" and the system will work at that level; later section
 6. [Part E — First launch (the dashboard)](#part-e--first-launch-the-dashboard)
 7. [Part F — MongoDB Atlas (cloud database)](#part-f--mongodb-atlas-cloud-database)
 8. [Part G — Obsidian + Graphify (knowledge graph + long-term memory)](#part-g--obsidian--graphify-knowledge-graph--long-term-memory)
-9. [Part H — Hermes Agent + the 3 AI models](#part-h--hermes-agent--the-3-ai-models)
+9. [Part H — Hermes Agent + the 5 free AI models](#part-h--hermes-agent--the-5-free-ai-models)
 10. [Part I — NATS message bus](#part-i--nats-message-bus)
 11. [Part J — Voice (Chatterbox + Whisper)](#part-j--voice-chatterbox--whisper)
 12. [Part K — Vibe-Trading research engine](#part-k--vibe-trading-research-engine)
@@ -52,7 +52,7 @@ simulation and lights up more features as you add each piece.
 | **The dashboard** (React 3D UI) | The cinematic control room you look at | ✅ Yes |
 | **The bus** (Node) | The "group chat" all parts use to talk | ✅ Yes (auto-starts) |
 | **The brain** (Python) | A simulated biological neural network that learns | Recommended |
-| **Hermes Agent** | The AI that actually thinks/answers (runs 3 models) | For real AI replies |
+| **Hermes Agent** | The AI that actually thinks/answers (5-tier free model stack) | For real AI replies |
 | **MongoDB Atlas** | Free cloud database that never sleeps | For saving data |
 | **Obsidian + Graphify** | JARVIS's long-term memory + codebase knowledge graph (token-cost cut) | Recommended |
 | **Vibe-Trading** | Backtests, 452 alpha factors, journal analysis | For real research |
@@ -82,7 +82,7 @@ its real memory lives in its own synaptic weights and HDD checkpoints, and it ru
 improves fully on its own even if the vault is deleted. Obsidian's only role for the brain is an
 **optional one-way export journal** — persistent concepts the brain discovers get written out as
 notes so *you* can read what it learned; nothing from the vault is ever fed back in, and no brain
-function depends on the vault. Hermes GLM-5.2 is the brain's slow deliberate reasoning partner — the
+function depends on the vault. The cloud LLM tier is the brain's slow deliberate reasoning partner — the
 "emerging" intelligence is the **fusion of the fast SNN and the LLM through a closed loop.**
 
 **Honest status (audited session 11, then wired):** the SNN simulation is **real and complete — not a
@@ -545,40 +545,59 @@ Both start automatically with `node start.mjs` (optional services — they never
 
 ---
 
-## Part H — Hermes Agent + the 3 AI models
+## Part H — Hermes Agent + the 5 free AI models
 
-**Hermes Agent** is the only "brain" that reasons/answers. The three cloud tiers are reached by
-Hermes through their providers; the offline tier runs locally via **Ollama** (Hermes manages it —
-you never call Ollama directly). JARVIS only **names** the models; your Hermes Agent must have the
-matching providers configured. It runs a **4-tier stack**:
+**Hermes Agent** is the only "brain" that reasons/answers. JARVIS only **names** models; Hermes
+reaches the providers. It runs a **5-tier ZERO-COST stack** — every cloud tier is a genuinely free
+model on **OpenRouter**, and the offline tier runs locally via **Ollama**.
+
+> ⚠️ **Verified the hard way (session 14).** Do NOT use `opencode-zen` — every model on it
+> (`gpt-5.6-luna/terra/sol`, `claude-haiku-4-5`, `gemini-3.8-flash`, `gpt-5-nano`) returns
+> **"No payment method"**. `gpt-5.6-luna` on OpenAI is real but needs credits. These tiers were chosen
+> by **benchmarking free models on an actual XAUUSD trading task**, not by reputation — several
+> well-named candidates (`cohere/north-mini-code`, `inclusionai/ling-3.0-flash-fin`) passed a trivial
+> "say OK" but **errored on real work**.
 
 | Tier | Model | Where it runs | RAM |
 |---|---|---|---|
-| PRIMARY · heavy reasoning | **GLM-5.2** | Cloud (via Hermes) | 0 local |
-| SECONDARY · structured/tool (free) | **DeepSeek v4 Flash** (provider `opencode-zen`) | Cloud (via Hermes) | 0 local |
-| TERTIARY · fast/light | **gpt-5.6-terra** (provider `openai-codex`) | Cloud (via Hermes) | 0 local |
-| OFFLINE · no-internet fallback | **Ornith 1.0 (9B)** (Q4_K_M) | Local CPU (Ollama) | ≤6GB |
+| CODE · PineScript + self-update | **`minimax/minimax-m3:free`** | Cloud (OpenRouter) | 0 local |
+| PRIMARY · heavy reasoning | **`minimax/minimax-m3:free`** | Cloud (OpenRouter) | 0 local |
+| SECONDARY · structured/tool | **`nvidia/nemotron-3-ultra-550b-a55b:free`** (550B) | Cloud (OpenRouter) | 0 local |
+| TERTIARY · fast/light | **`minimax/minimax-m2.7:free`** | Cloud (OpenRouter) | 0 local |
+| OFFLINE · no-internet fallback | **`qwen2.5:7b-instruct`** (Q4, 4.7GB) | Local CPU (Ollama) | ≤6GB |
 
-1. Install **Hermes Agent** (follow its own docs/installer). Verify: `hermes status`.
-2. Configure the cloud providers inside Hermes and pull the offline model:
+1. Install **Hermes Agent** (its own installer). Verify: `hermes status`.
+2. Point Hermes at OpenRouter and pull the offline model:
    ```
-   hermes deploy glm-5.2:cloud
-   # configure the opencode-zen provider (deepseek-v4-flash) + openai-codex provider (gpt-5.6-terra) in Hermes
-   ollama pull ornith-1.0:9b
+   # ~/AppData/Local/hermes/config.yaml  →  model block:
+   #   default:  minimax/minimax-m3:free
+   #   provider: openrouter
+   #   base_url: https://openrouter.ai/api/v1
+   ollama pull qwen2.5:7b-instruct
    ```
-3. In `.env`, point JARVIS at your models (leave `HERMES_MODEL` blank to use Hermes's own default):
+   You need an **OpenRouter API key** (free tier) in Hermes's `.env` as `OPENROUTER_API_KEY`.
+3. In `.env`, point JARVIS at the same models:
    ```
    HERMES_MODEL=
-   MODEL_PRIMARY=glm-5.2:cloud
-   MODEL_SECONDARY=deepseek-v4-flash
-   PROVIDER_SECONDARY=opencode-zen
-   MODEL_TERTIARY=gpt-5.6-terra
-   PROVIDER_TERTIARY=openai-codex
-   MODEL_OFFLINE=ornith-1.0:9b
+   MODEL_CODE=minimax/minimax-m3:free
+   MODEL_PRIMARY=minimax/minimax-m3:free
+   MODEL_SECONDARY=nvidia/nemotron-3-ultra-550b-a55b:free
+   MODEL_TERTIARY=minimax/minimax-m2.7:free
+   MODEL_OFFLINE=qwen2.5:7b-instruct
+   PROVIDER_CODE=openrouter
+   PROVIDER_PRIMARY=openrouter
+   PROVIDER_SECONDARY=openrouter
+   PROVIDER_TERTIARY=openrouter
+   OFFLINE_MODE=0
    ```
-   > On **16GB RAM**, `ornith-1.0:9b` (Q4 ≈5.5–6GB) fits comfortably alongside the biological brain
-   > and GLE, and is strong enough to drive every profile on its own when `OFFLINE_MODE=1`. Swap to a
-   > smaller local model (`qwen2.5:7b` / `llama3.1:8b`) via `MODEL_OFFLINE` if RAM is tight.
+   > **Why hosted for the heavy tiers?** Of 16GB, Windows (~3.5GB) + Vega 7 UMA + the JARVIS runtime +
+   > the 115.6K-neuron SNN + the GLE leave only **~5.5-7GB** for weights — exactly one 9B-class Q4
+   > build. So the big models run free in the cloud at **0 local RAM**, and `qwen2.5:7b-instruct`
+   > (4.7GB) is the local fallback. `OFFLINE_MODE=1` pins everything local.
+   > **Expect a quality gap offline:** on the same XAUUSD+FOMC prompt the cloud tier answered
+   > *"Skip — don't trade pre-FOMC"* (it noticed the EMAs were flat) while the 7B said *"Trade."*
+   > Offline is directionally useful, not risk-disciplined.
+
 4. (Optional) create matching profiles so each agent keeps isolated memory:
    `hermes profile create JARVIS-MARKET` … (else all use your default profile).
 
