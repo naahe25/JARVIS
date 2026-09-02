@@ -9,7 +9,10 @@
 //   Tier 4 PRIMARY   DeepSeek-R1        MIT, hosted free         — heavy reasoning
 //   Tier 3 SECONDARY gpt-oss-120b       Apache-2.0, hosted free  — structured/tool calls
 //   Tier 2 TERTIARY  gpt-5.6-terra      provider: openai-codex   — fast/light cloud
-//   Tier 1 OFFLINE   Ornith 1.0 (9B)    local Ollama (no net)    — full offline fallback
+//   Tier 1 OFFLINE   Qwen2.5 7B-instr   local Ollama (no net)    — full offline fallback
+//     (ornith-1.0:9b from the directive does NOT exist in the Ollama registry — verified
+//      session 14: 'pull model manifest: file does not exist'. Qwen2.5 7B is Apache-2.0,
+//      real, and its Q4 build ~4.7GB fits the ~5.5-7GB free-RAM budget.)
 //
 // ZERO-COST MANDATE (operator directive, session 13): every cloud tier must be a
 // 100% free open-weight model with a permissive licence. GLM-5.2 was REMOVED for
@@ -41,8 +44,8 @@ export const TIERS = {
        model: process.env.MODEL_SECONDARY || process.env.MODEL_HERMES || 'gpt-oss-120b' },
   2: { name: 'tertiary',  label: 'gpt-5.6-terra',     provider: process.env.PROVIDER_TERTIARY  || 'openai-codex',
        model: process.env.MODEL_TERTIARY  || process.env.MODEL_GEMMA  || 'gpt-5.6-terra' },
-  1: { name: 'offline',   label: 'Ornith 1.0 (9B)',   provider: 'ollama-local', offline: true,
-       model: process.env.MODEL_OFFLINE   || 'ornith-1.0:9b' },
+  1: { name: 'offline',   label: 'Qwen2.5 7B (offline)',   provider: 'ollama-local', offline: true,
+       model: process.env.MODEL_OFFLINE   || 'qwen2.5:7b-instruct' },
 }
 
 // True when the operator has forced offline mode (no internet). When set, every
