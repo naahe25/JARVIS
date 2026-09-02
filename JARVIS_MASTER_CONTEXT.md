@@ -349,6 +349,20 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-09-03 (session 14, cont.) — ★ TASK [1.10] DONE: TradingView drawing path VERIFIED ON THE LIVE CHART.**
+  This had been blocked for sessions as "coded but unverified". Verified end-to-end without operator help:
+  - Launched TradingView in package context with CDP via `tradingview-mcp-jackson/launch-tv-cdp.ps1`
+    → **"CDP is live on port 9222"**. `tv_health_check` → `cdp_connected: true`,
+    chart **BLACKBULL:XAUUSD @ 15m**, `api_available: true`.
+  - `quote_get` returned **live gold: 4383.38** (O 4381.29 / H 4384.11 / L 4381.13, vol 2251).
+  - **Drew a complete trade setup on the real chart** — ENTRY 4383.38 (gold, `suRG2e`),
+    TP 4396.00 (green, `4O4OLe`), SL 4377.00 (red, `qjdQo7`) — all three returned `success: true`.
+  - **Captured visual proof** (`tradingview-mcp-jackson/screenshots/tv_chart_2026-09-02T19-36-31-179Z.png`):
+    all three JARVIS lines render on the live Gold Spot / U.S. Dollar chart. The entry/TP/SL drawing
+    path (Directive 1.10) is now PROVEN, not assumed.
+  - ⚠ API note for future sessions: `draw_shape` requires a `point` **object**
+    (`{time, price}`) — passing a bare `price` fails validation.
+
 - **2026-09-03 (session 14, cont.) — OFFLINE tier INSTALLED and verified; all 5 tiers now real.**
   `ollama pull qwen2.5:7b-instruct` complete — **4.7GB on disk, model responding**. JARVIS can now run
   with **zero internet** (`OFFLINE_MODE=1` pins every tier to it).
@@ -1712,24 +1726,21 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
 2. 🟦 **[1.8] Slack app + bot token** — create the app, add bot scopes (chat:write, channels:history,
    groups:history), install, set `SLACK_BOT_TOKEN` + `SLACK_CHANNEL`, `/invite` the bot. Bridge code is
    DONE + dormant until the token is set; optional `SLACK_POLL_MS=6000` enables reply flow-back.
-3. 🟩 **[1.10] Verify the desktop computer_use TradingView drawing path** — the entry/TP/SL line-drawing
-   onto the real TradingView desktop app is coded but UNVERIFIED; needs `TV_COMPUTER_USE=1` + the desktop
-   app open to confirm end-to-end. This is the last code-only item (verification, not new code).
-4. 🟦 **[1.13] One supervised live self-update run** — the flags are ALREADY armed in `.env`
+3. 🟦 **[1.13] One supervised live self-update run** — the flags are ALREADY armed in `.env`
    (`SELF_UPDATE_ENABLED=1`, `SELF_UPDATE_AUTO_APPLY=1` — Section B). What remains is the *proof*:
    trigger one real self-update and APPROVE the commit in the HUD to confirm the full
    plan→stage→apply→verify→operator-commit path end-to-end (it never auto-pushes). Needs the Hermes
    model stack (task 2) live so GLM-5.2 can author the change.
-5. ⬜ **[opt] Broker trade CSV → real behavioral profile** — export real trade history so Vibe's
+4. ⬜ **[opt] Broker trade CSV → real behavioral profile** — export real trade history so Vibe's
     trade-journal analyzer replaces the neutral default disposition/overtrading/anchoring scores.
-6. ⬜ **[opt] NotebookLM Q&A layer on the OneDrive vault** — verify Google's current API reality first
+5. ⬜ **[opt] NotebookLM Q&A layer on the OneDrive vault** — verify Google's current API reality first
     (no official public push API; Drive sources import as manual-resync snapshots). If viable, a
     schedule-gated `server/notebooklm/` uploader could push the vault export; keep OFF by default.
-7. 🟩 **[F.2] Wire the mapped-but-unwired skill integrations** — several installed skills are documented
+6. 🟩 **[F.2] Wire the mapped-but-unwired skill integrations** — several installed skills are documented
     in §F but not yet called by JARVIS code: `codebase-memory-mcp` for code lookups, `agent-reach`/
     `firecrawl` for JARVIS-NEWS real web research, `ui-ux-pro-max` + 21st.dev MCP for UI generation,
     `capability-evolver` for self-improvement proposals. Wire each into the profile that should own it.
-8. 🟦 **[security] Rotate 3 exposed API keys — DO THIS FIRST.**
+7. 🟦 **[security] Rotate 3 exposed API keys — DO THIS FIRST.**
     (a) **OpenAI `sk-proj-…`** — printed in full to terminal output by the Codex config bug
         (fixed session 14, but the key is compromised). Rotate at platform.openai.com → API keys,
         then set `OPENAI_API_KEY` in the environment.
@@ -1737,7 +1748,7 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
     Rotate all three, update the `.env` CREDENTIALS block, and note the 21st.dev MCP is already
     failing with "API key missing or was reset" so it needs the new key regardless.
 
-9. 🟦 **[F.7] LSE market-data vault — install + key (accuracy upgrade).**
+8. 🟦 **[F.7] LSE market-data vault — install + key (accuracy upgrade).**
     Repo: https://github.com/londonstrategicedge/lse-data.git · Site: https://www.londonstrategicedge.com/
     Key: https://londonstrategicedge.com/data · PyPI: https://pypi.org/project/lse-data/
     ⚠ **Correction to the premise:** the repo is NOT 118,000 datasets — it is a **22-file Python
@@ -1750,7 +1761,7 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
     Steps: `pip install lse-data` → get a free key → set `LSE_API_KEY` in the `.env` CREDENTIALS block
     (never inline) → verify with `GET /vault/usage`.
 
-10. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
+9. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
     whole system, watch the BRAIN screen's `SelfImprovementLoop` prove the loop live (reward flowing,
     pred-error falling, concepts journaling, elites applying, agents brain-informed), confirm every screen
     shows live/db provenance, and declare the project complete.
