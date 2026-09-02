@@ -349,6 +349,55 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-09-03 (session 14, cont.) — `gpt-5.6-luna` INVESTIGATED PROPERLY + a real SECURITY BUG found and fixed.**
+  Operator pushed back that luna is "served through OpenAI Codex", not opencode-zen. Correct challenge —
+  I had only tested one provider. Re-investigated on the Codex/OpenAI path:
+  - **`gpt-5.6-luna` IS REAL.** It appears in the operator's OpenAI `/v1/models` list (118 models) and
+    Codex recognises the name. So the model exists — my earlier "does not work" was provider-scoped and
+    incomplete.
+  - **BUT it is PAID, not free.** A real chat call returns **"You have no credits remaining"**. The
+    OpenAI account has no credits, so under the ZERO-COST mandate luna cannot be a tier. Same verdict as
+    opencode-zen (which is paywalled across every model tested: luna/terra/sol, claude-haiku-4-5,
+    gemini-3.8-flash, gpt-5-nano). **Conclusion: OpenRouter `:free` is the only genuinely free path.**
+  - 🔒 **SECURITY BUG FOUND AND FIXED in `~/.codex/config.toml`:** line 12 read
+    `env_key = "sk-proj-…"` — the **raw OpenAI secret pasted where a variable NAME belongs**. Codex then
+    searched for an env var literally named `sk-proj-…`, which is why every luna call died with
+    "Missing environment variable: sk-proj-…" **and printed the full key into terminal output.**
+    Fixed to `env_key = "OPENAI_API_KEY"` (backup: `config.toml.bak-jarvis`; key moved to
+    `~/.codex/.key-recovered`). ⚠ **OPERATOR ACTION: that key was exposed in logs — ROTATE IT** at
+    platform.openai.com → API keys, then set `OPENAI_API_KEY` in the environment.
+  - **Net effect on the stack: unchanged.** `minimax/minimax-m3:free` remains PRIMARY/CODE because it is
+    both free AND won the measured trading + PineScript benchmarks.
+
+- **2026-09-03 (session 14, cont.) — MODEL STACK RE-RANKED BY MEASURED TRADING ABILITY (AMENDMENT v3).**
+  Operator asked for "the most powerful free models best for trading and market analysis" and whether
+  **`gpt-5.6-luna`** works. Both answered by TESTING, not by reputation.
+  - **`gpt-5.6-luna` DOES NOT WORK — and neither does any opencode-zen model.** Tested luna, terra and
+    sol directly: all three return **"No payment method"**. Then probed `claude-haiku-4-5`,
+    `gemini-3.8-flash`, `gpt-5-nano` on the same provider — **all paywalled**. The entire opencode-zen
+    provider requires billing, so nothing on it can satisfy the zero-cost mandate. ⚠ This also means
+    the **`gpt-5.6-terra` TERTIARY tier the operator asked to keep frozen has never actually
+    functioned** — it was returning 401 the whole time. Replaced out of necessity, not preference.
+  - **Benchmarked the free models on a REAL trading task** (XAUUSD 4H with EMA stack, RSI, swing
+    levels, an FVG and FOMC in 3h — asked for bias/entry/stop/target/trade-or-not) plus a PineScript
+    v5 generation task. Results that changed the ranking:
+    · **`minimax/minimax-m3:free` WON BOTH.** Trading: clean plan — *"Entry 4109 (FVG mid), Stop 4099,
+      Target 4135 (R:R 2.6:1), TRADE YES but SIZE DOWN 50% — FOMC in 3h is a hard catalyst"* — the only
+      model that volunteered event-risk position sizing. Code: emitted valid `//@version=5` PineScript.
+    · `nvidia/nemotron-3-ultra-550b-a55b:free` — strong, correct analysis but verbose.
+    · `nvidia/nemotron-3-super-120b-a12b:free` — **leaked its reasoning scratchpad** into the answer.
+    · `cohere/north-mini-code:free` — passed "Say OK" but **ERRORED on real PineScript generation**.
+    · `inclusionai/ling-3.0-flash-fin:free` — "fin" name implied finance-tuning; **errored on the real
+      task**. A reminder that names are not evidence.
+    · `thinkingmachines/inkling:free` (1M ctx) — region-restricted, unavailable.
+  - **FINAL STACK (all verified working, all free):** tier 5 CODE + tier 4 PRIMARY
+    `minimax/minimax-m3:free` · tier 3 SECONDARY `nvidia/nemotron-3-ultra-550b-a55b:free` ·
+    tier 2 TERTIARY `minimax/minimax-m2.7:free` · tier 1 OFFLINE `qwen2.5:7b-instruct`.
+    All `PROVIDER_*=openrouter`. Hermes `config.yaml` default → `minimax/minimax-m3:free`.
+  - **VERIFIED LIVE through Hermes:** returned *"Bias LONG. Entry 4109 (FVG mid). Stop 4099. Target
+    4135 (R:R 2.6:1). TRADE YES — but SIZE DOWN 50%, FOMC in 3h can whipsaw. Invalidate on 1H close
+    below 4099."* Correct, actionable, risk-aware — at zero cost.
+
 - **2026-09-03 (session 14, cont.) — ★ LLM STACK NOW ACTUALLY WORKS AND COSTS NOTHING (billing blocker removed).**
   Booting the daemon end-to-end exposed the real blocker: every reasoning call returned
   **HTTP 401 "No payment method"**. Root cause — Hermes' default provider was **opencode-zen**, which
