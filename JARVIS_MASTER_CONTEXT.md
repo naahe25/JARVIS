@@ -296,6 +296,26 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-09-03 (session 13) — LSE market-data vault ANALYSED + queued as a second REAL data source (Directive F.7).**
+  Boss supplied https://github.com/londonstrategicedge/lse-data.git (site https://www.londonstrategicedge.com/)
+  as "118,000+ financial datasets". **Verified the repo rather than trusting the description — and the
+  premise needed correcting:** it is a **22-file Python client library** (16 `.py`), not a dataset dump.
+  The 118k datasets live in LSE's hosted ClickHouse vault behind an API key; cloning gives zero data.
+  That is arguably better for us: we stream from a maintained tape instead of vendoring gigabytes into
+  a repo that already tripped GitHub's 50MB warning.
+  - **Real coverage** (from their README): US stocks to 2003, FX to 2009, crypto to 2017, options prints
+    to 2014, 14,000+ economics series (some 100+ yrs), 14 candle resolutions, live websocket, plus
+    reference sets (economic calendar, insider trades, dividends/splits, COT, financial statements, bond yields).
+  - **API surface** (`lse/vault.py`): `history()`, `economics()`, `datasets()`, `dataset()`,
+    `reference()`, `vault_meta()`; key via arg or `LSE_API_KEY` env.
+  - **Why it upgrades accuracy:** `strategy-pipeline.mjs` HALTS candidates without >=300 REAL trades, so
+    today no strategy can be selected until Vibe-Trading is installed. LSE becomes a **second real
+    source**, letting rounds 2-3 run on genuine history sooner - while preserving the real-data law
+    (if the key is absent the module no-ops and the pipeline keeps halting honestly).
+  - **Documented:** Section C tasks 14 (install + key, operator) and 15 (wire `server/data/lse.mjs`,
+    code) - list renumbered to a clean 1-16; Section F.1d records all four links + the corrected
+    description for fresh-PC rebuilds. No code written yet; analysis + documentation only this turn.
+
 - **2026-08-03 (session 12, cont.) — RULE 0 LIFECYCLE ENFORCEMENT: 2 finished tasks physically removed from Section C.**
   Boss caught a direct violation of the Rule 0 task-lifecycle addendum: **[1.1] MongoDB Atlas** and
   **[1.1] Obsidian Restricted-Mode click** were still listed in Section C as pending even though both were
@@ -1469,7 +1489,32 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
 13. 🟦 **[security] Rotate the 2 exposed API keys** — the Firecrawl (`fc-…`) and 21st.dev (`21st_sk_…`)
     keys were pasted in chat, so treat both as compromised: regenerate in each dashboard and update the
     `.env` credentials block (`.env` is git-ignored, so no history rewrite is needed).
-14. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
+14. 🟦 **[F.7] LSE market-data vault — install + key (accuracy upgrade).**
+    Repo: https://github.com/londonstrategicedge/lse-data.git · Site: https://www.londonstrategicedge.com/
+    Key: https://londonstrategicedge.com/data · PyPI: https://pypi.org/project/lse-data/
+    ⚠ **Correction to the premise:** the repo is NOT 118,000 datasets — it is a **22-file Python
+    client** (16 `.py`) for LSE's hosted ClickHouse "vault". The datasets live behind their API and
+    need a key; cloning the repo alone gives you no data. That is fine — arguably better, since we
+    stream from a maintained tape instead of vendoring gigabytes into git.
+    What it actually provides: US stocks to 2003, FX to 2009, crypto to 2017, options prints to 2014,
+    14,000+ economics series (some 100+ yrs), 14 candle resolutions, plus reference sets (economic
+    calendar, insider trades, dividends/splits, COT positioning, financial statements, bond yields).
+    Steps: `pip install lse-data` → get a free key → set `LSE_API_KEY` in the `.env` CREDENTIALS block
+    (never inline) → verify with `GET /vault/usage`.
+
+15. 🟩 **[F.7] Wire LSE as a REAL historical-data source for the strategy pipeline.**
+    This is the accuracy upgrade Boss asked for and it slots directly into the **real-data law**:
+    `server/hermes/strategy-pipeline.mjs` currently HALTS every candidate when Vibe-Trading is offline
+    (round 2 needs ≥300 REAL trades). LSE's vault becomes a **second real source**, so the pipeline can
+    run on genuine history even before Vibe is installed — without ever fabricating a number.
+    Build `server/data/lse.mjs` (dormant-safe, mirrors `server/vibe/client.mjs`): `history()` for
+    OHLCV candles, `economics()` for macro series, `reference()` for calendar/COT/insider. Feed it to
+    (a) round-2 backtests as real bars, (b) JARVIS-MARKET for multi-timeframe structure on real
+    history, (c) JARVIS-NEWS via the economic calendar, (d) the SNN sensory stream as a real macro
+    overlay. Gate behind `LSE_ENABLED=1`; if the key is absent the module no-ops and the pipeline
+    keeps halting honestly rather than inventing data.
+
+16. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
     whole system, watch the BRAIN screen's `SelfImprovementLoop` prove the loop live (reward flowing,
     pred-error falling, concepts journaling, elites applying, agents brain-informed), confirm every screen
     shows live/db provenance, and declare the project complete.
@@ -1776,6 +1821,30 @@ context a session/operator may want when picking one up):**
 - **npm:** motion ^12.43.0
 - **Agent Zero:** `server/agent-zero/` — 2,829 files, **no nested `.git`**, bridged as JARVIS-ZERO (F.2)
 - **ALL 23 numbered items above are INSTALLED ✅** and pushed in commit `e9dfff2`.
+
+### F.1d — Market-data sources (added session 13)
+
+| # | Source | Links | Install | Status |
+|---|---|---|---|---|
+| 24 | **LSE market-data vault** (`lse-data`) | repo https://github.com/londonstrategicedge/lse-data.git · site https://www.londonstrategicedge.com/ · key https://londonstrategicedge.com/data · PyPI https://pypi.org/project/lse-data/ | `pip install lse-data` then set `LSE_API_KEY` in the `.env` CREDENTIALS block | ⏳ pending (Section C task 14) |
+
+**What it is (verified by inspecting the repo, not the marketing copy):** a **22-file Python client**
+(16 `.py` modules: `client.py`, `vault.py`, `cli.py`, `tui.py`) for London Strategic Edge's hosted
+ClickHouse vault. It is **not** a repo containing 118,000 datasets — the data lives behind their API
+and requires a free key. Cloning the repo alone yields no data.
+
+**Coverage:** US stocks to 2003, FX to 2009, crypto to 2017, options prints to 2014, 14,000+ economics
+series (some 100+ years), 14 candle resolutions, live websocket ticks, plus reference sets (economic
+calendar, insider trades, dividends, splits, COT positioning, financial statements, company profiles,
+fundamentals, bond yields). Asset classes: stocks, FX, crypto, commodities, indices, ETFs, futures,
+options.
+
+**Why it matters for JARVIS:** the strategy pipeline's real-data law means round 2 HALTS every
+candidate without ≥300 REAL trades. LSE becomes a **second real source** alongside Vibe-Trading, so
+the pipeline can run on genuine history sooner — while still never fabricating a number.
+
+**Key API surface** (`lse/vault.py`): `history()` OHLCV · `economics()` macro series · `datasets()` ·
+`dataset(name)` · `reference()` · `vault_meta()`. Client reads `LSE_API_KEY` from env if not passed.
 
 ### F.2 — Unified JARVIS: how the new components are fused (Agent Zero DONE ✅, rest mapped)
 
