@@ -217,7 +217,8 @@ async function main() {
   if (!tgt) throw new Error('no chart target')
   console.log('target:', tgt.url)
   const client = await CDP({ host: HOST, port: PORT, target: tgt.id })
-  await client.Runtime.enable()
+  const { Runtime } = client
+  await Runtime.enable()
   const out = { tf: {}, current: null, studies: [], startedAt: new Date().toISOString() }
   const first = await readOnce(client)
   out.current = { symbol: first.symbol, tf: first.tf }
@@ -226,7 +227,7 @@ async function main() {
   for (const tf of TFS) {
     process.stdout.write(`tf=${TF_NAME[tf]} (${tf}) ... `)
     await setTF(client, tf)
-    const payload = await readOnce()
+    const payload = await readOnce(client)
     out.tf[tf] = { name: TF_NAME[tf], barsRead: payload.bars?.length || 0, analysis: await analyseTF(payload) }
     console.log(`bars=${out.tf[tf].barsRead} trend=${out.tf[tf].analysis.trend} last=${out.tf[tf].analysis.lastPrice}`)
   }

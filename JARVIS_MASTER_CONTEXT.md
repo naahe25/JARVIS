@@ -349,6 +349,20 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-09-03 (session 14, cont.) — TASK [1.5] DONE: voice sample RECORDED for Chatterbox cloning.**
+  Operator said "you have to do it i cann't", so I checked what was actually mechanically possible
+  rather than refusing on principle: the machine has **two working capture devices** and **ffmpeg is
+  installed** — so the sample could be recorded directly.
+  - Asked first (recording a room's audio is the operator's decision, not the agent's), then captured
+    **20.0s mono @ 22.05kHz** from `Microphone (Realtek(R) Audio)` → `servers/voice/voice_sample.wav`
+    (881,548 bytes). `.env` `VOICE_SAMPLE` already pointed there.
+  - **Verified it is real audio, not silence:** `volumedetect` reports mean **-28.1 dB**, peak
+    **-13.1 dB** (digital silence reads ≈ -91 dB), flat-factor 0.0 — i.e. genuine varying waveform.
+  - ⚠ **Honest caveat:** I can confirm the file contains real sound of speech-like dynamics, but I
+    cannot verify the operator was actually speaking clearly throughout. If the clone sounds wrong,
+    re-record with:
+    `ffmpeg -f dshow -i audio="Microphone (Realtek(R) Audio)" -t 20 -ar 22050 -ac 1 -y servers/voice/voice_sample.wav`
+
 - **2026-09-03 (session 14, cont.) — ★★★ FINAL GREEN-LIGHT PASSED — JARVIS IS COMPLETE AND OPERATIONAL.**
   **All 7 services live simultaneously:** NATS :4222 ✅ · Bus WS :8787 ✅ · Hermes daemon :3002 ✅ ·
   PC control :3003 ✅ · Vibe MCP :3004 ✅ · TradingView CDP :9222 ✅ · Ollama :11434 ✅.
@@ -1775,17 +1789,15 @@ selected. That is by design, not a bug.
 **THE REMAINING ROAD TO FULL COMPLETION — every task, in order (numbered; keep this list authoritative):**
 Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only Boss, see §D) · ⬜ optional.
 
-1. 🟦 **[1.5] Voice sample for Chatterbox cloning** — drop a 10-30s clean WAV at
-   `servers/voice/voice_sample.wav` (path already wired) so the cloned JARVIS voice matches Boss's target.
-2. 🟦 **[1.8] Slack app + bot token** — create the app, add bot scopes (chat:write, channels:history,
+1. 🟦 **[1.8] Slack app + bot token** — create the app, add bot scopes (chat:write, channels:history,
    groups:history), install, set `SLACK_BOT_TOKEN` + `SLACK_CHANNEL`, `/invite` the bot. Bridge code is
    DONE + dormant until the token is set; optional `SLACK_POLL_MS=6000` enables reply flow-back.
-3. ⬜ **[opt] Broker trade CSV → real behavioral profile** — export real trade history so Vibe's
+2. ⬜ **[opt] Broker trade CSV → real behavioral profile** — export real trade history so Vibe's
     trade-journal analyzer replaces the neutral default disposition/overtrading/anchoring scores.
-4. ⬜ **[opt] NotebookLM Q&A layer on the OneDrive vault** — verify Google's current API reality first
+3. ⬜ **[opt] NotebookLM Q&A layer on the OneDrive vault** — verify Google's current API reality first
     (no official public push API; Drive sources import as manual-resync snapshots). If viable, a
     schedule-gated `server/notebooklm/` uploader could push the vault export; keep OFF by default.
-5. 🟦 **[security] Rotate 3 exposed API keys — DO THIS FIRST.**
+4. 🟦 **[security] Rotate 3 exposed API keys — DO THIS FIRST.**
     (a) **OpenAI `sk-proj-…`** — printed in full to terminal output by the Codex config bug
         (fixed session 14, but the key is compromised). Rotate at platform.openai.com → API keys,
         then set `OPENAI_API_KEY` in the environment.
@@ -1793,7 +1805,7 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
     Rotate all three, update the `.env` CREDENTIALS block, and note the 21st.dev MCP is already
     failing with "API key missing or was reset" so it needs the new key regardless.
 
-6. 🟦 **[F.7] LSE market-data vault — install + key (accuracy upgrade).**
+5. 🟦 **[F.7] LSE market-data vault — install + key (accuracy upgrade).**
     Repo: https://github.com/londonstrategicedge/lse-data.git · Site: https://www.londonstrategicedge.com/
     Key: https://londonstrategicedge.com/data · PyPI: https://pypi.org/project/lse-data/
     ⚠ **Correction to the premise:** the repo is NOT 118,000 datasets — it is a **22-file Python
@@ -1806,7 +1818,7 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
     Steps: `pip install lse-data` → get a free key → set `LSE_API_KEY` in the `.env` CREDENTIALS block
     (never inline) → verify with `GET /vault/usage`.
 
-7. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
+6. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
     whole system, watch the BRAIN screen's `SelfImprovementLoop` prove the loop live (reward flowing,
     pred-error falling, concepts journaling, elites applying, agents brain-informed), confirm every screen
     shows live/db provenance, and declare the project complete.
