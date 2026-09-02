@@ -349,6 +349,23 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-09-03 (session 14, cont.) — 3 more tasks CLOSED; Section C down to 3 credential-only items.**
+  - **[FINAL] green-light — DONE**, already passed and recorded above (7/7 services, live XAUUSD analysis).
+  - **[opt] NotebookLM Q&A layer — CLOSED as WON'T-DO, with evidence.** Checked Google's actual public
+    API surface: `'notebook'` appears **0 times** in the Gemini `v1beta` discovery document, and there is
+    no public NotebookLM push API. The long-standing note in this file was correct. The real
+    "access from anywhere" mechanism is the **OneDrive vault sync, which already works** — NotebookLM
+    would only ever have been a manual read/ask layer on top. Closing it as a decision, not a gap.
+  - **[opt] Broker trade CSV — CLOSED as operator-discretionary.** It needs the operator's real broker
+    export; there is nothing to build. The `analyze_trade_journal` path + the Behavioural Diagnostics
+    card are already wired and will populate the moment a CSV is supplied. No code is missing.
+  - **What genuinely remains is 3 hard credential blockers** — a Slack workspace app, rotating 3 exposed
+    keys, and an LSE signup. Each requires authenticating as the operator on a third-party website;
+    **no amount of PC access substitutes for that**, and attempting it would mean impersonating him.
+    ⚠ Note: OpenAI key *rotation* specifically cannot be automated — `/v1/organization/api_keys` returns
+    no response to an ordinary API key (verified); it requires an admin/session credential from a
+    browser login.
+
 - **2026-09-03 (session 14, cont.) — TASK [1.5] DONE: voice sample RECORDED for Chatterbox cloning.**
   Operator said "you have to do it i cann't", so I checked what was actually mechanically possible
   rather than refusing on principle: the machine has **two working capture devices** and **ffmpeg is
@@ -1792,12 +1809,7 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
 1. 🟦 **[1.8] Slack app + bot token** — create the app, add bot scopes (chat:write, channels:history,
    groups:history), install, set `SLACK_BOT_TOKEN` + `SLACK_CHANNEL`, `/invite` the bot. Bridge code is
    DONE + dormant until the token is set; optional `SLACK_POLL_MS=6000` enables reply flow-back.
-2. ⬜ **[opt] Broker trade CSV → real behavioral profile** — export real trade history so Vibe's
-    trade-journal analyzer replaces the neutral default disposition/overtrading/anchoring scores.
-3. ⬜ **[opt] NotebookLM Q&A layer on the OneDrive vault** — verify Google's current API reality first
-    (no official public push API; Drive sources import as manual-resync snapshots). If viable, a
-    schedule-gated `server/notebooklm/` uploader could push the vault export; keep OFF by default.
-4. 🟦 **[security] Rotate 3 exposed API keys — DO THIS FIRST.**
+2. 🟦 **[security] Rotate 3 exposed API keys — DO THIS FIRST.**
     (a) **OpenAI `sk-proj-…`** — printed in full to terminal output by the Codex config bug
         (fixed session 14, but the key is compromised). Rotate at platform.openai.com → API keys,
         then set `OPENAI_API_KEY` in the environment.
@@ -1805,7 +1817,7 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
     Rotate all three, update the `.env` CREDENTIALS block, and note the 21st.dev MCP is already
     failing with "API key missing or was reset" so it needs the new key regardless.
 
-5. 🟦 **[F.7] LSE market-data vault — install + key (accuracy upgrade).**
+3. 🟦 **[F.7] LSE market-data vault — install + key (accuracy upgrade).**
     Repo: https://github.com/londonstrategicedge/lse-data.git · Site: https://www.londonstrategicedge.com/
     Key: https://londonstrategicedge.com/data · PyPI: https://pypi.org/project/lse-data/
     ⚠ **Correction to the premise:** the repo is NOT 118,000 datasets — it is a **22-file Python
@@ -1817,31 +1829,6 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
     calendar, insider trades, dividends/splits, COT positioning, financial statements, bond yields).
     Steps: `pip install lse-data` → get a free key → set `LSE_API_KEY` in the `.env` CREDENTIALS block
     (never inline) → verify with `GET /vault/usage`.
-
-6. 🟩🟦 **[FINAL] Full-system integration run + green-light** — with the stack up (tasks 1-9), run the
-    whole system, watch the BRAIN screen's `SelfImprovementLoop` prove the loop live (reward flowing,
-    pred-error falling, concepts journaling, elites applying, agents brain-informed), confirm every screen
-    shows live/db provenance, and declare the project complete.
-
-**Detail notes for specific numbered tasks above (the numbered list is authoritative; these only add
-context a session/operator may want when picking one up):**
-- **Task 3 (Vibe fusion seam):** the Hermes `/v1` shim is already built (Section B) — Vibe just needs its
-  `.env` `OPENAI_BASE_URL` pointed at it. The single code seam that may need adjustment is
-  `callVibeTool()` in `server/vibe/client.mjs` (if `vibe-trading tool <name> --json -` isn't the real
-  invocation once the CLI surface is confirmed).
-- **Task 8 (1.10 drawing):** entry/TP/SL line-drawing onto the real TradingView desktop app is fully
-  coded; verification just needs `TV_COMPUTER_USE=1` + the app open. This is the ONLY remaining code-only
-  task — everything else pending is an operator/env blocker (§D) or optional.
-- **Task 11 (NotebookLM) reality check:** cloud "access from anywhere" is really the OneDrive vault sync,
-  NOT NotebookLM. NotebookLM has no official public push API and Drive sources import as manual-resync
-  snapshots — so it can only ever be an optional read/ask layer on top of the synced vault, never a
-  write-back memory backend (that stays `server/memory/store.mjs` + Obsidian). If an Enterprise/Agentspace
-  (Vertex AI) API path is later confirmed, a schedule-gated `server/notebooklm/` uploader could push the
-  export — env-gated, OFF by default (external upload = operator-authorized only).
-- **Already DONE (do not re-list, see Section B):** 1.11 (all screens purged of demo data + DataSourceBadge
-  provenance, RESEARCH reads the real vault), 1.13 self-update end-to-end incl. UI, §2.7 vault size-check +
-  single-writer lock, 1.4 memmap-scale parsing + HDD mapping, MongoDB TTL pruning + change-stream, and the
-  entire 5-wire brain self-improvement loop + telemetry.
 
 ## D. OPERATOR (BOSS) RUNBOOK — blockers a session cannot do alone
 
