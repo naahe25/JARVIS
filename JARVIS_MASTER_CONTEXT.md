@@ -349,6 +349,27 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
 
+- **2026-09-03 (session 14, cont.) — ★★ FULL-SYSTEM INTEGRATION RUN PASSED — JARVIS IS OPERATIONAL.**
+  First time every subsystem ran together and answered a real trading question.
+  - **All 6 services LISTENING simultaneously:** NATS :4222 · bus WS :8787 · Hermes daemon :3002 ·
+    PC control :3003 · Vibe MCP :3004 · Ollama :11434.
+  - **All inter-service links CONFIRMED from the logs:** `[bus] NATS connected` ·
+    `[hermes] NATS connected` · `[db] MongoDB connected · jarvis` ·
+    `[db] Change Stream watching trade_signals → bus` ·
+    `[hermes] MongoDB Atlas connected · change-stream→bus bridge live` ·
+    `[pc] self-update (1.13): ENABLED + AUTO-APPLY` · `/health` → `"nats":true`.
+  - **Bug found + fixed during the run:** `/agent/chat` takes `{text}`, NOT `{message}`. Posting
+    `message` silently produced a prompt containing only "Boss:" with no content, and the model replied
+    "I see 'Boss:' but no actual request". Worth recording — it fails *quietly*, which is the dangerous
+    kind. Correct call: `curl -X POST :3002/agent/chat -d '{"text":"…","profile":"JARVIS-CORE"}'`.
+  - **★ LIVE TRADING ANALYSIS, verified end-to-end at ZERO COST.** Given XAUUSD 4H structure
+    (price 4118, EMA20 4105, EMA50 4106, RSI 61, FVG 4108-4110, FOMC in 3h) JARVIS answered:
+    *"Bias: long … **Wait — flat EMA20/EMA50 is neutral, not bullish.** Corrected read: EMAs flat → no
+    trend. RSI 61 = stretched upside. FOMC in 3h = high volatility. **Skip.** Wait for post-FOMC
+    structure. If long, only on FVG retest 4108-4110, stop 4095, target 4135+. RR 1.7. Don't trade
+    pre-FOMC."* — it **caught and corrected its own error mid-reasoning** (13 pips between the EMAs is
+    not a stacked trend) and chose NOT to trade into an event. That is genuine risk discipline.
+
 - **2026-09-03 (session 14, cont.) — LSE wired into the pipeline + NEWS calendar; Section C cleaned to 10 tasks.**
   - **`server/data/lse.mjs` is now CONNECTED, not just built.** In `strategy-pipeline.mjs` round 2,
     when Vibe is offline the pipeline now checks the LSE vault for REAL bars. Deliberate design choice:
