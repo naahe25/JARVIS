@@ -3,6 +3,7 @@ import type { Screen } from '../theme'
 import { routeAgent, labelFor, systemPromptFor } from '../solar'
 import { converseAgent } from '../ai/agent'
 import { startVoice, speechSupported, type MicStatus, type VoiceSession } from '../ai/voice'
+import { speakServer, listenLoop, voiceHealth, type MicSession } from '../ai/voiceBridge'
 
 // ── The client-side "NATS bus" ──────────────────────────────────────────────
 // Every panel subscribes to slices of this store. The simulation engine (and,
@@ -127,6 +128,9 @@ interface State {
   // navigation
   screen: Screen
   setScreen: (s: Screen) => void
+  /** Render the screens on panels in the 3D world (default) vs. flat 2D. */
+  view3d: boolean
+  setView3d: (v: boolean) => void
 
   // system
   status: string
@@ -244,10 +248,15 @@ let outId = 0
 
 // held outside the store: the active wake-word session (holds live audio handles)
 let voiceSession: VoiceSession | null = null
+// Whisper-backed mic loop (preferred). Held alongside voiceSession so whichever
+// path started can be stopped cleanly.
+let micSession: MicSession | null = null
 
 export const useStore = create<State>((set, get) => ({
   screen: 'HOME',
   setScreen: (screen) => set({ screen }),
+  view3d: true,
+  setView3d: (view3d) => set({ view3d }),
 
   status: 'IDLE',
   mood: 'normal',
@@ -344,21 +353,39 @@ export const useStore = create<State>((set, get) => ({
   waveform: Array.from({ length: 30 }, () => 0.1),
   speak: (text) => {
     set({ speaking: true, voiceText: text })
-    // browser TTS as a stand-in for Chatterbox until the real engine is wired
-    try {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        const u = new SpeechSynthesisUtterance(text)
-        u.rate = 0.95
-        u.pitch = 0.8
-        u.onend = () => get().stopVoice()
-        window.speechSynthesis.cancel()
-        window.speechSynthesis.speak(u)
-      } else {
+
+    // Browser TTS, used only when the Chatterbox server cannot be reached.
+    // Going silent on a backend hiccup is worse than a generic voice.
+    const browserFallback = () => {
+      try {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance(text)
+          u.rate = 0.95
+          u.pitch = 0.8
+          u.onend = () => get().stopVoice()
+          window.speechSynthesis.cancel()
+          window.speechSynthesis.speak(u)
+        } else {
+          setTimeout(() => get().stopVoice(), 2600)
+        }
+      } catch {
         setTimeout(() => get().stopVoice(), 2600)
       }
-    } catch {
-      setTimeout(() => get().stopVoice(), 2600)
     }
+
+    // Real path: Chatterbox (:5002) speaking in Boss's cloned voice. /say
+    // returns as soon as synthesis is queued, so hold `speaking` for roughly
+    // the utterance length to keep the waveform honest.
+    speakServer(text)
+      .then((ok) => {
+        if (ok) {
+          const ms = Math.min(20000, 1200 + text.length * 55)
+          setTimeout(() => get().stopVoice(), ms)
+        } else {
+          browserFallback()
+        }
+      })
+      .catch(browserFallback)
   },
   setWaveform: (waveform) => set({ waveform }),
   stopVoice: () => set({ speaking: false }),
@@ -407,20 +434,63 @@ export const useStore = create<State>((set, get) => ({
   toggleVoice: async () => {
     if (get().listening) { get().stopListening(); return }
     const rolling = get().waveform.slice()
+    const pushLevel = (rms: number) => {
+      rolling.push(rms); if (rolling.length > 30) rolling.shift()
+      set({ waveform: rolling.slice() })
+    }
+
+    // Prefer the local Whisper server: it is offline, accurate, and already
+    // loaded. The Web Speech API only works in Chromium *and* needs Google's
+    // servers — which is why voice appeared dead before this was wired.
+    const health = await voiceHealth()
+    if (health.stt) {
+      const wake = (health.wakeWord || 'jarvis').toLowerCase()
+      micSession = await listenLoop({
+        onLevel: pushLevel,
+        onTranscript: (raw) => {
+          const text = raw.trim()
+          if (!text) return
+          const low = text.toLowerCase()
+          // Wake word is a prefix, not a requirement — while the mic is
+          // explicitly enabled the operator has already opted in.
+          const cmd = low.includes(wake)
+            ? text.slice(low.indexOf(wake) + wake.length).replace(/^[\s,.:;!?-]+/, '').trim() || text
+            : text
+          if (low.includes(wake)) {
+            set({ mood: 'voice', micStatus: 'ok' })
+            get().emit('agent', `wake word · "${wake.toUpperCase()}"`)
+          }
+          get().emit('agent', `heard · "${cmd.slice(0, 56)}"`)
+          get().setScreen('HOME')
+          void get().converse(cmd)
+        },
+        onError: (msg) => set({
+          voiceHint: msg,
+          listening: false,
+          micStatus: msg.toLowerCase().includes('denied') ? 'denied' : get().micStatus,
+        }),
+        onStateChange: (listening) => set({
+          listening,
+          voiceHint: listening ? `Listening — Whisper ${health.sttModel || ''}`.trim() : '',
+        }),
+      })
+      if (micSession) set({ micStatus: 'ok' })
+      return
+    }
+
+    // Fallback: browser Web Speech API.
     voiceSession = await startVoice({
-      onLevel: (rms) => {
-        rolling.push(rms); if (rolling.length > 30) rolling.shift()
-        set({ waveform: rolling.slice() })
-      },
+      onLevel: pushLevel,
       onWake: () => { set({ mood: 'voice', micStatus: 'ok' }); get().emit('agent', 'wake word · "JARVIS"') },
       onCommand: (text) => { get().setScreen('HOME'); void get().converse(text) },
       onError: (msg) => set({ voiceHint: msg, listening: false, micStatus: msg.toLowerCase().includes('denied') ? 'denied' : get().micStatus }),
-      onListeningChange: (listening) => set({ listening, voiceHint: listening ? 'Listening for "JARVIS"…' : '' }),
+      onListeningChange: (listening) => set({ listening, voiceHint: listening ? 'Listening for "JARVIS"… (browser STT)' : '' }),
     })
-    if (voiceSession) set({ micStatus: 'ok', voiceHint: 'Listening for "JARVIS"…' })
+    if (voiceSession) set({ micStatus: 'ok', voiceHint: 'Listening for "JARVIS"… (browser STT)' })
   },
   stopListening: () => {
     voiceSession?.stop(); voiceSession = null
+    micSession?.stop(); micSession = null
     set({ listening: false, voiceHint: '' })
   },
 }))

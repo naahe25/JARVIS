@@ -30,6 +30,19 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (p: string) => p.replace(/^\/pc/, ''),
       },
+      // /tts → Chatterbox cloned voice (:5002). Proxied rather than called
+      // cross-origin because the FastAPI voice servers ship no CORS middleware.
+      '/tts': {
+        target: (globalThis as any).process?.env?.TTS_HTTP_URL || 'http://localhost:5002',
+        changeOrigin: true,
+        rewrite: (p: string) => p.replace(/^\/tts/, ''),
+      },
+      // /stt → Whisper speech-to-text (:5003)
+      '/stt': {
+        target: (globalThis as any).process?.env?.STT_HTTP_URL || 'http://localhost:5003',
+        changeOrigin: true,
+        rewrite: (p: string) => p.replace(/^\/stt/, ''),
+      },
     },
   },
   build: {
