@@ -5,6 +5,9 @@
 // (NATS broker, Python voice deps) are skipped with a clear note — the system
 // still runs. Fully operational target: < 2 minutes from cold.
 // ═══════════════════════════════════════════════════════════════════════════
+import 'dotenv/config' // load .env into process.env BEFORE any child is spawned — every
+// process below inherits `env: process.env`, and the Python brain has no dotenv of its own,
+// so without this line JARVIS_BRAIN_SCALE/MONGODB_URI/etc. from .env never reach it at all.
 import { spawn, spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'

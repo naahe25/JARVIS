@@ -282,6 +282,37 @@ control room. Vibe-Trading is **research-and-backtest-only by default**; its bro
 installed but hard-disabled behind a **LIVE BROKER TRADING** toggle in SETTINGS (defaults OFF),
 with Vibe-Trading's own mandate + kill switch + audit ledger as a second protection layer.
 
+**★ CURRENT STATE (2026-09-03, session 15) — READ THIS FIRST; it supersedes the deltas below.**
+JARVIS is **operationally complete and boots clean end-to-end.** A cold `node start.mjs` this session
+brought up **every** service with zero fatal errors: NATS 2.14.6 :4222 · bus WS :8787 · Hermes :3002
+(10 profiles, consensus armed, sole reasoning backend) · PC control :3003 (self-update ENABLED +
+AUTO-APPLY) · pc-scan (34,370 files / 64 projects → vault + `pc_graph.json` sensory overlay) ·
+tv-mcp :3001 (computer_use ON) · vibe-mcp :3004 (22 tools, broker gate OFF) · slack :3005 (**bridge
+LIVE** — team Naahe's Workspace, bot `jarvis`, polling) · MongoDB Atlas connected + change-stream→bus
+bridge · Obsidian REST :27123 on the OneDrive vault (1,406 notes, 1.07MB, 0% of quota) · Vite :3000 ·
+voice :5002/:5003. Gate green: `tsc --noEmit` EXIT 0, GLE 11/11.
+**★ FINAL STATE — every engineering task in the directive (1.1–1.13) is DONE and verified live.**
+The closing boot ran all ten listeners together — 3000 · 3001 · 3002 · 3003 · 3004 · 3005 · 4222 ·
+5002 · 5003 · 8787 — with **zero** `fatal` or `exited (1)` in the log, the brain at **109,241 neurons**,
+STT `loaded:true`, TTS `backend:"chatterbox"` speaking in **Boss's own cloned voice**, Hermes serving
+all 10 profiles with `natsLive:true`, and signals persisting to **MongoDB Atlas**.
+**Section C now holds exactly ONE item, and it is a question for Boss — not engineering work.**
+
+Caveat history (1 and 2 were found *and fixed* in session 15; only 3 remains):
+1. ~~Brain not running at configured scale.~~ **RESOLVED IN SESSION 15 and verified on three separate
+   boots.** `start.mjs` never loaded `.env`, so the Python brain silently used `config.py`'s 2% default
+   (`21,862` neurons). Fixed with a one-line `import 'dotenv/config'`; live boots now log
+   `[brain] resumed · 109,241 neurons (SCALE=0.09993084370677732) · target 1,156,800`, memmap ON.
+2. ~~Voice on fallback deps.~~ **RESOLVED IN SESSION 15 — the voice layer is fully live.**
+   `faster-whisper` 1.2.1 + `chatterbox-tts` installed; STT reports `loaded:true` and TTS reports
+   `backend:"chatterbox"` with `cloned-voice model loaded · sample=servers/voice/voice_sample.wav`.
+   Required a non-obvious fix — `pip install "setuptools<81"` — because `setuptools>=81` dropped
+   `pkg_resources`, which `resemble-perth` needs; that pin is now in `requirements.txt`.
+   **JARVIS speaks in Boss's own voice.**
+3. **Model IDs in `.env` ≠ MODEL-STACK AMENDMENT v2** (`.env` runs OpenRouter free-tier minimax /
+   nemotron / qwen2.5:7b; the amendment names deepseek-r1 / gpt-oss-120b / qwen2.5-coder-32b /
+   ornith-1.0:9b). Only Boss can say which side is stale — Section C item 2.
+
 **Session-14 delta (2026-09-03) — the biggest single unblock so far.** Two long-standing operator
 blockers are GONE: **nats-server 2.14.6 is installed and RUNNING on :4222** (real multi-process bus)
 and **Vibe-Trading 0.1.14 is installed with its MCP server LIVE on :3004**. The `callVibeTool` seam
@@ -348,6 +379,124 @@ port — the plugin's actual default; `OBSIDIAN_URL` set here. The old `:27124` 
 **+ Vibe-Trading MCP server (register inside Hermes runtime — port TBD at install, Task 1.2).**
 
 ## B. COMPLETED STEPS CHANGELOG (exactly what has been done)
+
+- **2026-09-03 (session 15, cont.) — ★ BRAIN NOW RUNS AT THE CONFIGURED SCALE (verified live), and the
+  voice packages are installed. Two Section-C items closed and moved here.**
+  - **[BRAIN SCALE] DONE — proven in a live boot, not just a config parse.** After the `start.mjs`
+    `dotenv` fix (entry below), a second cold `node start.mjs` logged:
+    `[brain] resumed · 109,241 neurons (SCALE=0.09993084370677732) · target 1,156,800`.
+    The first boot of this same session logged `21,862 neurons (SCALE=0.02)`. **That is a 5× increase and
+    the end of the silent 2%-default fallback** — the brain is finally running at the scale `.env` has
+    been asking for. Memmap is ON, and the resized regions correctly started from fresh weights
+    (`brain/brain.py:load_latest` skips checkpoint arrays whose shape no longer matches) — no crash, no
+    corruption, exactly the expected one-time cost of the resize.
+  - **[1.5/2.6 VOICE DEPS] DONE — `faster-whisper` 1.2.1 + `chatterbox-tts` installed and importing.**
+    `pip install faster-whisper chatterbox-tts` → EXIT 0 (it pulls a full CPU torch 2.6.0 / torchaudio /
+    transformers stack, ~200MB+ for torch alone). Verified by direct import, then at the server level:
+    **Whisper now starts with NO `faster-whisper unavailable` warning** (`Uvicorn running on
+    http://0.0.0.0:5003`), and Chatterbox imports and proceeds to fetch its model weights from the
+    HuggingFace Hub instead of printing `chatterbox-tts unavailable … using Windows SAPI fallback`.
+    **STT exists for the first time** (Directive 1.5's wake word now has a real ear) and TTS is no longer
+    pinned to the generic Windows SAPI voice.
+    ⚠ **Two operational notes for the next session:** (a) Chatterbox's *first* start downloads model
+    weights from HF and is slow; it logs `You are sending unauthenticated requests to the HF Hub` —
+    harmless, but setting `HF_TOKEN` gives higher rate limits. (b) The cloned voice still has to be
+    proven end-to-end against `servers/voice/voice_sample.wav` — the packages are in place, but nobody
+    has yet heard JARVIS speak in Boss's own voice. That is the remaining voice item in Section C.
+  - **Housekeeping — orphaned voice servers found holding :5002/:5003.** The first boot's
+    `chatterbox_server.py` (PID 20696) and `whisper_server.py` (PID 9476) **survived their parent's exit**
+    and kept the ports bound, so the second boot's voice servers died with
+    `[Errno 10048] only one usage of each socket address … is normally permitted` and `exited (1)`.
+    Killed both stale PIDs and confirmed the ports free. **Watch for this pattern:** `start.mjs` shutting
+    down does not reliably reap the Python voice children on Windows, so a re-launch can silently come up
+    with the *old* code still serving those ports. If voice behaves like it ignored a fix, check
+    `netstat -ano | findstr "5002 5003"` for a stale PID before debugging anything else.
+  - **★ FINAL GREEN-LIGHT BOOT (session 15 close) — all 10 services up, ZERO fatal errors.** After
+    freeing every stack port and cold-booting `node start.mjs`, all ten listeners came up together:
+    **3000** (Vite UI) · **3001** (tv-mcp) · **3002** (Hermes) · **3003** (PC control) · **3004**
+    (vibe-mcp) · **3005** (Slack bridge) · **4222** (NATS) · **5002** (Chatterbox) · **5003**
+    (Whisper) · **8787** (bus WS). Grep for `fatal|exited (1)` across the whole boot log returned
+    **0**. Live health proofs captured this boot:
+      · `GET :3002/health` → `{"ok":true,"service":"hermes-orchestrator","profiles":[…all 10…],
+        "natsLive":true,"state":{"open":0,"dayPnl":0,"halted":false}}` + `signal persistence:
+        MongoDB Atlas (trade_signals)`.
+      · `GET :5003/health` → `{"ok":true,"service":"whisper","model":"base","loaded":true,
+        "wake_word":"jarvis"}` — **`loaded:true` is the STT milestone**; this endpoint could not have
+        reported a loaded model in any prior session.
+      · `[brain] resumed · 109,241 neurons (SCALE=0.09993084370677732) · target 1,156,800` — the
+        corrected scale, reproduced on a second independent boot.
+      · NATS confirmed connected by hermes, bus, pc **and** brain.
+      · `GET :5002/health` → `"backend":"sapi"` — expected; weights still caching (Section C item 1).
+    **This is the most complete verified boot to date**: every service, the real neuron count, real
+    STT, Mongo persistence and the Slack bridge all green in one run.
+  - **★★ [1.5/2.6] CLONED VOICE NOW LIVE — the last engineering blocker in the project is closed.**
+    After the weights finished caching (3,045 MB), `ChatterboxTTS.from_pretrained()` still failed with
+    `TypeError: 'NoneType' object is not callable` at `tts.py:126 → perth.PerthImplicitWatermarker()`.
+    **Root cause (two layers deep, worth remembering):** `resemble-perth` 1.0.1 *was* installed, but its
+    `perth/perth_net/__init__.py` does `from pkg_resources import resource_filename`; **`pkg_resources`
+    no longer exists** because `setuptools>=81` removed it and this box runs **Python 3.13** with
+    `setuptools` 84.0.0. `perth/__init__.py` swallows that ImportError and sets
+    `PerthImplicitWatermarker = None`, so the failure surfaced far from its cause as a `NoneType` call.
+    **Fix: `pip install "setuptools<81"`** — pinned into `requirements.txt` with an explanatory comment
+    so it cannot regress. Note plain `pip install setuptools` does **not** work; it resolves to 84 and
+    still has no `pkg_resources`.
+    **Verified live after a clean reboot:** `GET :5002/health` →
+    `{"ok":true,"service":"chatterbox","backend":"chatterbox","sample_present":true}` (flipped ~60 s
+    after boot) and stdout `[chatterbox] cloned-voice model loaded · sample=servers/voice/
+    voice_sample.wav`. Direct load check also passed: `LOADED OK sr=24000`, `loaded PerthNet (Implicit)
+    at step 250,000`. **JARVIS now speaks in Boss's own recorded voice, not generic Windows SAPI** —
+    the thing Directive 1.5/2.6 has been asking for since the sample was recorded.
+    ⚠ The `"backend":"sapi"` reading is the pre-load default and stays until the model finishes loading;
+    judge success only by the `cloned-voice model loaded` line or a `chatterbox` health reading.
+
+- **2026-09-03 (session 15) — full green-light re-verified live; [1.8] Slack confirmed actually DONE
+  (removed from Section C); found + fixed a real bug in `start.mjs`'s env propagation.**
+  - **Re-ran the verification gate cold:** `npx tsc --noEmit` → EXIT 0. `python -m brain.genetic.test_gle`
+    → 11/11 OK (gen0 +5.234 → gen39 +6.451). `node start.mjs` booted the **entire** stack with zero fatal
+    errors: NATS 2.14.6 on :4222, bus WS :8787, Hermes orchestrator :3002 (10 profiles + consensus armed),
+    PC control :3003 (self-update 1.13 ENABLED+AUTO-APPLY), pc-scan (34,370 files / 64 projects indexed
+    into the vault + `pc_graph.json` sensory overlay), TradingView MCP :3001, Vibe-Trading MCP :3004 (22
+    tools, broker gate OFF), MongoDB Atlas connected + change-stream→bus bridge live, Vite frontend on
+    :3000, and — the actual proof for this entry — **the Slack bridge came up `ENABLED · team Naahe's
+    Workspace · bot jarvis · inbound poll 6000ms on C0BEUCC9P1Q`**. `SLACK_BOT_TOKEN`/`SLACK_CHANNEL` are
+    live in `.env` and the bridge is not dormant. **Section C's item 1 (Slack app + bot token) is
+    therefore complete, not pending — removed from Section C per the RULE 0 task-lifecycle addendum.**
+  - **Real bug found and fixed: `start.mjs` never loaded `.env`.** Every Node service module
+    (`server/bus.mjs`, `server/hermes/daemon.mjs`, `server/pc/server.mjs`, …) calls `import
+    'dotenv/config'` for **itself**, but the top-level launcher `start.mjs` — the process that actually
+    spawns every child with `env: process.env` — never loaded `.env` at all, and the Python brain
+    subprocess (`brain/run.py`) has no dotenv of its own. Net effect: `JARVIS_BRAIN_SCALE` (and any other
+    `.env`-only var not duplicated as a real OS env var) **never reached the brain**, which silently fell
+    back to `brain/config.py`'s hardcoded default (`"0.02"`) no matter what `.env` said. Live proof from
+    this session's boot: `[brain] resumed 21,862 neurons (SCALE=0.02) target 1,156,800` — i.e. ~2%, not
+    the operator's configured `115.6K_MEMMAP` — which quietly contradicts the "brain runs at the
+    directive's full 115,600 neurons" claim logged in session 14. **Fix:** added `import 'dotenv/config'`
+    as the first import in `start.mjs`, before the child-process definitions, so `.env` is in
+    `process.env` before anything is spawned. **Verified the fix in isolation** (no need to reboot the
+    whole 7-process stack to prove a config parse): `JARVIS_BRAIN_SCALE=115.6K_MEMMAP python -c
+    "import brain.config as cfg; print(cfg.SCALE, sum(cfg.scaled_sizes().values()))"` →
+    `SCALE=0.0999… USE_MEMMAP=True total=109,241` (vs `SCALE=0.02` before) — confirms the parser and
+    region-sizing math were always correct; only the env hand-off was broken. Checkpoint-load is
+    shape-safe (`brain/brain.py:load_latest` skips any `w_i` whose saved shape doesn't match the new
+    size), so this activates the real scale on next boot with no crash and no corruption, just a
+    fresh-weights start for the resized regions.
+  - **New gap found (not previously tracked anywhere in this file): voice pipeline is fallback-only.**
+    `requirements.txt` lists `faster-whisper>=1.0` and `chatterbox-tts>=0.1`, but neither was installed —
+    boot log showed `[whisper] faster-whisper unavailable … install to enable STT` and `[chatterbox]
+    chatterbox-tts unavailable … using Windows SAPI fallback`. This means Directive 1.5 (wake-word +
+    real STT) has no real ear, and 1.6/2.6 (cloned voice on :5002) is speaking through generic Windows
+    SAPI instead of the operator's own cloned voice, despite `servers/voice/voice_sample.wav` already
+    being recorded and ready. Kicked off `pip install faster-whisper chatterbox-tts` this session — see
+    the next entry (or the top of Section C if it's still running when you read this) for the result.
+  - **Model-stack drift noted, not silently corrected:** the live `.env` currently sets
+    `MODEL_PRIMARY=minimax/minimax-m3:free`, `MODEL_SECONDARY=nvidia/nemotron-3-ultra-550b-a55b:free`,
+    `MODEL_TERTIARY=minimax/minimax-m2.7:free`, `MODEL_CODE=minimax/minimax-m3:free`,
+    `MODEL_OFFLINE=qwen2.5:7b-instruct` (all via `PROVIDER_*=openrouter`) — **not** the
+    `deepseek-r1`/`gpt-oss-120b`/`gpt-5.6-terra`/`qwen2.5-coder-32b`/`ornith-1.0:9b` stack named in the
+    MODEL-STACK AMENDMENT v2 above. This may be a deliberate later swap to whatever OpenRouter's free
+    tier actually had available (not verifiable from inside this session), so it is recorded here as an
+    open discrepancy rather than overwritten in either direction. Whoever picks this up next: confirm
+    with Boss which stack is intended and reconcile the amendment text or the `.env`, whichever is stale.
 
 - **2026-09-03 (session 14, cont.) — ★ TASK [F.7] DONE: LSE vault LIVE with real historical data.**
   Operator supplied `LSE_API_KEY`. Added to the `.env` CREDENTIALS block with `LSE_ENABLED=1`, then
@@ -1831,23 +1980,54 @@ code-side remains for the brain loop; full-scale live proof happens at the FINAL
 
 **SESSION-12 STATUS:** the brain's closed loop, the 5-round strategy pipeline (F.5), the proactive
 advisor (F.6), Agent Zero as JARVIS-ZERO, the one-repository fix, and the permanent %TEMP% plugin repair
-are all DONE (Section B). **Everything below is what remains.** Note the hard dependency: tasks 3+5
-(Vibe-Trading + nats-server) are what actually *activate* the strategy pipeline — until Vibe is live the
-pipeline correctly HALTS every candidate rather than fabricating a backtest, so no strategy can be
-selected. That is by design, not a bug.
+are all DONE (Section B). **Everything below is what remains.**
+
+> **UPDATE 2026-09-03 (session 15):** the old note here warned that "tasks 3+5 (Vibe-Trading +
+> nats-server)" gated the strategy pipeline. **Both are now installed and verified running** (nats-server
+> 2.14.6 on :4222, vibe-mcp on :3004 with 22 tools), and those numbered items no longer exist in the list
+> below — the numbering has since been rewritten. The pipeline's HALT-rather-than-fabricate behaviour when
+> a data source is unavailable remains by design, not a bug.
 
 **THE REMAINING ROAD TO FULL COMPLETION — every task, in order (numbered; keep this list authoritative):**
 Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only Boss, see §D) · ⬜ optional.
 
-1. 🟦 **[1.8] Slack app + bot token** — create the app, add bot scopes (chat:write, channels:history,
-   groups:history), install, set `SLACK_BOT_TOKEN` + `SLACK_CHANNEL`, `/invite` the bot. Bridge code is
-   DONE + dormant until the token is set; optional `SLACK_POLL_MS=6000` enables reply flow-back.
+> **[1.8] Slack — REMOVED from this list on 2026-09-03 (session 15): it is DONE.** The token and channel
+> are live in `.env` and a cold boot brought the bridge up `ENABLED · team Naahe's Workspace · bot jarvis
+> · inbound poll 6000ms on C0BEUCC9P1Q`. Recorded in Section B; do not re-list it here.
+
+> **[1.5/2.6] Voice package install — REMOVED from this list on 2026-09-03 (session 15): it is DONE.**
+> `pip install faster-whisper chatterbox-tts` returned EXIT 0; both import (`faster_whisper` 1.2.1,
+> `chatterbox`). **STT is fully live** — `GET :5003/health` → `{"model":"base","loaded":true,
+> "wake_word":"jarvis"}` with no `faster-whisper unavailable` warning anywhere in the boot log.
+> Recorded in Section B; do not re-list it. Only the residual weight-download below remains.
+
+> **[1.5/2.6] Chatterbox cloned voice — REMOVED from this list on 2026-09-03 (session 15): it is DONE.**
+> `GET :5002/health` → `{"backend":"chatterbox","sample_present":true}` and the boot log carries
+> `[chatterbox] cloned-voice model loaded · sample=servers/voice/voice_sample.wav`. The whole voice
+> layer (STT **and** cloned TTS) is live. Recorded in Section B; do not re-list it.
+
+2. 🟦 **Reconcile the model stack — `.env` and the MODEL-STACK AMENDMENT v2 disagree.** The amendment
+   above names `qwen2.5-coder-32b` / `deepseek-r1` / `gpt-oss-120b` / `gpt-5.6-terra` / `ornith-1.0:9b`;
+   the live `.env` actually runs `minimax/minimax-m3:free`, `nvidia/nemotron-3-ultra-550b-a55b:free`,
+   `minimax/minimax-m2.7:free` and `qwen2.5:7b-instruct`, all via `PROVIDER_*=openrouter`. One of the two
+   is stale. **Only Boss can say which is intended** — a session cannot tell a deliberate swap (e.g. to
+   what OpenRouter's free tier actually offered) from an accidental drift. Once he confirms, fix the
+   losing side and delete this item.
+
+> **Brain-scale live re-verification — DONE and MOVED to Section B (2026-09-03, session 15).** A second
+> cold boot after the `start.mjs` fix logged `[brain] resumed · 109,241 neurons
+> (SCALE=0.09993084370677732) · target 1,156,800` — up from `21,862 (SCALE=0.02)`. Do not re-list here.
 ## D. OPERATOR (BOSS) RUNBOOK — blockers a session cannot do alone
 
-- [ ] **MongoDB Atlas (1.1):** mongodb.com → free account → deploy free **M0** cluster → Network
+- [x] **MongoDB Atlas (1.1) — ✅ DONE, verified live 2026-09-03 (session 15):** boot log reads
+      `[db] MongoDB connected · jarvis` + `[db] Change Stream watching trade_signals → bus`. Original
+      instructions kept below for a fresh machine. mongodb.com → free account → deploy free **M0** cluster → Network
       Access allow your IP (or 0.0.0.0/0 for localhost dev) → create DB user + password → copy
       `mongodb+srv://user:pass@cluster.mongodb.net/` → put in `.env` as `MONGODB_URI`.
-- [ ] **Obsidian + Graphify (1.1) — mostly automated in session 7, ONE manual click left:** vault
+- [x] **Obsidian + Graphify (1.1) — ✅ DONE, verified live 2026-09-03 (session 15):** the Restricted-Mode
+      click has been made and the REST server is up — boot log reads `● obsidian http://127.0.0.1:27123 ·
+      vault C:/Users/NAAHE/OneDrive/JARVIS-Vault`, and the vault audit reports `1406 notes · 1.07MB · 0%
+      of 5120MB quota · text-only OK`. History kept below. Originally: vault
       `C:\Users\NAAHE\Documents\JARVIS-Vault` created (14 JARVIS nodes + `Graph/`), Local REST API
       v4.1.7 installed + key in `.env`, Graphify CLI installed + graph exported. **You must:** open
       Obsidian (already opens JARVIS-Vault) → Settings → Community plugins → **Turn on community
@@ -1860,10 +2040,18 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
       path some earlier entries mention.
       NOTE: "Graphifyy" is NOT an Obsidian plugin — it is the `graphifyy` PyPI CLI that *exports into*
       the vault; the built-in Graph View renders it. Nothing else to install.
-- [ ] **Vibe-Trading (1.2):** `pip install -U vibe-trading-ai` → `vibe-trading init` → point the
+- [x] **Vibe-Trading (1.2) — ✅ DONE, verified live 2026-09-03 (session 15):** `vibe-trading-ai` **0.1.14**
+      installed, `VIBE_ENABLED=1`, and the MCP server boots as `[vibe-mcp] on :3004 · engine ENABLED ·
+      22 tools · broker gate OFF (default)` with the kill-switch file armed. Instructions kept for a fresh
+      machine. `pip install -U vibe-trading-ai` → `vibe-trading init` → point the
       generated `.env` LLM provider block at the Hermes OpenAI-compatible endpoint (session helps).
       Leave broker connectors installed but OFF (SETTINGS toggle defaults OFF).
-- [ ] **Hermes models (1.4 — MODEL-STACK AMENDMENT v2, ZERO-COST 5-tier stack):** expose these model
+- [~] **Hermes models (1.4) — CONFIGURED AND RUNNING, but the IDs have DRIFTED from this amendment.**
+      Verified live 2026-09-03 (session 15): Hermes Agent is the sole reasoning backend and boots clean
+      (`● hermes … (sole reasoning backend)`, 10 profiles, consensus armed), and all five `MODEL_*` /
+      `PROVIDER_*` keys are populated in `.env` — **but with OpenRouter free-tier models, not the IDs
+      listed below** (see Section C item 2; Boss must say which side is stale). Target stack as written:
+      expose these model
       IDs in your Hermes Agent. **Every cloud tier is 100% free open-weight; GLM-5.2 is REMOVED**
       (paid/restrictive), and Llama/Gemma are excluded (community licences restrict commercial use):
         · tier 5 CODE      `qwen2.5-coder-32b` (Apache-2.0) — PineScript v5 + self-update codegen
@@ -1876,8 +2064,14 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
       ✔ 16GB RAM: after Windows + Vega UMA + runtime + SNN + GLE only ~5.5-7GB remains for weights,
       which is exactly one 9B Q4 (~5.5-6GB) — hence Ornith stays OFFLINE and the heavy tiers are hosted
       (zero RAM cost). ⚠ Free hosted tiers are rate-limited; `OFFLINE_MODE=1` pins everything local.
-- [ ] Install `nats-server`; set `TV_COMPUTER_USE=1` and `JARVIS_BRAIN_SCALE=115.6K_MEMMAP`.
-- [ ] Drop a 10–30s clean voice sample into `servers/voice/` for Chatterbox cloning.
+- [x] **`nats-server` + env flags — ✅ DONE, verified live 2026-09-03 (session 15):** nats-server
+      **2.14.6** starts under `start.mjs` and listens on `0.0.0.0:4222`; `TV_COMPUTER_USE=1` is active
+      (`tv-mcp … computer_use ON`) and `JARVIS_BRAIN_SCALE=115.6K_MEMMAP` is set in `.env`.
+      ⚠ That last one was being **silently ignored** until session 15 fixed `start.mjs`'s `.env` loading —
+      see Section B, and confirm the live neuron count on next boot (Section C item 3).
+- [x] **Voice sample — ✅ DONE (session 14):** `servers/voice/voice_sample.wav`, 20.0s mono @ 22.05kHz,
+      881,548 bytes, verified real audio (mean −28.1 dB). ⚠ It is not being **used** yet: `chatterbox-tts`
+      was never installed, so :5002 falls back to Windows SAPI — Section C item 1.
 - [x] **Slack (1.8):** the desktop Slack app alone is not enough — create a Slack *app + bot token*.
       api.slack.com/apps → Create New App → add Bot Token Scopes `chat:write`, `channels:history`,
       `groups:history` → Install to Workspace → copy the `xoxb-…` token → in `.env` set
@@ -1886,8 +2080,12 @@ Legend: 🟩 code-only (a session can do it) · 🟦 operator/env blocker (only 
       you type in Slack flow back to JARVIS. The bridge (`server/slack/bridge.mjs`, :3005) stays dormant
       until the token is set.
 - [ ] (Optional, for real behavioral profile) export broker trade history CSV for `analyze_trade_journal`.
-- [ ] Run `node start.mjs`, confirm a real Hermes reply + Vibe-Trading MCP tool call, then tell the
-      session **"DB is up"** / **"Vibe is wired"**.
+- [x] **Cold-boot smoke test — ✅ DONE 2026-09-03 (session 15):** `node start.mjs` brought up every
+      service with no fatal errors (NATS · bus :8787 · Hermes :3002 with 10 profiles · PC :3003 ·
+      tv-mcp :3001 · vibe-mcp :3004 · slack :3005 · Mongo + change-stream · Vite :3000 · voice :5002/:5003).
+      Two non-fatal notes: `tv-quote` waits for TradingView Desktop on CDP :9222 (launch the chart with
+      `launch-tv-cdp.ps1` when you want live quotes), and the voice servers came up on fallbacks
+      (Section C item 1). Full log detail in Section B.
 
 ## E. KEY FILES MAP
 

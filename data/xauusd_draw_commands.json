@@ -1,9 +1,12 @@
 {
   "symbol": "OANDA:XAUUSD",
   "tf": "5",
-  "generated_at": "2026-09-02T20:54:06.509352Z",
-  "last_price": 4435.5,
-  "command_count": 30,
+  "generated_at": "2026-09-02T20:54:21.737418+00:00",
+  "source": "_xau_mtf_truth.json",
+  "last_price": 29145.357,
+  "bias": "BULL",
+  "confluence": "DIVERGENT (LTF bear)",
+  "command_count": 15,
   "commands": [
     {
       "tool": "draw_clear",
@@ -87,46 +90,10 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 4435.2
-        },
-        "overrides": "{\"linecolor\": \"#a855f7\", \"linewidth\": 1, \"linestyle\": 3, \"showLabel\": true, \"textColor\": \"#a855f7\"}",
-        "text": "EQL 4435.2"
-      }
-    },
-    {
-      "tool": "draw_shape",
-      "args": {
-        "shape": "horizontal_line",
-        "point": {
-          "time": 0,
-          "price": 4434.2
-        },
-        "overrides": "{\"linecolor\": \"#a855f7\", \"linewidth\": 1, \"linestyle\": 3, \"showLabel\": true, \"textColor\": \"#a855f7\"}",
-        "text": "EQL 4434.2"
-      }
-    },
-    {
-      "tool": "draw_shape",
-      "args": {
-        "shape": "horizontal_line",
-        "point": {
-          "time": 0,
-          "price": 4434.1
-        },
-        "overrides": "{\"linecolor\": \"#a855f7\", \"linewidth\": 1, \"linestyle\": 3, \"showLabel\": true, \"textColor\": \"#a855f7\"}",
-        "text": "EQL 4434.1"
-      }
-    },
-    {
-      "tool": "draw_shape",
-      "args": {
-        "shape": "horizontal_line",
-        "point": {
-          "time": 0,
-          "price": 4444.4
+          "price": 29129.264
         },
         "overrides": "{\"linecolor\": \"#ef4444\", \"linewidth\": 2, \"linestyle\": 0, \"showLabel\": true, \"textColor\": \"#ef4444\"}",
-        "text": "BSL 4444.4"
+        "text": "BSL 29129.264"
       }
     },
     {
@@ -135,170 +102,10 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 4423.1
+          "price": 29098.893
         },
         "overrides": "{\"linecolor\": \"#22c55e\", \"linewidth\": 2, \"linestyle\": 0, \"showLabel\": true, \"textColor\": \"#22c55e\"}",
-        "text": "SSL 4423.1"
-      }
-    },
-    {
-      "tool": "draw_shape",
-      "args": {
-        "shape": "rectangle",
-        "point": {
-          "time": 0,
-          "price": 4413.2
-        },
-        "point2": {
-          "time": 0,
-          "price": 4416.1
-        },
-        "overrides": "{\"fillColor\": \"#22c55e\", \"fillTransparency\": 80, \"borderColor\": \"#22c55e\", \"linewidth\": 1, \"showLabel\": true, \"textColor\": \"#22c55e\"}",
-        "text": "Bull OB 4413.2-4416.1"
-      }
-    },
-    {
-      "tool": "draw_shape",
-      "args": {
-        "shape": "rectangle",
-        "point": {
-          "time": 0,
-          "price": 4416.3
-        },
-        "point2": {
-          "time": 0,
-          "price": 4420.6
-        },
-        "overrides": "{\"fillColor\": \"#22c55e\", \"fillTransparency\": 80, \"borderColor\": \"#22c55e\", \"linewidth\": 1, \"showLabel\": true, \"textColor\": \"#22c55e\"}",
-        "text": "Bull OB 4416.3-4420.6"
-      }
-    },
-    {
-      "tool": "draw_shape",
-      "args": {
-        "shape": "rectangle",
-        "point": {
-          "time": 0,
-          "price": 4413.0
-        },
-        "point2": {
-          "time": 0,
-          "price": 4415.7
-        },
-        "overrides": "{\"fillColor\": \"#ef4444\", \"fillTransparency\": 80, \"borderColor\": \"#ef4444\", \"linewidth\": 1, \"showLabel\": true, \"textColor\": \"#ef4444\"}",
-        "text": "Bear OB 4413.0-4415.7"
-      }
-    },
-    {
-      "tool": "draw_shape",
-      "args": {
-        "shape": "rectangle",
-        "point": {
-          "time": 0,
-          "price": 4415.9
-        },
-        "point2": {
-          "time": 0,
-          "price": 4426.2
-        },
-        "overrides": "{\"fillColor\": \"#ef4444\", \"fillTransparency\": 80, \"borderColor\": \"#ef4444\", \"linewidth\": 1, \"showLabel\": true, \"textColor\": \"#ef4444\"}",
-        "text": "Bear OB 4415.9-4426.2"
-      }
-    },
-    {
-      "tool": "draw_shape",
-      "args": {
-        "shape": "rectangle",
-        "point": {
-          "time": 0,
-          "price": 4427.4
-        },
-        "point2": {
-          "time": 0,
-          "price": 4427.6
-        },
-        "overrides": "{\"fillColor\": \"#3b82f6\", \"fillTransparency\": 80, \"borderColor\": \"#3b82f6\", \"linewidth\": 1, \"showLabel\": true, \"textColor\": \"#3b82f6\"}",
-        "text": "\u25b2 FVG 4427.4-4427.6"
-      }
-    },
-    {
-      "tool": "draw_shape",
-      "args": {
-        "shape": "rectangle",
-        "point": {
-          "time": 0,
-          "price": 4430.6
-        },
-        "point2": {
-          "time": 0,
-          "price": 4431.4
-        },
-        "overrides": "{\"fillColor\": \"#3b82f6\", \"fillTransparency\": 80, \"borderColor\": \"#3b82f6\", \"linewidth\": 1, \"showLabel\": true, \"textColor\": \"#3b82f6\"}",
-        "text": "\u25b2 FVG 4430.6-4431.4"
-      }
-    },
-    {
-      "tool": "draw_shape",
-      "args": {
-        "shape": "rectangle",
-        "point": {
-          "time": 0,
-          "price": 4434.7
-        },
-        "point2": {
-          "time": 0,
-          "price": 4435.5
-        },
-        "overrides": "{\"fillColor\": \"#3b82f6\", \"fillTransparency\": 80, \"borderColor\": \"#3b82f6\", \"linewidth\": 1, \"showLabel\": true, \"textColor\": \"#3b82f6\"}",
-        "text": "\u25b2 FVG 4434.7-4435.5"
-      }
-    },
-    {
-      "tool": "draw_shape",
-      "args": {
-        "shape": "rectangle",
-        "point": {
-          "time": 0,
-          "price": 4414.1
-        },
-        "point2": {
-          "time": 0,
-          "price": 4414.2
-        },
-        "overrides": "{\"fillColor\": \"#f59e0b\", \"fillTransparency\": 80, \"borderColor\": \"#f59e0b\", \"linewidth\": 1, \"showLabel\": true, \"textColor\": \"#f59e0b\"}",
-        "text": "\u25bc FVG 4414.1-4414.2"
-      }
-    },
-    {
-      "tool": "draw_shape",
-      "args": {
-        "shape": "rectangle",
-        "point": {
-          "time": 0,
-          "price": 4421.5
-        },
-        "point2": {
-          "time": 0,
-          "price": 4421.9
-        },
-        "overrides": "{\"fillColor\": \"#f59e0b\", \"fillTransparency\": 80, \"borderColor\": \"#f59e0b\", \"linewidth\": 1, \"showLabel\": true, \"textColor\": \"#f59e0b\"}",
-        "text": "\u25bc FVG 4421.5-4421.9"
-      }
-    },
-    {
-      "tool": "draw_shape",
-      "args": {
-        "shape": "rectangle",
-        "point": {
-          "time": 0,
-          "price": 4433.0
-        },
-        "point2": {
-          "time": 0,
-          "price": 4434.1
-        },
-        "overrides": "{\"fillColor\": \"#f59e0b\", \"fillTransparency\": 80, \"borderColor\": \"#f59e0b\", \"linewidth\": 1, \"showLabel\": true, \"textColor\": \"#f59e0b\"}",
-        "text": "\u25bc FVG 4433.0-4434.1"
+        "text": "SSL 29098.893"
       }
     },
     {
@@ -307,10 +114,10 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 4433.8
+          "price": 29483.9
         },
-        "overrides": "{\"linecolor\": \"#06b6d4\", \"linewidth\": 1, \"linestyle\": 1, \"showLabel\": true, \"textColor\": \"#06b6d4\"}",
-        "text": "\u2191BOS 4433.8"
+        "overrides": "{\"linecolor\": \"#dc2626\", \"linewidth\": 2, \"linestyle\": 0, \"showLabel\": true, \"textColor\": \"#dc2626\"}",
+        "text": "H4 M5 H 29483.9"
       }
     },
     {
@@ -319,10 +126,10 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 4433.9
+          "price": 28953.256
         },
-        "overrides": "{\"linecolor\": \"#06b6d4\", \"linewidth\": 1, \"linestyle\": 1, \"showLabel\": true, \"textColor\": \"#06b6d4\"}",
-        "text": "\u2191BOS 4433.9"
+        "overrides": "{\"linecolor\": \"#16a34a\", \"linewidth\": 2, \"linestyle\": 0, \"showLabel\": true, \"textColor\": \"#16a34a\"}",
+        "text": "H4 M5 L 28953.256"
       }
     },
     {
@@ -331,10 +138,10 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 4436.4
+          "price": 29063.807
         },
-        "overrides": "{\"linecolor\": \"#06b6d4\", \"linewidth\": 1, \"linestyle\": 1, \"showLabel\": true, \"textColor\": \"#06b6d4\"}",
-        "text": "\u2191BOS 4436.4"
+        "overrides": "{\"linecolor\": \"#eab308\", \"linewidth\": 1, \"linestyle\": 1, \"showLabel\": true, \"textColor\": \"#eab308\"}",
+        "text": "POC 29063.807"
       }
     },
     {
@@ -343,10 +150,10 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 4360.7
+          "price": 29284.908
         },
-        "overrides": "{\"linecolor\": \"#f97316\", \"linewidth\": 1, \"linestyle\": 1, \"showLabel\": true, \"textColor\": \"#f97316\"}",
-        "text": "\u2193BOS 4360.7"
+        "overrides": "{\"linecolor\": \"#64748b\", \"linewidth\": 1, \"linestyle\": 1, \"showLabel\": true, \"textColor\": \"#64748b\"}",
+        "text": "LVN 29284.908"
       }
     },
     {
@@ -355,10 +162,10 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 4350.1
+          "price": 29120.705
         },
-        "overrides": "{\"linecolor\": \"#f97316\", \"linewidth\": 1, \"linestyle\": 1, \"showLabel\": true, \"textColor\": \"#f97316\"}",
-        "text": "\u2193BOS 4350.1"
+        "overrides": "{\"linecolor\": \"#0ea5e9\", \"linewidth\": 1, \"linestyle\": 1, \"showLabel\": true, \"textColor\": \"#0ea5e9\"}",
+        "text": "EMA20 29120.71"
       }
     },
     {
@@ -367,34 +174,10 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 4333.9
+          "price": 29113.155
         },
-        "overrides": "{\"linecolor\": \"#f97316\", \"linewidth\": 1, \"linestyle\": 1, \"showLabel\": true, \"textColor\": \"#f97316\"}",
-        "text": "\u2193BOS 4333.9"
-      }
-    },
-    {
-      "tool": "draw_shape",
-      "args": {
-        "shape": "horizontal_line",
-        "point": {
-          "time": 0,
-          "price": 4077.573
-        },
-        "overrides": "{\"linecolor\": \"#eab308\", \"linewidth\": 2, \"linestyle\": 0, \"showLabel\": true, \"textColor\": \"#eab308\"}",
-        "text": "HVN 4077.573"
-      }
-    },
-    {
-      "tool": "draw_shape",
-      "args": {
-        "shape": "horizontal_line",
-        "point": {
-          "time": 0,
-          "price": 4273.04
-        },
-        "overrides": "{\"linecolor\": \"#64748b\", \"linewidth\": 1, \"linestyle\": 2, \"showLabel\": true, \"textColor\": \"#64748b\"}",
-        "text": "LVN 4273.04"
+        "overrides": "{\"linecolor\": \"#a855f7\", \"linewidth\": 1, \"linestyle\": 1, \"showLabel\": true, \"textColor\": \"#a855f7\"}",
+        "text": "EMA50 29113.15"
       }
     }
   ]
