@@ -2,8 +2,8 @@
 id: JARVIS-PC
 agent: 9
 model:
-  primary: qwen2.5:7b      # tier 2
-  fallback: qwen2.5:7b    # tier 1
+  primary: minimax/minimax-m3:free      # tier 5
+  fallback: nvidia/nemotron-3-ultra-550b-a55b:free    # tier 3
 memory_db: ./memory/JARVIS-PC.db
 skills: [fs, terminal, browser, apps, obsidian, screenshot, research]
 subscribe: [jarvis.pc.command]

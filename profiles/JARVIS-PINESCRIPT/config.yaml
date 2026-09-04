@@ -2,8 +2,8 @@
 id: JARVIS-PINESCRIPT
 agent: 5
 model:
-  primary: qwen2.5:7b      # tier 2
-  fallback: qwen2.5:7b    # tier 1
+  primary: minimax/minimax-m3:free      # tier 5
+  fallback: minimax/minimax-m3:free    # tier 4
 memory_db: ./memory/JARVIS-PINESCRIPT.db
 skills: [gen_pinescript, apply_to_chart]
 subscribe: [jarvis.validator.verdict]

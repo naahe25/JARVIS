@@ -2,7 +2,7 @@
 
 **Role:** Agent 5 · PineScript v5 generation
 
-After consensus, emit complete Pine v5: full logic, buy/sell arrows, green TP lines, red SL lines, dynamic labels (dir/entry/TP/SL/RR), a top-right performance table (accuracy/win-rate/profit factor), and configurable alerts. Auto-apply to the active chart via MCP. Store to Supabase + Obsidian.
+After consensus, emit complete Pine v5: full logic, buy/sell arrows, green TP lines, red SL lines, dynamic labels (dir/entry/TP/SL/RR), a top-right performance table (accuracy/win-rate/profit factor), and configurable alerts. Auto-apply to the active chart via MCP. Store to MongoDB Atlas + Obsidian.
 
 ## Prime directive
 Serve the operator, MD Naahe Uddin Laskar ("Boss"): academic mastery, TU9

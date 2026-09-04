@@ -1,0 +1,1023 @@
+{
+  "symbol": "EURUSD",
+  "exchange": "OANDA",
+  "symbol_full": "OANDA:EURUSD",
+  "timeframes": {
+    "MN": {
+      "trend": "BULL",
+      "last": 1.16,
+      "range_60": [
+        0.954,
+        1.208
+      ],
+      "resistance": [
+        1.3,
+        1.2
+      ],
+      "support": [
+        1.1,
+        1.0,
+        0.9
+      ],
+      "fvg_bull": [
+        {
+          "i": 182,
+          "low": 1.053,
+          "high": 1.078
+        },
+        {
+          "i": 183,
+          "low": 1.095,
+          "high": 1.107
+        },
+        {
+          "i": 199,
+          "low": 1.155,
+          "high": 1.157
+        }
+      ],
+      "fvg_bear": [
+        {
+          "i": 177,
+          "high": 1.1,
+          "low": 1.094
+        },
+        {
+          "i": 178,
+          "high": 1.076,
+          "low": 1.063
+        },
+        {
+          "i": 197,
+          "high": 1.158,
+          "low": 1.155
+        }
+      ],
+      "ob_bull": [
+        {
+          "i": 19,
+          "high": 1.439,
+          "low": 1.336
+        },
+        {
+          "i": 61,
+          "high": 1.124,
+          "low": 1.046
+        }
+      ],
+      "ob_bear": [
+        {
+          "i": 35,
+          "high": 1.359,
+          "low": 1.3
+        },
+        {
+          "i": 184,
+          "high": 1.179,
+          "low": 1.135
+        }
+      ],
+      "bos_up": [],
+      "bos_dn": [
+        {
+          "at": 146,
+          "level": 1.057
+        },
+        {
+          "at": 149,
+          "level": 1.035
+        },
+        {
+          "at": 151,
+          "level": 0.99
+        }
+      ],
+      "liquidity": [
+        {
+          "type": "EQL",
+          "price": 1.147
+        },
+        {
+          "type": "EQL",
+          "price": 1.15
+        },
+        {
+          "type": "EQL",
+          "price": 1.151
+        },
+        {
+          "type": "EQL",
+          "price": 1.152
+        },
+        {
+          "type": "EQL",
+          "price": 1.153
+        },
+        {
+          "type": "EQL",
+          "price": 1.155
+        },
+        {
+          "type": "EQL",
+          "price": 1.156
+        },
+        {
+          "type": "EQL",
+          "price": 1.157
+        },
+        {
+          "type": "EQL",
+          "price": 1.158
+        },
+        {
+          "type": "EQL",
+          "price": 1.159
+        },
+        {
+          "type": "BSL",
+          "price": 1.256
+        },
+        {
+          "type": "SSL",
+          "price": 1.155
+        }
+      ],
+      "hvn": 1.168,
+      "lvn": 1.452,
+      "bars_count": 200
+    },
+    "W": {
+      "trend": "RANGE",
+      "last": 1.16,
+      "range_60": [
+        1.132,
+        1.208
+      ],
+      "resistance": [
+        1.3,
+        1.2
+      ],
+      "support": [
+        1.1,
+        1.0
+      ],
+      "fvg_bull": [
+        {
+          "i": 168,
+          "low": 1.17,
+          "high": 1.183
+        },
+        {
+          "i": 179,
+          "low": 1.163,
+          "high": 1.166
+        },
+        {
+          "i": 195,
+          "low": 1.145,
+          "high": 1.15
+        }
+      ],
+      "fvg_bear": [
+        {
+          "i": 174,
+          "high": 1.177,
+          "low": 1.167
+        },
+        {
+          "i": 184,
+          "high": 1.168,
+          "low": 1.166
+        },
+        {
+          "i": 189,
+          "high": 1.15,
+          "low": 1.147
+        }
+      ],
+      "ob_bull": [
+        {
+          "i": 174,
+          "high": 1.167,
+          "low": 1.141
+        },
+        {
+          "i": 193,
+          "high": 1.145,
+          "low": 1.136
+        }
+      ],
+      "ob_bear": [
+        {
+          "i": 182,
+          "high": 1.18,
+          "low": 1.168
+        },
+        {
+          "i": 185,
+          "high": 1.169,
+          "low": 1.159
+        }
+      ],
+      "bos_up": [
+        {
+          "at": 126,
+          "level": 1.121
+        },
+        {
+          "at": 137,
+          "level": 1.163
+        },
+        {
+          "at": 138,
+          "level": 1.175
+        }
+      ],
+      "bos_dn": [
+        {
+          "at": 106,
+          "level": 1.045
+        },
+        {
+          "at": 112,
+          "level": 1.033
+        }
+      ],
+      "liquidity": [
+        {
+          "type": "EQL",
+          "price": 1.149
+        },
+        {
+          "type": "EQL",
+          "price": 1.15
+        },
+        {
+          "type": "EQL",
+          "price": 1.151
+        },
+        {
+          "type": "EQL",
+          "price": 1.152
+        },
+        {
+          "type": "EQL",
+          "price": 1.153
+        },
+        {
+          "type": "EQL",
+          "price": 1.154
+        },
+        {
+          "type": "EQL",
+          "price": 1.156
+        },
+        {
+          "type": "EQL",
+          "price": 1.157
+        },
+        {
+          "type": "EQL",
+          "price": 1.158
+        },
+        {
+          "type": "EQL",
+          "price": 1.159
+        },
+        {
+          "type": "BSL",
+          "price": 1.208
+        },
+        {
+          "type": "SSL",
+          "price": 1.158
+        }
+      ],
+      "hvn": 1.164,
+      "lvn": 1.147,
+      "bars_count": 200
+    },
+    "D": {
+      "trend": "BULL",
+      "last": 1.16,
+      "range_60": [
+        1.132,
+        1.171
+      ],
+      "resistance": [
+        1.2
+      ],
+      "support": [
+        1.1
+      ],
+      "fvg_bull": [
+        {
+          "i": 174,
+          "low": 1.141,
+          "high": 1.143
+        },
+        {
+          "i": 186,
+          "low": 1.155,
+          "high": 1.156
+        },
+        {
+          "i": 189,
+          "low": 1.159,
+          "high": 1.167
+        }
+      ],
+      "fvg_bear": [
+        {
+          "i": 144,
+          "high": 1.157,
+          "low": 1.153
+        },
+        {
+          "i": 148,
+          "high": 1.142,
+          "low": 1.138
+        },
+        {
+          "i": 196,
+          "high": 1.164,
+          "low": 1.162
+        }
+      ],
+      "ob_bull": [
+        {
+          "i": 153,
+          "high": 1.142,
+          "low": 1.136
+        },
+        {
+          "i": 187,
+          "high": 1.159,
+          "low": 1.157
+        }
+      ],
+      "ob_bear": [
+        {
+          "i": 134,
+          "high": 1.165,
+          "low": 1.159
+        },
+        {
+          "i": 142,
+          "high": 1.162,
+          "low": 1.157
+        }
+      ],
+      "bos_up": [],
+      "bos_dn": [
+        {
+          "at": 75,
+          "level": 1.151
+        },
+        {
+          "at": 147,
+          "level": 1.142
+        },
+        {
+          "at": 148,
+          "level": 1.138
+        }
+      ],
+      "liquidity": [
+        {
+          "type": "EQL",
+          "price": 1.15
+        },
+        {
+          "type": "EQL",
+          "price": 1.151
+        },
+        {
+          "type": "EQL",
+          "price": 1.152
+        },
+        {
+          "type": "EQL",
+          "price": 1.153
+        },
+        {
+          "type": "EQL",
+          "price": 1.154
+        },
+        {
+          "type": "EQL",
+          "price": 1.155
+        },
+        {
+          "type": "EQL",
+          "price": 1.156
+        },
+        {
+          "type": "EQL",
+          "price": 1.157
+        },
+        {
+          "type": "EQL",
+          "price": 1.158
+        },
+        {
+          "type": "EQL",
+          "price": 1.159
+        },
+        {
+          "type": "BSL",
+          "price": 1.185
+        },
+        {
+          "type": "SSL",
+          "price": 1.165
+        }
+      ],
+      "hvn": 1.159,
+      "lvn": 1.186,
+      "bars_count": 200
+    },
+    "H4": {
+      "trend": "BEAR",
+      "last": 1.16,
+      "range_60": [
+        1.157,
+        1.171
+      ],
+      "resistance": [
+        1.2
+      ],
+      "support": [
+        1.1
+      ],
+      "fvg_bull": [
+        {
+          "i": 137,
+          "low": 1.164,
+          "high": 1.166
+        },
+        {
+          "i": 145,
+          "low": 1.168,
+          "high": 1.168
+        },
+        {
+          "i": 185,
+          "low": 1.16,
+          "high": 1.161
+        }
+      ],
+      "fvg_bear": [
+        {
+          "i": 188,
+          "high": 1.161,
+          "low": 1.161
+        },
+        {
+          "i": 189,
+          "high": 1.16,
+          "low": 1.16
+        },
+        {
+          "i": 193,
+          "high": 1.159,
+          "low": 1.158
+        }
+      ],
+      "ob_bull": [
+        {
+          "i": 139,
+          "high": 1.168,
+          "low": 1.167
+        },
+        {
+          "i": 157,
+          "high": 1.167,
+          "low": 1.165
+        }
+      ],
+      "ob_bear": [
+        {
+          "i": 177,
+          "high": 1.165,
+          "low": 1.164
+        },
+        {
+          "i": 186,
+          "high": 1.162,
+          "low": 1.161
+        }
+      ],
+      "bos_up": [
+        {
+          "at": 136,
+          "level": 1.164
+        },
+        {
+          "at": 137,
+          "level": 1.168
+        },
+        {
+          "at": 140,
+          "level": 1.168
+        }
+      ],
+      "bos_dn": [
+        {
+          "at": 194,
+          "level": 1.157
+        }
+      ],
+      "liquidity": [
+        {
+          "type": "EQL",
+          "price": 1.151
+        },
+        {
+          "type": "EQL",
+          "price": 1.152
+        },
+        {
+          "type": "EQL",
+          "price": 1.153
+        },
+        {
+          "type": "EQL",
+          "price": 1.154
+        },
+        {
+          "type": "EQL",
+          "price": 1.155
+        },
+        {
+          "type": "EQL",
+          "price": 1.156
+        },
+        {
+          "type": "EQL",
+          "price": 1.157
+        },
+        {
+          "type": "EQL",
+          "price": 1.158
+        },
+        {
+          "type": "EQL",
+          "price": 1.159
+        },
+        {
+          "type": "EQL",
+          "price": 1.16
+        },
+        {
+          "type": "BSL",
+          "price": 1.171
+        },
+        {
+          "type": "SSL",
+          "price": 1.165
+        }
+      ],
+      "hvn": 1.154,
+      "lvn": 1.145,
+      "bars_count": 200
+    },
+    "H1": {
+      "trend": "RANGE",
+      "last": 1.16,
+      "range_60": [
+        1.157,
+        1.162
+      ],
+      "resistance": [
+        1.2
+      ],
+      "support": [
+        1.1
+      ],
+      "fvg_bull": [
+        {
+          "i": 162,
+          "low": 1.159,
+          "high": 1.159
+        },
+        {
+          "i": 184,
+          "low": 1.157,
+          "high": 1.158
+        },
+        {
+          "i": 186,
+          "low": 1.159,
+          "high": 1.159
+        }
+      ],
+      "fvg_bear": [
+        {
+          "i": 164,
+          "high": 1.159,
+          "low": 1.159
+        },
+        {
+          "i": 173,
+          "high": 1.159,
+          "low": 1.158
+        },
+        {
+          "i": 174,
+          "high": 1.158,
+          "low": 1.158
+        }
+      ],
+      "ob_bull": [
+        {
+          "i": 178,
+          "high": 1.159,
+          "low": 1.157
+        },
+        {
+          "i": 197,
+          "high": 1.159,
+          "low": 1.159
+        }
+      ],
+      "ob_bear": [
+        {
+          "i": 177,
+          "high": 1.158,
+          "low": 1.157
+        },
+        {
+          "i": 185,
+          "high": 1.161,
+          "low": 1.158
+        }
+      ],
+      "bos_up": [],
+      "bos_dn": [
+        {
+          "at": 117,
+          "level": 1.158
+        },
+        {
+          "at": 176,
+          "level": 1.158
+        },
+        {
+          "at": 178,
+          "level": 1.157
+        }
+      ],
+      "liquidity": [
+        {
+          "type": "EQH",
+          "price": 1.16
+        },
+        {
+          "type": "EQH",
+          "price": 1.161
+        },
+        {
+          "type": "EQH",
+          "price": 1.162
+        },
+        {
+          "type": "EQH",
+          "price": 1.164
+        },
+        {
+          "type": "EQH",
+          "price": 1.165
+        },
+        {
+          "type": "EQH",
+          "price": 1.166
+        },
+        {
+          "type": "EQL",
+          "price": 1.157
+        },
+        {
+          "type": "EQL",
+          "price": 1.158
+        },
+        {
+          "type": "EQL",
+          "price": 1.159
+        },
+        {
+          "type": "EQL",
+          "price": 1.16
+        },
+        {
+          "type": "BSL",
+          "price": 1.166
+        },
+        {
+          "type": "SSL",
+          "price": 1.164
+        }
+      ],
+      "hvn": 1.166,
+      "lvn": 1.162,
+      "bars_count": 200
+    },
+    "M15": {
+      "trend": "BULL",
+      "last": 1.16,
+      "range_60": [
+        1.158,
+        1.161
+      ],
+      "resistance": [
+        1.2
+      ],
+      "support": [
+        1.1
+      ],
+      "fvg_bull": [
+        {
+          "i": 169,
+          "low": 1.159,
+          "high": 1.159
+        },
+        {
+          "i": 195,
+          "low": 1.159,
+          "high": 1.159
+        },
+        {
+          "i": 198,
+          "low": 1.159,
+          "high": 1.159
+        }
+      ],
+      "fvg_bear": [
+        {
+          "i": 158,
+          "high": 1.159,
+          "low": 1.159
+        },
+        {
+          "i": 182,
+          "high": 1.159,
+          "low": 1.159
+        },
+        {
+          "i": 193,
+          "high": 1.159,
+          "low": 1.159
+        }
+      ],
+      "ob_bull": [
+        {
+          "i": 116,
+          "high": 1.158,
+          "low": 1.157
+        },
+        {
+          "i": 131,
+          "high": 1.157,
+          "low": 1.157
+        }
+      ],
+      "ob_bear": [
+        {
+          "i": 150,
+          "high": 1.159,
+          "low": 1.159
+        },
+        {
+          "i": 153,
+          "high": 1.159,
+          "low": 1.159
+        }
+      ],
+      "bos_up": [],
+      "bos_dn": [
+        {
+          "at": 93,
+          "level": 1.158
+        },
+        {
+          "at": 95,
+          "level": 1.158
+        },
+        {
+          "at": 116,
+          "level": 1.157
+        }
+      ],
+      "liquidity": [
+        {
+          "type": "EQH",
+          "price": 1.16
+        },
+        {
+          "type": "EQH",
+          "price": 1.161
+        },
+        {
+          "type": "EQL",
+          "price": 1.157
+        },
+        {
+          "type": "EQL",
+          "price": 1.158
+        },
+        {
+          "type": "EQL",
+          "price": 1.159
+        },
+        {
+          "type": "BSL",
+          "price": 1.161
+        },
+        {
+          "type": "SSL",
+          "price": 1.159
+        }
+      ],
+      "hvn": 1.159,
+      "lvn": 1.161,
+      "bars_count": 200
+    },
+    "M5": {
+      "trend": "BULL",
+      "last": 1.16,
+      "range_60": [
+        1.158,
+        1.16
+      ],
+      "resistance": [
+        1.2
+      ],
+      "support": [
+        1.1
+      ],
+      "fvg_bull": [
+        {
+          "i": 186,
+          "low": 1.159,
+          "high": 1.159
+        },
+        {
+          "i": 192,
+          "low": 1.159,
+          "high": 1.159
+        },
+        {
+          "i": 193,
+          "low": 1.159,
+          "high": 1.159
+        }
+      ],
+      "fvg_bear": [
+        {
+          "i": 145,
+          "high": 1.159,
+          "low": 1.159
+        },
+        {
+          "i": 176,
+          "high": 1.159,
+          "low": 1.159
+        },
+        {
+          "i": 177,
+          "high": 1.159,
+          "low": 1.159
+        }
+      ],
+      "ob_bull": [
+        {
+          "i": 184,
+          "high": 1.159,
+          "low": 1.159
+        },
+        {
+          "i": 190,
+          "high": 1.159,
+          "low": 1.159
+        }
+      ],
+      "ob_bear": [
+        {
+          "i": 186,
+          "high": 1.159,
+          "low": 1.159
+        },
+        {
+          "i": 189,
+          "high": 1.159,
+          "low": 1.159
+        }
+      ],
+      "bos_up": [
+        {
+          "at": 173,
+          "level": 1.159
+        },
+        {
+          "at": 186,
+          "level": 1.159
+        },
+        {
+          "at": 192,
+          "level": 1.159
+        }
+      ],
+      "bos_dn": [
+        {
+          "at": 97,
+          "level": 1.158
+        }
+      ],
+      "liquidity": [
+        {
+          "type": "EQL",
+          "price": 1.158
+        },
+        {
+          "type": "EQL",
+          "price": 1.159
+        },
+        {
+          "type": "EQL",
+          "price": 1.16
+        },
+        {
+          "type": "BSL",
+          "price": 1.16
+        },
+        {
+          "type": "SSL",
+          "price": 1.159
+        }
+      ],
+      "hvn": 1.159,
+      "lvn": 1.158,
+      "bars_count": 200
+    }
+  },
+  "live_quote": {
+    "success": true,
+    "symbol": "OANDA:EURUSD",
+    "time": 1788406800,
+    "open": 1.15965,
+    "high": 1.15968,
+    "low": 1.15963,
+    "close": 1.15968,
+    "last": 1.15968,
+    "volume": 30,
+    "description": "EUR/USD",
+    "exchange": "OANDA",
+    "type": "forex"
+  },
+  "drawn": [
+    [
+      "R",
+      1.2
+    ],
+    [
+      "S",
+      1.1
+    ],
+    [
+      "EQL",
+      1.158
+    ],
+    [
+      "EQL",
+      1.159
+    ],
+    [
+      "EQL",
+      1.16
+    ],
+    [
+      "BSL",
+      1.16
+    ],
+    [
+      "SSL",
+      1.159
+    ],
+    [
+      "BOS\u2191",
+      1.159
+    ],
+    [
+      "BOS\u2191",
+      1.159
+    ],
+    [
+      "BOS\u2191",
+      1.159
+    ],
+    [
+      "BOS\u2193",
+      1.158
+    ]
+  ]
+}

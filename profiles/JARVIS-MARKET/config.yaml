@@ -2,8 +2,8 @@
 id: JARVIS-MARKET
 agent: 1
 model:
-  primary: qwen2.5:7b      # tier 3
-  fallback: qwen2.5:7b    # tier 2
+  primary: minimax/minimax-m3:free      # tier 4
+  fallback: nvidia/nemotron-3-ultra-550b-a55b:free    # tier 3
 memory_db: ./memory/JARVIS-MARKET.db
 skills: [analyze_mtf, draw_levels, write_obsidian]
 subscribe: [jarvis.market.analyze]

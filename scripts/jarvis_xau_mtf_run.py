@@ -1,279 +1,527 @@
+#!/usr/bin/env python3
 """
-Driver: run JARVIS-MARKET MTF analysis on cached _xau_mtf_raw.json
-which uses schema {"timeframes": {TF: {..., "bars": [ohlcv, ...]}}}.
-Imports math kernels from jarvis_market_mtf_offline, then writes:
-  - data/market_mtf_report.json
-  - data/jarvis_strategy_inbox.json
-  - data/xauusd_draw_commands.json   (MCP commands to apply next live run)
-  - OneDrive/JARVIS-Vault/JARVIS/MarketAnalysis.md
-  - OneDrive/JARVIS-Vault/JARVIS/Strategies.md  (handoff section appended)
-  - data/xauusd_oneline.txt
+JARVIS XAUUSD Multi-Timeframe Analysis Runner
+=============================================
+Consumes the live MTF JSON from data/market_mtf_report.json and produces:
+  1. data/xauusd_draw_commands.json   (TradingView MCP draw_shape commands)
+  2. <Vault>/JARVIS/MarketAnalysis.md (Obsidian note)
+  3. data/jarvis_strategy_inbox.json  (hand-off to JARVIS-STRATEGY)
+  4. data/xauusd_oneline.txt          (one-line MTF summary)
+
+Trend symbols:
+  ▲ bull-bos (price above last BOS↑)   ▼ bear-bos (price below last BOS↓)
+  ▬ range                                ◆ mixed / structure break
+
+Run:
+  python scripts/jarvis_xau_mtf_run.py
 """
-import sys, os, json, time
-sys.path.insert(0, r"C:\Users\NAAHE\Desktop\JARVIS\scripts")
+from __future__ import annotations
+import json, os, sys, datetime as dt
+from pathlib import Path
+from statistics import mean, median
 
-# Reuse all kernels from the offline analyzer
-from jarvis_market_mtf_offline import (
-    trend_from_emas_and_swings, fvgs, order_blocks, bos, sr_levels,
-    liquidity_pools, volume_profile, fmt_sr, fmt_liq, render_markdown,
-    render_strategy_handoff, TIMEFRAMES, SYMBOL_FULL,
-)
+ROOT = Path(r"C:/Users/NAAHE/Desktop/JARVIS")
+REPORT = ROOT / "data" / "market_mtf_report.json"
+DRAW_OUT = ROOT / "data" / "xauusd_draw_commands.json"
+INBOX_OUT = ROOT / "data" / "jarvis_strategy_inbox.json"
+ONELINE_OUT = ROOT / "data" / "xauusd_oneline.txt"
 
-ROOT = r"C:\Users\NAAHE\Desktop\JARVIS"
-RAW_JSON    = os.path.join(ROOT, "_xau_mtf_raw.json")
-DATA_JSON   = os.path.join(ROOT, "data", "market_mtf_report.json")
-DRAW_JSON   = os.path.join(ROOT, "data", "xauusd_draw_commands.json")
-INBOX_JSON  = os.path.join(ROOT, "data", "jarvis_strategy_inbox.json")
-ONELINE_TXT = os.path.join(ROOT, "data", "xauusd_oneline.txt")
-OBS_VAULT   = r"C:/Users/NAAHE/OneDrive/JARVIS-Vault"
-MARKET_MD   = os.path.join(OBS_VAULT, "JARVIS", "MarketAnalysis.md")
-STRATEGY_MD = os.path.join(OBS_VAULT, "JARVIS", "Strategies.md")
+# Obsidian vault path (matches setup_obsidian.mjs logic)
+VAULT = Path(os.environ.get("OBSIDIAN_VAULT_PATH")
+             or os.environ.get("JARVIS_VAULT")
+             or (Path.home() / "OneDrive" / "JARVIS-Vault")
+             or (Path.home() / "Documents" / "JARVIS-Vault"))
+OBS_NOTE = VAULT / "JARVIS" / "MarketAnalysis.md"
+
+# Symbol mapping per TF (TradingView resolution strings used by chart_set_timeframe)
+TF_TO_RES = {"MN": "1M", "W": "1W", "D": "1D", "H4": "240", "H1": "60",
+             "M15": "15", "M5": "5"}
+TF_ORDER = ["MN", "W", "D", "H4", "H1", "M15", "M5"]
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Helpers
+# ──────────────────────────────────────────────────────────────────────────────
+def classify_state(tf: dict) -> str:
+    """Classify a timeframe into one of:
+        bull-bos  (last > last BOS↑),  bear-bos (last < last BOS↓),
+        range     (between BOS↑ and BOS↓),  mixed (conflict)."""
+    last = tf.get("last") or 0
+    bos_up = tf.get("bos_up") or []
+    bos_dn = tf.get("bos_dn") or []
+    last_up = max((b["level"] for b in bos_up), default=None)
+    last_dn = max((b["level"] for b in bos_dn), default=None)  # most recent dn
+    # Latest by bar index, not level
+    if bos_up:
+        last_up = max(bos_up, key=lambda b: b["at"])["level"]
+    if bos_dn:
+        last_dn = max(bos_dn, key=lambda b: b["at"])["level"]
+
+    if last_up is not None and (last_dn is None or last > last_up):
+        return "bull-bos"
+    if last_dn is not None and (last_up is None or last < last_dn):
+        return "bear-bos"
+    if last_up is not None and last_dn is not None and last_dn < last < last_up:
+        return "range"
+    return "mixed"
 
 
-def normalize_bars(raw_bars):
-    out = []
-    for b in raw_bars:
-        try:
-            out.append({
-                "open":  float(b["open"]),
-                "high":  float(b["high"]),
-                "low":   float(b["low"]),
-                "close": float(b["close"]),
-                "vol":   float(b.get("volume", 1) or 1),
-            })
-        except Exception:
-            continue
-    return out
+STATE_GLYPH = {
+    "bull-bos": "▲", "bear-bos": "▼", "range": "▬", "mixed": "◆",
+}
+BOS_GLYPH = {
+    "bull-bos": "↑BOS", "bear-bos": "↓BOS", "range": "↑BOS", "mixed": "·BOS",
+}
 
 
-def main():
-    if not os.path.exists(RAW_JSON):
-        print(f"ERR: no cache at {RAW_JSON}", file=sys.stderr)
-        sys.exit(1)
+def near_levels(tf: dict, last: float, n: int = 2) -> dict:
+    """Pick the n closest S/R levels (both directions) to current price."""
+    all_levels = []
+    for r in tf.get("resistance") or []:
+        all_levels.append(("R", float(r)))
+    for s in tf.get("support") or []:
+        all_levels.append(("S", float(s)))
+    if not all_levels:
+        return {"above": [], "below": []}
+    all_levels.sort(key=lambda x: abs(x[1] - last))
+    above = sorted([lvl for lvl in all_levels if lvl[1] >= last],
+                   key=lambda x: x[1])[:n]
+    below = sorted([lvl for lvl in all_levels if lvl[1] < last],
+                   key=lambda x: x[1], reverse=True)[:n]
+    return {"above": above, "below": below}
 
-    raw = json.load(open(RAW_JSON, "r", encoding="utf-8"))
-    tfs_in = raw.get("timeframes", {})
-    last_bar_time = max(
-        (tfs_in[lab]["bars"][-1]["time"] for lab, _ in TIMEFRAMES if lab in tfs_in and tfs_in[lab].get("bars")),
-        default=None,
-    )
-    last_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(last_bar_time)) if last_bar_time else "n/a"
 
-    report = {
-        "symbol": "XAUUSD",
-        "exchange": "OANDA",
-        "symbol_full": SYMBOL_FULL,
-        "timeframes": {},
-        "live_quote": {},
-        "source": f"cached _xau_mtf_raw.json (bar_time={last_iso})",
+# ──────────────────────────────────────────────────────────────────────────────
+# 1. Load + per-TF classify
+# ──────────────────────────────────────────────────────────────────────────────
+data = json.loads(REPORT.read_text(encoding="utf-8"))
+symbol = data["symbol_full"]
+tfs = data["timeframes"]
+last_px = data["live_quote"]["last"]
+
+per_tf = {}
+states = {}
+for tf_name in TF_ORDER:
+    tf = tfs[tf_name]
+    state = classify_state(tf)
+    states[tf_name] = state
+    nearest = near_levels(tf, last_px)
+    last_bos_up = max(tf.get("bos_up") or [], key=lambda b: b["at"], default=None)
+    last_bos_dn = max(tf.get("bos_dn") or [], key=lambda b: b["at"], default=None)
+    last_fvg_bull = (tf.get("fvg_bull") or [])[-1] if tf.get("fvg_bull") else None
+    last_fvg_bear = (tf.get("fvg_bear") or [])[-1] if tf.get("fvg_bear") else None
+    last_ob_bull = (tf.get("ob_bull") or [])[-1] if tf.get("ob_bull") else None
+    last_ob_bear = (tf.get("ob_bear") or [])[-1] if tf.get("ob_bear") else None
+    bsl = next((l["price"] for l in reversed(tf.get("liquidity") or [])
+                if l["type"] == "BSL"), None)
+    ssl = next((l["price"] for l in reversed(tf.get("liquidity") or [])
+                if l["type"] == "SSL"), None)
+
+    per_tf[tf_name] = {
+        "trend": tf["trend"],
+        "state": state,
+        "last": tf["last"],
+        "range": tf.get("range_60", []),
+        "hvn": tf.get("hvn"),
+        "lvn": tf.get("lvn"),
+        "nearest": nearest,
+        "last_bos_up": last_bos_up,
+        "last_bos_dn": last_bos_dn,
+        "last_fvg_bull": last_fvg_bull,
+        "last_fvg_bear": last_fvg_bear,
+        "last_ob_bull": last_ob_bull,
+        "last_ob_bear": last_ob_bear,
+        "bsl": bsl,
+        "ssl": ssl,
+        "sr_count": (len(tf.get("resistance") or []),
+                     len(tf.get("support") or [])),
+        "fvg_count": (len(tf.get("fvg_bull") or []),
+                      len(tf.get("fvg_bear") or [])),
+        "ob_count": (len(tf.get("ob_bull") or []),
+                     len(tf.get("ob_bear") or [])),
+        "bos_count": (len(tf.get("bos_up") or []),
+                      len(tf.get("bos_dn") or [])),
+        "liquidity_count": (
+            sum(1 for l in (tf.get("liquidity") or []) if l["type"] == "EQH"),
+            sum(1 for l in (tf.get("liquidity") or []) if l["type"] == "EQL"),
+            sum(1 for l in (tf.get("liquidity") or []) if l["type"] == "BSL"),
+            sum(1 for l in (tf.get("liquidity") or []) if l["type"] == "SSL"),
+        ),
     }
 
-    for label, _ in TIMEFRAMES:
-        node = tfs_in.get(label)
-        if not node:
-            print(f"  {label}: missing in cache, skipping", flush=True)
-            continue
-        bars = normalize_bars(node.get("bars", []))
-        if len(bars) < 10:
-            print(f"  {label}: too few bars ({len(bars)})", flush=True)
-            continue
+# ──────────────────────────────────────────────────────────────────────────────
+# 2. HTF / LTF bias aggregation
+# ──────────────────────────────────────────────────────────────────────────────
+HTF = ["MN", "W", "D"]   # higher timeframe trio
+LTF = ["M15", "M5"]      # execution timeframes
 
-        rng_lo = node.get("low")  or min(b["low"]  for b in bars[-60:])
-        rng_hi = node.get("high") or max(b["high"] for b in bars[-60:])
-        last_close = bars[-1]["close"]
+def bias_from(states_subset):
+    bull = sum(1 for s in states_subset if s in ("bull-bos",))
+    bear = sum(1 for s in states_subset if s in ("bear-bos",))
+    if bull > bear:
+        return "BULL"
+    if bear > bull:
+        return "BEAR"
+    return "NEUTRAL"
 
-        trend = trend_from_emas_and_swings(bars)
-        sr    = sr_levels(bars)
-        fb, fg = fvgs(bars)
-        ob_bull, ob_bear = order_blocks(bars)
-        bos_up, bos_dn = bos(bars)
-        liq = liquidity_pools(bars)
-        hvn, lvn = volume_profile(bars)
+htf_bias = bias_from([states[t] for t in HTF])
+ltf_bias = bias_from([states[t] for t in LTF])
+# overall confluence
+aligned = (htf_bias == ltf_bias) and htf_bias != "NEUTRAL"
+confluence = "ALIGNED" if aligned else "DIVERGENT"
+bias_for_strategy = htf_bias if htf_bias != "NEUTRAL" else ltf_bias
 
-        report["timeframes"][label] = {
-            "trend": trend,
-            "last": round(last_close, 3),
-            "range_60": [round(rng_lo, 3), round(rng_hi, 3)],
-            "resistance": [round(x, 3) for x in sr["resistance"]],
-            "support":    [round(x, 3) for x in sr["support"]],
-            "fvg_bull": fb, "fvg_bear": fg,
-            "ob_bull":  ob_bull, "ob_bear": ob_bear,
-            "bos_up":   bos_up,   "bos_dn": bos_dn,
-            "liquidity": liq,
-            "hvn": hvn, "lvn": lvn,
-            "bars_count": len(bars),
-        }
-        print(
-            f"  {label}: trend={trend} last={last_close:.2f} "
-            f"FVG {len(fb)}/{len(fg)} OB {len(ob_bull)}/{len(ob_bear)} "
-            f"BOS {len(bos_up)}/{len(bos_dn)} liq={len(liq)}",
-            flush=True,
-        )
-
-    # live_quote: synthesize from M5
-    if "M5" in report["timeframes"]:
-        m5 = report["timeframes"]["M5"]
-        report["live_quote"] = {"symbol": SYMBOL_FULL, "last": m5["last"]}
-
-    os.makedirs(os.path.dirname(DATA_JSON), exist_ok=True)
-    with open(DATA_JSON, "w", encoding="utf-8") as f:
-        json.dump(report, f, indent=2, default=str)
-    print(f"\nSAVED: {DATA_JSON}")
-
-    # Markdown + one-liner
-    md, summary = render_markdown(report)
-    os.makedirs(os.path.dirname(MARKET_MD), exist_ok=True)
-    with open(MARKET_MD, "w", encoding="utf-8") as f:
-        f.write(md)
-    print(f"SAVED: {MARKET_MD}")
-
-    # Strategy handoff (markdown append)
-    handoff = render_strategy_handoff(report, summary)
-    with open(STRATEGY_MD, "a", encoding="utf-8") as f:
-        f.write(handoff)
-    print(f"APPENDED: {STRATEGY_MD}")
-
-    # Strategy inbox JSON
-    tfs = report["timeframes"]
-    htf_biases = [tfs[l]["trend"] for l in ("MN", "W", "D") if l in tfs]
-    bull = htf_biases.count("BULL"); bear = htf_biases.count("BEAR")
-    htf_bias = "BULL" if bull > bear else ("BEAR" if bear > bull else "RANGE")
-    ltf_biases = [tfs[l]["trend"] for l in ("H4", "H1", "M15", "M5") if l in tfs]
-    lb = ltf_biases.count("BULL"); lbe = ltf_biases.count("BEAR")
-    ltf_bias = "BULL" if lb > lbe else ("BEAR" if lbe > lb else "RANGE")
-    aligned = htf_bias == ltf_bias
-    bias_for_strategy = htf_bias if aligned else ltf_bias
-
-    m5 = tfs.get("M5", {})
-    key_res = m5.get("resistance", [])[:2]
-    key_sup = m5.get("support", [])[:2]
-    bsl = next((p["price"] for p in m5.get("liquidity", []) if p["type"] == "BSL"), None)
-    ssl = next((p["price"] for p in m5.get("liquidity", []) if p["type"] == "SSL"), None)
-
-    inbox = {
-        "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "symbol": SYMBOL_FULL,
-        "headline": summary,
-        "htf_bias": htf_bias,
-        "ltf_bias": ltf_bias,
-        "confluence": "ALIGNED" if aligned else "DIVERGENT",
-        "bias_for_strategy": bias_for_strategy,
-        "last_price": m5.get("last"),
-        "execution_levels_m5": {
-            "resistance": key_res,
-            "support": key_sup,
-            "BSL": bsl,
-            "SSL": ssl,
+# ──────────────────────────────────────────────────────────────────────────────
+# 3. Build draw commands (TradingView MCP shape)
+# ──────────────────────────────────────────────────────────────────────────────
+def line(price: float, label: str, color: str, lw: int = 2, style: int = 0) -> dict:
+    """Solid (0) / dashed (2) horizontal line for MCP draw_shape."""
+    return {
+        "tool": "draw_shape",
+        "args": {
+            "shape": "horizontal_line",
+            "point": {"time": 0, "price": float(price)},
+            "options": {
+                "linecolor": color,
+                "linewidth": lw,
+                "linestyle": style,
+                "showLabel": True,
+                "textColor": color,
+            },
+            "text": label,
         },
-        "per_tf": {
-            lab: {
-                "trend": tfs[lab]["trend"],
-                "last":  tfs[lab]["last"],
-                "range": tfs[lab]["range_60"],
-                "bos_up": tfs[lab]["bos_up"],
-                "bos_dn": tfs[lab]["bos_dn"],
-                "fvg_bull": tfs[lab]["fvg_bull"],
-                "fvg_bear": tfs[lab]["fvg_bear"],
-                "ob_bull":  tfs[lab]["ob_bull"],
-                "ob_bear":  tfs[lab]["ob_bear"],
-                "liquidity": tfs[lab]["liquidity"],
-                "hvn": tfs[lab]["hvn"], "lvn": tfs[lab]["lvn"],
-            } for lab, _ in TIMEFRAMES if lab in tfs
-        },
-        "constraints": {"risk_per_trade": "≤2%", "rr_min": 1.5, "max_open": 3, "daily_loss_cap": "5%"},
-        "obsidian_note": MARKET_MD,
-        "draw_commands_file": DRAW_JSON,
-        "source": report["source"],
     }
-    with open(INBOX_JSON, "w", encoding="utf-8") as f:
-        json.dump(inbox, f, indent=2, default=str)
-    print(f"SAVED: {INBOX_JSON}")
 
-    # Draw commands for next live MCP run
-    cmds = [{"tool": "draw_clear", "args": {}}]
-    # S/R
-    for s in key_sup:
-        cmds.append({
-            "tool": "draw_shape",
-            "args": {
-                "shape": "horizontal_line",
-                "point": {"time": 0, "price": s},
-                "overrides": json.dumps({"linecolor": "#22c55e", "linewidth": 1, "linestyle": 2, "showLabel": True, "textColor": "#22c55e"}),
-                "text": f"S {s}",
-            }
-        })
-    for r in key_res:
-        cmds.append({
-            "tool": "draw_shape",
-            "args": {
-                "shape": "horizontal_line",
-                "point": {"time": 0, "price": r},
-                "overrides": json.dumps({"linecolor": "#ef4444", "linewidth": 1, "linestyle": 2, "showLabel": True, "textColor": "#ef4444"}),
-                "text": f"R {r}",
-            }
-        })
-    # Liquidity (purple)
-    for p in m5.get("liquidity", [])[:8]:
-        cmds.append({
-            "tool": "draw_shape",
-            "args": {
-                "shape": "horizontal_line",
-                "point": {"time": 0, "price": p["price"]},
-                "overrides": json.dumps({"linecolor": "#a855f7", "linewidth": 1, "linestyle": 2, "showLabel": True, "textColor": "#a855f7"}),
-                "text": f"{p['type']} {p['price']}",
-            }
-        })
-    # BOS
-    for b in m5.get("bos_up", []):
-        cmds.append({
-            "tool": "draw_shape",
-            "args": {
-                "shape": "horizontal_line",
-                "point": {"time": 0, "price": b["level"]},
-                "overrides": json.dumps({"linecolor": "#3b82f6", "linewidth": 2, "linestyle": 0, "showLabel": True, "textColor": "#3b82f6"}),
-                "text": f"BOS↑ {b['level']}",
-            }
-        })
-    for b in m5.get("bos_dn", []):
-        cmds.append({
-            "tool": "draw_shape",
-            "args": {
-                "shape": "horizontal_line",
-                "point": {"time": 0, "price": b["level"]},
-                "overrides": json.dumps({"linecolor": "#f97316", "linewidth": 2, "linestyle": 0, "showLabel": True, "textColor": "#f97316"}),
-                "text": f"BOS↓ {b['level']}",
-            }
-        })
-    with open(DRAW_JSON, "w", encoding="utf-8") as f:
-        json.dump({"symbol": SYMBOL_FULL, "tf": "5", "commands": cmds}, f, indent=2)
-    print(f"SAVED: {DRAW_JSON}  ({len(cmds)} MCP commands queued)")
 
-    # Compact one-line
-    def arrow(t):
-        return {"BULL": "▲", "BEAR": "▼", "RANGE": "▬"}.get(t, "·")
-    def bos_arrow(td):
-        if td.get("bos_up"): return "↑BOS"
-        if td.get("bos_dn"): return "↓BOS"
-        return "—"
-    compact = (
-        f"XAUUSD @ ${m5.get('last')} | "
-        + " | ".join(
-            f"{lab}:{arrow(tfs[lab]['trend'])}/{bos_arrow(tfs[lab])}"
-            for lab, _ in TIMEFRAMES if lab in tfs
-        )
+def rectangle(p1_price: float, p2_price: float, label: str, color: str) -> dict:
+    """Zone box from price level p1 to p2 (start point at price1, point2 at price2)."""
+    return {
+        "tool": "draw_shape",
+        "args": {
+            "shape": "rectangle",
+            "point": {"time": 0, "price": float(p1_price)},
+            "point2": {"time": 0, "price": float(p2_price)},
+            "options": {
+                "fillColor": color,
+                "linecolor": color,
+                "linewidth": 1,
+                "fillTransparency": 80,
+                "showLabel": True,
+                "textColor": color,
+            },
+            "text": label,
+        },
+    }
+
+
+# Aggregate key levels from HTF (MN, W, D) and LTF (M5) for the chart.
+GREEN = "#22c55e"   # support / demand / bullish OB
+RED   = "#ef4444"   # resistance / supply / bearish OB
+AMBER = "#f59e0b"   # liquidity (BSL/SSL)
+BLUE  = "#3b82f6"   # BOS marker
+PURPLE = "#a855f7"  # FVG
+GREY  = "#9ca3af"   # HVN / LVN
+
+cmds = [{"tool": "draw_clear", "args": {}}]
+
+# --- HTF supply / demand zones (drawn as thin rectangles)
+for tf_name in HTF:
+    tf = per_tf[tf_name]
+    if tf["last_ob_bear"]:
+        ob = tf["last_ob_bear"]
+        cmds.append(rectangle(ob["high"], ob["low"],
+                              f"{tf_name} Bear OB {ob['high']:.1f}-{ob['low']:.1f}",
+                              RED))
+    if tf["last_ob_bull"]:
+        ob = tf["last_ob_bull"]
+        cmds.append(rectangle(ob["high"], ob["low"],
+                              f"{tf_name} Bull OB {ob['high']:.1f}-{ob['low']:.1f}",
+                              GREEN))
+
+# --- HTF S/R levels (horizontal lines)
+for tf_name in HTF:
+    tf = tfs[tf_name]
+    for r in (tf.get("resistance") or [])[:3]:
+        cmds.append(line(r, f"{tf_name} R {r}", RED, lw=2, style=2))
+    for s in (tf.get("support") or [])[:3]:
+        cmds.append(line(s, f"{tf_name} S {s}", GREEN, lw=2, style=2))
+
+# --- HTF FVGs (last one per TF)
+for tf_name in HTF:
+    tf = per_tf[tf_name]
+    if tf["last_fvg_bull"]:
+        f = tf["last_fvg_bull"]
+        cmds.append(rectangle(f["high"], f["low"],
+                              f"{tf_name} Bull FVG {f['high']:.1f}-{f['low']:.1f}",
+                              PURPLE))
+    if tf["last_fvg_bear"]:
+        f = tf["last_fvg_bear"]
+        cmds.append(rectangle(f["high"], f["low"],
+                              f"{tf_name} Bear FVG {f['high']:.1f}-{f['low']:.1f}",
+                              PURPLE))
+
+# --- HTF liquidity pools (BSL / SSL)
+for tf_name in HTF:
+    tf = per_tf[tf_name]
+    if tf["bsl"]:
+        cmds.append(line(tf["bsl"], f"{tf_name} BSL {tf['bsl']}", AMBER, lw=3))
+    if tf["ssl"]:
+        cmds.append(line(tf["ssl"], f"{tf_name} SSL {tf['ssl']}", AMBER, lw=3))
+
+# --- HTF volume nodes (HVN / LVN)
+for tf_name in HTF:
+    tf = per_tf[tf_name]
+    if tf["hvn"] is not None:
+        cmds.append(line(tf["hvn"], f"{tf_name} HVN {tf['hvn']:.1f}", GREY, lw=1, style=3))
+    if tf["lvn"] is not None:
+        cmds.append(line(tf["lvn"], f"{tf_name} LVN {tf['lvn']:.1f}", GREY, lw=1, style=3))
+
+# --- LTF execution levels (M15 + M5)
+for tf_name in LTF:
+    tf = tfs[tf_name]
+    for r in (tf.get("resistance") or [])[:2]:
+        cmds.append(line(r, f"{tf_name} R {r}", RED, lw=2))
+    for s in (tf.get("support") or [])[:2]:
+        cmds.append(line(s, f"{tf_name} S {s}", GREEN, lw=2))
+
+for tf_name in LTF:
+    tf = per_tf[tf_name]
+    if tf["bsl"]:
+        cmds.append(line(tf["bsl"], f"{tf_name} BSL {tf['bsl']}", AMBER, lw=3))
+    if tf["ssl"]:
+        cmds.append(line(tf["ssl"], f"{tf_name} SSL {tf['ssl']}", AMBER, lw=3))
+    if tf["last_bos_up"]:
+        cmds.append(line(tf["last_bos_up"]["level"],
+                         f"{tf_name} BOS↑ {tf['last_bos_up']['level']:.1f}",
+                         BLUE, lw=2, style=2))
+    if tf["last_bos_dn"]:
+        cmds.append(line(tf["last_bos_dn"]["level"],
+                         f"{tf_name} BOS↓ {tf['last_bos_dn']['level']:.1f}",
+                         BLUE, lw=2, style=2))
+
+# --- Current price marker
+cmds.append(line(last_px, f"LAST {last_px}", "#ffffff", lw=2))
+
+DRAW_OUT.write_text(json.dumps({
+    "symbol": symbol,
+    "tf": "M5",
+    "generated_at": dt.datetime.utcnow().isoformat() + "Z",
+    "source": str(REPORT.relative_to(ROOT)),
+    "last_price": last_px,
+    "bias": bias_for_strategy,
+    "confluence": confluence,
+    "command_count": len(cmds),
+    "commands": cmds,
+}, indent=2), encoding="utf-8")
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 4. Obsidian Markdown note
+# ──────────────────────────────────────────────────────────────────────────────
+def fmt_num(x, prec=2):
+    return f"{x:,.{prec}f}" if isinstance(x, (int, float)) else str(x)
+
+
+def trend_cell(tf_name, info):
+    g = STATE_GLYPH[info["state"]]
+    b = BOS_GLYPH[info["state"]]
+    return f"{g}/{b}"
+
+
+lines_md = []
+ts_now = dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+lines_md.append(f"# JARVIS/MarketAnalysis — {symbol} MTF")
+lines_md.append("> Generated " + ts_now +
+                " by JARVIS-MARKET · symbol **" + symbol + "** · last = **" +
+                fmt_num(last_px) + "**")
+lines_md.append("")
+
+# One-line summary
+oneliner = (f"{symbol} MTF: MN=" + STATE_GLYPH[states['MN']] + "/" +
+            BOS_GLYPH[states['MN']] + " · W=" + STATE_GLYPH[states['W']] + "/" +
+            BOS_GLYPH[states['W']] + " · D=" + STATE_GLYPH[states['D']] + "/" +
+            BOS_GLYPH[states['D']] + " · H4=" + STATE_GLYPH[states['H4']] + "/" +
+            BOS_GLYPH[states['H4']] + " · H1=" + STATE_GLYPH[states['H1']] + "/" +
+            BOS_GLYPH[states['H1']] + " · M15=" + STATE_GLYPH[states['M15']] + "/" +
+            BOS_GLYPH[states['M15']] + " · M5=" + STATE_GLYPH[states['M5']] + "/" +
+            BOS_GLYPH[states['M5']] + f"; HTF bias = **{htf_bias}**, last = **{fmt_num(last_px)}**.")
+lines_md.append("## One-line summary")
+lines_md.append(oneliner)
+lines_md.append("")
+
+# Summary table
+lines_md.append("## Per-timeframe structure")
+lines_md.append("| TF | Trend | State | Last | Range (60) | "
+                "S/R levels | FVGs | OBs | BOS | Liquidity (EQH/EQL/BSL/SSL) |")
+lines_md.append("|----|-------|-------|------|------------|"
+                "------------|------|-----|-----|---------------------------|")
+for tf_name in TF_ORDER:
+    info = per_tf[tf_name]
+    sr_levels = tfs[tf_name]
+    sr_text = ""
+    if sr_levels.get("resistance"):
+        sr_text += "R " + ", ".join(fmt_num(r) for r in sr_levels["resistance"][:3])
+    if sr_levels.get("support"):
+        if sr_text:
+            sr_text += " · "
+        sr_text += "S " + ", ".join(fmt_num(s) for s in sr_levels["support"][:3])
+    rng = info["range"]
+    rng_text = f"{fmt_num(rng[0])}–{fmt_num(rng[1])}" if len(rng) == 2 else "—"
+    liq = info["liquidity_count"]
+    lines_md.append(
+        f"| {tf_name} | {info['trend']} | {trend_cell(tf_name, info)} | "
+        f"{fmt_num(info['last'])} | {rng_text} | "
+        f"{sr_text or '—'} | "
+        f"{info['fvg_count'][0]}↑/{info['fvg_count'][1]}↓ | "
+        f"{info['ob_count'][0]}↑/{info['ob_count'][1]}↓ | "
+        f"{info['bos_count'][0]}↑/{info['bos_count'][1]}↓ | "
+        f"{liq[0]}/{liq[1]}/{liq[2]}/{liq[3]} |"
     )
-    with open(ONELINE_TXT, "w", encoding="utf-8") as f:
-        f.write(compact)
-    print(f"SAVED: {ONELINE_TXT}")
+lines_md.append("")
 
-    print("\n=== ONE-LINE ===")
-    print(summary)
-    print("\n=== COMPACT ===")
-    print(compact)
-    print(f"\n[draw] {len(cmds)} MCP draw commands queued in {DRAW_JSON}")
-    print("[draw] Live MCP draw requires TradingView Desktop with CDP — not available in this CLI session.")
-    print("[draw] Re-run scripts/apply_xauusd_draws.mjs from a session with TV Desktop open to apply.")
+# HTF / LTF bias verdict
+lines_md.append("## Bias verdict")
+lines_md.append(f"- **HTF bias** (MN/W/D): **{htf_bias}** "
+                f"({', '.join(states[t] for t in HTF)})")
+lines_md.append(f"- **LTF bias** (M15/M5): **{ltf_bias}** "
+                f"({', '.join(states[t] for t in LTF)})")
+lines_md.append(f"- **Confluence**: **{confluence}**")
+lines_md.append(f"- **Bias for strategy**: **{bias_for_strategy}**")
+lines_md.append("")
 
+# Per-TF deep dive
+lines_md.append("## Per-timeframe deep dive")
+for tf_name in TF_ORDER:
+    info = per_tf[tf_name]
+    lines_md.append("")
+    lines_md.append(f"### {tf_name} ({info['trend']}, {info['state']})")
+    lines_md.append(f"- Last: **{fmt_num(info['last'])}** · "
+                    f"Range(60): "
+                    + (f"{fmt_num(info['range'][0])}–{fmt_num(info['range'][1])}"
+                       if len(info['range']) == 2 else "—"))
+    if info["hvn"] is not None or info["lvn"] is not None:
+        lines_md.append(f"- Volume: HVN {fmt_num(info['hvn']) if info['hvn'] is not None else '—'}"
+                        f" · LVN {fmt_num(info['lvn']) if info['lvn'] is not None else '—'}")
+    if info["last_bos_up"]:
+        lines_md.append(f"- Last BOS ↑: {fmt_num(info['last_bos_up']['level'])} "
+                        f"(bar {info['last_bos_up']['at']})")
+    if info["last_bos_dn"]:
+        lines_md.append(f"- Last BOS ↓: {fmt_num(info['last_bos_dn']['level'])} "
+                        f"(bar {info['last_bos_dn']['at']})")
+    if info["bsl"]:
+        lines_md.append(f"- BSL: **{fmt_num(info['bsl'])}**")
+    if info["ssl"]:
+        lines_md.append(f"- SSL: **{fmt_num(info['ssl'])}**")
+    if info["last_ob_bull"]:
+        ob = info["last_ob_bull"]
+        lines_md.append(f"- Bull OB: {fmt_num(ob['high'])}–{fmt_num(ob['low'])}")
+    if info["last_ob_bear"]:
+        ob = info["last_ob_bear"]
+        lines_md.append(f"- Bear OB: {fmt_num(ob['high'])}–{fmt_num(ob['low'])}")
+    if info["last_fvg_bull"]:
+        f = info["last_fvg_bull"]
+        lines_md.append(f"- Bull FVG: {fmt_num(f['low'])}–{fmt_num(f['high'])}")
+    if info["last_fvg_bear"]:
+        f = info["last_fvg_bear"]
+        lines_md.append(f"- Bear FVG: {fmt_num(f['high'])}–{fmt_num(f['low'])}")
+    # nearest S/R to current price
+    nr = info["nearest"]
+    if nr["above"] or nr["below"]:
+        ab = ", ".join(f"{k} {fmt_num(v)}" for k, v in nr["above"])
+        be = ", ".join(f"{k} {fmt_num(v)}" for k, v in nr["below"])
+        lines_md.append(f"- Nearest S/R to {fmt_num(last_px)}: "
+                        f"above [{ab}] / below [{be}]")
 
-if __name__ == "__main__":
-    main()
+lines_md.append("")
+lines_md.append("## Draw commands")
+lines_md.append(f"`{len(cmds)}` MCP `draw_shape` commands written to "
+                f"`data/xauusd_draw_commands.json`. Apply with "
+                f"`node data/apply_xauusd_draws.mjs`.")
+lines_md.append("")
+src_str = (data.get("source") or f"market_mtf_report.json (bar_time={data['live_quote']['time']})")
+lines_md.append(f"_Source: `{REPORT.name}` · bar_time={data['live_quote']['time']}_")
+
+OBS_NOTE.parent.mkdir(parents=True, exist_ok=True)
+OBS_NOTE.write_text("\n".join(lines_md) + "\n", encoding="utf-8")
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 5. Strategy inbox (hand-off to JARVIS-STRATEGY)
+# ──────────────────────────────────────────────────────────────────────────────
+m5 = tfs["M5"]
+exec_levels = {
+    "resistance": m5.get("resistance") or [],
+    "support": m5.get("support") or [],
+    "BSL": per_tf["M5"]["bsl"],
+    "SSL": per_tf["M5"]["ssl"],
+    "BOS_up_last": per_tf["M5"]["last_bos_up"],
+    "BOS_dn_last": per_tf["M5"]["last_bos_dn"],
+    "Bull_FVG_last": per_tf["M5"]["last_fvg_bull"],
+    "Bear_FVG_last": per_tf["M5"]["last_fvg_bear"],
+    "Bull_OB_last": per_tf["M5"]["last_ob_bull"],
+    "Bear_OB_last": per_tf["M5"]["last_ob_bear"],
+}
+
+inbox = {
+    "ts": ts_now,
+    "symbol": symbol,
+    "headline": oneliner,
+    "htf_bias": htf_bias,
+    "ltf_bias": ltf_bias,
+    "confluence": confluence,
+    "bias_for_strategy": bias_for_strategy,
+    "last_price": last_px,
+    "execution_levels_m5": exec_levels,
+    "per_tf": {
+        tf_name: {
+            "trend": per_tf[tf_name]["trend"],
+            "state": per_tf[tf_name]["state"],
+            "last": per_tf[tf_name]["last"],
+            "range": per_tf[tf_name]["range"],
+            "bos_up": tfs[tf_name].get("bos_up") or [],
+            "bos_dn": tfs[tf_name].get("bos_dn") or [],
+            "fvg_bull": tfs[tf_name].get("fvg_bull") or [],
+            "fvg_bear": tfs[tf_name].get("fvg_bear") or [],
+            "ob_bull": tfs[tf_name].get("ob_bull") or [],
+            "ob_bear": tfs[tf_name].get("ob_bear") or [],
+            "resistance": tfs[tf_name].get("resistance") or [],
+            "support": tfs[tf_name].get("support") or [],
+            "liquidity": tfs[tf_name].get("liquidity") or [],
+            "hvn": per_tf[tf_name]["hvn"],
+            "lvn": per_tf[tf_name]["lvn"],
+            "bars_count": tfs[tf_name].get("bars_count"),
+        } for tf_name in TF_ORDER
+    },
+    "constraints": {
+        "risk_per_trade": "≤2%",
+        "rr_min": 1.5,
+        "max_open": 3,
+        "daily_loss_cap": "5%",
+    },
+    "obsidian_note": str(OBS_NOTE),
+    "draw_commands_file": str(DRAW_OUT),
+    "draw_command_count": len(cmds),
+    "source": src_str,
+}
+INBOX_OUT.write_text(json.dumps(inbox, indent=2), encoding="utf-8")
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 6. One-liner file
+# ──────────────────────────────────────────────────────────────────────────────
+ONELINE_OUT.write_text(
+    f"{symbol} @ ${fmt_num(last_px)} | "
+    + " | ".join(f"{tf}:{STATE_GLYPH[states[tf]]}/{BOS_GLYPH[states[tf]]}"
+                 for tf in TF_ORDER)
+    + "\n", encoding="utf-8")
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Print summary
+# ──────────────────────────────────────────────────────────────────────────────
+print("=" * 70)
+print(f"Symbol: {symbol}  Last: {last_px}")
+print(f"States: " + " | ".join(f"{tf}={states[tf]}" for tf in TF_ORDER))
+print(f"HTF bias: {htf_bias}   LTF bias: {ltf_bias}   Confluence: {confluence}")
+print(f"Bias for strategy: {bias_for_strategy}")
+print(f"Draw commands: {len(cmds)} -> {DRAW_OUT}")
+print(f"Obsidian note: {OBS_NOTE}")
+print(f"Strategy inbox: {INBOX_OUT}")
+print(f"One-liner: {ONELINE_OUT}")
+print("=" * 70)
+print("ONE-LINE:", oneliner)

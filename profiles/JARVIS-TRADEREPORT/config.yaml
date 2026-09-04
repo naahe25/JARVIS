@@ -2,8 +2,8 @@
 id: JARVIS-TRADEREPORT
 agent: 6
 model:
-  primary: qwen2.5:7b      # tier 2
-  fallback: qwen2.5:7b    # tier 1
+  primary: nvidia/nemotron-3-ultra-550b-a55b:free      # tier 3
+  fallback: minimax/minimax-m2.7:free    # tier 2
 memory_db: ./memory/JARVIS-TRADEREPORT.db
 skills: [confirm_signal, position_size, track_outcome]
 subscribe: [jarvis.pine.generated, jarvis.signal.close]

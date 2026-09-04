@@ -1,0 +1,10 @@
+{
+  "symbol": "GBPJPY",
+  "exchange": "OANDA",
+  "symbol_full": "OANDA:GBPJPY",
+  "timeframes": {},
+  "live_quote": {
+    "success": false,
+    "error": "CDP connection failed after 5 attempts: fetch failed"
+  }
+}

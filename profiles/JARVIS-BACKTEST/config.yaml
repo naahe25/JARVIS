@@ -2,8 +2,8 @@
 id: JARVIS-BACKTEST
 agent: 3
 model:
-  primary: qwen2.5:7b      # tier 3
-  fallback: qwen2.5:7b    # tier 2
+  primary: minimax/minimax-m3:free      # tier 4
+  fallback: nvidia/nemotron-3-ultra-550b-a55b:free    # tier 3
 memory_db: ./memory/JARVIS-BACKTEST.db
 skills: [backtest, metrics, reject_or_pass]
 subscribe: [jarvis.strategy.built]

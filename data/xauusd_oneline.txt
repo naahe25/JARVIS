@@ -1,1 +1,1 @@
-XAUUSD @ $4435.5 | MN:▲/↑BOS | W:▬/↑BOS | D:▬/↑BOS | H4:▼/↑BOS | H1:▬/↑BOS | M15:▲/↑BOS | M5:▲/↑BOS
+OANDA:XAUUSD @ $4,427.08 | MN:▬/↑BOS | W:▲/↑BOS | D:▬/↑BOS | H4:▬/↑BOS | H1:▼/↓BOS | M15:▲/↑BOS | M5:▲/↑BOS

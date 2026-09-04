@@ -1,12 +1,12 @@
 {
   "symbol": "OANDA:XAUUSD",
-  "tf": "5",
-  "generated_at": "2026-09-02T20:54:21.737418+00:00",
-  "source": "_xau_mtf_truth.json",
-  "last_price": 29145.357,
+  "tf": "M5",
+  "generated_at": "2026-09-03T04:01:15.544208Z",
+  "source": "data\\market_mtf_report.json",
+  "last_price": 4427.08,
   "bias": "BULL",
-  "confluence": "DIVERGENT (LTF bear)",
-  "command_count": 15,
+  "confluence": "ALIGNED",
+  "command_count": 46,
   "commands": [
     {
       "tool": "draw_clear",
@@ -15,13 +15,139 @@
     {
       "tool": "draw_shape",
       "args": {
-        "shape": "horizontal_line",
+        "shape": "rectangle",
         "point": {
           "time": 0,
-          "price": 29331.67
+          "price": 5281.155
         },
-        "overrides": "{\"linecolor\": \"#22c55e\", \"linewidth\": 1, \"linestyle\": 2, \"showLabel\": true, \"textColor\": \"#22c55e\"}",
-        "text": "S 29331.67"
+        "point2": {
+          "time": 0,
+          "price": 4402.38
+        },
+        "options": {
+          "fillColor": "#ef4444",
+          "linecolor": "#ef4444",
+          "linewidth": 1,
+          "fillTransparency": 80,
+          "showLabel": true,
+          "textColor": "#ef4444"
+        },
+        "text": "MN Bear OB 5281.2-4402.4"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "rectangle",
+        "point": {
+          "time": 0,
+          "price": 3439.035
+        },
+        "point2": {
+          "time": 0,
+          "price": 3268.12
+        },
+        "options": {
+          "fillColor": "#22c55e",
+          "linecolor": "#22c55e",
+          "linewidth": 1,
+          "fillTransparency": 80,
+          "showLabel": true,
+          "textColor": "#22c55e"
+        },
+        "text": "MN Bull OB 3439.0-3268.1"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "rectangle",
+        "point": {
+          "time": 0,
+          "price": 4632.145
+        },
+        "point2": {
+          "time": 0,
+          "price": 4324.68
+        },
+        "options": {
+          "fillColor": "#ef4444",
+          "linecolor": "#ef4444",
+          "linewidth": 1,
+          "fillTransparency": 80,
+          "showLabel": true,
+          "textColor": "#ef4444"
+        },
+        "text": "W Bear OB 4632.1-4324.7"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "rectangle",
+        "point": {
+          "time": 0,
+          "price": 4120.495
+        },
+        "point2": {
+          "time": 0,
+          "price": 3996.055
+        },
+        "options": {
+          "fillColor": "#22c55e",
+          "linecolor": "#22c55e",
+          "linewidth": 1,
+          "fillTransparency": 80,
+          "showLabel": true,
+          "textColor": "#22c55e"
+        },
+        "text": "W Bull OB 4120.5-3996.1"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "rectangle",
+        "point": {
+          "time": 0,
+          "price": 4472.165
+        },
+        "point2": {
+          "time": 0,
+          "price": 4396.525
+        },
+        "options": {
+          "fillColor": "#ef4444",
+          "linecolor": "#ef4444",
+          "linewidth": 1,
+          "fillTransparency": 80,
+          "showLabel": true,
+          "textColor": "#ef4444"
+        },
+        "text": "D Bear OB 4472.2-4396.5"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "rectangle",
+        "point": {
+          "time": 0,
+          "price": 4436.23
+        },
+        "point2": {
+          "time": 0,
+          "price": 4329.265
+        },
+        "options": {
+          "fillColor": "#22c55e",
+          "linecolor": "#22c55e",
+          "linewidth": 1,
+          "fillTransparency": 80,
+          "showLabel": true,
+          "textColor": "#22c55e"
+        },
+        "text": "D Bull OB 4436.2-4329.3"
       }
     },
     {
@@ -30,10 +156,16 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 29340.13
+          "price": 1825.16
         },
-        "overrides": "{\"linecolor\": \"#22c55e\", \"linewidth\": 1, \"linestyle\": 2, \"showLabel\": true, \"textColor\": \"#22c55e\"}",
-        "text": "S 29340.13"
+        "options": {
+          "linecolor": "#22c55e",
+          "linewidth": 2,
+          "linestyle": 2,
+          "showLabel": true,
+          "textColor": "#22c55e"
+        },
+        "text": "MN S 1825.16"
       }
     },
     {
@@ -42,10 +174,16 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 29370.26
+          "price": 1820.73
         },
-        "overrides": "{\"linecolor\": \"#22c55e\", \"linewidth\": 1, \"linestyle\": 2, \"showLabel\": true, \"textColor\": \"#22c55e\"}",
-        "text": "S 29370.26"
+        "options": {
+          "linecolor": "#22c55e",
+          "linewidth": 2,
+          "linestyle": 2,
+          "showLabel": true,
+          "textColor": "#22c55e"
+        },
+        "text": "MN S 1820.73"
       }
     },
     {
@@ -54,10 +192,16 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 29390.99
+          "price": 1803.01
         },
-        "overrides": "{\"linecolor\": \"#ef4444\", \"linewidth\": 1, \"linestyle\": 2, \"showLabel\": true, \"textColor\": \"#ef4444\"}",
-        "text": "R 29390.99"
+        "options": {
+          "linecolor": "#22c55e",
+          "linewidth": 2,
+          "linestyle": 2,
+          "showLabel": true,
+          "textColor": "#22c55e"
+        },
+        "text": "MN S 1803.01"
       }
     },
     {
@@ -66,10 +210,16 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 29407.55
+          "price": 3340.22
         },
-        "overrides": "{\"linecolor\": \"#ef4444\", \"linewidth\": 1, \"linestyle\": 2, \"showLabel\": true, \"textColor\": \"#ef4444\"}",
-        "text": "R 29407.55"
+        "options": {
+          "linecolor": "#22c55e",
+          "linewidth": 2,
+          "linestyle": 2,
+          "showLabel": true,
+          "textColor": "#22c55e"
+        },
+        "text": "W S 3340.22"
       }
     },
     {
@@ -78,10 +228,16 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 29483.9
+          "price": 3335.79
         },
-        "overrides": "{\"linecolor\": \"#ef4444\", \"linewidth\": 1, \"linestyle\": 2, \"showLabel\": true, \"textColor\": \"#ef4444\"}",
-        "text": "R 29483.9"
+        "options": {
+          "linecolor": "#22c55e",
+          "linewidth": 2,
+          "linestyle": 2,
+          "showLabel": true,
+          "textColor": "#22c55e"
+        },
+        "text": "W S 3335.79"
       }
     },
     {
@@ -90,10 +246,16 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 29129.264
+          "price": 3331.36
         },
-        "overrides": "{\"linecolor\": \"#ef4444\", \"linewidth\": 2, \"linestyle\": 0, \"showLabel\": true, \"textColor\": \"#ef4444\"}",
-        "text": "BSL 29129.264"
+        "options": {
+          "linecolor": "#22c55e",
+          "linewidth": 2,
+          "linestyle": 2,
+          "showLabel": true,
+          "textColor": "#22c55e"
+        },
+        "text": "W S 3331.36"
       }
     },
     {
@@ -102,10 +264,16 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 29098.893
+          "price": 4523.03
         },
-        "overrides": "{\"linecolor\": \"#22c55e\", \"linewidth\": 2, \"linestyle\": 0, \"showLabel\": true, \"textColor\": \"#22c55e\"}",
-        "text": "SSL 29098.893"
+        "options": {
+          "linecolor": "#ef4444",
+          "linewidth": 2,
+          "linestyle": 2,
+          "showLabel": true,
+          "textColor": "#ef4444"
+        },
+        "text": "D R 4523.03"
       }
     },
     {
@@ -114,10 +282,16 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 29483.9
+          "price": 4518.6
         },
-        "overrides": "{\"linecolor\": \"#dc2626\", \"linewidth\": 2, \"linestyle\": 0, \"showLabel\": true, \"textColor\": \"#dc2626\"}",
-        "text": "H4 M5 H 29483.9"
+        "options": {
+          "linecolor": "#ef4444",
+          "linewidth": 2,
+          "linestyle": 2,
+          "showLabel": true,
+          "textColor": "#ef4444"
+        },
+        "text": "D R 4518.6"
       }
     },
     {
@@ -126,10 +300,154 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 28953.256
+          "price": 4514.17
         },
-        "overrides": "{\"linecolor\": \"#16a34a\", \"linewidth\": 2, \"linestyle\": 0, \"showLabel\": true, \"textColor\": \"#16a34a\"}",
-        "text": "H4 M5 L 28953.256"
+        "options": {
+          "linecolor": "#ef4444",
+          "linewidth": 2,
+          "linestyle": 2,
+          "showLabel": true,
+          "textColor": "#ef4444"
+        },
+        "text": "D R 4514.17"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "rectangle",
+        "point": {
+          "time": 0,
+          "price": 4282.625
+        },
+        "point2": {
+          "time": 0,
+          "price": 4202.705
+        },
+        "options": {
+          "fillColor": "#a855f7",
+          "linecolor": "#a855f7",
+          "linewidth": 1,
+          "fillTransparency": 80,
+          "showLabel": true,
+          "textColor": "#a855f7"
+        },
+        "text": "MN Bull FVG 4282.6-4202.7"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "rectangle",
+        "point": {
+          "time": 0,
+          "price": 4366.23
+        },
+        "point2": {
+          "time": 0,
+          "price": 4202.705
+        },
+        "options": {
+          "fillColor": "#a855f7",
+          "linecolor": "#a855f7",
+          "linewidth": 1,
+          "fillTransparency": 80,
+          "showLabel": true,
+          "textColor": "#a855f7"
+        },
+        "text": "MN Bear FVG 4366.2-4202.7"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "rectangle",
+        "point": {
+          "time": 0,
+          "price": 4311.04
+        },
+        "point2": {
+          "time": 0,
+          "price": 4120.495
+        },
+        "options": {
+          "fillColor": "#a855f7",
+          "linecolor": "#a855f7",
+          "linewidth": 1,
+          "fillTransparency": 80,
+          "showLabel": true,
+          "textColor": "#a855f7"
+        },
+        "text": "W Bull FVG 4311.0-4120.5"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "rectangle",
+        "point": {
+          "time": 0,
+          "price": 4366.23
+        },
+        "point2": {
+          "time": 0,
+          "price": 4363.72
+        },
+        "options": {
+          "fillColor": "#a855f7",
+          "linecolor": "#a855f7",
+          "linewidth": 1,
+          "fillTransparency": 80,
+          "showLabel": true,
+          "textColor": "#a855f7"
+        },
+        "text": "W Bear FVG 4366.2-4363.7"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "rectangle",
+        "point": {
+          "time": 0,
+          "price": 4594.515
+        },
+        "point2": {
+          "time": 0,
+          "price": 4541.045
+        },
+        "options": {
+          "fillColor": "#a855f7",
+          "linecolor": "#a855f7",
+          "linewidth": 1,
+          "fillTransparency": 80,
+          "showLabel": true,
+          "textColor": "#a855f7"
+        },
+        "text": "D Bull FVG 4594.5-4541.0"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "rectangle",
+        "point": {
+          "time": 0,
+          "price": 4564.27
+        },
+        "point2": {
+          "time": 0,
+          "price": 4472.165
+        },
+        "options": {
+          "fillColor": "#a855f7",
+          "linecolor": "#a855f7",
+          "linewidth": 1,
+          "fillTransparency": 80,
+          "showLabel": true,
+          "textColor": "#a855f7"
+        },
+        "text": "D Bear FVG 4564.3-4472.2"
       }
     },
     {
@@ -138,10 +456,16 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 29063.807
+          "price": 5602.225
         },
-        "overrides": "{\"linecolor\": \"#eab308\", \"linewidth\": 1, \"linestyle\": 1, \"showLabel\": true, \"textColor\": \"#eab308\"}",
-        "text": "POC 29063.807"
+        "options": {
+          "linecolor": "#f59e0b",
+          "linewidth": 3,
+          "linestyle": 0,
+          "showLabel": true,
+          "textColor": "#f59e0b"
+        },
+        "text": "MN BSL 5602.225"
       }
     },
     {
@@ -150,10 +474,16 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 29284.908
+          "price": 2228.54
         },
-        "overrides": "{\"linecolor\": \"#64748b\", \"linewidth\": 1, \"linestyle\": 1, \"showLabel\": true, \"textColor\": \"#64748b\"}",
-        "text": "LVN 29284.908"
+        "options": {
+          "linecolor": "#f59e0b",
+          "linewidth": 3,
+          "linestyle": 0,
+          "showLabel": true,
+          "textColor": "#f59e0b"
+        },
+        "text": "MN SSL 2228.54"
       }
     },
     {
@@ -162,10 +492,16 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 29120.705
+          "price": 5602.225
         },
-        "overrides": "{\"linecolor\": \"#0ea5e9\", \"linewidth\": 1, \"linestyle\": 1, \"showLabel\": true, \"textColor\": \"#0ea5e9\"}",
-        "text": "EMA20 29120.71"
+        "options": {
+          "linecolor": "#f59e0b",
+          "linewidth": 3,
+          "linestyle": 0,
+          "showLabel": true,
+          "textColor": "#f59e0b"
+        },
+        "text": "W BSL 5602.225"
       }
     },
     {
@@ -174,10 +510,376 @@
         "shape": "horizontal_line",
         "point": {
           "time": 0,
-          "price": 29113.155
+          "price": 4163.805
         },
-        "overrides": "{\"linecolor\": \"#a855f7\", \"linewidth\": 1, \"linestyle\": 1, \"showLabel\": true, \"textColor\": \"#a855f7\"}",
-        "text": "EMA50 29113.15"
+        "options": {
+          "linecolor": "#f59e0b",
+          "linewidth": 3,
+          "linestyle": 0,
+          "showLabel": true,
+          "textColor": "#f59e0b"
+        },
+        "text": "W SSL 4163.805"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4891.54
+        },
+        "options": {
+          "linecolor": "#f59e0b",
+          "linewidth": 3,
+          "linestyle": 0,
+          "showLabel": true,
+          "textColor": "#f59e0b"
+        },
+        "text": "D BSL 4891.54"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4553.85
+        },
+        "options": {
+          "linecolor": "#f59e0b",
+          "linewidth": 3,
+          "linestyle": 0,
+          "showLabel": true,
+          "textColor": "#f59e0b"
+        },
+        "text": "D SSL 4553.85"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 1310.544
+        },
+        "options": {
+          "linecolor": "#9ca3af",
+          "linewidth": 1,
+          "linestyle": 3,
+          "showLabel": true,
+          "textColor": "#9ca3af"
+        },
+        "text": "MN HVN 1310.5"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 2192.977
+        },
+        "options": {
+          "linecolor": "#9ca3af",
+          "linewidth": 1,
+          "linestyle": 3,
+          "showLabel": true,
+          "textColor": "#9ca3af"
+        },
+        "text": "MN LVN 2193.0"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 3346.431
+        },
+        "options": {
+          "linecolor": "#9ca3af",
+          "linewidth": 1,
+          "linestyle": 3,
+          "showLabel": true,
+          "textColor": "#9ca3af"
+        },
+        "text": "W HVN 3346.4"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 2215.009
+        },
+        "options": {
+          "linecolor": "#9ca3af",
+          "linewidth": 1,
+          "linestyle": 3,
+          "showLabel": true,
+          "textColor": "#9ca3af"
+        },
+        "text": "W LVN 2215.0"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4661.484
+        },
+        "options": {
+          "linecolor": "#9ca3af",
+          "linewidth": 1,
+          "linestyle": 3,
+          "showLabel": true,
+          "textColor": "#9ca3af"
+        },
+        "text": "D HVN 4661.5"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4932.732
+        },
+        "options": {
+          "linecolor": "#9ca3af",
+          "linewidth": 1,
+          "linestyle": 3,
+          "showLabel": true,
+          "textColor": "#9ca3af"
+        },
+        "text": "D LVN 4932.7"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4390.13
+        },
+        "options": {
+          "linecolor": "#22c55e",
+          "linewidth": 2,
+          "linestyle": 0,
+          "showLabel": true,
+          "textColor": "#22c55e"
+        },
+        "text": "M15 S 4390.13"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4385.7
+        },
+        "options": {
+          "linecolor": "#22c55e",
+          "linewidth": 2,
+          "linestyle": 0,
+          "showLabel": true,
+          "textColor": "#22c55e"
+        },
+        "text": "M15 S 4385.7"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4412.28
+        },
+        "options": {
+          "linecolor": "#22c55e",
+          "linewidth": 2,
+          "linestyle": 0,
+          "showLabel": true,
+          "textColor": "#22c55e"
+        },
+        "text": "M5 S 4412.28"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4407.85
+        },
+        "options": {
+          "linecolor": "#22c55e",
+          "linewidth": 2,
+          "linestyle": 0,
+          "showLabel": true,
+          "textColor": "#22c55e"
+        },
+        "text": "M5 S 4407.85"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4432.245
+        },
+        "options": {
+          "linecolor": "#f59e0b",
+          "linewidth": 3,
+          "linestyle": 0,
+          "showLabel": true,
+          "textColor": "#f59e0b"
+        },
+        "text": "M15 BSL 4432.245"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4381.325
+        },
+        "options": {
+          "linecolor": "#f59e0b",
+          "linewidth": 3,
+          "linestyle": 0,
+          "showLabel": true,
+          "textColor": "#f59e0b"
+        },
+        "text": "M15 SSL 4381.325"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4420.565
+        },
+        "options": {
+          "linecolor": "#3b82f6",
+          "linewidth": 2,
+          "linestyle": 2,
+          "showLabel": true,
+          "textColor": "#3b82f6"
+        },
+        "text": "M15 BOS\u2191 4420.6"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4304.585
+        },
+        "options": {
+          "linecolor": "#3b82f6",
+          "linewidth": 2,
+          "linestyle": 2,
+          "showLabel": true,
+          "textColor": "#3b82f6"
+        },
+        "text": "M15 BOS\u2193 4304.6"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4432.245
+        },
+        "options": {
+          "linecolor": "#f59e0b",
+          "linewidth": 3,
+          "linestyle": 0,
+          "showLabel": true,
+          "textColor": "#f59e0b"
+        },
+        "text": "M5 BSL 4432.245"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4400.47
+        },
+        "options": {
+          "linecolor": "#f59e0b",
+          "linewidth": 3,
+          "linestyle": 0,
+          "showLabel": true,
+          "textColor": "#f59e0b"
+        },
+        "text": "M5 SSL 4400.47"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4431.375
+        },
+        "options": {
+          "linecolor": "#3b82f6",
+          "linewidth": 2,
+          "linestyle": 2,
+          "showLabel": true,
+          "textColor": "#3b82f6"
+        },
+        "text": "M5 BOS\u2191 4431.4"
+      }
+    },
+    {
+      "tool": "draw_shape",
+      "args": {
+        "shape": "horizontal_line",
+        "point": {
+          "time": 0,
+          "price": 4427.08
+        },
+        "options": {
+          "linecolor": "#ffffff",
+          "linewidth": 2,
+          "linestyle": 0,
+          "showLabel": true,
+          "textColor": "#ffffff"
+        },
+        "text": "LAST 4427.08"
       }
     }
   ]

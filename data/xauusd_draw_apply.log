@@ -1,93 +1,226 @@
-OK   xau_001 horizontal_line
-OK   xau_002 horizontal_line
-OK   xau_003 horizontal_line
-OK   xau_004 horizontal_line
-OK   xau_005 horizontal_line
-OK   xau_006 horizontal_line
-OK   xau_007 horizontal_line
-OK   xau_008 horizontal_line
-OK   xau_009 horizontal_line
-OK   xau_010 horizontal_line
-OK   xau_011 horizontal_line
-OK   xau_012 horizontal_line
-OK   xau_013 horizontal_line
-OK   xau_014 horizontal_line
-OK   xau_015 horizontal_line
-OK   xau_016 horizontal_line
-OK   xau_017 horizontal_line
-OK   xau_018 horizontal_line
-OK   xau_019 horizontal_line
-OK   xau_020 horizontal_line
-OK   xau_021 horizontal_line
-OK   xau_022 horizontal_line
-OK   xau_023 horizontal_line
-OK   xau_024 horizontal_line
-OK   xau_025 horizontal_line
-OK   xau_026 horizontal_line
-OK   xau_027 horizontal_line
-OK   xau_028 horizontal_line
-OK   xau_029 horizontal_line
-OK   xau_030 horizontal_line
-OK   xau_031 horizontal_line
-OK   xau_032 horizontal_line
-OK   xau_033 horizontal_line
-OK   xau_034 horizontal_line
-OK   xau_035 horizontal_line
-OK   xau_036 horizontal_line
-OK   xau_037 horizontal_line
-OK   xau_038 horizontal_line
-OK   xau_039 horizontal_line
-OK   xau_040 horizontal_line
-OK   xau_041 horizontal_line
-OK   xau_042 horizontal_line
-OK   xau_043 rectangle
-OK   xau_044 rectangle
-OK   xau_045 rectangle
-OK   xau_046 rectangle
-OK   xau_047 rectangle
-OK   xau_048 rectangle
-OK   xau_049 rectangle
-OK   xau_050 rectangle
-OK   xau_051 rectangle
-OK   xau_052 rectangle
-OK   xau_053 rectangle
-OK   xau_054 rectangle
-OK   xau_055 rectangle
-OK   xau_056 rectangle
-OK   xau_057 rectangle
-OK   xau_058 rectangle
-OK   xau_059 rectangle
-OK   xau_060 rectangle
-OK   xau_061 rectangle
-OK   xau_062 rectangle
-OK   xau_063 rectangle
-OK   xau_064 rectangle
-OK   xau_065 rectangle
-OK   xau_066 rectangle
-OK   xau_067 horizontal_line
-OK   xau_068 horizontal_line
-OK   xau_069 horizontal_line
-OK   xau_070 text
-OK   xau_071 text
-OK   xau_072 text
-OK   xau_073 text
-OK   xau_074 text
-OK   xau_075 text
-OK   xau_076 text
-OK   xau_077 text
-OK   xau_078 text
-OK   xau_079 text
-OK   xau_080 text
-OK   xau_081 text
-OK   xau_082 text
-OK   xau_083 text
-OK   xau_084 text
-OK   xau_085 text
-OK   xau_086 text
-OK   xau_087 text
-OK   xau_088 text
-OK   xau_089 text
-OK   xau_090 text
-OK   xau_091 text
-OK   xau_092 text
-OK   xau_093 text
+SKIP undefined: unknown shape undefined
+FAIL undefined rectangle: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined rectangle: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined rectangle: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined rectangle: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined rectangle: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined rectangle: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined rectangle: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined rectangle: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined rectangle: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined rectangle: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined rectangle: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined rectangle: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "JS evaluation error: TypeError: Cannot read properties of undefined (reading '_activeChartWidgetWV')\n    at <anonymous>:1:31"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "JS evaluation error: TypeError: Cannot read properties of undefined (reading '_activeChartWidgetWV')\n    at <anonymous>:1:31"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "JS evaluation error: TypeError: Cannot read properties of undefined (reading '_activeChartWidgetWV')\n    at <anonymous>:1:31"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "JS evaluation error: TypeError: Cannot read properties of undefined (reading '_activeChartWidgetWV')\n    at <anonymous>:1:31"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+
+FAIL undefined horizontal_line: {
+  "success": false,
+  "error": "CDP connection failed after 5 attempts: fetch failed"
+}
+

@@ -27,9 +27,21 @@ if not SYMBOL:
     EXCHANGE = "OANDA"
 
 OBS_VAULT = r"C:/Users/NAAHE/OneDrive/JARVIS-Vault"
-MARKET_MD = os.path.join(OBS_VAULT, "JARVIS", "MarketAnalysis.md")
-STRATEGY_MD = os.path.join(OBS_VAULT, "JARVIS", "Strategies.md")
-DATA_JSON = r"C:\Users\NAAHE\Desktop\JARVIS\data\market_mtf_report.json"
+
+# Per-symbol output paths (preserves default XAUUSD paths for backward compat).
+_SLUG = SYMBOL.replace(":", "_").replace("/", "_")
+if SYMBOL_FULL == "OANDA:XAUUSD":
+    # Legacy/default paths — unchanged for backward compat
+    MARKET_MD = os.path.join(OBS_VAULT, "JARVIS", "MarketAnalysis.md")
+    STRATEGY_MD = os.path.join(OBS_VAULT, "JARVIS", "Strategies.md")
+    DATA_JSON = r"C:\Users\NAAHE\Desktop\JARVIS\data\market_mtf_report.json"
+else:
+    # New per-symbol paths so different symbols don't clobber each other
+    MARKET_MD = os.path.join(OBS_VAULT, "JARVIS", f"MarketAnalysis_{_SLUG}.md")
+    STRATEGY_MD = os.path.join(OBS_VAULT, "JARVIS", f"Strategies_{_SLUG}.md")
+    DATA_JSON = rf"C:\Users\NAAHE\Desktop\JARVIS\data\market_mtf_report_{_SLUG}.json"
+
+STRATEGY_INBOX = r"C:\Users\NAAHE\Desktop\JARVIS\data\jarvis_strategy_inbox.json"
 
 
 def trend_from_emas_and_swings(bars):
@@ -524,11 +536,53 @@ def main():
         f.write(md)
     print(f"SAVED: {MARKET_MD}")
 
-    # Append strategy handoff
+    # Append strategy handoff (markdown log)
     handoff = render_strategy_handoff(report, summary)
     with open(STRATEGY_MD, "a", encoding="utf-8") as f:
         f.write(handoff)
     print(f"APPENDED: {STRATEGY_MD}")
+
+    # Write structured JSON handoff into the strategy inbox
+    m5 = report["timeframes"].get("M5", {}) or report["timeframes"].get("H1", {}) or {}
+    htf = [report["timeframes"][l]["trend"] for l in ("MN", "W", "D") if l in report["timeframes"]]
+    ltf = [report["timeframes"][l]["trend"] for l in ("H4", "H1", "M15", "M5") if l in report["timeframes"]]
+    htf_bias = "BULL" if htf.count("BULL") > htf.count("BEAR") else ("BEAR" if htf.count("BEAR") > htf.count("BULL") else "RANGE")
+    ltf_bias = "BULL" if ltf.count("BULL") > ltf.count("BEAR") else ("BEAR" if ltf.count("BEAR") > ltf.count("BULL") else "RANGE")
+    handoff_json = {
+        "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "source": "jarvis_market_mtf",
+        "symbol": SYMBOL_FULL,
+        "one_line": summary,
+        "htf_bias": htf_bias,
+        "ltf_bias": ltf_bias,
+        "confluence": "ALIGNED" if htf_bias == ltf_bias else "DIVERGENT",
+        "last": m5.get("last"),
+        "key_levels_m5": {
+            "resistance": m5.get("resistance", [])[:3],
+            "support": m5.get("support", [])[:3],
+            "bsl": next((p["price"] for p in m5.get("liquidity", []) if p["type"] == "BSL"), None),
+            "ssl": next((p["price"] for p in m5.get("liquidity", []) if p["type"] == "SSL"), None),
+        },
+        "per_tf_trend": {l: report["timeframes"][l]["trend"] for l in report["timeframes"]},
+        "report_files": {
+            "json": DATA_JSON,
+            "market_md": MARKET_MD,
+            "strategies_md": STRATEGY_MD,
+        },
+    }
+    inbox = []
+    if os.path.exists(STRATEGY_INBOX):
+        try:
+            with open(STRATEGY_INBOX, "r", encoding="utf-8") as f:
+                inbox = json.load(f)
+            if not isinstance(inbox, list):
+                inbox = [inbox]
+        except Exception:
+            inbox = []
+    inbox.append(handoff_json)
+    with open(STRATEGY_INBOX, "w", encoding="utf-8") as f:
+        json.dump(inbox, f, indent=2)
+    print(f"INBOX: {STRATEGY_INBOX} ({len(inbox)} messages)")
 
     tv.close()
     print("\n=== REPORT SUMMARY ===")

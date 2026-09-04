@@ -626,10 +626,22 @@ without it, so everything still works).
 
 Optional. Without these, the dashboard uses the browser's built-in speech as a stand-in.
 
-1. Voice deps: `pip install fastapi uvicorn faster-whisper` (and `chatterbox-tts` for the cloned voice).
+1. Voice deps: `pip install faster-whisper chatterbox-tts` (both are already listed in
+   `requirements.txt`; `fastapi`/`uvicorn` come with the rest of the Python deps in Part C).
 2. Drop a **10–30 second clean voice sample** (`.wav`) into `servers/voice/` for Chatterbox to clone.
 3. `start.mjs` launches Chatterbox (**:5002**) and Whisper (**:5003**) if their deps are present.
 4. Wake word is **"JARVIS"**; every reply begins with "Boss".
+
+> ⚠️ **The servers start even when the deps are missing — they just degrade silently.** If you see these
+> two lines in the boot log, the packages are not installed and voice is running on fallbacks:
+> ```
+> [whisper]    faster-whisper unavailable (No module named 'faster_whisper'); install to enable STT
+> [chatterbox] chatterbox-tts unavailable (No module named 'chatterbox'); using Windows SAPI fallback
+> ```
+> That means **speech-to-text is off entirely** (no wake word, no voice input) and replies speak in a
+> generic Windows SAPI voice rather than your cloned one — even if `voice_sample.wav` is sitting right
+> there. Run the Part J step 1 install and reboot the stack; `chatterbox-tts` pulls a CPU torch build
+> (~200MB+ download), so give it time.
 
 > ✅ **Checkpoint J:** say "JARVIS" → the mic check passes and it listens; replies speak in the cloned
 > voice.

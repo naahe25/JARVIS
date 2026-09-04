@@ -2,8 +2,8 @@
 id: JARVIS-NEWS
 agent: 7
 model:
-  primary: qwen2.5:7b      # tier 1
-  fallback: qwen2.5:7b    # tier 1
+  primary: minimax/minimax-m2.7:free      # tier 2
+  fallback: qwen2.5:7b-instruct    # tier 1
 memory_db: ./memory/JARVIS-NEWS.db
 skills: [fetch_forexfactory, news_guard, announce]
 subscribe: [jarvis.news.poll]
